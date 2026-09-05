@@ -1,0 +1,15 @@
+# ulex, tracking itself. A clone can run `helical ls` straight away.
+
+labels = ["a11y", "components", "themes", "tooling", "docs", "infra"]
+
+[brief]
+intro = 400
+happened = 600
+next = 600
+
+[[project]]
+key = "ulex"
+name = "ulex"
+path = "."
+prefix = "ULX"
+order = 0

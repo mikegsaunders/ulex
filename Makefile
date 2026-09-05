@@ -18,14 +18,15 @@ CSS_FILES = src/css/01-contract.css \
             src/css/80-bar.css \
             src/css/90-stat.css
 
-.PHONY: check lint contrast manifest test css size gen clean
+.PHONY: check lint contrast manifest test css size gen tasks clean
 
 ## Everything CI runs.
 check: gen manifest contrast lint test
 
-## Regenerate the axis matrix from the manifest.
+## Regenerate everything derived from the manifest.
 gen:
 	@node tools/gen-matrix.mjs
+	@node tools/gen-agents.mjs
 
 manifest:
 	@node tools/check-manifest.mjs
@@ -50,6 +51,12 @@ css:
 size: css
 	@gzip -9 -kf dist/ulex.css
 	@echo "gzip: $$(wc -c < dist/ulex.css.gz | tr -d ' ') bytes"
+
+## The backlog, if helical is installed.
+tasks:
+	@helical ls 2>/dev/null || \
+	 (echo "helical not installed — tasks are markdown in .helical/tasks/:"; \
+	  grep -h "^title:" .helical/tasks/*.md | sed "s/^title: /  · /")
 
 clean:
 	@rm -rf dist

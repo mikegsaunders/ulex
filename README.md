@@ -196,6 +196,19 @@ examples/shell.html        a correct page, linted in CI
 Not a component gallery. Two real rebuilds: paratext's review UI (whose ~60
 lines of workaround CSS are the actual test) and helical's board.
 
+## Backlog
+
+Tasks are markdown in `.helical/tasks/`, managed with
+[helical](https://github.com/mikegsaunders/helical) — `helical ls` in a clone,
+or `make tasks` without it. Open decisions live there rather than in a
+conversation, so a session that ends does not take them with it.
+
+## Working on this
+
+`AGENTS.md` is generated from the manifest by `make gen` and is exhaustive by
+construction: every component, every axis, every legal value. Read it before
+writing markup; read `SPEC.md` for why any of it is the way it is.
+
 ## Name
 
 **ulex**, prefix `ulex`. See [SPEC.md §11](SPEC.md#11-name).
