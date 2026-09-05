@@ -1,0 +1,38 @@
+/* The tone axis.
+ *
+ * Lives here rather than inside a component because an axis is cross-cutting:
+ * button, alert, badge and tag all read the same four internal properties, so
+ * `tone` means exactly the same thing on each. That is what lets an agent move
+ * a value it has seen on one component onto another and be right.
+ *
+ * These rules only set custom properties. On an element whose component does
+ * not consume them they are inert, which is why the linter -- not the CSS --
+ * is what rejects an axis on a component that does not support it.
+ *
+ *   --_ink   text and border colour
+ *   --_fill  background for fill="solid"
+ *   --_on    label colour on that fill
+ *   --_edge  border colour for the default fill
+ */
+
+@layer ulex.components {
+  [data-ulex-tone="accent"]  { --_ink: var(--ulex-tone-accent);
+                               --_fill: var(--ulex-tone-accent);
+                               --_on: var(--ulex-on-tone); --_edge: var(--_fill); }
+  [data-ulex-tone="danger"]  { --_ink: var(--ulex-tone-danger);
+                               --_fill: var(--ulex-tone-danger);
+                               --_on: var(--ulex-on-tone); --_edge: var(--_fill); }
+  [data-ulex-tone="success"] { --_ink: var(--ulex-tone-success);
+                               --_fill: var(--ulex-tone-success);
+                               --_on: var(--ulex-on-tone); --_edge: var(--_fill); }
+  [data-ulex-tone="warning"] { --_ink: var(--ulex-tone-warning);
+                               --_fill: var(--ulex-tone-warning);
+                               --_on: var(--ulex-on-tone); --_edge: var(--_fill); }
+  [data-ulex-tone="info"]    { --_ink: var(--ulex-tone-info);
+                               --_fill: var(--ulex-tone-info);
+                               --_on: var(--ulex-on-tone); --_edge: var(--_fill); }
+  [data-ulex-tone="neutral"] { --_ink: var(--ulex-tone-neutral);
+                               --_fill: var(--ulex-neutral-fill);
+                               --_on: var(--ulex-neutral-on);
+                               --_edge: var(--ulex-edge-control); }
+}

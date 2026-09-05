@@ -1,0 +1,62 @@
+/* Badge -- a small non-interactive status marker ("Passed", "3 open").
+ *
+ * The difference from tag is not visual, it is behavioural: a badge states a
+ * fact about the thing beside it and is never clickable, so it carries no
+ * target-size floor. A tag is a label you can act on. Keeping them apart
+ * means neither has to grow an "interactive" flag.
+ */
+
+@layer ulex.components {
+
+  :where([data-ulex-badge]) {
+    --_ink:  var(--ulex-text-dim);
+    --_fill: var(--ulex-neutral-fill);
+    --_on:   var(--ulex-neutral-on);
+
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ulex-space-1);
+    padding-block: 0.125rem;
+    padding-inline: var(--ulex-space-2);
+
+    font-size: var(--ulex-text-8);
+    font-weight: var(--ulex-weight-medium);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--ulex-leading);
+    white-space: nowrap;
+
+    background: var(--_fill);
+    color: var(--_on);
+    border: 1px solid transparent;
+    border-radius: var(--ulex-radius-sm);
+  }
+
+  [data-ulex-badge][data-ulex-fill="soft"] {
+    background: color-mix(in srgb, var(--_ink) var(--ulex-fill-soft-mix), var(--ulex-surface));
+    color: var(--_ink);
+    border-color: var(--ulex-edge-subtle);
+  }
+  [data-ulex-badge][data-ulex-fill="outline"] {
+    background: transparent;
+    color: var(--_ink);
+    border-color: var(--_ink);
+  }
+  [data-ulex-badge][data-ulex-fill="ghost"] {
+    background: transparent;
+    color: var(--_ink);
+    border-color: transparent;
+    padding-inline: 0;
+  }
+
+  [data-ulex-badge][data-ulex-size="sm"] { font-size: 0.6875rem; padding-inline: var(--ulex-space-1); }
+  [data-ulex-badge][data-ulex-size="lg"] { font-size: var(--ulex-text-7); padding-inline: var(--ulex-space-3); }
+
+  [data-ulex-badge][data-ulex-shape="pill"]   { border-radius: var(--ulex-radius-full); }
+  /* A count marker: square, centred, equal on both axes. */
+  [data-ulex-badge][data-ulex-shape="square"] {
+    padding-inline: 0;
+    min-inline-size: 1.25rem;
+    aspect-ratio: 1;
+    justify-content: center;
+  }
+}

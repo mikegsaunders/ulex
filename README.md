@@ -7,7 +7,8 @@ designed so that **an agent can write correct markup without having seen an
 example**, and a linter can prove it did.
 
 > Pre-alpha. The grammar, the accessibility contract, both themes, the linter,
-> and the shell, button and field components exist. The rest do not yet.
+> and the shell, button, field, alert, badge and tag components exist.
+> The rest do not yet.
 
 ## Why
 
@@ -88,14 +89,25 @@ Accessibility rules are part of the same pass, not a separate axe run: tone
 without a second channel, missing accessible names, unassociated labels,
 unnamed sibling `<nav>`s, `[title]` pressed into service as a tooltip.
 
+Some rules are pairings the manifest declares and the linter reads generically.
+An alert's tone chooses its live-region role — `danger` and `warning` announce
+as `role="alert"`, everything else as `role="status"` — because a tone that
+looks urgent while announcing politely is a lie to one set of users.
+
 ## Axes compose
 
 Five axes, each a closed enum, meaning the same thing on every component that
-supports them. `examples/buttons.html` is generated from the manifest and
-contains **every one of the 216 button combinations** — 6 tones × 4 fills × 3
-sizes × 3 shapes — and is linted in CI, so "any composition of the vocabulary
-is valid" is checked rather than asserted. Add a tone to the manifest and the
-matrix grows to cover it.
+supports them. `examples/matrix.html` is generated from the manifest and
+contains **every legal combination of every component** — 672 of them across
+button, badge, tag and alert — and is linted in CI, so "any composition of the
+vocabulary is valid" is checked rather than asserted. Add a tone, or an axis to
+a component, and the matrix grows to cover it.
+
+The tone mapping lives in `src/css/02-axes.css`, not inside any component,
+because an axis is cross-cutting: all four components read the same four
+internal properties, so `tone` means exactly the same thing on each. That is
+what lets an agent move a value it has seen on one component onto another and
+be right.
 
 The `fill` axis turned out to constrain the palette rather than the reverse.
 `soft` tints a surface with the tone it also uses for the label, so the tint

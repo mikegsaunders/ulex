@@ -1,0 +1,99 @@
+/* Tag -- a label you can act on: a filter, a category, a removable chip.
+ *
+ * Unlike badge, a tag may be interactive, so an interactive one takes the
+ * 2.5.8 target floor. A removable tag's close control is a real <button> with
+ * its own accessible name -- the linter rejects the glyph-only version, since
+ * a multiplication sign is not "remove Manuscripts".
+ */
+
+@layer ulex.components {
+
+  :where([data-ulex-tag]) {
+    --_ink:  var(--ulex-text-dim);
+    --_fill: var(--ulex-neutral-fill);
+    --_on:   var(--ulex-neutral-on);
+
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ulex-space-2);
+    padding-block: var(--ulex-space-1);
+    padding-inline: var(--ulex-space-3);
+
+    font-size: var(--ulex-text-8);
+    line-height: var(--ulex-leading);
+    text-decoration: none;
+    white-space: nowrap;
+
+    background: transparent;
+    color: var(--_ink);
+    border: 1px solid var(--_ink);
+    border-radius: var(--ulex-radius-full);
+  }
+
+  /* Interactive tags clear the target floor; static ones do not need to. */
+  :where(a[data-ulex-tag], button[data-ulex-tag], label[data-ulex-tag]) {
+    min-block-size: var(--ulex-target-min);
+    cursor: pointer;
+  }
+  :is(a, button, label)[data-ulex-tag]:hover {
+    background: color-mix(in srgb, var(--_ink) var(--ulex-fill-soft-mix), var(--ulex-surface));
+  }
+
+  [data-ulex-tag][data-ulex-fill="solid"] {
+    background: var(--_fill);
+    color: var(--_on);
+    border-color: var(--_fill);
+  }
+  [data-ulex-tag][data-ulex-fill="soft"] {
+    background: color-mix(in srgb, var(--_ink) var(--ulex-fill-soft-mix), var(--ulex-surface));
+    border-color: var(--ulex-edge-control);
+  }
+  [data-ulex-tag][data-ulex-fill="ghost"] { border-color: transparent; }
+
+  [data-ulex-tag][data-ulex-size="sm"] { font-size: 0.6875rem; padding-inline: var(--ulex-space-2); }
+  [data-ulex-tag][data-ulex-size="lg"] { font-size: var(--ulex-text-7); padding-inline: var(--ulex-space-4); }
+
+  [data-ulex-tag][data-ulex-shape="box"]    { border-radius: var(--ulex-radius-md); }
+  [data-ulex-tag][data-ulex-shape="square"] {
+    padding-inline: 0;
+    min-inline-size: var(--ulex-target-min);
+    aspect-ratio: 1;
+    justify-content: center;
+    border-radius: var(--ulex-radius-md);
+  }
+
+  /* Selected state comes from the platform: aria-pressed on a button tag,
+     :checked on a wrapped input. There is no data-ulex-selected. */
+  [data-ulex-tag][aria-pressed="true"],
+  [data-ulex-tag]:has(input:checked) {
+    background: color-mix(in srgb, var(--_ink) var(--ulex-fill-soft-mix), var(--ulex-surface));
+    font-weight: var(--ulex-weight-semibold);
+    box-shadow: inset 0 0 0 1px var(--_ink);
+  }
+  [data-ulex-tag] > input[type="checkbox"],
+  [data-ulex-tag] > input[type="radio"] {
+    position: absolute;
+    inline-size: 1px; block-size: 1px;
+    margin: -1px; overflow: hidden; clip-path: inset(50%);
+  }
+  [data-ulex-tag]:has(input:focus-visible) {
+    outline: var(--ulex-ring-width) solid var(--ulex-ring);
+    outline-offset: var(--ulex-ring-offset);
+  }
+
+  /* Remove control inside a tag. */
+  [data-ulex-tag] > button:not([data-ulex-tag]) {
+    min-block-size: var(--ulex-target-min);
+    min-inline-size: var(--ulex-target-min);
+    margin-inline-end: calc(var(--ulex-space-2) * -1);
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    border: 0;
+    border-radius: var(--ulex-radius-full);
+    line-height: 1;
+  }
+  [data-ulex-tag] > button:not([data-ulex-tag]):hover {
+    background: color-mix(in srgb, currentColor 20%, transparent);
+  }
+}

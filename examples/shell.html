@@ -7,9 +7,13 @@
   <link rel="stylesheet" href="../src/css/01-contract.css">
   <link rel="stylesheet" href="../themes/quiet.css">
   <link rel="stylesheet" href="../src/css/00-base.css">
+  <link rel="stylesheet" href="../src/css/02-axes.css">
   <link rel="stylesheet" href="../src/css/10-shell.css">
   <link rel="stylesheet" href="../src/css/20-button.css">
   <link rel="stylesheet" href="../src/css/30-field.css">
+  <link rel="stylesheet" href="../src/css/40-alert.css">
+  <link rel="stylesheet" href="../src/css/50-badge.css">
+  <link rel="stylesheet" href="../src/css/60-tag.css">
   <style>
     /* Page layout only. Components never set their own outer margins — the
        space BETWEEN them is the page's business, not the library's. */
@@ -71,8 +75,19 @@
       </button>
     </div>
 
-    <div data-ulex-alert data-ulex-tone="warning" role="alert">
-      Two records could not be indexed.
+    <h2>Alerts</h2>
+
+    <div class="stack">
+      <div data-ulex-alert data-ulex-tone="warning" role="alert">
+        <span><strong>Two records could not be indexed.</strong>
+        Their shelfmarks are missing a collection prefix.</span>
+      </div>
+      <div data-ulex-alert data-ulex-tone="success" role="status">
+        <span>Import complete — 1,284 records added.</span>
+      </div>
+      <div data-ulex-alert data-ulex-tone="info" data-ulex-fill="ghost" role="status">
+        <span>Indexing runs overnight. Changes appear tomorrow.</span>
+      </div>
     </div>
 
     <h2>Fields</h2>
@@ -120,10 +135,30 @@
       <button data-ulex-fill="outline" aria-pressed="false">Table</button>
     </div>
 
+    <h2>Badges and tags</h2>
+
     <p>
-      <span data-ulex-badge data-ulex-tone="success" data-ulex-shape="pill">Passed</span>
-      <span data-ulex-tag data-ulex-tone="warning">Needs review</span>
+      A badge states a fact and is never clickable, so it carries no target-size
+      floor. A tag is a label you can act on, so an interactive one does.
     </p>
+
+    <div class="row">
+      <span data-ulex-badge data-ulex-tone="success" data-ulex-fill="soft">Passed</span>
+      <span data-ulex-badge data-ulex-tone="danger" data-ulex-fill="soft">3 failed</span>
+      <span data-ulex-badge data-ulex-tone="neutral" data-ulex-shape="square">7</span>
+      <span data-ulex-badge data-ulex-tone="warning" data-ulex-fill="outline">Draft</span>
+    </div>
+
+    <div class="row">
+      <a href="#tags" data-ulex-tag data-ulex-tone="info">Manuscripts</a>
+      <a href="#tags" data-ulex-tag data-ulex-tone="accent">Maps</a>
+      <button data-ulex-tag data-ulex-tone="neutral" aria-pressed="true">Digitised</button>
+      <button data-ulex-tag data-ulex-tone="neutral" aria-pressed="false">In copyright</button>
+      <span data-ulex-tag data-ulex-tone="warning" data-ulex-fill="soft">
+        Needs review
+        <button aria-label="Remove the Needs review filter">&times;</button>
+      </span>
+    </div>
 
   </main>
 </div>

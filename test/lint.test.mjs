@@ -62,19 +62,30 @@ test('findings are ordered by position', () => {
 
 test('every generated axis combination is legal', () => {
   execFileSync('node', [join(ROOT, 'tools/gen-matrix.mjs')], { cwd: ROOT });
-  const { code, out } = run(['examples/buttons.html']);
+  const { code, out } = run(['examples/matrix.html']);
   assert.equal(out.errors, 0, JSON.stringify(out.findings?.slice(0, 5), null, 2));
   assert.equal(out.warns, 0);
   assert.equal(code, 0);
 });
 
-test('the matrix covers the whole product of the button axes', () => {
+test('the matrix covers the whole product of every component axis', () => {
   const { readFileSync } = require('node:fs');
-  const html = readFileSync(join(ROOT, 'examples/buttons.html'), 'utf8');
-  const manifest = JSON.parse(readFileSync(join(ROOT, 'spec/vocabulary.json'), 'utf8'));
-  const expected = manifest.components.button.axes
-    .map(a => (manifest.components.button[a]?.values ?? manifest.axes[a].values).length)
-    .reduce((x, y) => x * y, 1);
-  const actual = (html.match(/<button /g) ?? []).length;
-  assert.equal(actual, expected, `expected ${expected} buttons, found ${actual}`);
+  const html = readFileSync(join(ROOT, 'examples/matrix.html'), 'utf8');
+  const M = JSON.parse(readFileSync(join(ROOT, 'spec/vocabulary.json'), 'utf8'));
+  let expected = 0;
+  for (const [, c] of Object.entries(M.components)) {
+    if (!c.example) continue;
+    expected += c.axes
+      .map(a => (c[a]?.values ?? M.axes[a].values).length)
+      .reduce((x, y) => x * y, 1);
+  }
+  const actual = (html.match(/data-ulex-tone=/g) ?? []).length;
+  assert.equal(actual, expected, `expected ${expected} combinations, found ${actual}`);
+});
+
+test('the tone chooses the live-region role', () => {
+  const { out } = run(['test/fixtures/bad.html']);
+  const f = out.findings.filter(x => x.rule === 'live-role-by-tone');
+  assert.ok(f.some(x => /role="status"/.test(x.message)), 'wrong role must be caught');
+  assert.ok(f.some(x => /needs role="status"/.test(x.message)), 'missing role must be caught');
 });

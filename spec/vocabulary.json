@@ -66,6 +66,7 @@
 
   "components": {
     "button": {
+      "example": { "tag": "button", "text": "%tone% %fill%" },
       "match": ["button", "a[data-ulex-button]", "input[type=submit]", "input[type=button]", "input[type=reset]"],
       "axes": ["tone", "fill", "size", "shape"],
       "shape": { "values": ["box", "pill", "square"], "_note": "square = icon-only" },
@@ -92,12 +93,14 @@
     },
 
     "badge": {
+      "example": { "tag": "span", "attribute": "data-ulex-badge", "text": "%tone% %fill%" },
       "match": ["[data-ulex-badge]"],
       "axes": ["tone", "fill", "size", "shape"],
       "a11y": { "rules": [{ "id": "tone-second-channel", "require": "text content or aria-label", "severity": "error", "sc": "1.4.1" }] }
     },
 
     "tag": {
+      "example": { "tag": "span", "attribute": "data-ulex-tag", "text": "%tone% %fill%" },
       "match": ["[data-ulex-tag]"],
       "axes": ["tone", "fill", "size", "shape"],
       "a11y": {
@@ -107,6 +110,7 @@
     },
 
     "alert": {
+      "example": { "tag": "div", "attribute": "data-ulex-alert", "text": "%tone% %fill% — the message carries the meaning." },
       "match": ["[data-ulex-alert]"],
       "axes": ["tone", "fill"],
       "a11y": {

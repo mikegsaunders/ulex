@@ -131,12 +131,27 @@ export const attr = (el, name) => el.attrs.find(a => a.name === name);
 export const attrValue = (el, name) => attr(el, name)?.value ?? null;
 export const hasAttr = (el, name) => el.attrs.some(a => a.name === name);
 
-/* Minimal entity decode -- enough to tell a glyph from a word. */
-const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+/* Entity decode, enough to tell a glyph from a word.
+ *
+ * The symbol entities matter because icon-only controls are written with them
+ * (&times;, &check;, &rarr;). An unknown named entity is replaced with a
+ * non-letter placeholder rather than left as literal text: leaving `&times;`
+ * alone makes it look like the five letters t-i-m-e-s, so a close button would
+ * silently count as having an accessible name. Erring toward "this is a glyph"
+ * asks for a label, which is the safe direction. */
+const ENTITIES = {
+  amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ',
+  times: '\u00d7', divide: '\u00f7', minus: '\u2212', plus: '+', plusmn: '\u00b1',
+  middot: '\u00b7', bull: '\u2022', hellip: '\u2026', mdash: '\u2014', ndash: '\u2013',
+  check: '\u2713', cross: '\u2717', dagger: '\u2020', sect: '\u00a7', para: '\u00b6',
+  larr: '\u2190', uarr: '\u2191', rarr: '\u2192', darr: '\u2193',
+  laquo: '\u00ab', raquo: '\u00bb', copy: '\u00a9', reg: '\u00ae', deg: '\u00b0',
+  star: '\u2606', starf: '\u2605', hearts: '\u2665', spades: '\u2660',
+};
 export const decode = t => t
   .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
   .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d))
-  .replace(/&([a-z]+);/gi, (m, n) => ENTITIES[n.toLowerCase()] ?? m);
+  .replace(/&([a-z][a-z0-9]*);/gi, (m, n) => ENTITIES[n.toLowerCase()] ?? '\ufffd');
 
 /**
  * True when the text carries no letters or digits in any script -- a glyph,

@@ -1,0 +1,56 @@
+/* Alert -- a message about the state of the page or an action.
+ *
+ * The tone chooses the colour AND the live-region role: danger and warning
+ * are interruptive (role="alert"), everything else is polite (role="status").
+ * The linter enforces that pairing from the manifest, because a tone that
+ * looks urgent while announcing politely is a lie to one set of users.
+ */
+
+@layer ulex.components {
+
+  :where([data-ulex-alert]) {
+    --_ink:  var(--ulex-text);
+    --_fill: var(--ulex-neutral-fill);
+    --_on:   var(--ulex-neutral-on);
+
+    display: flex;
+    align-items: flex-start;
+    gap: var(--ulex-space-3);
+    padding: var(--ulex-space-3) var(--ulex-space-4);
+
+    font-size: var(--ulex-text-7);
+    line-height: var(--ulex-leading);
+    color: var(--ulex-text);
+
+    /* Default is the soft tint: an alert is a region, not a control, so it
+       reads better as a wash than as a block of tone. */
+    background: color-mix(in srgb, var(--_ink) var(--ulex-fill-soft-mix), var(--ulex-surface));
+    border: 1px solid var(--ulex-edge-control);
+    border-inline-start: 3px solid var(--_ink);
+    border-radius: var(--ulex-radius-md);
+  }
+
+  /* The text is what carries the meaning (1.4.1); the bar and the tint only
+     reinforce it. An alert with no text is a lint error, not a design choice. */
+  [data-ulex-alert] > :is(p, div, span):last-child { margin-block: 0; }
+  [data-ulex-alert] strong { color: var(--_ink); }
+
+  [data-ulex-alert][data-ulex-fill="solid"] {
+    background: var(--_fill);
+    color: var(--_on);
+    border-color: var(--_fill);
+  }
+  [data-ulex-alert][data-ulex-fill="solid"] strong { color: inherit; }
+
+  [data-ulex-alert][data-ulex-fill="outline"] {
+    background: transparent;
+    border-color: var(--_ink);
+  }
+
+  [data-ulex-alert][data-ulex-fill="ghost"] {
+    background: transparent;
+    border-color: transparent;
+    border-inline-start-color: var(--_ink);
+    padding-inline: var(--ulex-space-3);
+  }
+}

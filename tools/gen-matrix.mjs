@@ -1,72 +1,97 @@
 #!/usr/bin/env node
 /**
- * Writes examples/buttons.html: every legal combination of the button's axes,
- * derived from the manifest rather than listed by hand.
+ * Writes examples/matrix.html: every legal combination of every axis, for
+ * every component that declares an example template -- derived from the
+ * manifest rather than listed by hand.
  *
  * This is the derivability claim made testable. If the matrix lints clean,
- * then every combination an agent could compose from the vocabulary is valid
- * -- including the ones nobody wrote an example for. Add a tone to the
- * manifest and the matrix grows to cover it automatically.
+ * every composition an agent could build from the vocabulary is valid,
+ * including the ones nobody wrote an example for. Add a tone, or an axis to a
+ * component, and the matrix grows to cover it.
  */
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { load } from './vocabulary.mjs';
 
 const { ROOT, M, P } = load();
-const button = M.components.button;
-const axes = button.axes.map(name => ({
-  name, attr: M.axes[name].attribute,
-  values: button[name]?.values ?? M.axes[name].values,
-}));
 
-const combos = axes.reduce((acc, ax) =>
-  acc.flatMap(row => ax.values.map(v => [...row, [ax.attr, v]])), [[]]);
+const named = Object.entries(M.components).filter(([, c]) => c.example);
 
-const cell = (pairs) => {
-  const map = Object.fromEntries(pairs);
-  const shape = map[`data-${P}-shape`];
-  const attrs = pairs.map(([a, v]) => `${a}="${v}"`).join(' ');
-  /* A glyph is not an accessible name, so icon-only buttons carry one --
-     the rule the linter enforces, honoured by the generator. */
-  const label = shape === 'square'
-    ? `aria-label="${map[`data-${P}-tone`]} ${map[`data-${P}-fill`]} ${map[`data-${P}-size`]}"`
-    : '';
-  const text = shape === 'square' ? '&#9679;'
-    : `${map[`data-${P}-tone`]} ${map[`data-${P}-fill`]}`;
-  return `      <button ${attrs} ${label}>${text}</button>`;
-};
+const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
-const groups = new Map();
-for (const c of combos) {
-  const key = `${Object.fromEntries(c)[`data-${P}-size`]} / ` +
-              `${Object.fromEntries(c)[`data-${P}-shape`]}`;
-  if (!groups.has(key)) groups.set(key, []);
-  groups.get(key).push(c);
+function render(name, comp) {
+  const axes = comp.axes.map(a => ({
+    name: a, attr: M.axes[a].attribute,
+    values: comp[a]?.values ?? M.axes[a].values,
+  }));
+  const combos = axes.reduce((acc, ax) =>
+    acc.flatMap(row => ax.values.map(v => [...row, [ax.attr, v]])), [[]]);
+
+  /* The manifest pairs tone with a live-region role; the generator honours it
+     rather than reinventing it, so the matrix is correct by the same rule the
+     linter checks. */
+  const roleRule = (comp.a11y?.rules ?? []).find(r => r.id === 'live-role-by-tone');
+
+  const cells = combos.map(pairs => {
+    const map = Object.fromEntries(pairs);
+    const tone = map[`data-${P}-tone`] ?? M.axes.tone.default;
+    const fill = map[`data-${P}-fill`] ?? M.axes.fill.default;
+    const shape = map[`data-${P}-shape`];
+
+    const attrs = [
+      comp.example.attribute,
+      ...pairs.map(([a, v]) => `${a}="${v}"`),
+      roleRule?.map?.[tone] ? `role="${roleRule.map[tone]}"` : '',
+    ].filter(Boolean);
+
+    /* A glyph is not an accessible name, so icon-only shapes carry one --
+       the rule the linter enforces, honoured by the generator. */
+    const text = comp.example.text.replace('%tone%', tone).replace('%fill%', fill);
+    if (shape === 'square') attrs.push(`aria-label="${esc(text)}"`);
+    const body = shape === 'square' ? '&#9679;' : esc(text);
+
+    return `      <${comp.example.tag} ${attrs.join(' ')}>${body}</${comp.example.tag}>`;
+  });
+
+  const perRow = comp.axes.includes('size') ? combos.length / 9 : combos.length;
+  const chunks = [];
+  for (let i = 0; i < cells.length; i += Math.ceil(perRow)) {
+    chunks.push(cells.slice(i, i + Math.ceil(perRow)));
+  }
+
+  return { name, count: combos.length, axes,
+    html: `
+    <h2 id="${name}">${name} <span data-${P}-badge data-${P}-fill="soft">${combos.length}</span></h2>
+    <p class="axes">${axes.map(a => `${a.name} ${a.values.length}`).join(' &times; ')}</p>
+${chunks.map(c => `    <div class="row">\n${c.join('\n')}\n    </div>`).join('\n')}` };
 }
 
-const sections = [...groups].map(([key, rows]) => `
-    <h2>size ${key.split(' / ')[0]}, shape ${key.split(' / ')[1]}</h2>
-    <div class="row">
-${rows.map(cell).join('\n')}
-    </div>`).join('\n');
+const rendered = named.map(([n, c]) => render(n, c));
+const total = rendered.reduce((s, r) => s + r.count, 0);
 
 const html = `<!doctype html>
 <html lang="en" data-${P}-theme="quiet">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ulex buttons</title>
+  <title>ulex axis matrix</title>
   <link rel="stylesheet" href="../src/css/01-contract.css">
   <link rel="stylesheet" href="../themes/quiet.css">
   <link rel="stylesheet" href="../src/css/00-base.css">
+  <link rel="stylesheet" href="../src/css/02-axes.css">
   <link rel="stylesheet" href="../src/css/10-shell.css">
   <link rel="stylesheet" href="../src/css/20-button.css">
   <link rel="stylesheet" href="../src/css/30-field.css">
+  <link rel="stylesheet" href="../src/css/40-alert.css">
+  <link rel="stylesheet" href="../src/css/50-badge.css">
+  <link rel="stylesheet" href="../src/css/60-tag.css">
   <style>
     /* Page furniture only -- no component styling lives here. */
-    .row { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-end: 1.5rem; }
-    h2 { font-size: .8125rem; text-transform: uppercase; letter-spacing: .08em;
-         color: var(--${P}-text-dim); margin-block: 1.5rem .5rem; }
+    .row  { display: flex; flex-wrap: wrap; gap: .375rem; margin-block-end: .375rem;
+            align-items: center; }
+    .axes { color: var(--${P}-text-subtle); font-size: .6875rem;
+            text-transform: uppercase; letter-spacing: .08em; margin-block: 0 .75rem; }
+    h2    { margin-block-start: 2rem; }
   </style>
 </head>
 <body>
@@ -75,24 +100,22 @@ const html = `<!doctype html>
   <nav data-${P}-nav aria-label="Main">
     <strong>ulex</strong>
     <a href="./shell.html">Shell</a>
-    <a href="./buttons.html" aria-current="page">Buttons</a>
+    <a href="./matrix.html" aria-current="page">Matrix</a>
   </nav>
   <main data-${P}-main id="main" tabindex="-1">
-    <h1>Every button combination</h1>
+    <h1>Every axis combination</h1>
     <p data-${P}-prose>
-      ${combos.length} combinations, generated from the manifest:
-      ${axes.map(a => `${a.values.length} ${a.name}`).join(' &times; ')}.
-      This page is linted in CI, so the claim that any composition of the
-      vocabulary is valid is checked rather than asserted.
+      ${total} combinations across ${rendered.length} components, generated from
+      the manifest. This page is linted in CI, so the claim that any composition
+      of the vocabulary is valid is checked rather than asserted.
     </p>
-${sections}
+${rendered.map(r => r.html).join('\n')}
   </main>
 </div>
 </body>
 </html>
 `;
 
-const out = join(ROOT, 'examples/buttons.html');
-writeFileSync(out, html);
-console.log(`examples/buttons.html: ${combos.length} combinations ` +
-            `(${axes.map(a => `${a.name} ${a.values.length}`).join(', ')})`);
+writeFileSync(join(ROOT, 'examples/matrix.html'), html);
+console.log(`examples/matrix.html: ${total} combinations — ` +
+  rendered.map(r => `${r.name} ${r.count}`).join(', '));

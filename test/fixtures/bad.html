@@ -46,6 +46,21 @@
     <!-- [title] pressed into service as a tooltip -->
     <button title="Removes the record permanently">Remove</button>
 
+    <!-- tone says urgent, role announces politely -->
+    <div data-ulex-alert data-ulex-tone="danger" role="status">
+      The import failed.
+    </div>
+
+    <!-- no live-region role at all -->
+    <div data-ulex-alert data-ulex-tone="success">
+      Import complete.
+    </div>
+
+    <!-- a glyph is not "remove Manuscripts" -->
+    <span data-ulex-tag data-ulex-tone="info">
+      Manuscripts <button>&times;</button>
+    </span>
+
     <dialog>
       <p>Are you sure?</p>
     </dialog>

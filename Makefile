@@ -2,9 +2,13 @@
 
 CSS_FILES = src/css/01-contract.css \
             src/css/00-base.css \
+            src/css/02-axes.css \
             src/css/10-shell.css \
             src/css/20-button.css \
-            src/css/30-field.css
+            src/css/30-field.css \
+            src/css/40-alert.css \
+            src/css/50-badge.css \
+            src/css/60-tag.css
 
 .PHONY: check lint contrast manifest test css size gen clean
 

@@ -59,23 +59,7 @@
   :where(button, a[data-ulex-button], input[type="submit"],
          input[type="button"], input[type="reset"]):not(:disabled) { cursor: pointer; }
 
-  /* ---------- tone: sets the ink, the fill, and the label on that fill ---- */
-
-  [data-ulex-tone="accent"]  { --_ink: var(--ulex-tone-accent);
-                               --_fill: var(--ulex-tone-accent);
-                               --_on: var(--ulex-on-tone); --_edge: var(--_fill); }
-  [data-ulex-tone="danger"]  { --_ink: var(--ulex-tone-danger);
-                               --_fill: var(--ulex-tone-danger);
-                               --_on: var(--ulex-on-tone); --_edge: var(--_fill); }
-  [data-ulex-tone="success"] { --_ink: var(--ulex-tone-success);
-                               --_fill: var(--ulex-tone-success);
-                               --_on: var(--ulex-on-tone); --_edge: var(--_fill); }
-  [data-ulex-tone="warning"] { --_ink: var(--ulex-tone-warning);
-                               --_fill: var(--ulex-tone-warning);
-                               --_on: var(--ulex-on-tone); --_edge: var(--_fill); }
-  [data-ulex-tone="info"]    { --_ink: var(--ulex-tone-info);
-                               --_fill: var(--ulex-tone-info);
-                               --_on: var(--ulex-on-tone); --_edge: var(--_fill); }
+  /* The tone -> ink/fill/on mapping is shared: see 02-axes.css. */
 
   /* ---------- fill ------------------------------------------------------- */
 

@@ -146,6 +146,22 @@ function lintFile(file) {
         `carries a tone but no text, aria-label or other non-colour channel.`, '1.4.1');
     }
 
+    /* R5b -- the tone chooses the live-region role (4.1.3). Driven by the
+       manifest's map, so the pairing is declared once and enforced here: a
+       tone that looks urgent must not announce politely. */
+    for (const c of mine) {
+      const rule = (c.spec.a11y?.rules ?? []).find(r => r.id === 'live-role-by-tone');
+      if (!rule?.map) continue;
+      const tone = attrValue(el, M.axes.tone.attribute) ?? M.axes.tone.default;
+      const want = rule.map[tone];
+      const got = attrValue(el, 'role');
+      if (want && got !== want) {
+        add(el, attr(el, 'role') ?? toneAttr, rule.severity ?? 'error', 'live-role-by-tone',
+          got ? `tone "${tone}" needs role="${want}", but this is role="${got}".`
+              : `tone "${tone}" needs role="${want}" so it is announced.`, rule.sc);
+      }
+    }
+
     /* R6 -- accessible name where the manifest requires one */
     const needsName = mine.filter(c => c.spec.a11y?.requiresAccessibleName);
     if (needsName.length) {
