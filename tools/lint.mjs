@@ -15,8 +15,8 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { load } from './vocabulary.mjs';
-import { parse, walk, attr, attrValue, hasAttr, textOf, hasNonColourChannel, isGlyphOnly }
-  from './html.mjs';
+import { parse, walk, attr, attrValue, hasAttr, textOf, hasNonColourChannel, isGlyphOnly,
+         ancestors } from './html.mjs';
 
 const argv = process.argv.slice(2);
 const level = (argv.find(a => a.startsWith('--level=')) ?? '--level=aa').split('=')[1];
@@ -139,9 +139,16 @@ function lintFile(file) {
       }
     }
 
-    /* R5 -- tone must never be the only channel (1.4.1) */
+    /* R5 -- tone must never be the only channel (1.4.1).
+       Children of role="img" are presentational: the graphic's accessible name
+       replaces its whole subtree, so a bar segment needs no text of its own --
+       text there would never be announced. */
     const toneAttr = attr(el, M.axes.tone.attribute);
-    if (toneAttr && M.axes.tone.requiresSecondChannel && !hasNonColourChannel(el)) {
+    const insideNamedGraphic = ancestors(el).some(a =>
+      attrValue(a, 'role') === 'img' &&
+      (attrValue(a, 'aria-label')?.trim() || hasAttr(a, 'aria-labelledby')));
+    if (toneAttr && M.axes.tone.requiresSecondChannel
+        && !insideNamedGraphic && !hasNonColourChannel(el)) {
       add(el, toneAttr, 'error', 'tone-second-channel',
         `carries a tone but no text, aria-label or other non-colour channel.`, '1.4.1');
     }
@@ -159,6 +166,31 @@ function lintFile(file) {
         add(el, attr(el, 'role') ?? toneAttr, rule.severity ?? 'error', 'live-role-by-tone',
           got ? `tone "${tone}" needs role="${want}", but this is role="${got}".`
               : `tone "${tone}" needs role="${want}" so it is announced.`, rule.sc);
+      }
+    }
+
+    /* R5c -- a graphic needs a text equivalent (1.1.1). A bar whose meaning
+       exists only as coloured widths is unreadable to anyone not looking at
+       it, and its segments are told apart by colour alone. */
+    for (const c of mine) {
+      const rule = (c.spec.a11y?.rules ?? []).find(r => r.id === 'graphic-alt');
+      if (!rule) continue;
+      const named = attrValue(el, 'aria-label')?.trim() || hasAttr(el, 'aria-labelledby');
+      if (attrValue(el, 'role') !== 'img' || !named) {
+        add(el, null, rule.severity ?? 'error', 'graphic-alt',
+          `${c.name} needs role="img" and a name stating the values as text.`, rule.sc);
+      }
+    }
+
+    /* R5d -- a slot the component cannot mean anything without. */
+    for (const c of mine) {
+      for (const rule of (c.spec.a11y?.rules ?? []).filter(r => r.id === 'requires-slot')) {
+        let found = false;
+        walk(el, d => { if (hasAttr(d, rule.slot)) found = true; });
+        if (!found) {
+          add(el, null, rule.severity ?? 'error', 'requires-slot',
+            `${c.name} needs a [${rule.slot}].`, rule.sc);
+        }
       }
     }
 
@@ -231,6 +263,30 @@ function lintFile(file) {
         && /text-align\s*:\s*justify/i.test(attrValue(el, 'style') ?? '')) {
       add(el, attr(el, 'style'), 'error', 'prose-justified',
         `justified text is not permitted at AAA.`, '1.4.8');
+    }
+  });
+
+  /* Table rules, from the manifest's declared severities. */
+  const tableRules = M.components.table?.a11y?.rules ?? [];
+  walk(tree, el => {
+    if (el.tag !== 'table') return;
+    const headers = tableRules.find(r => r.id === 'table-headers');
+    if (headers) {
+      walk(el, d => {
+        if (d.tag === 'th' && !hasAttr(d, 'scope')) {
+          add(d, null, headers.severity ?? 'warn', 'table-headers',
+            `<th> has no scope. Implicit association covers simple tables, but ` +
+            `scope="col" or scope="row" is unambiguous.`, headers.sc);
+        }
+      });
+    }
+    const naming = tableRules.find(r => r.id === 'caption-or-name');
+    if (naming) {
+      const hasCaption = el.children.some(c => c.type === 'element' && c.tag === 'caption');
+      if (!hasCaption && !attrValue(el, 'aria-label')?.trim() && !hasAttr(el, 'aria-labelledby')) {
+        add(el, null, naming.severity ?? 'warn', 'caption-or-name',
+          `<table> has no caption or aria-label.`, naming.sc);
+      }
     }
   });
 

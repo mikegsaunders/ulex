@@ -7,8 +7,8 @@ designed so that **an agent can write correct markup without having seen an
 example**, and a linter can prove it did.
 
 > Pre-alpha. The grammar, the accessibility contract, both themes, the linter,
-> and the shell, button, field, alert, badge and tag components exist.
-> The rest do not yet.
+> and the shell, button, field, alert, badge, tag, table, bar and stat
+> components exist. The rest do not yet.
 
 ## Why
 
@@ -135,6 +135,23 @@ Keeping that honest is the design problem: a nav that *wraps* is taller than
 its token says. Rather than measure, the shell removes the case — above the
 breakpoint the nav is one row and sticky, below it the nav wraps and is not
 sticky, so the offset is only consulted when it is known to be true.
+
+## Dense data
+
+Table, stacked bar and stat are built against what helical's board actually
+needs. Numeric columns are why `--ulex-font-meta` is a semantic role rather
+than decoration: figures want tabular numerals and a monospaced face so digits
+line up down the column, and a theme that maps meta to mono gets that
+everywhere at once.
+
+A bar is a graphic, so 1.1.1 applies — `role="img"` and a name stating the
+values as text, both required by the linter. Its segments are exempt from the
+colour-alone rule, because children of `role="img"` are presentational: the
+graphic's name replaces its subtree, so text on a segment would never be
+announced.
+
+Sticky table headers offset themselves by `--ulex-nav-h`, which is the payoff
+for the shell publishing it.
 
 ## Checks
 

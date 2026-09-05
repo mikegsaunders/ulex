@@ -14,11 +14,15 @@
   <link rel="stylesheet" href="../src/css/40-alert.css">
   <link rel="stylesheet" href="../src/css/50-badge.css">
   <link rel="stylesheet" href="../src/css/60-tag.css">
+  <link rel="stylesheet" href="../src/css/70-table.css">
+  <link rel="stylesheet" href="../src/css/80-bar.css">
+  <link rel="stylesheet" href="../src/css/90-stat.css">
   <style>
     /* Page layout only. Components never set their own outer margins — the
        space BETWEEN them is the page's business, not the library's. */
     .stack { display: flex; flex-direction: column; gap: 1.25rem; }
     .row   { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+    .stats { display: flex; flex-wrap: wrap; gap: .625rem; }
   </style>
 </head>
 <body>
@@ -134,6 +138,85 @@
       <button data-ulex-fill="outline" aria-pressed="false">Grid</button>
       <button data-ulex-fill="outline" aria-pressed="false">Table</button>
     </div>
+
+
+    <h2>Dense data</h2>
+
+    <div class="stats">
+      <div data-ulex-stat>
+        <span data-ulex-stat-value>1,284</span>
+        <span data-ulex-stat-label>Records</span>
+      </div>
+      <div data-ulex-stat data-ulex-tone="warning">
+        <span data-ulex-stat-value>12</span>
+        <span data-ulex-stat-label>Blocked</span>
+      </div>
+      <div data-ulex-stat data-ulex-tone="danger">
+        <span data-ulex-stat-value>3</span>
+        <span data-ulex-stat-label>Undecided</span>
+      </div>
+      <div data-ulex-stat data-ulex-tone="success">
+        <span data-ulex-stat-value>97%</span>
+        <span data-ulex-stat-label>Indexed</span>
+      </div>
+    </div>
+
+    <table data-ulex-size="sm">
+      <caption>Collections by indexing status</caption>
+      <thead>
+        <tr>
+          <th scope="col">Collection</th>
+          <th scope="col">Shelfmark</th>
+          <th scope="col" data-ulex-cell="numeric">Open</th>
+          <th scope="col" data-ulex-cell="numeric">Blocked</th>
+          <th scope="col" data-ulex-cell="numeric">Done</th>
+          <th scope="col" data-ulex-cell="bar">Progress</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Manuscripts</th>
+          <td data-ulex-cell="meta">MS.1400–1899</td>
+          <td data-ulex-cell="numeric">148</td>
+          <td data-ulex-cell="numeric" data-ulex-tone="warning">6</td>
+          <td data-ulex-cell="numeric">902</td>
+          <td data-ulex-cell="bar">
+            <div data-ulex-bar role="img" aria-label="902 done, 148 open, 6 blocked">
+              <span data-ulex-bar-segment data-ulex-tone="success" style="--ulex-bar-part: 902"></span>
+              <span data-ulex-bar-segment data-ulex-tone="info" style="--ulex-bar-part: 148"></span>
+              <span data-ulex-bar-segment data-ulex-tone="warning" style="--ulex-bar-part: 6"></span>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">Maps</th>
+          <td data-ulex-cell="meta">EMS.b.1–412</td>
+          <td data-ulex-cell="numeric">61</td>
+          <td data-ulex-cell="numeric" data-ulex-tone="danger">3</td>
+          <td data-ulex-cell="numeric">348</td>
+          <td data-ulex-cell="bar">
+            <div data-ulex-bar role="img" aria-label="348 done, 61 open, 3 blocked">
+              <span data-ulex-bar-segment data-ulex-tone="success" style="--ulex-bar-part: 348"></span>
+              <span data-ulex-bar-segment data-ulex-tone="info" style="--ulex-bar-part: 61"></span>
+              <span data-ulex-bar-segment data-ulex-tone="danger" style="--ulex-bar-part: 3"></span>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">Printed books</th>
+          <td data-ulex-cell="meta">Bdg.s.—</td>
+          <td data-ulex-cell="numeric">204</td>
+          <td data-ulex-cell="numeric">0</td>
+          <td data-ulex-cell="numeric">1,106</td>
+          <td data-ulex-cell="bar">
+            <div data-ulex-bar role="img" aria-label="1,106 done, 204 open, none blocked">
+              <span data-ulex-bar-segment data-ulex-tone="success" style="--ulex-bar-part: 1106"></span>
+              <span data-ulex-bar-segment data-ulex-tone="info" style="--ulex-bar-part: 204"></span>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
 
     <h2>Badges and tags</h2>
 

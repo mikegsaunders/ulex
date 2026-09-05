@@ -14,10 +14,17 @@
   <link rel="stylesheet" href="../src/css/40-alert.css">
   <link rel="stylesheet" href="../src/css/50-badge.css">
   <link rel="stylesheet" href="../src/css/60-tag.css">
+  <link rel="stylesheet" href="../src/css/70-table.css">
+  <link rel="stylesheet" href="../src/css/80-bar.css">
+  <link rel="stylesheet" href="../src/css/90-stat.css">
   <style>
     /* Page furniture only -- no component styling lives here. */
     .row  { display: flex; flex-wrap: wrap; gap: .375rem; margin-block-end: .375rem;
             align-items: center; }
+    /* Page furniture is plain markup: the page must not dress itself in the
+       components it exists to test, or the counts stop being trustworthy. */
+    .count { font-family: var(--ulex-font-meta); font-weight: 400;
+             color: var(--ulex-text-subtle); }
     .axes { color: var(--ulex-text-subtle); font-size: .6875rem;
             text-transform: uppercase; letter-spacing: .08em; margin-block: 0 .75rem; }
     h2    { margin-block-start: 2rem; }
@@ -34,12 +41,12 @@
   <main data-ulex-main id="main" tabindex="-1">
     <h1>Every axis combination</h1>
     <p data-ulex-prose>
-      672 combinations across 4 components, generated from
+      693 combinations across 6 components, generated from
       the manifest. This page is linted in CI, so the claim that any composition
       of the vocabulary is valid is checked rather than asserted.
     </p>
 
-    <h2 id="button">button <span data-ulex-badge data-ulex-fill="soft">216</span></h2>
+    <h2 id="button">button <span class="count">216</span></h2>
     <p class="axes">tone 6 &times; fill 4 &times; size 3 &times; shape 3</p>
     <div class="row">
       <button data-ulex-tone="neutral" data-ulex-fill="solid" data-ulex-size="sm" data-ulex-shape="box">neutral solid</button>
@@ -276,7 +283,7 @@
       <button data-ulex-tone="info" data-ulex-fill="ghost" data-ulex-size="lg" data-ulex-shape="square" aria-label="info ghost">&#9679;</button>
     </div>
 
-    <h2 id="badge">badge <span data-ulex-badge data-ulex-fill="soft">216</span></h2>
+    <h2 id="badge">badge <span class="count">216</span></h2>
     <p class="axes">tone 6 &times; fill 4 &times; size 3 &times; shape 3</p>
     <div class="row">
       <span data-ulex-badge data-ulex-tone="neutral" data-ulex-fill="solid" data-ulex-size="sm" data-ulex-shape="box">neutral solid</span>
@@ -513,7 +520,7 @@
       <span data-ulex-badge data-ulex-tone="info" data-ulex-fill="ghost" data-ulex-size="lg" data-ulex-shape="square" aria-label="info ghost">&#9679;</span>
     </div>
 
-    <h2 id="tag">tag <span data-ulex-badge data-ulex-fill="soft">216</span></h2>
+    <h2 id="tag">tag <span class="count">216</span></h2>
     <p class="axes">tone 6 &times; fill 4 &times; size 3 &times; shape 3</p>
     <div class="row">
       <span data-ulex-tag data-ulex-tone="neutral" data-ulex-fill="solid" data-ulex-size="sm" data-ulex-shape="box">neutral solid</span>
@@ -750,7 +757,7 @@
       <span data-ulex-tag data-ulex-tone="info" data-ulex-fill="ghost" data-ulex-size="lg" data-ulex-shape="square" aria-label="info ghost">&#9679;</span>
     </div>
 
-    <h2 id="alert">alert <span data-ulex-badge data-ulex-fill="soft">24</span></h2>
+    <h2 id="alert">alert <span class="count">24</span></h2>
     <p class="axes">tone 6 &times; fill 4</p>
     <div class="row">
       <div data-ulex-alert data-ulex-tone="neutral" data-ulex-fill="solid" role="status">neutral solid — the message carries the meaning.</div>
@@ -777,6 +784,57 @@
       <div data-ulex-alert data-ulex-tone="info" data-ulex-fill="soft" role="status">info soft — the message carries the meaning.</div>
       <div data-ulex-alert data-ulex-tone="info" data-ulex-fill="outline" role="status">info outline — the message carries the meaning.</div>
       <div data-ulex-alert data-ulex-tone="info" data-ulex-fill="ghost" role="status">info ghost — the message carries the meaning.</div>
+    </div>
+
+    <h2 id="bar">bar <span class="count">3</span></h2>
+    <p class="axes">size 3</p>
+    <div class="row">
+      <div data-ulex-bar data-ulex-size="sm" role="img" aria-label="3 done, 1 blocked"><span data-ulex-bar-segment data-ulex-tone="success" style="--ulex-bar-part: 3"></span><span data-ulex-bar-segment data-ulex-tone="warning" style="--ulex-bar-part: 1"></span></div>
+    </div>
+    <div class="row">
+      <div data-ulex-bar data-ulex-size="md" role="img" aria-label="3 done, 1 blocked"><span data-ulex-bar-segment data-ulex-tone="success" style="--ulex-bar-part: 3"></span><span data-ulex-bar-segment data-ulex-tone="warning" style="--ulex-bar-part: 1"></span></div>
+    </div>
+    <div class="row">
+      <div data-ulex-bar data-ulex-size="lg" role="img" aria-label="3 done, 1 blocked"><span data-ulex-bar-segment data-ulex-tone="success" style="--ulex-bar-part: 3"></span><span data-ulex-bar-segment data-ulex-tone="warning" style="--ulex-bar-part: 1"></span></div>
+    </div>
+
+    <h2 id="stat">stat <span class="count">18</span></h2>
+    <p class="axes">tone 6 &times; size 3</p>
+    <div class="row">
+      <div data-ulex-stat data-ulex-tone="neutral" data-ulex-size="sm"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>neutral sm</span></div>
+      <div data-ulex-stat data-ulex-tone="neutral" data-ulex-size="md"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>neutral md</span></div>
+    </div>
+    <div class="row">
+      <div data-ulex-stat data-ulex-tone="neutral" data-ulex-size="lg"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>neutral lg</span></div>
+      <div data-ulex-stat data-ulex-tone="accent" data-ulex-size="sm"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>accent sm</span></div>
+    </div>
+    <div class="row">
+      <div data-ulex-stat data-ulex-tone="accent" data-ulex-size="md"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>accent md</span></div>
+      <div data-ulex-stat data-ulex-tone="accent" data-ulex-size="lg"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>accent lg</span></div>
+    </div>
+    <div class="row">
+      <div data-ulex-stat data-ulex-tone="danger" data-ulex-size="sm"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>danger sm</span></div>
+      <div data-ulex-stat data-ulex-tone="danger" data-ulex-size="md"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>danger md</span></div>
+    </div>
+    <div class="row">
+      <div data-ulex-stat data-ulex-tone="danger" data-ulex-size="lg"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>danger lg</span></div>
+      <div data-ulex-stat data-ulex-tone="success" data-ulex-size="sm"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>success sm</span></div>
+    </div>
+    <div class="row">
+      <div data-ulex-stat data-ulex-tone="success" data-ulex-size="md"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>success md</span></div>
+      <div data-ulex-stat data-ulex-tone="success" data-ulex-size="lg"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>success lg</span></div>
+    </div>
+    <div class="row">
+      <div data-ulex-stat data-ulex-tone="warning" data-ulex-size="sm"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>warning sm</span></div>
+      <div data-ulex-stat data-ulex-tone="warning" data-ulex-size="md"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>warning md</span></div>
+    </div>
+    <div class="row">
+      <div data-ulex-stat data-ulex-tone="warning" data-ulex-size="lg"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>warning lg</span></div>
+      <div data-ulex-stat data-ulex-tone="info" data-ulex-size="sm"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>info sm</span></div>
+    </div>
+    <div class="row">
+      <div data-ulex-stat data-ulex-tone="info" data-ulex-size="md"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>info md</span></div>
+      <div data-ulex-stat data-ulex-tone="info" data-ulex-size="lg"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>info lg</span></div>
     </div>
   </main>
 </div>

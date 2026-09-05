@@ -1,0 +1,42 @@
+/* Stacked proportional bar.
+ *
+ * A bar is a graphic, so 1.1.1 applies: it needs role="img" and a name that
+ * states the values as text. The linter requires both -- a bar whose meaning
+ * exists only as coloured widths is unreadable to anyone not looking at it,
+ * and the segments are distinguished by colour alone, which is precisely what
+ * 1.4.1 forbids as a sole channel.
+ *
+ *   <div data-ulex-bar role="img" aria-label="12 now, 5 next, 3 blocked">
+ *     <span data-ulex-bar-segment data-ulex-tone="success" style="--ulex-bar-part: 12"></span>
+ *     <span data-ulex-bar-segment data-ulex-tone="info"    style="--ulex-bar-part: 5"></span>
+ *     <span data-ulex-bar-segment data-ulex-tone="warning" style="--ulex-bar-part: 3"></span>
+ *   </div>
+ */
+
+@layer ulex.components {
+
+  :where([data-ulex-bar]) {
+    display: flex;
+    block-size: var(--ulex-bar-h);
+    overflow: hidden;
+    background: var(--ulex-surface-hi);
+    border-radius: var(--ulex-radius-full);
+  }
+
+  /* A segment carries an explicit attribute rather than being matched as "any
+     child": it has no semantic element to stand on, which is the same reason
+     field declares hint and error but styles bare <label> and <input>.
+     Proportions come from a custom property rather than a width, so the
+     segments always fill the track exactly whatever the totals are. */
+  [data-ulex-bar-segment] {
+    flex: var(--ulex-bar-part);
+    min-inline-size: 0;
+    background: var(--_ink, var(--ulex-edge-strong));
+  }
+
+  [data-ulex-bar][data-ulex-size="sm"] { block-size: 0.25rem; }
+  [data-ulex-bar][data-ulex-size="lg"] { block-size: 0.75rem; }
+
+  /* In a table, the bar column takes a fixed share so bars align down it. */
+  [data-ulex-cell="bar"] { inline-size: 34%; min-inline-size: 6rem; }
+}

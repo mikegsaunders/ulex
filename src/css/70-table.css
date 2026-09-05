@@ -1,0 +1,103 @@
+/* Table.
+ *
+ * The dense-data half of the library. Numeric columns are the reason
+ * --ulex-font-meta is a semantic role rather than decoration: figures want
+ * tabular numerals and a monospaced face so digits line up down the column,
+ * and a theme that maps meta to mono gets that everywhere at once.
+ */
+
+@layer ulex.components {
+
+  :where(table) {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: var(--ulex-text-7);
+    background: var(--ulex-surface);
+    border: 1px solid var(--ulex-edge-subtle);
+    border-radius: var(--ulex-radius-md);
+  }
+
+  :where(table) :is(th, td) {
+    padding: var(--ulex-space-2) var(--ulex-space-3);
+    text-align: start;
+    vertical-align: top;
+  }
+
+  :where(table) thead th {
+    font-size: var(--ulex-text-8);
+    font-weight: var(--ulex-weight-semibold);
+    color: var(--ulex-text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    border-block-end: 1px solid var(--ulex-edge-control);
+  }
+
+  :where(table) tbody tr { border-block-end: 1px solid var(--ulex-edge-subtle); }
+  :where(table) tbody tr:last-child { border-block-end: 0; }
+  :where(table) tbody tr:hover { background: var(--ulex-surface-hi); }
+  :where(table) th[scope="row"] { font-weight: var(--ulex-weight-semibold); }
+
+  :where(table) caption {
+    padding-block-end: var(--ulex-space-2);
+    color: var(--ulex-text-dim);
+    font-size: var(--ulex-text-8);
+    text-align: start;
+  }
+
+  /* ---------- cell modifiers ---------- */
+
+  /* Figures: right-aligned, tabular, and as narrow as their content, so the
+     text column takes the remaining width. */
+  [data-ulex-cell="numeric"] {
+    text-align: end;
+    font-family: var(--ulex-font-meta);
+    font-variant-numeric: tabular-nums;
+    inline-size: 1%;
+    white-space: nowrap;
+  }
+  /* A numeric cell takes its colour from the tone axis, like everything else:
+     <td data-ulex-cell="numeric" data-ulex-tone="danger">. */
+  [data-ulex-cell="numeric"][data-ulex-tone] { color: var(--_ink); }
+
+  /* Identifiers, timestamps, shelfmarks -- quieter, and in the meta face. */
+  [data-ulex-cell="meta"] {
+    font-family: var(--ulex-font-meta);
+    font-size: var(--ulex-text-8);
+    color: var(--ulex-text-dim);
+    white-space: nowrap;
+  }
+
+  /* ---------- sorting: aria-sort, not an invented attribute ---------- */
+
+  th[aria-sort] { cursor: pointer; }
+  th[aria-sort]::after {
+    content: "";
+    display: inline-block;
+    inline-size: 0; block-size: 0;
+    margin-inline-start: var(--ulex-space-2);
+    border-inline: 3px solid transparent;
+  }
+  th[aria-sort="ascending"]::after  { border-block-end: 4px solid currentColor; }
+  th[aria-sort="descending"]::after { border-block-start: 4px solid currentColor; }
+  th[aria-sort="none"]::after       { border-block-end: 4px solid var(--ulex-edge-strong); }
+
+  /* ---------- size ---------- */
+
+  table[data-ulex-size="sm"] :is(th, td) {
+    padding: var(--ulex-space-1) var(--ulex-space-2);
+    font-size: var(--ulex-text-8);
+  }
+  table[data-ulex-size="lg"] :is(th, td) { padding: var(--ulex-space-3) var(--ulex-space-4); }
+
+  /* A sticky header needs to clear the sticky nav, which is exactly what
+     --ulex-nav-h is published for. Only where the nav is sticky. */
+  @media (min-width: 48rem) {
+    table[data-ulex-sticky-head] thead th {
+      position: sticky;
+      inset-block-start: var(--ulex-nav-h);
+      z-index: 1;
+      background: var(--ulex-surface);
+    }
+  }
+}

@@ -166,26 +166,79 @@
     "table": {
       "match": ["table"],
       "axes": ["size"],
-      "cellModifiers": { "data-ulex-cell": ["numeric", "meta"], "_note": "numeric = right-aligned, tabular-nums, --ulex-font-meta" },
+      "cellModifiers": {
+        "data-ulex-cell": ["numeric", "meta", "bar"],
+        "_note": "numeric = right-aligned, tabular-nums, --ulex-font-meta; meta = quieter identifiers and timestamps; bar = the column holding a stacked bar"
+      },
+      "slots": ["data-ulex-sticky-head"],
       "a11y": {
         "rules": [
-          { "id": "headers", "require": "th with scope", "severity": "error", "sc": "1.3.1" },
+          { "id": "table-headers", "require": "th with scope",
+            "_note": "warn, not error: <th> inside <thead> is implicitly associated in a simple table. Being wrong-strict here trains people to ignore the linter.",
+            "severity": "warn", "sc": "1.3.1" },
           { "id": "caption-or-name", "require": "caption or aria-label", "severity": "warn" }
         ]
       }
     },
 
+    "cell": {
+      "match": ["[data-ulex-cell]"],
+      "axes": ["tone"],
+      "_note": "A table cell modifier. Declared as a component in its own right because it takes the tone axis -- a numeric cell showing a blocked count is `data-ulex-cell=\"numeric\" data-ulex-tone=\"warning\"`. The legal values come from table.cellModifiers.",
+      "a11y": {
+        "rules": [
+          { "id": "tone-second-channel",
+            "_note": "the cell's own figure is the text channel",
+            "require": "cell content", "severity": "error", "sc": "1.4.1" }
+        ]
+      }
+    },
+
     "bar": {
+      "example": {
+        "tag": "div", "attribute": "data-ulex-bar",
+        "attrs": { "role": "img", "aria-label": "3 done, 1 blocked" },
+        "html": "<span data-ulex-bar-segment data-ulex-tone=\"success\" style=\"--ulex-bar-part: 3\"></span><span data-ulex-bar-segment data-ulex-tone=\"warning\" style=\"--ulex-bar-part: 1\"></span>"
+      },
       "match": ["[data-ulex-bar]"],
       "axes": ["size"],
-      "_note": "stacked proportional bar; segments carry data-ulex-tone",
-      "a11y": { "rules": [{ "id": "graphic-alt", "require": "role=img with aria-label giving the values as text", "severity": "error", "sc": "1.1.1" }] }
+      "_note": "stacked proportional bar; each segment is a barSegment carrying a tone and a --ulex-bar-part proportion",
+      "a11y": {
+        "rules": [
+          { "id": "graphic-alt", "require": "role=img with aria-label giving the values as text", "severity": "error", "sc": "1.1.1" },
+          { "id": "requires-slot", "slot": "data-ulex-bar-segment", "severity": "error" }
+        ]
+      }
+    },
+
+    "barSegment": {
+      "match": ["[data-ulex-bar-segment]"],
+      "axes": ["tone"],
+      "_note": "One band of a bar. It has no semantic element to stand on, so it carries an explicit attribute rather than being matched as 'any child' -- the same reason field declares hint and error but styles bare <label> and <input>. Its proportion is the --ulex-bar-part custom property, set inline.",
+      "a11y": {
+        "rules": [
+          { "id": "presentational-in-img",
+            "_note": "Children of role=img are presentational: the graphic's accessible name replaces its subtree, so a segment needs no text of its own. The tone-second-channel rule honours this rather than demanding text that would never be announced.",
+            "severity": "info", "sc": "1.4.1" }
+        ]
+      }
     },
 
     "stat": {
+      "example": {
+        "tag": "div", "attribute": "data-ulex-stat",
+        "html": "<span data-ulex-stat-value>42</span><span data-ulex-stat-label>%tone% %size%</span>"
+      },
       "match": ["[data-ulex-stat]"],
       "axes": ["tone", "size"],
-      "a11y": { "rules": [{ "id": "tone-second-channel", "require": "visible label text", "severity": "error", "sc": "1.4.1" }] }
+      "slots": ["data-ulex-stat-value", "data-ulex-stat-label"],
+      "a11y": {
+        "rules": [
+          { "id": "requires-slot", "slot": "data-ulex-stat-label",
+            "_note": "a bare figure carries no meaning, and a toned figure with no label would be colour as the only channel",
+            "severity": "error", "sc": "1.4.1" }
+        ]
+      }
     },
 
     "tabs": {

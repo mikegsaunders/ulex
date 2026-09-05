@@ -72,15 +72,20 @@ test('the matrix covers the whole product of every component axis', () => {
   const { readFileSync } = require('node:fs');
   const html = readFileSync(join(ROOT, 'examples/matrix.html'), 'utf8');
   const M = JSON.parse(readFileSync(join(ROOT, 'spec/vocabulary.json'), 'utf8'));
-  let expected = 0;
-  for (const [, c] of Object.entries(M.components)) {
+
+  for (const [name, c] of Object.entries(M.components)) {
     if (!c.example) continue;
-    expected += c.axes
+    const expected = c.axes
       .map(a => (c[a]?.values ?? M.axes[a].values).length)
       .reduce((x, y) => x * y, 1);
+    /* Count the component's own marker. The lookahead matters: without it
+       `data-ulex-bar` also matches every `data-ulex-bar-segment`. */
+    const marker = c.example.attribute
+      ? new RegExp(`${c.example.attribute}(?![-\\w])`, 'g')
+      : new RegExp(`<${c.example.tag}\\s`, 'g');
+    const actual = (html.match(marker) ?? []).length;
+    assert.equal(actual, expected, `${name}: expected ${expected}, found ${actual}`);
   }
-  const actual = (html.match(/data-ulex-tone=/g) ?? []).length;
-  assert.equal(actual, expected, `expected ${expected} combinations, found ${actual}`);
 });
 
 test('the tone chooses the live-region role', () => {
@@ -88,4 +93,25 @@ test('the tone chooses the live-region role', () => {
   const f = out.findings.filter(x => x.rule === 'live-role-by-tone');
   assert.ok(f.some(x => /role="status"/.test(x.message)), 'wrong role must be caught');
   assert.ok(f.some(x => /needs role="status"/.test(x.message)), 'missing role must be caught');
+});
+
+test('a graphic needs a text equivalent, and a figure needs its label', () => {
+  const { out } = run(['test/fixtures/bad.html']);
+  const rules = out.findings.map(f => f.rule);
+  assert.ok(rules.includes('graphic-alt'), 'unnamed bar must be caught');
+  assert.ok(rules.includes('requires-slot'), 'stat without a label must be caught');
+});
+
+test('bar segments are exempt from the tone rule inside a named graphic', () => {
+  const { out } = run(['examples/shell.html']);
+  assert.equal(out.errors, 0, JSON.stringify(out.findings, null, 2));
+});
+
+test('table header and caption rules are warnings, not errors', () => {
+  const { out } = run(['test/fixtures/bad.html']);
+  for (const r of ['table-headers', 'caption-or-name']) {
+    const f = out.findings.filter(x => x.rule === r);
+    assert.ok(f.length, `${r} should fire`);
+    assert.ok(f.every(x => x.severity === 'warn'), `${r} should warn, not error`);
+  }
 });

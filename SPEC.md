@@ -540,5 +540,15 @@ Should the name ever change, the change is confined to:
    ship a dropdown, or point at the popover API?
 4. **Icons.** Out of scope, or a minimal set? Icon-only controls have an
    accessible-name rule either way.
-5. **APCA.** WCAG 2.2 ratios are the enforced standard here. Worth reporting
+5. **An emphasis axis?** Building the table against helical exposed a real gap.
+   helical needs `.num.dim` and `.num.nil` (a de-emphasised figure, and a
+   placeholder for zero) and `.figure.dim`, and ulex has no way to say
+   "quieter". `tone` is the wrong home: it selects *meaning* — danger, success —
+   whereas dim selects *loudness*, and conflating them muddies the one property
+   the axes exist to have. The options are a sixth axis
+   (`data-ulex-emphasis="strong|normal|quiet"`, orthogonal and reusable well
+   beyond tables) or a `quiet` value on `tone` (free — `--ulex-text-subtle` is
+   already contrast-verified — but it makes the tone enum mean two things).
+   Deliberately not decided here.
+6. **APCA.** WCAG 2.2 ratios are the enforced standard here. Worth reporting
    APCA Lc alongside as advisory, since it models dark-mode thin text better?

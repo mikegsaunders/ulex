@@ -37,6 +37,11 @@
 
     --ulex-radius-full: 9999px;
 
+    /* Stacked bar. --ulex-bar-part is set per segment, inline, as its
+       proportion; the default keeps a segment visible if nothing sets it. */
+    --ulex-bar-h: 0.4375rem;
+    --ulex-bar-part: 1;
+
     /* 2.5.8 Target Size (Minimum), AA. CSS px, deliberately: the success
        criterion is defined in CSS px, not in the user's font size. */
     --ulex-target-min: 24px;

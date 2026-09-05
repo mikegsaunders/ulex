@@ -38,15 +38,27 @@ function render(name, comp) {
     const fill = map[`data-${P}-fill`] ?? M.axes.fill.default;
     const shape = map[`data-${P}-shape`];
 
+    const size = map[`data-${P}-size`] ?? M.axes.size.default;
+    const fill_ = (t) => t.replace(/%tone%/g, tone).replace(/%fill%/g, fill)
+                          .replace(/%size%/g, size);
+
     const attrs = [
       comp.example.attribute,
       ...pairs.map(([a, v]) => `${a}="${v}"`),
+      ...Object.entries(comp.example.attrs ?? {}).map(([a, v]) => `${a}="${fill_(v)}"`),
       roleRule?.map?.[tone] ? `role="${roleRule.map[tone]}"` : '',
     ].filter(Boolean);
 
-    /* A glyph is not an accessible name, so icon-only shapes carry one --
-       the rule the linter enforces, honoured by the generator. */
-    const text = comp.example.text.replace('%tone%', tone).replace('%fill%', fill);
+    /* Components with required slots supply their own inner structure; the
+       rest get a text label. Either way the generator honours the same rules
+       the linter checks, so the matrix cannot be conformant-by-accident. */
+    if (comp.example.html) {
+      return `      <${comp.example.tag} ${attrs.join(' ')}>` +
+             `${fill_(comp.example.html)}</${comp.example.tag}>`;
+    }
+
+    /* A glyph is not an accessible name, so icon-only shapes carry one. */
+    const text = fill_(comp.example.text);
     if (shape === 'square') attrs.push(`aria-label="${esc(text)}"`);
     const body = shape === 'square' ? '&#9679;' : esc(text);
 
@@ -61,7 +73,7 @@ function render(name, comp) {
 
   return { name, count: combos.length, axes,
     html: `
-    <h2 id="${name}">${name} <span data-${P}-badge data-${P}-fill="soft">${combos.length}</span></h2>
+    <h2 id="${name}">${name} <span class="count">${combos.length}</span></h2>
     <p class="axes">${axes.map(a => `${a.name} ${a.values.length}`).join(' &times; ')}</p>
 ${chunks.map(c => `    <div class="row">\n${c.join('\n')}\n    </div>`).join('\n')}` };
 }
@@ -85,10 +97,17 @@ const html = `<!doctype html>
   <link rel="stylesheet" href="../src/css/40-alert.css">
   <link rel="stylesheet" href="../src/css/50-badge.css">
   <link rel="stylesheet" href="../src/css/60-tag.css">
+  <link rel="stylesheet" href="../src/css/70-table.css">
+  <link rel="stylesheet" href="../src/css/80-bar.css">
+  <link rel="stylesheet" href="../src/css/90-stat.css">
   <style>
     /* Page furniture only -- no component styling lives here. */
     .row  { display: flex; flex-wrap: wrap; gap: .375rem; margin-block-end: .375rem;
             align-items: center; }
+    /* Page furniture is plain markup: the page must not dress itself in the
+       components it exists to test, or the counts stop being trustworthy. */
+    .count { font-family: var(--${P}-font-meta); font-weight: 400;
+             color: var(--${P}-text-subtle); }
     .axes { color: var(--${P}-text-subtle); font-size: .6875rem;
             text-transform: uppercase; letter-spacing: .08em; margin-block: 0 .75rem; }
     h2    { margin-block-start: 2rem; }

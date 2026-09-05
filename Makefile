@@ -8,7 +8,10 @@ CSS_FILES = src/css/01-contract.css \
             src/css/30-field.css \
             src/css/40-alert.css \
             src/css/50-badge.css \
-            src/css/60-tag.css
+            src/css/60-tag.css \
+            src/css/70-table.css \
+            src/css/80-bar.css \
+            src/css/90-stat.css
 
 .PHONY: check lint contrast manifest test css size gen clean
 

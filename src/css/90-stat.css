@@ -1,0 +1,42 @@
+/* Stat -- a single figure with its label.
+ *
+ * The label is not optional decoration: a bare number carries no meaning, and
+ * a tone applied to the number would then be colour as the only channel
+ * (1.4.1). The linter requires the visible label for that reason.
+ */
+
+@layer ulex.components {
+
+  :where([data-ulex-stat]) {
+    --_ink: var(--ulex-text);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--ulex-space-1);
+    flex: 1 1 7.5rem;
+    padding: var(--ulex-space-3) var(--ulex-space-4);
+    background: var(--ulex-surface);
+    border: 1px solid var(--ulex-edge-subtle);
+    border-radius: var(--ulex-radius-md);
+  }
+
+  [data-ulex-stat-value] {
+    font-family: var(--ulex-font-meta);
+    font-size: var(--ulex-text-3);
+    font-weight: var(--ulex-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+    color: var(--_ink);
+  }
+
+  [data-ulex-stat-label] {
+    font-size: var(--ulex-text-8);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ulex-text-dim);
+  }
+
+  [data-ulex-stat][data-ulex-size="sm"] { padding: var(--ulex-space-2) var(--ulex-space-3); }
+  [data-ulex-stat][data-ulex-size="sm"] [data-ulex-stat-value] { font-size: var(--ulex-text-4); }
+  [data-ulex-stat][data-ulex-size="lg"] [data-ulex-stat-value] { font-size: var(--ulex-text-2); }
+}
