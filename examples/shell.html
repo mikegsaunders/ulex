@@ -8,6 +8,14 @@
   <link rel="stylesheet" href="../themes/quiet.css">
   <link rel="stylesheet" href="../src/css/00-base.css">
   <link rel="stylesheet" href="../src/css/10-shell.css">
+  <link rel="stylesheet" href="../src/css/20-button.css">
+  <link rel="stylesheet" href="../src/css/30-field.css">
+  <style>
+    /* Page layout only. Components never set their own outer margins — the
+       space BETWEEN them is the page's business, not the library's. */
+    .stack { display: flex; flex-direction: column; gap: 1.25rem; }
+    .row   { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  </style>
 </head>
 <body>
 
@@ -52,7 +60,7 @@
 
     <h2 id="a11y">Controls</h2>
 
-    <p>
+    <div class="row">
       <button>Save</button>
       <button data-ulex-tone="danger">Delete</button>
       <button data-ulex-tone="danger" data-ulex-fill="outline" data-ulex-size="sm">
@@ -61,15 +69,55 @@
       <button data-ulex-fill="ghost" data-ulex-shape="square" aria-label="Settings">
         &#9881;
       </button>
-    </p>
+    </div>
 
     <div data-ulex-alert data-ulex-tone="warning" role="alert">
       Two records could not be indexed.
     </div>
 
+    <h2>Fields</h2>
+
+    <div class="stack">
     <div data-ulex-field>
       <label for="q">Search the catalogue</label>
-      <input type="search" id="q" name="q">
+      <input type="search" id="q" name="q" aria-describedby="q-hint"
+             placeholder="Title, author or shelfmark">
+      <span data-ulex-hint id="q-hint">
+        Placeholders are live text, so they meet 4.5:1 — and never stand in for a label.
+      </span>
+    </div>
+
+    <div data-ulex-field>
+      <label for="email">Email address</label>
+      <input type="email" id="email" name="email"
+             aria-invalid="true" aria-describedby="email-error" value="not-an-address">
+      <span data-ulex-error id="email-error">Enter an address in the form name@example.com.</span>
+    </div>
+
+    <div data-ulex-field>
+      <label for="collection">Collection</label>
+      <select id="collection" name="collection">
+        <option>Manuscripts</option>
+        <option>Maps</option>
+        <option>Printed books</option>
+      </select>
+    </div>
+
+    <div data-ulex-field>
+      <div data-ulex-field-row>
+        <input type="checkbox" id="only-digitised" name="only-digitised">
+        <label for="only-digitised">Only digitised items</label>
+      </div>
+    </div>
+
+    </div>
+
+    <h2>Button group</h2>
+
+    <div data-ulex-group="button" role="group" aria-label="Result view">
+      <button data-ulex-fill="outline" aria-pressed="true">List</button>
+      <button data-ulex-fill="outline" aria-pressed="false">Grid</button>
+      <button data-ulex-fill="outline" aria-pressed="false">Table</button>
     </div>
 
     <p>

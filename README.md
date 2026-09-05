@@ -6,8 +6,8 @@ A lightweight, opinionated HTML + CSS UI component library with two themes,
 designed so that **an agent can write correct markup without having seen an
 example**, and a linter can prove it did.
 
-> Pre-alpha. The grammar, the accessibility contract, both themes, the linter
-> and the shell primitive exist. The rest of the components do not yet.
+> Pre-alpha. The grammar, the accessibility contract, both themes, the linter,
+> and the shell, button and field components exist. The rest do not yet.
 
 ## Why
 
@@ -87,6 +87,30 @@ $ node tools/lint.mjs test/fixtures/bad.html
 Accessibility rules are part of the same pass, not a separate axe run: tone
 without a second channel, missing accessible names, unassociated labels,
 unnamed sibling `<nav>`s, `[title]` pressed into service as a tooltip.
+
+## Axes compose
+
+Five axes, each a closed enum, meaning the same thing on every component that
+supports them. `examples/buttons.html` is generated from the manifest and
+contains **every one of the 216 button combinations** — 6 tones × 4 fills × 3
+sizes × 3 shapes — and is linted in CI, so "any composition of the vocabulary
+is valid" is checked rather than asserted. Add a tone to the manifest and the
+matrix grows to cover it.
+
+The `fill` axis turned out to constrain the palette rather than the reverse.
+`soft` tints a surface with the tone it also uses for the label, so the tint
+erodes the contrast it depends on. The ceiling is a measured property of each
+palette, not a design preference:
+
+| theme | max soft tint | bound by |
+|---|---|---|
+| plain / light | 8% | danger |
+| quiet / dark | 12% | danger |
+| plain / dark | 21% | danger |
+
+At AAA the tones sit on the 7:1 threshold, so any tint at all drops them below
+it — `--ulex-fill-soft-mix` is `0%` there and `soft` reads as `outline`. The
+checker reconstructs `color-mix()` exactly and verifies all 180 pairs.
 
 ## The shell
 

@@ -26,6 +26,13 @@
   --ulex-tone-warning: #8f4e00;
   --ulex-tone-info:    #1f5f8b;
 
+  --ulex-tone-neutral: #09090b;
+  --ulex-neutral-fill: #09090b;
+  --ulex-neutral-on:   #ffffff;
+
+  --ulex-on-tone: #ffffff;
+  --ulex-fill-soft-mix: 7%;
+
   --ulex-font-sans: system-ui, sans-serif;
   --ulex-font-mono: ui-monospace, Consolas, monospace;
   --ulex-font-meta: var(--ulex-font-sans);
@@ -54,6 +61,7 @@
   --ulex-tone-success: #006026;
   --ulex-tone-warning: #7e4400;
   --ulex-tone-info:    #1d5780;
+  --ulex-fill-soft-mix: 0%;
 }
 
 /* @mode dark */
@@ -79,6 +87,13 @@
   --ulex-tone-success: #6cc070;
   --ulex-tone-warning: #f0a030;
   --ulex-tone-info:    #7fb0ff;
+
+  --ulex-tone-neutral: #fafafa;
+  --ulex-neutral-fill: #fafafa;
+  --ulex-neutral-on:   #09090b;
+
+  --ulex-on-tone: #09090b;
+  --ulex-fill-soft-mix: 16%;
 }
 
 /* @profile aaa */
@@ -86,4 +101,5 @@
   --ulex-text-dim:    #c4c4cb;
   --ulex-text-subtle: #a8a8ae;
   --ulex-tone-danger: #f58a85;
+  --ulex-fill-soft-mix: 0%;
 }

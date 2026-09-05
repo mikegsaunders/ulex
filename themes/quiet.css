@@ -32,6 +32,23 @@
   --ulex-tone-warning: #dcb877;
   --ulex-tone-info:    #a8aebc;
 
+  /* Neutral needs two values: an ink (outline border, ghost label) that must
+     clear 4.5:1 on every surface, and a solid fill, which in this theme is a
+     raised surface rather than inverted text. A fill that close to the page
+     cannot rely on colour for its edge, so neutral solid always draws one. */
+  --ulex-tone-neutral: #dcdfe5;
+  --ulex-neutral-fill: #292d34;
+  --ulex-neutral-on:   #dcdfe5;
+
+  /* Label on a solid semantic-tone fill. One token: every tone is already
+     verified at >= 4.5:1 against the page background. */
+  --ulex-on-tone: #1b1d22;
+
+  /* fill="soft" tints the surface with the tone. Tinting moves the background
+     TOWARD the text, so the ceiling is low -- measured at 12% for this
+     palette, bound by danger. Verified by tools/contrast.mjs. */
+  --ulex-fill-soft-mix: 10%;
+
   /* type — meta is a semantic role, mapped to mono in this theme */
   --ulex-font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --ulex-font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
@@ -45,6 +62,17 @@
   --ulex-radius-sm: 2px;
   --ulex-radius-md: 4px;
   --ulex-radius-lg: 6px;
+
+  /* Dense: 13px body, 15px h1. The scale is the theme's, so retuning it here
+     retunes every heading without touching a component. */
+  --ulex-text-1: 1.125rem;
+  --ulex-text-2: 0.9375rem;
+  --ulex-text-3: 0.875rem;
+  --ulex-text-4: 0.8125rem;
+  --ulex-text-5: 0.8125rem;
+  --ulex-text-6: 0.8125rem;
+  --ulex-text-7: 0.8125rem;
+  --ulex-text-8: 0.6875rem;
 
   --ulex-row-h:   1.875rem;  /* 30px — but the interactive target is a padded child, min 24px */
   --ulex-measure: 62ch;
@@ -60,4 +88,8 @@
   --ulex-tone-accent:  #8fbaff;
   --ulex-tone-danger:  #eea79f;
   --ulex-tone-info:    #b3b9c5;
+
+  /* At 7:1 the tones sit on the threshold, so any tint at all drops them
+     below it: soft carries no tint at AAA and reads as outline. */
+  --ulex-fill-soft-mix: 0%;
 }

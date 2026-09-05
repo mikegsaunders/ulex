@@ -35,6 +35,8 @@
     --ulex-nav-h: 3rem;
     --ulex-sidebar-w: 15rem;
 
+    --ulex-radius-full: 9999px;
+
     /* 2.5.8 Target Size (Minimum), AA. CSS px, deliberately: the success
        criterion is defined in CSS px, not in the user's font size. */
     --ulex-target-min: 24px;

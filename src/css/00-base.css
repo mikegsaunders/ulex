@@ -48,11 +48,20 @@
   a { color: var(--ulex-accent); }
   a:hover { text-decoration-thickness: 2px; }
 
+  /* Headings take their sizes from the scale, so a theme retunes the whole
+     hierarchy by retuning the scale rather than by patching headings. */
   :is(h1, h2, h3, h4, h5, h6) {
     line-height: 1.25;
     text-wrap: balance;
-    margin-block: 0 var(--ulex-space-3);
+    margin-block: var(--ulex-space-6) var(--ulex-space-3);
+    font-weight: var(--ulex-weight-semibold);
   }
+  :is(h1, h2, h3, h4, h5, h6):first-child { margin-block-start: 0; }
+  h1 { font-size: var(--ulex-text-2); }
+  h2 { font-size: var(--ulex-text-3); }
+  h3 { font-size: var(--ulex-text-4); }
+  h4 { font-size: var(--ulex-text-5); }
+  :is(h5, h6) { font-size: var(--ulex-text-6); }
   p { margin-block: 0 var(--ulex-space-4); }
 
   img, svg, video { max-inline-size: 100%; height: auto; }

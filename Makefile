@@ -2,12 +2,18 @@
 
 CSS_FILES = src/css/01-contract.css \
             src/css/00-base.css \
-            src/css/10-shell.css
+            src/css/10-shell.css \
+            src/css/20-button.css \
+            src/css/30-field.css
 
-.PHONY: check lint contrast manifest test css size clean
+.PHONY: check lint contrast manifest test css size gen clean
 
 ## Everything CI runs.
-check: manifest contrast lint test
+check: gen manifest contrast lint test
+
+## Regenerate the axis matrix from the manifest.
+gen:
+	@node tools/gen-matrix.mjs
 
 manifest:
 	@node tools/check-manifest.mjs

@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -56,4 +58,23 @@ test('findings are ordered by position', () => {
   const { out } = run(['test/fixtures/bad.html']);
   const lines = out.findings.map(f => f.line);
   assert.deepEqual(lines, [...lines].sort((a, b) => a - b));
+});
+
+test('every generated axis combination is legal', () => {
+  execFileSync('node', [join(ROOT, 'tools/gen-matrix.mjs')], { cwd: ROOT });
+  const { code, out } = run(['examples/buttons.html']);
+  assert.equal(out.errors, 0, JSON.stringify(out.findings?.slice(0, 5), null, 2));
+  assert.equal(out.warns, 0);
+  assert.equal(code, 0);
+});
+
+test('the matrix covers the whole product of the button axes', () => {
+  const { readFileSync } = require('node:fs');
+  const html = readFileSync(join(ROOT, 'examples/buttons.html'), 'utf8');
+  const manifest = JSON.parse(readFileSync(join(ROOT, 'spec/vocabulary.json'), 'utf8'));
+  const expected = manifest.components.button.axes
+    .map(a => (manifest.components.button[a]?.values ?? manifest.axes[a].values).length)
+    .reduce((x, y) => x * y, 1);
+  const actual = (html.match(/<button /g) ?? []).length;
+  assert.equal(actual, expected, `expected ${expected} buttons, found ${actual}`);
 });

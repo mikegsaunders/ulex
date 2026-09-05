@@ -120,6 +120,7 @@
     "field": {
       "match": ["[data-ulex-field]"],
       "axes": ["size", "tone"],
+      "slots": ["data-ulex-hint", "data-ulex-error", "data-ulex-field-row"],
       "a11y": {
         "rules": [
           { "id": "label-association", "require": "label[for] matching control id, or a wrapping label", "severity": "error", "sc": "3.3.2" },

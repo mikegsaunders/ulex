@@ -33,6 +33,14 @@ const ratio = (a, b) => {
   return (hi + 0.05) / (lo + 0.05);
 };
 
+const toHex = v => '#' + v.map(c =>
+  Math.round(Math.max(0, Math.min(1, c)) * 255).toString(16).padStart(2, '0')).join('');
+
+/* Replicates color-mix(in srgb, A p%, B) exactly: componentwise linear
+   interpolation in gamma-encoded sRGB. Lets the checker verify tinted fills
+   that the CSS computes at runtime, instead of leaving them unchecked. */
+const mix = (a, b, p) => toHex(toRGB(a).map((c, i) => c * p + toRGB(b)[i] * (1 - p)));
+
 /* ---------- parse token values out of a theme stylesheet ---------- */
 /* Blocks are delimited by `/* @mode <name> *\/` and `/* @profile <name> *\/`
    comments so a mode's tokens can be resolved without a CSS engine. */
@@ -46,6 +54,11 @@ function parseTheme(css) {
     const tokens = {};
     for (const m of body.matchAll(/(--ulex-[a-z0-9-]+)\s*:\s*(#[0-9a-fA-F]{3,8})\s*;/g)) {
       tokens[m[1]] = m[2].toLowerCase();
+    }
+    /* The soft-fill tint is a percentage, not a colour, but the checker needs
+       it to reconstruct the mix. */
+    for (const m of body.matchAll(/(--ulex-fill-soft-mix)\s*:\s*([\d.]+)%\s*;/g)) {
+      tokens[m[1]] = `${m[2]}%`;
     }
     // a profile block overlays the most recent mode
     if (key.startsWith('@') && current) modes[`${current} (${name})`] = { ...modes[current], ...tokens };
@@ -64,6 +77,7 @@ const toneKeys = manifest.tokens.tones.members;
 const edges = manifest.tokens.edges;
 
 const results = [];
+const softMix = {};
 let failures = 0, checks = 0;
 
 for (const file of readdirSync(join(ROOT, 'themes')).filter(f => f.endsWith('.css'))) {
@@ -89,6 +103,9 @@ for (const file of readdirSync(join(ROOT, 'themes')).filter(f => f.endsWith('.cs
   for (const [modeName, tok] of inScope) {
     const surfaces = surfaceKeys.filter(k => tok[k]).map(k => [k, tok[k]]);
     if (!surfaces.length) continue;
+    if (tok['--ulex-fill-soft-mix']) {
+      softMix[modeName] = parseFloat(tok['--ulex-fill-soft-mix']) / 100;
+    }
 
     const check = (name, value, need, sc) => {
       for (const [sName, sHex] of surfaces) {
@@ -102,6 +119,51 @@ for (const file of readdirSync(join(ROOT, 'themes')).filter(f => f.endsWith('.cs
     };
 
     for (const k of textKeys) if (tok[k]) check(k, tok[k], profile.textContrast, '1.4.3/1.4.6');
+
+    /* ---- fill axis ---- */
+
+    /* fill="solid": the label sits on the tone, not on a surface. */
+    if (tok['--ulex-on-tone']) {
+      for (const k of toneKeys) {
+        if (!tok[k]) continue;
+        checks++;
+        const r = ratio(tok['--ulex-on-tone'], tok[k]);
+        const ok = r >= profile.textContrast;
+        if (!ok) failures++;
+        results.push({ theme: themeName, mode: modeName, token: '--ulex-on-tone',
+          value: tok['--ulex-on-tone'], surface: `${k} (solid fill)`, surfaceValue: tok[k],
+          ratio: +r.toFixed(2), need: profile.textContrast, sc: '1.4.3 fill=solid', ok });
+      }
+    }
+    if (tok['--ulex-neutral-on'] && tok['--ulex-neutral-fill']) {
+      checks++;
+      const r = ratio(tok['--ulex-neutral-on'], tok['--ulex-neutral-fill']);
+      const ok = r >= profile.textContrast;
+      if (!ok) failures++;
+      results.push({ theme: themeName, mode: modeName, token: '--ulex-neutral-on',
+        value: tok['--ulex-neutral-on'], surface: '--ulex-neutral-fill (solid fill)',
+        surfaceValue: tok['--ulex-neutral-fill'], ratio: +r.toFixed(2),
+        need: profile.textContrast, sc: '1.4.3 fill=solid', ok });
+    }
+
+    /* fill="soft": the tone is the label AND the tint, so the tint erodes the
+       very contrast it depends on. Verified against the computed mix. */
+    const softPct = softMix[modeName];
+    if (softPct != null) {
+      for (const k of [...toneKeys, '--ulex-tone-neutral']) {
+        if (!tok[k]) continue;
+        for (const [sName, sHex] of surfaces) {
+          checks++;
+          const tint = mix(tok[k], sHex, softPct);
+          const r = ratio(tok[k], tint);
+          const ok = r >= profile.textContrast;
+          if (!ok) failures++;
+          results.push({ theme: themeName, mode: modeName, token: k, value: tok[k],
+            surface: `${sName} + ${Math.round(softPct * 100)}% tint`, surfaceValue: tint,
+            ratio: +r.toFixed(2), need: profile.textContrast, sc: '1.4.3 fill=soft', ok });
+        }
+      }
+    }
     for (const k of toneKeys) if (tok[k]) check(k, tok[k], profile.textContrast, '1.4.3/1.4.6');
     for (const [k, spec] of Object.entries(edges)) {
       if (k.startsWith('_') || !tok[k] || spec.minContrast == null) continue;

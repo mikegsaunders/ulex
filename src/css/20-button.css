@@ -1,0 +1,177 @@
+/* Button.
+ *
+ * Four axes, all independent: tone x fill x size x shape. Every one of the
+ * 216 combinations is legal and contrast-verified, which is the point -- an
+ * agent that has seen `tone` and `fill` separately must be able to write them
+ * together and be right.
+ *
+ * Each axis sets internal properties rather than declaring its own complete
+ * appearance, so the axes compose instead of overriding one another. Only
+ * --ulex-* is public API; --_* is not.
+ */
+
+@layer ulex.components {
+
+  /* :where(), not :is() -- :is() takes the specificity of its most specific
+     argument, so `input[type="submit"]` (0,1,1) would outrank the tone rules
+     at (0,1,0) and the tone axis would silently do nothing. :where() is 0,
+     which is also what we want against app CSS. */
+  :where(button, a[data-ulex-button], input[type="submit"],
+         input[type="button"], input[type="reset"]) {
+    --_ink:  var(--ulex-tone-neutral);
+    --_fill: var(--ulex-neutral-fill);
+    --_on:   var(--ulex-neutral-on);
+    /* A neutral fill sits close to the page, so it cannot rely on its own
+       colour for a boundary (1.4.11). Semantic tones can: they are already
+       >= 4.5:1 against every surface. */
+    --_edge: var(--ulex-edge-control);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ulex-space-2);
+
+    /* min-, never fixed: 1.4.12 Text Spacing. Never below the target floor,
+       at any size or density: 2.5.8. */
+    min-block-size: max(2.25rem, var(--ulex-target-min));
+    min-inline-size: var(--ulex-target-min);
+    padding-block: var(--ulex-space-2);
+    padding-inline: var(--ulex-space-4);
+
+    font: inherit;
+    font-size: var(--ulex-text-7);
+    font-weight: var(--ulex-weight-medium);
+    line-height: var(--ulex-leading);
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+
+    background: var(--_fill);
+    color: var(--_on);
+    border: 1px solid var(--_edge);
+    border-radius: var(--ulex-radius-md);
+
+    transition: background-color var(--ulex-transition-fast),
+                border-color var(--ulex-transition-fast),
+                color var(--ulex-transition-fast);
+  }
+
+  :where(button, a[data-ulex-button], input[type="submit"],
+         input[type="button"], input[type="reset"]):not(:disabled) { cursor: pointer; }
+
+  /* ---------- tone: sets the ink, the fill, and the label on that fill ---- */
+
+  [data-ulex-tone="accent"]  { --_ink: var(--ulex-tone-accent);
+                               --_fill: var(--ulex-tone-accent);
+                               --_on: var(--ulex-on-tone); --_edge: var(--_fill); }
+  [data-ulex-tone="danger"]  { --_ink: var(--ulex-tone-danger);
+                               --_fill: var(--ulex-tone-danger);
+                               --_on: var(--ulex-on-tone); --_edge: var(--_fill); }
+  [data-ulex-tone="success"] { --_ink: var(--ulex-tone-success);
+                               --_fill: var(--ulex-tone-success);
+                               --_on: var(--ulex-on-tone); --_edge: var(--_fill); }
+  [data-ulex-tone="warning"] { --_ink: var(--ulex-tone-warning);
+                               --_fill: var(--ulex-tone-warning);
+                               --_on: var(--ulex-on-tone); --_edge: var(--_fill); }
+  [data-ulex-tone="info"]    { --_ink: var(--ulex-tone-info);
+                               --_fill: var(--ulex-tone-info);
+                               --_on: var(--ulex-on-tone); --_edge: var(--_fill); }
+
+  /* ---------- fill ------------------------------------------------------- */
+
+  /* The tint is a token because its ceiling is a property of the palette, not
+     a design preference: tinting moves the background toward the text, so it
+     erodes the contrast it depends on. Measured per theme; 0% at AAA, where
+     soft reads as outline. */
+  :is(button, a[data-ulex-button])[data-ulex-fill="soft"] {
+    background: color-mix(in srgb, var(--_ink) var(--ulex-fill-soft-mix), var(--ulex-surface));
+    color: var(--_ink);
+    border-color: var(--ulex-edge-control);
+  }
+
+  :is(button, a[data-ulex-button])[data-ulex-fill="outline"] {
+    background: transparent;
+    color: var(--_ink);
+    border-color: var(--_ink);
+  }
+
+  :is(button, a[data-ulex-button])[data-ulex-fill="ghost"] {
+    background: transparent;
+    color: var(--_ink);
+    border-color: transparent;
+  }
+
+  /* ---------- size ------------------------------------------------------- */
+
+  :is(button, a[data-ulex-button])[data-ulex-size="sm"] {
+    min-block-size: max(1.75rem, var(--ulex-target-min));
+    padding-block: var(--ulex-space-1);
+    padding-inline: var(--ulex-space-3);
+    font-size: var(--ulex-text-8);
+  }
+  :is(button, a[data-ulex-button])[data-ulex-size="lg"] {
+    min-block-size: max(2.75rem, var(--ulex-target-min));
+    padding-inline: var(--ulex-space-6);
+    font-size: var(--ulex-text-5);
+  }
+
+  /* ---------- shape ------------------------------------------------------ */
+
+  :is(button, a[data-ulex-button])[data-ulex-shape="pill"] {
+    border-radius: var(--ulex-radius-full);
+  }
+  /* Icon-only. The linter requires an accessible name here, since a glyph is
+     not a label. */
+  :is(button, a[data-ulex-button])[data-ulex-shape="square"] {
+    padding-inline: 0;
+    aspect-ratio: 1;
+    min-inline-size: max(2.25rem, var(--ulex-target-min));
+  }
+  [data-ulex-shape="square"][data-ulex-size="sm"] { min-inline-size: max(1.75rem, var(--ulex-target-min)); }
+  [data-ulex-shape="square"][data-ulex-size="lg"] { min-inline-size: max(2.75rem, var(--ulex-target-min)); }
+
+  /* ---------- states ----------------------------------------------------- */
+
+  :is(button, a[data-ulex-button]):hover:not(:disabled) {
+    background: color-mix(in srgb, var(--_ink) 14%, var(--ulex-surface));
+    color: var(--_ink);
+  }
+  /* A solid fill darkens rather than tints, so the label stays on its tone. */
+  :is(button, a[data-ulex-button]):not([data-ulex-fill]):hover:not(:disabled),
+  :is(button, a[data-ulex-button])[data-ulex-fill="solid"]:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--_fill) 88%, var(--_on));
+    color: var(--_on);
+  }
+
+  :is(button, a[data-ulex-button]):active:not(:disabled) { translate: 0 1px; }
+
+  /* 1.4.3 and 1.4.11 both exempt inactive controls, so this is the one place
+     low contrast is legitimate. */
+  :is(button, input):disabled,
+  [data-ulex-button][aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* ---------- group ------------------------------------------------------ */
+
+  /* Children are the controls themselves -- no <li> wrapper, unlike oat's
+     menu.buttons, which requires one. */
+  [data-ulex-group="button"] {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  [data-ulex-group="button"] > :is(button, a[data-ulex-button]) { border-radius: 0; }
+  [data-ulex-group="button"] > :first-child {
+    border-start-start-radius: var(--ulex-radius-md);
+    border-end-start-radius: var(--ulex-radius-md);
+  }
+  [data-ulex-group="button"] > :last-child {
+    border-start-end-radius: var(--ulex-radius-md);
+    border-end-end-radius: var(--ulex-radius-md);
+  }
+  [data-ulex-group="button"] > * + * { margin-inline-start: -1px; }
+  [data-ulex-group="button"] > :focus-visible,
+  [data-ulex-group="button"] > :hover { z-index: 1; }
+}
