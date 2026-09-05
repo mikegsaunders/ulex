@@ -1,0 +1,89 @@
+/* plain — shadcn / oat lineage. Light and dark.
+   Token values are WCAG 2.2 AA-verified by tools/contrast.mjs. */
+
+/* @mode light */
+:root,
+[data-cs-theme="plain"] {
+  color-scheme: light;
+
+  --cs-bg:          #ffffff;
+  --cs-surface:     #fafafa;
+  --cs-surface-hi:  #f4f4f5;
+
+  --cs-text:        #09090b;
+  --cs-text-dim:    #525259;
+  --cs-text-subtle: #6f6f78;
+  --cs-accent:      #574747;
+
+  --cs-edge-subtle:  #e4e4e7;
+  --cs-edge-control: #8c8c97;
+  --cs-edge-strong:  #71717a;
+  --cs-ring:         #574747;
+
+  --cs-tone-accent:  #574747;
+  --cs-tone-danger:  #c62828;
+  --cs-tone-success: #00702c;
+  --cs-tone-warning: #8f4e00;
+  --cs-tone-info:    #1f5f8b;
+
+  --cs-font-sans: system-ui, sans-serif;
+  --cs-font-mono: ui-monospace, Consolas, monospace;
+  --cs-font-meta: var(--cs-font-sans);
+
+  --cs-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --cs-shadow-md: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --cs-shadow-lg: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+
+  --cs-radius-sm: 0.125rem;
+  --cs-radius-md: 0.375rem;
+  --cs-radius-lg: 0.75rem;
+
+  --cs-row-h:   2.25rem;
+  --cs-measure: 70ch;
+}
+
+/* @profile aaa */
+/* AAA (1.4.6, 7:1). Note: --cs-text-dim and --cs-text-subtle converge here —
+   at 7:1 against white there is not enough range left for three distinct
+   greys, so the text hierarchy must come from weight and size, not colour. */
+:root[data-cs-level="aaa"],
+[data-cs-theme="plain"][data-cs-level="aaa"] {
+  --cs-text-dim:     #3f3f45;
+  --cs-text-subtle:  #525259;
+  --cs-tone-danger:  #a02020;
+  --cs-tone-success: #006026;
+  --cs-tone-warning: #7e4400;
+  --cs-tone-info:    #1d5780;
+}
+
+/* @mode dark */
+[data-cs-theme="plain"][data-cs-mode="dark"] {
+  color-scheme: dark;
+
+  --cs-bg:          #09090b;
+  --cs-surface:     #18181b;
+  --cs-surface-hi:  #1e1e21;
+
+  --cs-text:        #fafafa;
+  --cs-text-dim:    #a1a1aa;
+  --cs-text-subtle: #85858e;
+  --cs-accent:      #fafafa;
+
+  --cs-edge-subtle:  #27272a;
+  --cs-edge-control: #686873;
+  --cs-edge-strong:  #8b8b95;
+  --cs-ring:         #d4d4d8;
+
+  --cs-tone-accent:  #fafafa;
+  --cs-tone-danger:  #f4807b;
+  --cs-tone-success: #6cc070;
+  --cs-tone-warning: #f0a030;
+  --cs-tone-info:    #7fb0ff;
+}
+
+/* @profile aaa */
+[data-cs-theme="plain"][data-cs-mode="dark"][data-cs-level="aaa"] {
+  --cs-text-dim:    #c4c4cb;
+  --cs-text-subtle: #a8a8ae;
+  --cs-tone-danger: #f58a85;
+}
