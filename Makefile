@@ -3,10 +3,15 @@
 CSS_FILES = src/css/01-contract.css \
             src/css/00-base.css \
             src/css/02-axes.css \
+            src/css/03-layout.css \
             src/css/10-shell.css \
+            src/css/15-card.css \
             src/css/20-button.css \
+            src/css/25-dialog.css \
             src/css/30-field.css \
+            src/css/35-accordion.css \
             src/css/40-alert.css \
+            src/css/45-progress.css \
             src/css/50-badge.css \
             src/css/60-tag.css \
             src/css/70-table.css \

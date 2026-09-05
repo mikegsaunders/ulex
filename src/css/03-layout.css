@@ -1,0 +1,37 @@
+/* Layout primitives -- the whole utility surface, and it stays this size.
+ *
+ * Justified by evidence rather than preference: both example pages
+ * independently hand-rolled the same two things in page CSS, a vertical stack
+ * and a wrapping cluster. That is the gap. oat's .mt-2/.mb-6/.p-4 sprawl is
+ * not, so it is not here.
+ *
+ * Neither invents an axis. Gap comes from `size` and horizontal placement from
+ * `align`, both meaning what they already mean elsewhere -- which is also the
+ * first consumer the align axis has had.
+ */
+
+@layer ulex.components {
+
+  :where([data-ulex-stack]) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ulex-space-4);
+  }
+
+  :where([data-ulex-row]) {
+    display: flex;
+    flex-wrap: wrap;          /* 1.4.10 -- a row never forces sideways scroll */
+    align-items: center;
+    gap: var(--ulex-space-2);
+  }
+
+  :is([data-ulex-stack], [data-ulex-row])[data-ulex-size="sm"] { gap: var(--ulex-space-1); }
+  :is([data-ulex-stack], [data-ulex-row])[data-ulex-size="lg"] { gap: var(--ulex-space-6); }
+
+  /* `align` is horizontal placement in both, which is what keeps it one idea:
+     the main axis of a row, the cross axis of a stack. */
+  [data-ulex-row][data-ulex-align="center"] { justify-content: center; }
+  [data-ulex-row][data-ulex-align="end"]    { justify-content: flex-end; }
+  [data-ulex-stack][data-ulex-align="center"] { align-items: center; }
+  [data-ulex-stack][data-ulex-align="end"]    { align-items: flex-end; }
+}

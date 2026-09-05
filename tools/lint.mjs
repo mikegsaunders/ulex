@@ -90,6 +90,24 @@ function lintFile(file) {
   const navs = [];
   const shells = [];
 
+  /* Elements the HTML spec calls "labelable" can take their accessible name
+     from an associated <label>, so the name check must look for one before
+     declaring the element unnamed. */
+  const LABELABLE = new Set(['button', 'input', 'meter', 'output', 'progress',
+                             'select', 'textarea']);
+  const labelledIds = new Set();
+  walk(tree, el => {
+    if (el.tag !== 'label') return;
+    const f = attrValue(el, 'for');
+    if (f) labelledIds.add(f);
+  });
+  const hasAssociatedLabel = el => {
+    if (!LABELABLE.has(el.tag)) return false;
+    const id = attrValue(el, 'id');
+    if (id && labelledIds.has(id)) return true;
+    return ancestors(el).some(a => a.tag === 'label');
+  };
+
   walk(tree, el => {
     if (el.tag === 'nav') navs.push(el);
     if (hasAttr(el, `data-${P}-shell`)) shells.push(el);
@@ -194,13 +212,25 @@ function lintFile(file) {
       }
     }
 
+    /* R5e -- a child element the component cannot work without. */
+    for (const c of mine) {
+      for (const rule of (c.spec.a11y?.rules ?? []).filter(r => r.id === 'requires-element')) {
+        const found = el.children.some(k => k.type === 'element' && k.tag === rule.element);
+        if (!found) {
+          add(el, null, rule.severity ?? 'error', 'requires-element',
+            `<${el.tag}> needs a <${rule.element}>.`, rule.sc);
+        }
+      }
+    }
+
     /* R6 -- accessible name where the manifest requires one */
     const needsName = mine.filter(c => c.spec.a11y?.requiresAccessibleName);
     if (needsName.length) {
       const text = textOf(el);
       /* A lone glyph or emoji is the icon-only case, not a name. */
       const named = (text && !isGlyphOnly(text)) || attrValue(el, 'aria-label')?.trim()
-        || hasAttr(el, 'aria-labelledby') || hasAttr(el, 'title');
+        || hasAttr(el, 'aria-labelledby') || hasAttr(el, 'title')
+        || hasAssociatedLabel(el);
       if (!named) {
         add(el, null, 'error', 'missing-accessible-name',
           `<${el.tag}> (${needsName.map(c => c.name).join('/')}) has no accessible name` +

@@ -1,0 +1,53 @@
+/* Progress and meter -- the native elements.
+ *
+ * <progress> is a task advancing; <meter> is a measurement within a known
+ * range. Both already carry their value in the accessibility tree, so the only
+ * rule the linter adds is the accessible name, which the platform cannot infer.
+ *
+ * The fill takes the tone axis, and every tone is verified at >= 4.5:1 against
+ * every surface -- comfortably past the 3:1 that 1.4.11 asks of the indicator
+ * against its track.
+ */
+
+@layer ulex.components {
+
+  :where(progress, meter) {
+    --_ink: var(--ulex-accent);
+
+    appearance: none;
+    inline-size: 100%;
+    block-size: var(--ulex-bar-h);
+    border: 0;
+    border-radius: var(--ulex-radius-full);
+    background: var(--ulex-surface-hi);
+    overflow: hidden;
+  }
+
+  /* Vendor pseudo-elements cannot be grouped: a selector list containing one
+     the engine does not know is dropped whole, so each gets its own rule. */
+  progress::-webkit-progress-bar { background: var(--ulex-surface-hi); border-radius: var(--ulex-radius-full); }
+  progress::-webkit-progress-value { background: var(--_ink); border-radius: var(--ulex-radius-full); }
+  progress::-moz-progress-bar { background: var(--_ink); border-radius: var(--ulex-radius-full); }
+
+  meter::-webkit-meter-bar { background: var(--ulex-surface-hi); border: 0; border-radius: var(--ulex-radius-full); }
+  meter::-webkit-meter-optimum-value { background: var(--ulex-tone-success); border-radius: var(--ulex-radius-full); }
+  meter::-webkit-meter-suboptimum-value { background: var(--ulex-tone-warning); border-radius: var(--ulex-radius-full); }
+  meter::-webkit-meter-even-less-good-value { background: var(--ulex-tone-danger); border-radius: var(--ulex-radius-full); }
+  meter:-moz-meter-optimum::-moz-meter-bar { background: var(--ulex-tone-success); }
+  meter:-moz-meter-sub-optimum::-moz-meter-bar { background: var(--ulex-tone-warning); }
+  meter:-moz-meter-sub-sub-optimum::-moz-meter-bar { background: var(--ulex-tone-danger); }
+
+  :is(progress, meter)[data-ulex-size="sm"] { block-size: 0.25rem; }
+  :is(progress, meter)[data-ulex-size="lg"] { block-size: 0.75rem; }
+
+  /* An indeterminate <progress> has no value to announce, so it animates --
+     and stops animating when the user has asked for less motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    progress:not([value])::-webkit-progress-bar {
+      background: linear-gradient(90deg, var(--ulex-surface-hi) 40%, var(--_ink) 50%, var(--ulex-surface-hi) 60%);
+      background-size: 300% 100%;
+      animation: ulex-indeterminate 1.4s linear infinite;
+    }
+    @keyframes ulex-indeterminate { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+  }
+}

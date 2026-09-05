@@ -1,0 +1,73 @@
+/* Card -- a bounded surface holding related content.
+ *
+ * No new slot attributes: a card's parts are <header>, <footer> and the flow
+ * between them, which are the elements that already mean that. Attributes are
+ * only introduced where no element carries the meaning, as with the field's
+ * hint and error.
+ */
+
+@layer ulex.components {
+
+  :where([data-ulex-card]) {
+    --_ink: var(--ulex-text);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--ulex-space-3);
+    padding: var(--ulex-space-4);
+    background: var(--ulex-surface);
+    border: 1px solid var(--ulex-edge-subtle);
+    border-radius: var(--ulex-radius-lg);
+    box-shadow: var(--ulex-shadow-sm);
+  }
+
+  [data-ulex-card] > header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--ulex-space-3);
+  }
+  [data-ulex-card] > header > :is(h1, h2, h3, h4, h5, h6) {
+    margin: 0;
+    font-size: var(--ulex-text-4);
+  }
+  [data-ulex-card] > footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ulex-space-2);
+    padding-block-start: var(--ulex-space-3);
+    border-block-start: 1px solid var(--ulex-edge-subtle);
+  }
+  [data-ulex-card] > p { margin: 0; }
+
+  /* A toned card marks itself with an edge rather than a wash, so the text on
+     it keeps the full contrast of ordinary body copy. */
+  [data-ulex-card][data-ulex-tone] { border-inline-start: 3px solid var(--_ink); }
+
+  [data-ulex-card][data-ulex-fill="soft"] {
+    background: color-mix(in srgb, var(--_ink) var(--ulex-fill-soft-mix), var(--ulex-surface));
+  }
+  [data-ulex-card][data-ulex-fill="outline"] {
+    background: transparent;
+    border-color: var(--ulex-edge-control);
+    box-shadow: none;
+  }
+  [data-ulex-card][data-ulex-fill="ghost"] {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    padding-inline: 0;
+  }
+
+  [data-ulex-card][data-ulex-size="sm"] { padding: var(--ulex-space-3); gap: var(--ulex-space-2); }
+  [data-ulex-card][data-ulex-size="lg"] { padding: var(--ulex-space-6); gap: var(--ulex-space-4); }
+
+  /* A whole card that is a link keeps its own focus ring and target. */
+  a[data-ulex-card] {
+    text-decoration: none;
+    color: inherit;
+    min-block-size: var(--ulex-target-min);
+  }
+  a[data-ulex-card]:hover { border-color: var(--ulex-edge-control); }
+}

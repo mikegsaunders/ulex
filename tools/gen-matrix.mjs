@@ -91,6 +91,8 @@ const html = `<!doctype html>
   <link rel="stylesheet" href="../themes/quiet.css">
   <link rel="stylesheet" href="../src/css/00-base.css">
   <link rel="stylesheet" href="../src/css/02-axes.css">
+  <link rel="stylesheet" href="../src/css/03-layout.css">
+  <link rel="stylesheet" href="../src/css/15-card.css">
   <link rel="stylesheet" href="../src/css/10-shell.css">
   <link rel="stylesheet" href="../src/css/20-button.css">
   <link rel="stylesheet" href="../src/css/30-field.css">

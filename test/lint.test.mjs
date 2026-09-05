@@ -115,3 +115,18 @@ test('table header and caption rules are warnings, not errors', () => {
     assert.ok(f.every(x => x.severity === 'warn'), `${r} should warn, not error`);
   }
 });
+
+test('a disclosure needs its summary, and a progress needs a name', () => {
+  const { out } = run(['test/fixtures/bad.html']);
+  const rules = out.findings.map(f => f.rule);
+  assert.ok(rules.includes('requires-element'), '<details> without <summary> must be caught');
+  assert.ok(out.findings.some(f => f.rule === 'missing-accessible-name'
+    && /progress/.test(f.message)), 'unnamed <progress> must be caught');
+});
+
+test('a <label for> names a labelable element', () => {
+  const { out } = run(['examples/shell.html']);
+  assert.equal(out.errors, 0,
+    'progress named by <label for> must not be reported as unnamed:\n' +
+    JSON.stringify(out.findings, null, 2));
+});

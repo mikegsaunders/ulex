@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="../themes/quiet.css">
   <link rel="stylesheet" href="../src/css/00-base.css">
   <link rel="stylesheet" href="../src/css/02-axes.css">
+  <link rel="stylesheet" href="../src/css/03-layout.css">
+  <link rel="stylesheet" href="../src/css/15-card.css">
   <link rel="stylesheet" href="../src/css/10-shell.css">
   <link rel="stylesheet" href="../src/css/20-button.css">
   <link rel="stylesheet" href="../src/css/30-field.css">
@@ -41,7 +43,7 @@
   <main data-ulex-main id="main" tabindex="-1">
     <h1>Every axis combination</h1>
     <p data-ulex-prose>
-      693 combinations across 6 components, generated from
+      765 combinations across 7 components, generated from
       the manifest. This page is linted in CI, so the claim that any composition
       of the vocabulary is valid is checked rather than asserted.
     </p>
@@ -784,6 +786,99 @@
       <div data-ulex-alert data-ulex-tone="info" data-ulex-fill="soft" role="status">info soft — the message carries the meaning.</div>
       <div data-ulex-alert data-ulex-tone="info" data-ulex-fill="outline" role="status">info outline — the message carries the meaning.</div>
       <div data-ulex-alert data-ulex-tone="info" data-ulex-fill="ghost" role="status">info ghost — the message carries the meaning.</div>
+    </div>
+
+    <h2 id="card">card <span class="count">72</span></h2>
+    <p class="axes">tone 6 &times; fill 4 &times; size 3</p>
+    <div class="row">
+      <div data-ulex-card data-ulex-tone="neutral" data-ulex-fill="solid" data-ulex-size="sm">neutral solid</div>
+      <div data-ulex-card data-ulex-tone="neutral" data-ulex-fill="solid" data-ulex-size="md">neutral solid</div>
+      <div data-ulex-card data-ulex-tone="neutral" data-ulex-fill="solid" data-ulex-size="lg">neutral solid</div>
+      <div data-ulex-card data-ulex-tone="neutral" data-ulex-fill="soft" data-ulex-size="sm">neutral soft</div>
+      <div data-ulex-card data-ulex-tone="neutral" data-ulex-fill="soft" data-ulex-size="md">neutral soft</div>
+      <div data-ulex-card data-ulex-tone="neutral" data-ulex-fill="soft" data-ulex-size="lg">neutral soft</div>
+      <div data-ulex-card data-ulex-tone="neutral" data-ulex-fill="outline" data-ulex-size="sm">neutral outline</div>
+      <div data-ulex-card data-ulex-tone="neutral" data-ulex-fill="outline" data-ulex-size="md">neutral outline</div>
+    </div>
+    <div class="row">
+      <div data-ulex-card data-ulex-tone="neutral" data-ulex-fill="outline" data-ulex-size="lg">neutral outline</div>
+      <div data-ulex-card data-ulex-tone="neutral" data-ulex-fill="ghost" data-ulex-size="sm">neutral ghost</div>
+      <div data-ulex-card data-ulex-tone="neutral" data-ulex-fill="ghost" data-ulex-size="md">neutral ghost</div>
+      <div data-ulex-card data-ulex-tone="neutral" data-ulex-fill="ghost" data-ulex-size="lg">neutral ghost</div>
+      <div data-ulex-card data-ulex-tone="accent" data-ulex-fill="solid" data-ulex-size="sm">accent solid</div>
+      <div data-ulex-card data-ulex-tone="accent" data-ulex-fill="solid" data-ulex-size="md">accent solid</div>
+      <div data-ulex-card data-ulex-tone="accent" data-ulex-fill="solid" data-ulex-size="lg">accent solid</div>
+      <div data-ulex-card data-ulex-tone="accent" data-ulex-fill="soft" data-ulex-size="sm">accent soft</div>
+    </div>
+    <div class="row">
+      <div data-ulex-card data-ulex-tone="accent" data-ulex-fill="soft" data-ulex-size="md">accent soft</div>
+      <div data-ulex-card data-ulex-tone="accent" data-ulex-fill="soft" data-ulex-size="lg">accent soft</div>
+      <div data-ulex-card data-ulex-tone="accent" data-ulex-fill="outline" data-ulex-size="sm">accent outline</div>
+      <div data-ulex-card data-ulex-tone="accent" data-ulex-fill="outline" data-ulex-size="md">accent outline</div>
+      <div data-ulex-card data-ulex-tone="accent" data-ulex-fill="outline" data-ulex-size="lg">accent outline</div>
+      <div data-ulex-card data-ulex-tone="accent" data-ulex-fill="ghost" data-ulex-size="sm">accent ghost</div>
+      <div data-ulex-card data-ulex-tone="accent" data-ulex-fill="ghost" data-ulex-size="md">accent ghost</div>
+      <div data-ulex-card data-ulex-tone="accent" data-ulex-fill="ghost" data-ulex-size="lg">accent ghost</div>
+    </div>
+    <div class="row">
+      <div data-ulex-card data-ulex-tone="danger" data-ulex-fill="solid" data-ulex-size="sm">danger solid</div>
+      <div data-ulex-card data-ulex-tone="danger" data-ulex-fill="solid" data-ulex-size="md">danger solid</div>
+      <div data-ulex-card data-ulex-tone="danger" data-ulex-fill="solid" data-ulex-size="lg">danger solid</div>
+      <div data-ulex-card data-ulex-tone="danger" data-ulex-fill="soft" data-ulex-size="sm">danger soft</div>
+      <div data-ulex-card data-ulex-tone="danger" data-ulex-fill="soft" data-ulex-size="md">danger soft</div>
+      <div data-ulex-card data-ulex-tone="danger" data-ulex-fill="soft" data-ulex-size="lg">danger soft</div>
+      <div data-ulex-card data-ulex-tone="danger" data-ulex-fill="outline" data-ulex-size="sm">danger outline</div>
+      <div data-ulex-card data-ulex-tone="danger" data-ulex-fill="outline" data-ulex-size="md">danger outline</div>
+    </div>
+    <div class="row">
+      <div data-ulex-card data-ulex-tone="danger" data-ulex-fill="outline" data-ulex-size="lg">danger outline</div>
+      <div data-ulex-card data-ulex-tone="danger" data-ulex-fill="ghost" data-ulex-size="sm">danger ghost</div>
+      <div data-ulex-card data-ulex-tone="danger" data-ulex-fill="ghost" data-ulex-size="md">danger ghost</div>
+      <div data-ulex-card data-ulex-tone="danger" data-ulex-fill="ghost" data-ulex-size="lg">danger ghost</div>
+      <div data-ulex-card data-ulex-tone="success" data-ulex-fill="solid" data-ulex-size="sm">success solid</div>
+      <div data-ulex-card data-ulex-tone="success" data-ulex-fill="solid" data-ulex-size="md">success solid</div>
+      <div data-ulex-card data-ulex-tone="success" data-ulex-fill="solid" data-ulex-size="lg">success solid</div>
+      <div data-ulex-card data-ulex-tone="success" data-ulex-fill="soft" data-ulex-size="sm">success soft</div>
+    </div>
+    <div class="row">
+      <div data-ulex-card data-ulex-tone="success" data-ulex-fill="soft" data-ulex-size="md">success soft</div>
+      <div data-ulex-card data-ulex-tone="success" data-ulex-fill="soft" data-ulex-size="lg">success soft</div>
+      <div data-ulex-card data-ulex-tone="success" data-ulex-fill="outline" data-ulex-size="sm">success outline</div>
+      <div data-ulex-card data-ulex-tone="success" data-ulex-fill="outline" data-ulex-size="md">success outline</div>
+      <div data-ulex-card data-ulex-tone="success" data-ulex-fill="outline" data-ulex-size="lg">success outline</div>
+      <div data-ulex-card data-ulex-tone="success" data-ulex-fill="ghost" data-ulex-size="sm">success ghost</div>
+      <div data-ulex-card data-ulex-tone="success" data-ulex-fill="ghost" data-ulex-size="md">success ghost</div>
+      <div data-ulex-card data-ulex-tone="success" data-ulex-fill="ghost" data-ulex-size="lg">success ghost</div>
+    </div>
+    <div class="row">
+      <div data-ulex-card data-ulex-tone="warning" data-ulex-fill="solid" data-ulex-size="sm">warning solid</div>
+      <div data-ulex-card data-ulex-tone="warning" data-ulex-fill="solid" data-ulex-size="md">warning solid</div>
+      <div data-ulex-card data-ulex-tone="warning" data-ulex-fill="solid" data-ulex-size="lg">warning solid</div>
+      <div data-ulex-card data-ulex-tone="warning" data-ulex-fill="soft" data-ulex-size="sm">warning soft</div>
+      <div data-ulex-card data-ulex-tone="warning" data-ulex-fill="soft" data-ulex-size="md">warning soft</div>
+      <div data-ulex-card data-ulex-tone="warning" data-ulex-fill="soft" data-ulex-size="lg">warning soft</div>
+      <div data-ulex-card data-ulex-tone="warning" data-ulex-fill="outline" data-ulex-size="sm">warning outline</div>
+      <div data-ulex-card data-ulex-tone="warning" data-ulex-fill="outline" data-ulex-size="md">warning outline</div>
+    </div>
+    <div class="row">
+      <div data-ulex-card data-ulex-tone="warning" data-ulex-fill="outline" data-ulex-size="lg">warning outline</div>
+      <div data-ulex-card data-ulex-tone="warning" data-ulex-fill="ghost" data-ulex-size="sm">warning ghost</div>
+      <div data-ulex-card data-ulex-tone="warning" data-ulex-fill="ghost" data-ulex-size="md">warning ghost</div>
+      <div data-ulex-card data-ulex-tone="warning" data-ulex-fill="ghost" data-ulex-size="lg">warning ghost</div>
+      <div data-ulex-card data-ulex-tone="info" data-ulex-fill="solid" data-ulex-size="sm">info solid</div>
+      <div data-ulex-card data-ulex-tone="info" data-ulex-fill="solid" data-ulex-size="md">info solid</div>
+      <div data-ulex-card data-ulex-tone="info" data-ulex-fill="solid" data-ulex-size="lg">info solid</div>
+      <div data-ulex-card data-ulex-tone="info" data-ulex-fill="soft" data-ulex-size="sm">info soft</div>
+    </div>
+    <div class="row">
+      <div data-ulex-card data-ulex-tone="info" data-ulex-fill="soft" data-ulex-size="md">info soft</div>
+      <div data-ulex-card data-ulex-tone="info" data-ulex-fill="soft" data-ulex-size="lg">info soft</div>
+      <div data-ulex-card data-ulex-tone="info" data-ulex-fill="outline" data-ulex-size="sm">info outline</div>
+      <div data-ulex-card data-ulex-tone="info" data-ulex-fill="outline" data-ulex-size="md">info outline</div>
+      <div data-ulex-card data-ulex-tone="info" data-ulex-fill="outline" data-ulex-size="lg">info outline</div>
+      <div data-ulex-card data-ulex-tone="info" data-ulex-fill="ghost" data-ulex-size="sm">info ghost</div>
+      <div data-ulex-card data-ulex-tone="info" data-ulex-fill="ghost" data-ulex-size="md">info ghost</div>
+      <div data-ulex-card data-ulex-tone="info" data-ulex-fill="ghost" data-ulex-size="lg">info ghost</div>
     </div>
 
     <h2 id="bar">bar <span class="count">3</span></h2>

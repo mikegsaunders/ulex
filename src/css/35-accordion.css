@@ -1,0 +1,50 @@
+/* Accordion -- native <details>/<summary>.
+ *
+ * The disclosure state is [open], which is both the styling hook and what the
+ * platform announces. That is the whole reason the vocabulary forbids
+ * data-ulex-open: the thing that makes it look expanded is the same thing that
+ * says it is expanded.
+ */
+
+@layer ulex.components {
+
+  :where(details) {
+    border: 1px solid var(--ulex-edge-subtle);
+    border-radius: var(--ulex-radius-md);
+    background: var(--ulex-surface);
+  }
+  details + details { margin-block-start: var(--ulex-space-2); }
+
+  details > summary {
+    display: flex;
+    align-items: center;
+    gap: var(--ulex-space-2);
+    min-block-size: var(--ulex-target-min);   /* 2.5.8 -- summary is the control */
+    padding: var(--ulex-space-2) var(--ulex-space-3);
+    font-weight: var(--ulex-weight-medium);
+    cursor: pointer;
+    list-style: none;
+  }
+  details > summary::-webkit-details-marker { display: none; }
+
+  /* Our own marker, so it can rotate and match the type colour. */
+  details > summary::before {
+    content: "";
+    flex: none;
+    inline-size: 0; block-size: 0;
+    border-block: 4px solid transparent;
+    border-inline-start: 5px solid currentColor;
+    transition: rotate var(--ulex-transition-fast);
+  }
+  details[open] > summary::before { rotate: 90deg; }
+  details > summary:hover { background: var(--ulex-surface-hi); }
+
+  details > :not(summary) {
+    padding: 0 var(--ulex-space-3) var(--ulex-space-3);
+  }
+  details[open] > summary { border-block-end: 1px solid var(--ulex-edge-subtle); }
+  details[open] > :not(summary):first-of-type { padding-block-start: var(--ulex-space-3); }
+
+  details[data-ulex-size="sm"] > summary { padding: var(--ulex-space-1) var(--ulex-space-2); font-size: var(--ulex-text-8); }
+  details[data-ulex-size="lg"] > summary { padding: var(--ulex-space-3) var(--ulex-space-4); font-size: var(--ulex-text-5); }
+}

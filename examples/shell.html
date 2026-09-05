@@ -8,6 +8,11 @@
   <link rel="stylesheet" href="../themes/quiet.css">
   <link rel="stylesheet" href="../src/css/00-base.css">
   <link rel="stylesheet" href="../src/css/02-axes.css">
+  <link rel="stylesheet" href="../src/css/03-layout.css">
+  <link rel="stylesheet" href="../src/css/15-card.css">
+  <link rel="stylesheet" href="../src/css/25-dialog.css">
+  <link rel="stylesheet" href="../src/css/35-accordion.css">
+  <link rel="stylesheet" href="../src/css/45-progress.css">
   <link rel="stylesheet" href="../src/css/10-shell.css">
   <link rel="stylesheet" href="../src/css/20-button.css">
   <link rel="stylesheet" href="../src/css/30-field.css">
@@ -18,11 +23,11 @@
   <link rel="stylesheet" href="../src/css/80-bar.css">
   <link rel="stylesheet" href="../src/css/90-stat.css">
   <style>
-    /* Page layout only. Components never set their own outer margins — the
-       space BETWEEN them is the page's business, not the library's. */
-    .stack { display: flex; flex-direction: column; gap: 1.25rem; }
-    .row   { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
-    .stats { display: flex; flex-wrap: wrap; gap: .625rem; }
+    /* Page furniture only. The stack and row this page used to hand-roll are
+       now data-ulex-stack and data-ulex-row — that duplication across two
+       example pages is exactly what justified adding them. */
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+             gap: .75rem; }
   </style>
 </head>
 <body>
@@ -68,7 +73,7 @@
 
     <h2 id="a11y">Controls</h2>
 
-    <div class="row">
+    <div data-ulex-row>
       <button>Save</button>
       <button data-ulex-tone="danger">Delete</button>
       <button data-ulex-tone="danger" data-ulex-fill="outline" data-ulex-size="sm">
@@ -81,7 +86,7 @@
 
     <h2>Alerts</h2>
 
-    <div class="stack">
+    <div data-ulex-stack>
       <div data-ulex-alert data-ulex-tone="warning" role="alert">
         <span><strong>Two records could not be indexed.</strong>
         Their shelfmarks are missing a collection prefix.</span>
@@ -96,7 +101,7 @@
 
     <h2>Fields</h2>
 
-    <div class="stack">
+    <div data-ulex-stack>
     <div data-ulex-field>
       <label for="q">Search the catalogue</label>
       <input type="search" id="q" name="q" aria-describedby="q-hint"
@@ -142,7 +147,7 @@
 
     <h2>Dense data</h2>
 
-    <div class="stats">
+    <div data-ulex-row>
       <div data-ulex-stat>
         <span data-ulex-stat-value>1,284</span>
         <span data-ulex-stat-label>Records</span>
@@ -218,6 +223,66 @@
       </tbody>
     </table>
 
+
+    <h2>Cards, disclosure and progress</h2>
+
+    <div class="cards">
+      <article data-ulex-card>
+        <header><h3>Manuscripts</h3>
+          <span data-ulex-badge data-ulex-tone="success" data-ulex-fill="soft">Indexed</span></header>
+        <p>902 of 1,056 records have a validated shelfmark.</p>
+        <label for="p1">Indexing progress</label>
+        <progress id="p1" value="902" max="1056"></progress>
+        <footer>
+          <button data-ulex-size="sm" data-ulex-fill="outline">Open</button>
+          <button data-ulex-size="sm" data-ulex-fill="ghost">Export</button>
+        </footer>
+      </article>
+
+      <article data-ulex-card data-ulex-tone="warning">
+        <header><h3>Maps</h3>
+          <span data-ulex-badge data-ulex-tone="warning" data-ulex-fill="soft">Blocked</span></header>
+        <p>Three sheets are waiting on a rights decision.</p>
+        <label for="m1">Disk used</label>
+        <meter id="m1" value="0.82" low="0.5" high="0.75" optimum="0.2">82%</meter>
+      </article>
+    </div>
+
+    <details data-ulex-size="sm">
+      <summary>Why the nav stops being sticky when it wraps</summary>
+      <p>
+        A wrapped nav is taller than <code>--ulex-nav-h</code> says, and a stale
+        offset hides the focused element behind the header. Rather than measure
+        the nav, the shell removes the case.
+      </p>
+    </details>
+
+    <details>
+      <summary>Open state comes from the platform</summary>
+      <p>
+        The disclosure state is <code>[open]</code> — both the styling hook and
+        what the platform announces. There is no <code>data-ulex-open</code>,
+        and the linter rejects one.
+      </p>
+    </details>
+
+    <div data-ulex-row>
+      <button onclick="document.getElementById('confirm').showModal()">Delete collection…</button>
+    </div>
+
+    <dialog id="confirm" aria-labelledby="confirm-title">
+      <form method="dialog">
+        <header>
+          <h2 id="confirm-title">Delete Maps?</h2>
+        </header>
+        <p>412 records and their annotations will be removed. This cannot be undone.</p>
+        <footer>
+          <button value="cancel" data-ulex-fill="outline">Cancel</button>
+          <button value="delete" data-ulex-tone="danger">Delete</button>
+        </footer>
+      </form>
+    </dialog>
+
     <h2>Badges and tags</h2>
 
     <p>
@@ -225,14 +290,14 @@
       floor. A tag is a label you can act on, so an interactive one does.
     </p>
 
-    <div class="row">
+    <div data-ulex-row>
       <span data-ulex-badge data-ulex-tone="success" data-ulex-fill="soft">Passed</span>
       <span data-ulex-badge data-ulex-tone="danger" data-ulex-fill="soft">3 failed</span>
       <span data-ulex-badge data-ulex-tone="neutral" data-ulex-shape="square">7</span>
       <span data-ulex-badge data-ulex-tone="warning" data-ulex-fill="outline">Draft</span>
     </div>
 
-    <div class="row">
+    <div data-ulex-row>
       <a href="#tags" data-ulex-tag data-ulex-tone="info">Manuscripts</a>
       <a href="#tags" data-ulex-tag data-ulex-tone="accent">Maps</a>
       <button data-ulex-tag data-ulex-tone="neutral" aria-pressed="true">Digitised</button>

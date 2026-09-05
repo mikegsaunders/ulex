@@ -7,8 +7,9 @@ designed so that **an agent can write correct markup without having seen an
 example**, and a linter can prove it did.
 
 > Pre-alpha. The grammar, the accessibility contract, both themes, the linter,
-> and the shell, button, field, alert, badge, tag, table, bar and stat
-> components exist. The rest do not yet.
+> and the shell, layout primitives, button, card, field, dialog, accordion,
+> alert, progress, meter, badge, tag, table, bar and stat components exist.
+> Tabs and tooltip do not yet.
 
 ## Why
 
@@ -152,6 +153,17 @@ announced.
 
 Sticky table headers offset themselves by `--ulex-nav-h`, which is the payoff
 for the shell publishing it.
+
+## Layout primitives, and why there are only two
+
+`data-ulex-stack` and `data-ulex-row` are the entire utility surface, and it is
+not going to grow. They are here because both example pages independently
+hand-rolled the same two things in page CSS — that duplication is evidence.
+oat's `.mt-2` / `.mb-6` / `.p-4` sprawl is not, so it is not here.
+
+Neither invents an axis: gap comes from `size` and horizontal placement from
+`align`, both meaning what they already mean elsewhere. That gave `align` its
+first consumer.
 
 ## Checks
 

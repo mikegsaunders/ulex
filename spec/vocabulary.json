@@ -181,6 +181,59 @@
       }
     },
 
+    "stack": {
+      "match": ["[data-ulex-stack]"],
+      "axes": ["size", "align"],
+      "_note": "Vertical flow. Gap comes from `size`, horizontal placement from `align` -- no new axis. The whole utility surface is this and `row`; it is deliberately not going to grow.",
+      "a11y": { "rules": [] }
+    },
+
+    "row": {
+      "match": ["[data-ulex-row]"],
+      "axes": ["size", "align"],
+      "_note": "A wrapping horizontal cluster. Wraps rather than scrolls, so it cannot break 1.4.10.",
+      "a11y": { "rules": [] }
+    },
+
+    "card": {
+      "example": { "tag": "div", "attribute": "data-ulex-card", "text": "%tone% %fill%" },
+      "match": ["[data-ulex-card]", "a[data-ulex-card]"],
+      "axes": ["tone", "fill", "size"],
+      "_note": "Parts are <header>, <footer> and the flow between them -- no slot attributes, because those elements already carry the meaning.",
+      "a11y": {
+        "rules": [
+          { "id": "tone-second-channel", "require": "card content", "severity": "error", "sc": "1.4.1" }
+        ]
+      }
+    },
+
+    "accordion": {
+      "match": ["details"],
+      "axes": ["size"],
+      "_note": "Native <details>. The disclosure state is [open], which is both the styling hook and what the platform announces -- the reason data-ulex-open is forbidden.",
+      "a11y": {
+        "rules": [
+          { "id": "requires-element", "element": "summary",
+            "_note": "without a <summary> the disclosure has no control and no accessible name",
+            "severity": "error", "sc": "4.1.2" }
+        ]
+      }
+    },
+
+    "progress": {
+      "match": ["progress"],
+      "axes": ["tone", "size"],
+      "_note": "A task advancing. The element carries its value in the accessibility tree already; only the name has to be supplied.",
+      "a11y": { "requiresAccessibleName": true, "rules": [] }
+    },
+
+    "meter": {
+      "match": ["meter"],
+      "axes": ["tone", "size"],
+      "_note": "A measurement within a known range -- not a task advancing. Its optimum/suboptimum bands come from the element's own min/max/low/high, not from the tone axis.",
+      "a11y": { "requiresAccessibleName": true, "rules": [] }
+    },
+
     "cell": {
       "match": ["[data-ulex-cell]"],
       "axes": ["tone"],
