@@ -44,7 +44,7 @@ function parseTheme(css) {
     const kind = parts[i], name = parts[i + 1], body = parts[i + 2] ?? '';
     const key = kind.toLowerCase() === 'mode' ? name : `@${name}`;
     const tokens = {};
-    for (const m of body.matchAll(/(--cs-[a-z0-9-]+)\s*:\s*(#[0-9a-fA-F]{3,8})\s*;/g)) {
+    for (const m of body.matchAll(/(--ux-[a-z0-9-]+)\s*:\s*(#[0-9a-fA-F]{3,8})\s*;/g)) {
       tokens[m[1]] = m[2].toLowerCase();
     }
     // a profile block overlays the most recent mode

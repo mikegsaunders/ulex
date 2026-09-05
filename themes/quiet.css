@@ -5,59 +5,59 @@
 
 /* @mode dark */
 :root,
-[data-cs-theme="quiet"] {
+[data-ux-theme="quiet"] {
   color-scheme: dark;
 
   /* surfaces */
-  --cs-bg:          #1b1d22;
-  --cs-surface:     #212429;
-  --cs-surface-hi:  #292d34;
+  --ux-bg:          #1b1d22;
+  --ux-surface:     #212429;
+  --ux-surface-hi:  #292d34;
 
   /* text — three levels at 12.6 / 7.0 / 4.5, so hierarchy survives AA */
-  --cs-text:        #dcdfe5;
-  --cs-text-dim:    #b4b9c1;
-  --cs-text-subtle: #8e949d;
-  --cs-accent:      #7fb0ff;
+  --ux-text:        #dcdfe5;
+  --ux-text-dim:    #b4b9c1;
+  --ux-text-subtle: #8e949d;
+  --ux-accent:      #7fb0ff;
 
   /* edges, split by accessibility duty (see SPEC §5) */
-  --cs-edge-subtle:  #33383f;  /* decoration only — no contrast duty */
-  --cs-edge-control: #6c7685;  /* input / outline-button boundary — 3:1 */
-  --cs-edge-strong:  #8b96a5;  /* emphasis — 3:1 */
-  --cs-ring:         #7fb0ff;  /* focus indicator */
+  --ux-edge-subtle:  #33383f;  /* decoration only — no contrast duty */
+  --ux-edge-control: #6c7685;  /* input / outline-button boundary — 3:1 */
+  --ux-edge-strong:  #8b96a5;  /* emphasis — 3:1 */
+  --ux-ring:         #7fb0ff;  /* focus indicator */
 
   /* tones */
-  --cs-tone-accent:  #7fb0ff;
-  --cs-tone-danger:  #e88b81;
-  --cs-tone-success: #8fd0b3;
-  --cs-tone-warning: #dcb877;
-  --cs-tone-info:    #a8aebc;
+  --ux-tone-accent:  #7fb0ff;
+  --ux-tone-danger:  #e88b81;
+  --ux-tone-success: #8fd0b3;
+  --ux-tone-warning: #dcb877;
+  --ux-tone-info:    #a8aebc;
 
   /* type — meta is a semantic role, mapped to mono in this theme */
-  --cs-font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --cs-font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
-  --cs-font-meta: var(--cs-font-mono);
+  --ux-font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ux-font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --ux-font-meta: var(--ux-font-mono);
 
   /* no elevation in this theme */
-  --cs-shadow-sm: none;
-  --cs-shadow-md: none;
-  --cs-shadow-lg: none;
+  --ux-shadow-sm: none;
+  --ux-shadow-md: none;
+  --ux-shadow-lg: none;
 
-  --cs-radius-sm: 2px;
-  --cs-radius-md: 4px;
-  --cs-radius-lg: 6px;
+  --ux-radius-sm: 2px;
+  --ux-radius-md: 4px;
+  --ux-radius-lg: 6px;
 
-  --cs-row-h:   1.875rem;  /* 30px — but the interactive target is a padded child, min 24px */
-  --cs-measure: 62ch;
+  --ux-row-h:   1.875rem;  /* 30px — but the interactive target is a padded child, min 24px */
+  --ux-measure: 62ch;
 }
 
 /* @profile aaa */
-/* AAA (1.4.6, 7:1). --cs-text-dim and --cs-text-subtle converge at this level;
-   hierarchy below --cs-text comes from weight and size, not colour. */
-[data-cs-level="aaa"] {
-  --cs-text-dim:     #d0d4da;
-  --cs-text-subtle:  #b5b9be;
-  --cs-accent:       #8fbaff;
-  --cs-tone-accent:  #8fbaff;
-  --cs-tone-danger:  #eea79f;
-  --cs-tone-info:    #b3b9c5;
+/* AAA (1.4.6, 7:1). --ux-text-dim and --ux-text-subtle converge at this level;
+   hierarchy below --ux-text comes from weight and size, not colour. */
+[data-ux-level="aaa"] {
+  --ux-text-dim:     #d0d4da;
+  --ux-text-subtle:  #b5b9be;
+  --ux-accent:       #8fbaff;
+  --ux-tone-accent:  #8fbaff;
+  --ux-tone-danger:  #eea79f;
+  --ux-tone-info:    #b3b9c5;
 }

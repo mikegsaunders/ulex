@@ -1,4 +1,6 @@
-# cascade *(working name)*
+# ulex
+
+Latin for gorse — *whin*, in Scotland. Everywhere, beautiful, spiky, flammable.
 
 A lightweight, opinionated HTML + CSS UI component library with two themes,
 designed so that **an agent can write correct markup without having seen an
@@ -17,12 +19,12 @@ classes, semantic elements) with no derivable rule for choosing between them.
 button and reports nothing.
 
 The fix is a **closed, orthogonal, prefixed vocabulary** plus a linter that
-treats any unrecognised `data-cs-*` attribute as an error.
+treats any unrecognised `data-ux-*` attribute as an error.
 
 ```html
 <button>Save</button>
-<button data-cs-tone="danger">Delete</button>
-<button data-cs-tone="danger" data-cs-fill="outline" data-cs-size="sm">Delete</button>
+<button data-ux-tone="danger">Delete</button>
+<button data-ux-tone="danger" data-ux-fill="outline" data-ux-size="sm">Delete</button>
 ```
 
 Five axes — `tone`, `fill`, `size`, `shape`, `align` — each a closed enum,
@@ -71,7 +73,6 @@ tools/contrast.mjs       token contrast checker (no dependencies)
 Not a component gallery. Two real rebuilds: paratext's review UI (whose ~60
 lines of workaround CSS are the actual test) and helical's board.
 
-## Naming
+## Name
 
-`cascade` and the `cs` prefix are both placeholders — see
-[SPEC.md §11](SPEC.md#11-renaming).
+**ulex**, prefix `ux`. See [SPEC.md §11](SPEC.md#11-name).
