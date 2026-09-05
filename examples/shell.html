@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-ulex-theme="quiet">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ulex shell</title>
+  <link rel="stylesheet" href="../src/css/01-contract.css">
+  <link rel="stylesheet" href="../themes/quiet.css">
+  <link rel="stylesheet" href="../src/css/00-base.css">
+  <link rel="stylesheet" href="../src/css/10-shell.css">
+</head>
+<body>
+
+<div data-ulex-shell>
+
+  <a data-ulex-skip-link href="#main">Skip to content</a>
+
+  <nav data-ulex-nav aria-label="Main">
+    <strong>ulex</strong>
+    <a href="#main" aria-current="page">Overview</a>
+    <a href="#tokens">Tokens</a>
+    <a href="#grammar">Grammar</a>
+    <span data-ulex-nav-spacer></span>
+    <button data-ulex-fill="ghost" data-ulex-size="sm" aria-label="Switch to light mode">
+      Light
+    </button>
+  </nav>
+
+  <nav data-ulex-sidebar aria-label="Sections">
+    <a href="#grammar" aria-current="true">Grammar</a>
+    <a href="#tokens">Token contract</a>
+    <a href="#a11y">Accessibility</a>
+  </nav>
+
+  <main data-ulex-main id="main" tabindex="-1">
+
+    <div data-ulex-prose>
+      <h1 id="grammar">The shell publishes its own height</h1>
+      <p>
+        Nav, sidebar and main are one primitive rather than three components
+        that each assume they are alone. The nav publishes
+        <code>--ulex-nav-h</code>, so anything scrolled to underneath it clears
+        it without JavaScript measuring the header at runtime.
+      </p>
+      <p id="tokens">
+        Above the breakpoint the nav is a single row and sticky, so its
+        published height is true. Below it, the nav wraps and stops being
+        sticky — which means a wrapped nav can never leave a stale offset
+        behind.
+      </p>
+    </div>
+
+    <h2 id="a11y">Controls</h2>
+
+    <p>
+      <button>Save</button>
+      <button data-ulex-tone="danger">Delete</button>
+      <button data-ulex-tone="danger" data-ulex-fill="outline" data-ulex-size="sm">
+        Delete one
+      </button>
+      <button data-ulex-fill="ghost" data-ulex-shape="square" aria-label="Settings">
+        &#9881;
+      </button>
+    </p>
+
+    <div data-ulex-alert data-ulex-tone="warning" role="alert">
+      Two records could not be indexed.
+    </div>
+
+    <div data-ulex-field>
+      <label for="q">Search the catalogue</label>
+      <input type="search" id="q" name="q">
+    </div>
+
+    <p>
+      <span data-ulex-badge data-ulex-tone="success" data-ulex-shape="pill">Passed</span>
+      <span data-ulex-tag data-ulex-tone="warning">Needs review</span>
+    </p>
+
+  </main>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,83 @@
+/* Base. Applies to bare semantic markup with no attributes at all --
+   zero-attribute HTML must look right and be conformant on its own. */
+
+@layer ulex.base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ulex-bg);
+    color: var(--ulex-text);
+    font-family: var(--ulex-font-sans);
+    font-size: var(--ulex-text-5);
+    line-height: var(--ulex-leading);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 2.4.7 / 2.4.13. One ring, everywhere, never removed without replacement.
+     --ulex-ring is contrast-checked at >= 3:1 against every surface. */
+  :focus-visible {
+    outline: var(--ulex-ring-width) solid var(--ulex-ring);
+    outline-offset: var(--ulex-ring-offset);
+    border-radius: var(--ulex-radius-sm);
+  }
+  /* Only suppress the default ring where :focus-visible is honoured. */
+  :focus:not(:focus-visible) { outline: none; }
+
+  /* 2.5.8 -- every interactive target clears the floor, at any density.
+     min-block-size rather than height so 1.4.12 Text Spacing still holds. */
+  :is(a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])) {
+    min-block-size: var(--ulex-target-min);
+  }
+  :is(button, input, select, textarea) {
+    min-inline-size: var(--ulex-target-min);
+    font: inherit;
+    color: inherit;
+  }
+
+  /* 2.3.3 -- honour the user's setting globally rather than per component. */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  a { color: var(--ulex-accent); }
+  a:hover { text-decoration-thickness: 2px; }
+
+  :is(h1, h2, h3, h4, h5, h6) {
+    line-height: 1.25;
+    text-wrap: balance;
+    margin-block: 0 var(--ulex-space-3);
+  }
+  p { margin-block: 0 var(--ulex-space-4); }
+
+  img, svg, video { max-inline-size: 100%; height: auto; }
+
+  /* 1.1.1 -- a decorative graphic must say so; anything else needs a name.
+     Made visible rather than silent, because a missing alt is invisible. */
+  img:not([alt]) { outline: 2px dashed var(--ulex-tone-danger); }
+}
+
+@layer ulex.components {
+  /* Clipped, never display:none -- it must stay in the accessibility tree. */
+  [data-ulex-visually-hidden]:not(:focus):not(:active) {
+    position: absolute;
+    inline-size: 1px; block-size: 1px;
+    margin: -1px; padding: 0; border: 0;
+    overflow: hidden; white-space: nowrap;
+    clip-path: inset(50%);
+  }
+
+  /* 1.4.8 -- measure, leading, spacing, and never justified. */
+  [data-ulex-prose] {
+    max-inline-size: var(--ulex-measure);
+    line-height: var(--ulex-leading-prose);
+    text-align: start;
+  }
+  [data-ulex-prose] > * + * { margin-block-start: var(--ulex-space-4); }
+  [data-ulex-prose] :is(p, li) { text-align: start !important; }
+}

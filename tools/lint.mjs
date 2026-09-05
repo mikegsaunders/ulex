@@ -1,0 +1,279 @@
+#!/usr/bin/env node
+/**
+ * ulex-lint -- validates markup against spec/vocabulary.json.
+ *
+ * The central rule: any `data-ulex-*` attribute the manifest does not declare
+ * is an error. That is only possible because the namespace is prefixed --
+ * without a prefix a linter can validate values but never detect an invented
+ * attribute, which is the most common failure mode.
+ *
+ * Every rule below is derived from the manifest. Nothing about the vocabulary
+ * is hardcoded here, so the two cannot drift.
+ *
+ * Usage: node tools/lint.mjs [--level=aa|aaa] [--json] [paths...]
+ */
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { load } from './vocabulary.mjs';
+import { parse, walk, attr, attrValue, hasAttr, textOf, hasNonColourChannel, isGlyphOnly }
+  from './html.mjs';
+
+const argv = process.argv.slice(2);
+const level = (argv.find(a => a.startsWith('--level=')) ?? '--level=aa').split('=')[1];
+const asJson = argv.includes('--json');
+const paths = argv.filter(a => !a.startsWith('--'));
+
+const { ROOT, M, P, NS, axisByAttr, known, components, migrations: MIG } = load();
+
+const stateForbidden = (M.state.forbiddenPatterns ?? []).map(p => new RegExp(p));
+const stateAllowed = M.state.allowed ?? [];
+
+/* ---------- matching ---------- */
+
+const matchesSelector = (el, sel) => {
+  if (sel.tag && el.tag !== sel.tag) return false;
+  return sel.attrs.every(a => {
+    const found = attr(el, a.name);
+    if (!found) return false;
+    return a.value == null || found.value === a.value;
+  });
+};
+const componentsFor = el => components.filter(c => c.selectors.some(s => matchesSelector(el, s)));
+
+/* ---------- did-you-mean ---------- */
+
+function distance(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 0; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1,
+                       d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  }
+  return d[a.length][b.length];
+}
+const nearest = (word, pool) => {
+  let best = null, bestD = Infinity;
+  for (const c of pool) { const d = distance(word, c); if (d < bestD) { bestD = d; best = c; } }
+  return bestD <= Math.max(2, Math.ceil(word.length / 3)) ? best : null;
+};
+
+const suffix = a => a.replace(NS, '');
+
+/**
+ * Suggest a replacement for an unrecognised attribute. Compares the part
+ * AFTER the namespace -- otherwise the shared `data-ulex-` prefix dominates
+ * the edit distance and every guess looks equally close. Falls back to the
+ * oat migration table, which is where most wrong spellings actually come from.
+ */
+function suggestAttribute(name) {
+  const want = suffix(name);
+  const near = nearest(want, [...known.keys()].map(suffix));
+  if (near) return `Did you mean \`data-${P}-${near}\`?`;
+  const migKey = nearest(want, Object.keys(MIG.attributes));
+  if (migKey) {
+    const to = MIG.attributes[migKey];
+    return `Oat's \`${migKey}\` maps to \`${to.startsWith('data-') ? to : `data-${P}-${to}`}\`.`;
+  }
+  return `Valid axes: ${[...axisByAttr.keys()].join(', ')}.`;
+}
+
+/* ---------- rules ---------- */
+
+function lintFile(file) {
+  const src = readFileSync(file, 'utf8');
+  const tree = parse(src);
+  const out = [];
+  const at = (el, a) => ({ line: a?.line ?? el.line, col: a?.col ?? el.col });
+  const add = (el, a, severity, rule, message, sc) =>
+    out.push({ file, ...at(el, a), severity, rule, message, sc });
+
+  const navs = [];
+  const shells = [];
+
+  walk(tree, el => {
+    if (el.tag === 'nav') navs.push(el);
+    if (hasAttr(el, `data-${P}-shell`)) shells.push(el);
+
+    const mine = componentsFor(el);
+    const supported = new Set(mine.flatMap(c => c.spec.axes ?? []));
+
+    for (const a of el.attrs) {
+      if (!NS.test(a.name)) continue;
+
+      /* R4 -- invented state */
+      if (stateForbidden.some(re => re.test(a.name))) {
+        add(el, a, 'error', 'invented-state',
+          `\`${a.name}\` invents a state. Use the platform: ${stateAllowed.join(', ')}.`);
+        continue;
+      }
+
+      /* R1 -- unknown attribute in the namespace */
+      if (!known.has(a.name)) {
+        add(el, a, 'error', 'unknown-attribute',
+          `\`${a.name}\` is not in the vocabulary. ` + suggestAttribute(a.name));
+        continue;
+      }
+
+      /* R2 -- unknown value for a known attribute */
+      const allowed = known.get(a.name);
+      if (allowed && a.value != null && !allowed.includes(a.value)) {
+        const guess = nearest(a.value, allowed);
+        add(el, a, 'error', 'unknown-value',
+          `\`${a.value}\` is not a valid ${a.name}. Allowed: ${allowed.join(', ')}.` +
+          (guess ? ` Did you mean \`${guess}\`?` : ''));
+        continue;
+      }
+
+      /* R3 -- axis not supported by this component */
+      const axis = axisByAttr.get(a.name);
+      if (axis) {
+        if (!mine.length) {
+          add(el, a, 'error', 'axis-on-unknown-component',
+            `\`${a.name}\` on <${el.tag}>, which is not a ulex component. ` +
+            `Add the component attribute, or remove the axis.`);
+        } else if (!supported.has(axis.name)) {
+          add(el, a, 'error', 'axis-unsupported',
+            `${mine.map(c => c.name).join('/')} does not support \`${axis.name}\`. ` +
+            `Supported here: ${[...supported].join(', ') || 'none'}.`);
+        }
+      }
+    }
+
+    /* R5 -- tone must never be the only channel (1.4.1) */
+    const toneAttr = attr(el, M.axes.tone.attribute);
+    if (toneAttr && M.axes.tone.requiresSecondChannel && !hasNonColourChannel(el)) {
+      add(el, toneAttr, 'error', 'tone-second-channel',
+        `carries a tone but no text, aria-label or other non-colour channel.`, '1.4.1');
+    }
+
+    /* R6 -- accessible name where the manifest requires one */
+    const needsName = mine.filter(c => c.spec.a11y?.requiresAccessibleName);
+    if (needsName.length) {
+      const text = textOf(el);
+      /* A lone glyph or emoji is the icon-only case, not a name. */
+      const named = (text && !isGlyphOnly(text)) || attrValue(el, 'aria-label')?.trim()
+        || hasAttr(el, 'aria-labelledby') || hasAttr(el, 'title');
+      if (!named) {
+        add(el, null, 'error', 'missing-accessible-name',
+          `<${el.tag}> (${needsName.map(c => c.name).join('/')}) has no accessible name` +
+          `${text ? ` -- "${text}" is a glyph, not a label` : ''}. Add text content or aria-label.`,
+          '4.1.2');
+      }
+    }
+    if (el.tag === 'dialog' && !attrValue(el, 'aria-label')?.trim() && !hasAttr(el, 'aria-labelledby')) {
+      add(el, null, 'error', 'missing-accessible-name',
+        `<dialog> needs aria-label or aria-labelledby.`, '4.1.2');
+    }
+
+    /* R7 -- field label association (3.3.2) */
+    if (hasAttr(el, `data-${P}-field`)) {
+      let control = null, label = null, placeholderOnly = false;
+      walk(el, d => {
+        if (['input', 'select', 'textarea'].includes(d.tag) &&
+            attrValue(d, 'type') !== 'hidden') control ??= d;
+        if (d.tag === 'label') label ??= d;
+      });
+      if (control) {
+        const id = attrValue(control, 'id');
+        const forAttr = label ? attrValue(label, 'for') : null;
+        const wrapped = label && label.children.some(c => c === control);
+        if (!label) {
+          add(el, null, 'error', 'field-label', `field has no <label>.`, '3.3.2');
+          placeholderOnly = !!attrValue(control, 'placeholder');
+        } else if (!wrapped && (!forAttr || !id || forAttr !== id)) {
+          add(el, null, 'error', 'field-label',
+            `<label> is not associated with the control (label[for] must match the control id).`, '3.3.2');
+        }
+        if (placeholderOnly) {
+          add(el, null, 'error', 'placeholder-as-label',
+            `placeholder is not a label.`, '3.3.2');
+        }
+        if (attrValue(control, 'aria-invalid') === 'true' && !hasAttr(control, 'aria-describedby')) {
+          add(el, null, 'error', 'error-message-linked',
+            `aria-invalid without aria-describedby pointing at the message.`, '3.3.1');
+        }
+      }
+    }
+
+    /* R10 -- utility classes from another library (oat migration aid) */
+    const cls = (attrValue(el, 'class') ?? '').split(/\s+/).filter(Boolean);
+    const foreign = cls.filter(c => c in MIG.classes);
+    if (foreign.length) {
+      add(el, attr(el, 'class'), 'warn', 'foreign-utility-class',
+        foreign.map(c => `class "${c}" -> ${MIG.classes[c]}`).join('; '));
+    }
+
+    /* R11 -- [title] pressed into service as a tooltip (1.4.13) */
+    if (hasAttr(el, 'title') && ['button', 'a', 'summary'].includes(el.tag) && textOf(el)) {
+      add(el, attr(el, 'title'), 'warn', 'title-as-tooltip',
+        `[title] is not a tooltip -- it is not dismissible or hoverable. ` +
+        `Use data-${P}-tooltip.`, '1.4.13');
+    }
+
+    /* AAA -- prose must not be justified (1.4.8) */
+    if (level === 'aaa' && hasAttr(el, `data-${P}-prose`)
+        && /text-align\s*:\s*justify/i.test(attrValue(el, 'style') ?? '')) {
+      add(el, attr(el, 'style'), 'error', 'prose-justified',
+        `justified text is not permitted at AAA.`, '1.4.8');
+    }
+  });
+
+  /* R8 -- multiple <nav> each need a name (1.3.1) */
+  if (navs.length > 1) {
+    for (const n of navs) {
+      if (!attrValue(n, 'aria-label')?.trim() && !hasAttr(n, 'aria-labelledby')) {
+        add(n, null, 'error', 'nav-name-when-multiple',
+          `${navs.length} <nav> elements: each needs aria-label.`, '1.3.1');
+      }
+    }
+  }
+
+  /* R9 -- current page, and R12 -- skip link */
+  for (const n of navs) {
+    let links = 0, current = 0;
+    walk(n, d => { if (d.tag === 'a' && hasAttr(d, 'href')) { links++; if (hasAttr(d, 'aria-current')) current++; } });
+    if (links > 1 && current === 0) {
+      add(n, null, 'warn', 'nav-current',
+        `no link marks the current page with aria-current="page".`);
+    }
+  }
+  for (const s of shells) {
+    let skip = false;
+    walk(s, d => { if (hasAttr(d, `data-${P}-skip-link`)) skip = true; });
+    if (!skip) add(s, null, 'warn', 'skip-link', `shell has no skip link to main content.`, '2.4.1');
+  }
+
+  return out.sort((a, b) => a.line - b.line || a.col - b.col);
+}
+
+/* ---------- run ---------- */
+
+const collect = p => {
+  const st = statSync(p);
+  if (st.isFile()) return /\.(html?|htm)$/.test(p) ? [p] : [];
+  return readdirSync(p).flatMap(f => (f === 'node_modules' || f.startsWith('.'))
+    ? [] : collect(join(p, f)));
+};
+const targets = (paths.length ? paths : ['examples'])
+  .filter(p => { try { statSync(p); return true; } catch { return false; } })
+  .flatMap(collect);
+
+const findings = targets.flatMap(lintFile);
+const errors = findings.filter(f => f.severity === 'error').length;
+const warns = findings.length - errors;
+
+if (asJson) {
+  console.log(JSON.stringify({ level, files: targets.length, errors, warns, findings }, null, 2));
+} else {
+  let last = '';
+  for (const f of findings) {
+    if (f.file !== last) { console.log(`\n${relative(ROOT, f.file)}`); last = f.file; }
+    const tag = f.severity === 'error' ? 'error' : 'warn ';
+    console.log(`  ${String(f.line).padStart(4)}:${String(f.col).padEnd(3)} ${tag}  ` +
+                `${f.rule}${f.sc ? ` [${f.sc}]` : ''}\n         ${f.message}`);
+  }
+  console.log(`\n${targets.length} file(s), ${errors} error(s), ${warns} warning(s) ` +
+              `at level ${level.toUpperCase()}`);
+  if (!findings.length) console.log('clean');
+}
+process.exit(errors ? 1 : 0);

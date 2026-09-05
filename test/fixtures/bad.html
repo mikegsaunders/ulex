@@ -1,0 +1,54 @@
+<!-- Every rule the linter knows, deliberately broken. -->
+<div data-ulex-shell>
+
+  <nav data-ulex-nav>
+    <a href="/">Home</a>
+    <a href="/docs">Docs</a>
+  </nav>
+
+  <nav data-ulex-nav>
+    <a href="/help">Help</a>
+  </nav>
+
+  <main data-ulex-main>
+
+    <!-- misspelled attribute in the namespace -->
+    <button data-ulex-varient="danger">Delete</button>
+
+    <!-- value that does not exist on a real axis -->
+    <button data-ulex-tone="primary">Save</button>
+
+    <!-- axis the component does not support -->
+    <div data-ulex-alert data-ulex-tone="danger" data-ulex-shape="pill" role="alert">
+      Disk full.
+    </div>
+
+    <!-- state invented instead of taken from the platform -->
+    <button data-ulex-active="true">Tab one</button>
+
+    <!-- colour as the only channel -->
+    <span data-ulex-tag data-ulex-tone="danger"></span>
+
+    <!-- icon-only control with no accessible name -->
+    <button data-ulex-shape="square">&#9881;</button>
+
+    <!-- an axis on something that is not a component at all -->
+    <div data-ulex-tone="accent">Notice</div>
+
+    <!-- field with no label at all, placeholder standing in for one -->
+    <div data-ulex-field>
+      <input type="email" id="email" placeholder="Email address">
+    </div>
+
+    <!-- another library's utility classes -->
+    <button class="outline small">Cancel</button>
+
+    <!-- [title] pressed into service as a tooltip -->
+    <button title="Removes the record permanently">Remove</button>
+
+    <dialog>
+      <p>Are you sure?</p>
+    </dialog>
+
+  </main>
+</div>

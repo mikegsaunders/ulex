@@ -3,87 +3,87 @@
 
 /* @mode light */
 :root,
-[data-ux-theme="plain"] {
+[data-ulex-theme="plain"] {
   color-scheme: light;
 
-  --ux-bg:          #ffffff;
-  --ux-surface:     #fafafa;
-  --ux-surface-hi:  #f4f4f5;
+  --ulex-bg:          #ffffff;
+  --ulex-surface:     #fafafa;
+  --ulex-surface-hi:  #f4f4f5;
 
-  --ux-text:        #09090b;
-  --ux-text-dim:    #525259;
-  --ux-text-subtle: #6f6f78;
-  --ux-accent:      #574747;
+  --ulex-text:        #09090b;
+  --ulex-text-dim:    #525259;
+  --ulex-text-subtle: #6f6f78;
+  --ulex-accent:      #574747;
 
-  --ux-edge-subtle:  #e4e4e7;
-  --ux-edge-control: #8c8c97;
-  --ux-edge-strong:  #71717a;
-  --ux-ring:         #574747;
+  --ulex-edge-subtle:  #e4e4e7;
+  --ulex-edge-control: #8c8c97;
+  --ulex-edge-strong:  #71717a;
+  --ulex-ring:         #574747;
 
-  --ux-tone-accent:  #574747;
-  --ux-tone-danger:  #c62828;
-  --ux-tone-success: #00702c;
-  --ux-tone-warning: #8f4e00;
-  --ux-tone-info:    #1f5f8b;
+  --ulex-tone-accent:  #574747;
+  --ulex-tone-danger:  #c62828;
+  --ulex-tone-success: #00702c;
+  --ulex-tone-warning: #8f4e00;
+  --ulex-tone-info:    #1f5f8b;
 
-  --ux-font-sans: system-ui, sans-serif;
-  --ux-font-mono: ui-monospace, Consolas, monospace;
-  --ux-font-meta: var(--ux-font-sans);
+  --ulex-font-sans: system-ui, sans-serif;
+  --ulex-font-mono: ui-monospace, Consolas, monospace;
+  --ulex-font-meta: var(--ulex-font-sans);
 
-  --ux-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --ux-shadow-md: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
-  --ux-shadow-lg: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --ulex-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --ulex-shadow-md: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --ulex-shadow-lg: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
 
-  --ux-radius-sm: 0.125rem;
-  --ux-radius-md: 0.375rem;
-  --ux-radius-lg: 0.75rem;
+  --ulex-radius-sm: 0.125rem;
+  --ulex-radius-md: 0.375rem;
+  --ulex-radius-lg: 0.75rem;
 
-  --ux-row-h:   2.25rem;
-  --ux-measure: 70ch;
+  --ulex-row-h:   2.25rem;
+  --ulex-measure: 70ch;
 }
 
 /* @profile aaa */
-/* AAA (1.4.6, 7:1). Note: --ux-text-dim and --ux-text-subtle converge here —
+/* AAA (1.4.6, 7:1). Note: --ulex-text-dim and --ulex-text-subtle converge here —
    at 7:1 against white there is not enough range left for three distinct
    greys, so the text hierarchy must come from weight and size, not colour. */
-:root[data-ux-level="aaa"],
-[data-ux-theme="plain"][data-ux-level="aaa"] {
-  --ux-text-dim:     #3f3f45;
-  --ux-text-subtle:  #525259;
-  --ux-tone-danger:  #a02020;
-  --ux-tone-success: #006026;
-  --ux-tone-warning: #7e4400;
-  --ux-tone-info:    #1d5780;
+:root[data-ulex-level="aaa"],
+[data-ulex-theme="plain"][data-ulex-level="aaa"] {
+  --ulex-text-dim:     #3f3f45;
+  --ulex-text-subtle:  #525259;
+  --ulex-tone-danger:  #a02020;
+  --ulex-tone-success: #006026;
+  --ulex-tone-warning: #7e4400;
+  --ulex-tone-info:    #1d5780;
 }
 
 /* @mode dark */
-[data-ux-theme="plain"][data-ux-mode="dark"] {
+[data-ulex-theme="plain"][data-ulex-mode="dark"] {
   color-scheme: dark;
 
-  --ux-bg:          #09090b;
-  --ux-surface:     #18181b;
-  --ux-surface-hi:  #1e1e21;
+  --ulex-bg:          #09090b;
+  --ulex-surface:     #18181b;
+  --ulex-surface-hi:  #1e1e21;
 
-  --ux-text:        #fafafa;
-  --ux-text-dim:    #a1a1aa;
-  --ux-text-subtle: #85858e;
-  --ux-accent:      #fafafa;
+  --ulex-text:        #fafafa;
+  --ulex-text-dim:    #a1a1aa;
+  --ulex-text-subtle: #85858e;
+  --ulex-accent:      #fafafa;
 
-  --ux-edge-subtle:  #27272a;
-  --ux-edge-control: #686873;
-  --ux-edge-strong:  #8b8b95;
-  --ux-ring:         #d4d4d8;
+  --ulex-edge-subtle:  #27272a;
+  --ulex-edge-control: #686873;
+  --ulex-edge-strong:  #8b8b95;
+  --ulex-ring:         #d4d4d8;
 
-  --ux-tone-accent:  #fafafa;
-  --ux-tone-danger:  #f4807b;
-  --ux-tone-success: #6cc070;
-  --ux-tone-warning: #f0a030;
-  --ux-tone-info:    #7fb0ff;
+  --ulex-tone-accent:  #fafafa;
+  --ulex-tone-danger:  #f4807b;
+  --ulex-tone-success: #6cc070;
+  --ulex-tone-warning: #f0a030;
+  --ulex-tone-info:    #7fb0ff;
 }
 
 /* @profile aaa */
-[data-ux-theme="plain"][data-ux-mode="dark"][data-ux-level="aaa"] {
-  --ux-text-dim:    #c4c4cb;
-  --ux-text-subtle: #a8a8ae;
-  --ux-tone-danger: #f58a85;
+[data-ulex-theme="plain"][data-ulex-mode="dark"][data-ulex-level="aaa"] {
+  --ulex-text-dim:    #c4c4cb;
+  --ulex-text-subtle: #a8a8ae;
+  --ulex-tone-danger: #f58a85;
 }

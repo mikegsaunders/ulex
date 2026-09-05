@@ -1,7 +1,7 @@
 # Specification
 
 > **ulex** — Latin for gorse, which in Scotland is whin: everywhere, beautiful,
-> spiky, and flammable. Attribute prefix `ux`.
+> spiky, and flammable. Attribute prefix `ulex`.
 
 A lightweight, opinionated HTML + CSS UI library with two themes, built so that
 an agent can write correct markup **without having seen an example**, and a
@@ -73,18 +73,18 @@ be right; and where it is wrong, the failure must be loud.
 
 ### 3.1 Prefix
 
-Every attribute and every custom element carries the prefix: `ux`.
+Every attribute and every custom element carries the prefix: `ulex`.
 
-- attributes: `data-ux-*`
-- custom elements: `<ux-*>`
-- CSS custom properties: `--ux-*` for the public token contract; `--_*` for
+- attributes: `data-ulex-*`
+- custom elements: `<ulex-*>`
+- CSS custom properties: `--ulex-*` for the public token contract; `--_*` for
   internals, which are not API
 
 Oat prefixes its custom elements (`ot-dropdown`, `ot-taginput`) but leaves its
 attributes unprefixed (`data-variant`, `data-topnav`). Prefixing **both** is
 what makes the central linter rule possible:
 
-> Any `data-ux-*` attribute not in the manifest is an error.
+> Any `data-ulex-*` attribute not in the manifest is an error.
 
 Without a prefix a linter can only validate the values of attributes it already
 knows about. With one, it validates the whole namespace, which closes the
@@ -103,7 +103,7 @@ Bare, attribute-free markup is always valid and always looks right:
 <details><summary>…</summary>…</details>
 ```
 
-Attributes only ever **refine** a default. A custom element (`<ux-toast-region>`)
+Attributes only ever **refine** a default. A custom element (`<ulex-toast-region>`)
 is used only where no native element carries the semantics.
 
 ### 3.3 Axes
@@ -114,20 +114,20 @@ component supports which axis.
 
 | Attribute | Values | Meaning |
 |---|---|---|
-| `data-ux-tone` | `neutral` `accent` `danger` `success` `warning` `info` | semantic colour role |
-| `data-ux-fill` | `solid` `soft` `outline` `ghost` | visual weight |
-| `data-ux-size` | `sm` `md` `lg` | scale |
-| `data-ux-shape` | `box` `pill` `square` | corner/aspect treatment |
-| `data-ux-align` | `start` `center` `end` | inline alignment, where meaningful |
+| `data-ulex-tone` | `neutral` `accent` `danger` `success` `warning` `info` | semantic colour role |
+| `data-ulex-fill` | `solid` `soft` `outline` `ghost` | visual weight |
+| `data-ulex-size` | `sm` `md` `lg` | scale |
+| `data-ulex-shape` | `box` `pill` `square` | corner/aspect treatment |
+| `data-ulex-align` | `start` `center` `end` | inline alignment, where meaningful |
 
 Defaults are always the first sensible value and never need writing.
 Consequently:
 
 ```html
 <button>Save</button>
-<button data-ux-tone="danger">Delete</button>
-<button data-ux-tone="danger" data-ux-fill="outline" data-ux-size="sm">Delete</button>
-<span data-ux-badge data-ux-tone="success" data-ux-shape="pill">Passed</span>
+<button data-ulex-tone="danger">Delete</button>
+<button data-ulex-tone="danger" data-ulex-fill="outline" data-ulex-size="sm">Delete</button>
+<span data-ulex-badge data-ulex-tone="success" data-ulex-shape="pill">Passed</span>
 ```
 
 An agent that has seen the first two can derive the third and fourth. That is
@@ -138,9 +138,9 @@ the whole point, and it is the property oat lacks.
 Layout and composition hooks are boolean-ish attributes named for the thing they
 mark, not for how they look:
 
-`data-ux-shell` `data-ux-nav` `data-ux-sidebar` `data-ux-main` `data-ux-card`
-`data-ux-badge` `data-ux-tag` `data-ux-alert` `data-ux-field` `data-ux-group`
-`data-ux-stat` `data-ux-bar` `data-ux-kbd` `data-ux-prose`
+`data-ulex-shell` `data-ulex-nav` `data-ulex-sidebar` `data-ulex-main` `data-ulex-card`
+`data-ulex-badge` `data-ulex-tag` `data-ulex-alert` `data-ulex-field` `data-ulex-group`
+`data-ulex-stat` `data-ulex-bar` `data-ulex-kbd` `data-ulex-prose`
 
 ### 3.5 State is never invented
 
@@ -150,14 +150,14 @@ alternatives:
 `disabled` · `[open]` · `[hidden]` · `:focus-visible` · `aria-current`
 `aria-expanded` · `aria-selected` · `aria-invalid` · `aria-busy` · `aria-disabled`
 
-There is no `data-ux-active`, no `data-ux-open`, no `.is-selected`. The linter
+There is no `data-ulex-active`, no `data-ulex-open`, no `.is-selected`. The linter
 rejects state-shaped attributes in the namespace, and this is the rule that
 keeps agent output aligned with assistive technology by construction: the thing
 that makes it look selected is the same thing that announces it as selected.
 
 ### 3.6 Rejected alternative
 
-A single space-separated attribute — `data-ux="button tone-danger fill-outline"` —
+A single space-separated attribute — `data-ulex="button tone-danger fill-outline"` —
 is more compact and equally lintable. Rejected because it collapses five
 independent slots into one string: the agent must then get an internal
 mini-grammar right, per-axis override in CSS needs `~=` gymnastics, and
@@ -179,7 +179,7 @@ sites. So the honest position is:
 
 - **AA everywhere, enforced, no exceptions.** Verified: 108/108 pairs.
 - **AAA for text, prose measure, focus appearance, target size and motion**, via
-  a profile — `--level=aaa` in the linter, `data-ux-level="aaa"` on `<html>`.
+  a profile — `--level=aaa` in the linter, `data-ulex-level="aaa"` on `<html>`.
 - Claims in the README state exactly this rather than "AAA compliant".
 
 ### 4.1 Enforced at build time
@@ -200,22 +200,22 @@ cartesian product. See §6 for what it found in the existing palettes.
 |---|---|---|
 | 2.4.7 Focus Visible | AA | `:focus-visible` ring on every interactive element; never `outline: none` without replacement |
 | 2.4.13 Focus Appearance | AAA | ring ≥ 2px, ≥ 3:1 against both the component and the adjacent background |
-| 2.4.11 Focus Not Obscured | AA | `scroll-margin-block-start: var(--ux-nav-h)` on focusable content under a sticky nav |
+| 2.4.11 Focus Not Obscured | AA | `scroll-margin-block-start: var(--ulex-nav-h)` on focusable content under a sticky nav |
 | 2.5.8 Target Size (Minimum) | AA | every interactive target ≥ 24×24px, **including at the densest setting** |
 | 2.5.5 Target Size (Enhanced) | AAA | ≥ 44×44px in the AAA profile |
 | 1.4.4 Resize Text | AA | all type in `rem`; no `px` font sizes |
 | 1.4.12 Text Spacing | AA | no fixed heights on text containers — `min-height` + padding only |
 | 1.4.10 Reflow | AA | no horizontal scroll at 320px / 400% zoom; nav wraps |
 | 2.3.3 Animation from Interactions | AAA | all transitions behind `prefers-reduced-motion` |
-| 1.4.8 Visual Presentation | AAA | `--ux-measure` ≤ 80ch, line-height ≥ 1.5, paragraph spacing ≥ 2×, never justified |
+| 1.4.8 Visual Presentation | AAA | `--ulex-measure` ≤ 80ch, line-height ≥ 1.5, paragraph spacing ≥ 2×, never justified |
 
 **Density stops at the WCAG floor.** This is the one place the helical-style
-theme is not free to be as tight as it likes: `data-ux-density="compact"` may
+theme is not free to be as tight as it likes: `data-ulex-density="compact"` may
 shrink padding and row height, but the computed interactive target never goes
 below 24×24. If a design wants a 20px row, the row is not the target — a
 padded child inside it is.
 
-`--ux-nav-h` being a real token rather than a JS measurement is not a
+`--ulex-nav-h` being a real token rather than a JS measurement is not a
 convenience. It is what makes 2.4.11 satisfiable, and its absence is why
 paratext measures the nav at runtime.
 
@@ -227,17 +227,17 @@ The manifest carries an `a11y` block per component, and these are errors:
   `<nav>` when more than one is present, any control whose only content is an
   icon or glyph
 - **Colour is never the sole channel** (1.4.1) — an element carrying
-  `data-ux-tone` with no text content, `aria-label`, or non-colour differentiator
+  `data-ulex-tone` with no text content, `aria-label`, or non-colour differentiator
   is an error. This is exactly helical's colour-only status dots.
-- **Required structure** — `data-ux-field` must associate a `<label>` with its
+- **Required structure** — `data-ulex-field` must associate a `<label>` with its
   control; tabs must be `role="tablist"`/`tab`/`tabpanel` with `aria-selected`
-  and roving `tabindex`; a `data-ux-bar` needs `role="img"` plus a text summary
-- **Correct live-region semantics by tone** — `data-ux-alert` with tone
+  and roving `tabindex`; a `data-ulex-bar` needs `role="img"` plus a text summary
+- **Correct live-region semantics by tone** — `data-ulex-alert` with tone
   `danger`/`warning` requires `role="alert"`; with `neutral`/`info`/`success`,
   `role="status"`. Toasts render into a single `aria-live` region.
 - **Never restyle a platform attribute globally** — the library must not
   transform `[title]`, `[alt]` or any other native affordance. Tooltips are
-  opt-in `data-ux-tooltip` only, and must satisfy 1.4.13 (dismissible with
+  opt-in `data-ulex-tooltip` only, and must satisfy 1.4.13 (dismissible with
   Escape, hoverable, persistent). This rule exists specifically because oat's
   `[title]` transform is both a reflow bug (1.4.10) and a 1.4.13 failure.
 - **Keyboard** — dialog focus trap must be Escape-escapable (2.1.2); no
@@ -248,7 +248,7 @@ The manifest carries an `a11y` block per component, and these are errors:
 Stated explicitly so the checker does not fight the standard: 1.4.3 and 1.4.11
 exempt inactive/disabled controls, pure decoration, and logotypes. Disabled
 state is therefore the **only** legitimate home for genuinely low-contrast text.
-A `--ux-text-faint` token that fails 4.5:1 does not get to exist for live
+A `--ulex-text-faint` token that fails 4.5:1 does not get to exist for live
 content; if the design wants "quieter", that is a job for weight, size, or
 spacing, not for contrast.
 
@@ -263,19 +263,19 @@ directly out of comparing them:
 
 1. **Elevation as a zeroable token.** helical's stylesheet says *"no elevation
    theatre"* and uses no shadows at all; oat uses three. A theme must be able to
-   set `--ux-shadow-*: none` without touching a component.
+   set `--ulex-shadow-*: none` without touching a component.
 2. **A metadata type role.** helical uses mono for counts, IDs and timestamps as
-   a semantic choice, not decoration. `--ux-font-meta` is a first-class role
-   alongside `--ux-font-sans` and `--ux-font-mono`.
+   a semantic choice, not decoration. `--ulex-font-meta` is a first-class role
+   alongside `--ulex-font-sans` and `--ulex-font-mono`.
 3. **Edges split by accessibility duty.** This is the important one, and it is
    forced by 1.4.11:
 
    | Token | Duty | Requirement |
    |---|---|---|
-   | `--ux-edge-subtle` | decorative rule, table zebra separator | none |
-   | `--ux-edge-control` | boundary of an input, outline button, checkbox | **≥ 3:1** |
-   | `--ux-edge-strong` | emphasis border, active container | ≥ 3:1 |
-   | `--ux-ring` | focus indicator | ≥ 3:1 vs component *and* adjacent bg |
+   | `--ulex-edge-subtle` | decorative rule, table zebra separator | none |
+   | `--ulex-edge-control` | boundary of an input, outline button, checkbox | **≥ 3:1** |
+   | `--ulex-edge-strong` | emphasis border, active container | ≥ 3:1 |
+   | `--ulex-ring` | focus indicator | ≥ 3:1 vs component *and* adjacent bg |
 
    Neither oat nor helical makes this distinction — both have a single
    `--border`/`--line` used for both duties — and that single fact is why both
@@ -283,12 +283,12 @@ directly out of comparing them:
    conformant: the hairline stays a hairline where it is decoration, and gets
    real contrast where it is a control boundary.
 
-Otherwise the contract follows oat's shape, which is good: a `--ux-space-*`
-scale, `--ux-radius-*`, `--ux-text-*` with `clamp()`, weights, transitions,
-z-index. Plus `--ux-nav-h`, `--ux-row-h`, `--ux-measure`, `--ux-density`.
+Otherwise the contract follows oat's shape, which is good: a `--ulex-space-*`
+scale, `--ulex-radius-*`, `--ulex-text-*` with `clamp()`, weights, transitions,
+z-index. Plus `--ulex-nav-h`, `--ulex-row-h`, `--ulex-measure`, `--ulex-density`.
 
-Layers stay as oat has them — `@layer ux.theme, ux.base, ux.components,
-ux.utilities` — namespaced, so app CSS beats library CSS without `!important`.
+Layers stay as oat has them — `@layer ulex.theme, ulex.base, ulex.components,
+ulex.utilities` — namespaced, so app CSS beats library CSS without `!important`.
 That is why paratext's overrides work at all, and it is worth keeping.
 
 ---
@@ -337,28 +337,28 @@ threshold against **every** surface in the theme simultaneously, verified after
 
 | Token | Was | Now | Ratio |
 |---|---|---|---|
-| `--ux-edge-control` | `#33383f` (1.17) | `#6c7685` | 3.01 |
-| `--ux-edge-strong` | `#454b54` (1.57) | `#6c7684` | 3.00 |
-| `--ux-accent-edge` | `#33507c` (1.70) | `#4c76b5` | 3.01 |
-| `--ux-text-subtle` | `#7b818c` (3.53) | `#8e949d` | 4.52 |
-| `--ux-text-dim` | `#9aa0ab` | unchanged | 5.26 |
-| `--ux-accent` | `#7fb0ff` | unchanged | 6.29 |
+| `--ulex-edge-control` | `#33383f` (1.17) | `#6c7685` | 3.01 |
+| `--ulex-edge-strong` | `#454b54` (1.57) | `#6c7684` | 3.00 |
+| `--ulex-accent-edge` | `#33507c` (1.70) | `#4c76b5` | 3.01 |
+| `--ulex-text-subtle` | `#7b818c` (3.53) | `#8e949d` | 4.52 |
+| `--ulex-text-dim` | `#9aa0ab` | unchanged | 5.26 |
+| `--ulex-accent` | `#7fb0ff` | unchanged | 6.29 |
 
-`--ux-edge-subtle` keeps `#33383f` — as decoration it has no contrast duty, so
+`--ulex-edge-subtle` keeps `#33383f` — as decoration it has no contrast duty, so
 the hairline look survives intact where it is only a hairline.
 
-AAA profile: `--ux-text-dim` → `#b4b9c1` (7.01), `--ux-text-subtle` → `#b5b9bf`
+AAA profile: `--ulex-text-dim` → `#b4b9c1` (7.01), `--ulex-text-subtle` → `#b5b9bf`
 (7.01).
 
 **`plain` (light)** — surfaces `#ffffff` `#fafafa` `#f4f4f5`
 
 | Token | Was | Now | Ratio |
 |---|---|---|---|
-| `--ux-edge-control` | `#d4d4d8` (1.42) | `#8c8c97` | 3.03 |
-| `--ux-text-subtle` | `#a1a1aa` (2.33) | `#6f6f7b` | 4.51 |
-| `--ux-text-dim` | `#71717a` (4.40) | `#6f6f78` | 4.53 |
+| `--ulex-edge-control` | `#d4d4d8` (1.42) | `#8c8c97` | 3.03 |
+| `--ulex-text-subtle` | `#a1a1aa` (2.33) | `#6f6f7b` | 4.51 |
+| `--ulex-text-dim` | `#71717a` (4.40) | `#6f6f78` | 4.53 |
 
-AAA profile: `--ux-text-dim` → `#3f3f45`, `--ux-text-subtle` → `#525259`, and
+AAA profile: `--ulex-text-dim` → `#3f3f45`, `--ulex-text-subtle` → `#525259`, and
 all four semantic tones darken (`danger` `#a02020`, `success` `#006026`,
 `warning` `#7e4400`, `info` `#1d5780`).
 
@@ -366,11 +366,11 @@ all four semantic tones darken (`danger` `#a02020`, `success` `#006026`,
 
 | Token | Was | Now | Ratio |
 |---|---|---|---|
-| `--ux-edge-control` | `#52525b` (2.15) | `#686873` | 3.02 |
-| `--ux-text-subtle` | `#71717a` (3.44) | `#85858e` | 4.55 |
+| `--ulex-edge-control` | `#52525b` (2.15) | `#686873` | 3.02 |
+| `--ulex-text-subtle` | `#71717a` (3.44) | `#85858e` | 4.55 |
 
-AAA profile: `--ux-text-dim` → `#c4c4cb`, `--ux-text-subtle` → `#a8a8ae`,
-`--ux-tone-danger` → `#f58a85`.
+AAA profile: `--ulex-text-dim` → `#c4c4cb`, `--ulex-text-subtle` → `#a8a8ae`,
+`--ulex-tone-danger` → `#f58a85`.
 
 ### 6.3 What AAA actually costs
 
@@ -378,7 +378,7 @@ Running the AAA profile produced two findings worth recording, because they
 constrain the design rather than the palette:
 
 1. **The three-level text hierarchy collapses.** Solved independently at 7:1,
-   `--ux-text-dim` and `--ux-text-subtle` land within a hair of each other in
+   `--ulex-text-dim` and `--ulex-text-subtle` land within a hair of each other in
    both themes (`quiet`: `#b4b9c1` vs `#b5b9be`; `plain` dark: `#a8a8b0` vs
    `#a8a8ae`). There is simply not enough range left between the surface and
    pure white/black for three distinguishable greys. **At AAA, hierarchy below
@@ -422,19 +422,19 @@ agent guide are never written by hand.
 
 ### 7.2 The linter
 
-`ux-lint` over `.html`, and template/JSX text. No dependency on a DOM
+`ulex-lint` over `.html`, and template/JSX text. No dependency on a DOM
 implementation beyond a parser.
 
 | Rule | Example | Severity |
 |---|---|---|
-| unknown attribute in namespace | `data-ux-varient="danger"` | error |
-| unknown value for known axis | `data-ux-tone="primary"` | error + *did you mean `accent`?* |
-| axis unsupported on component | `data-ux-shape` on an alert | error |
-| state invented | `data-ux-active` | error → *use `aria-current`* |
+| unknown attribute in namespace | `data-ulex-varient="danger"` | error |
+| unknown value for known axis | `data-ulex-tone="primary"` | error + *did you mean `accent`?* |
+| axis unsupported on component | `data-ulex-shape` on an alert | error |
+| state invented | `data-ulex-active` | error → *use `aria-current`* |
 | bare class from another library | `class="outline small"` | warn |
 | missing accessible name | icon-only button | error |
-| tone without a second channel | `<span data-ux-tag data-ux-tone="danger"></span>` | error |
-| required structure missing | `data-ux-field` with unassociated label | error |
+| tone without a second channel | `<span data-ulex-tag data-ulex-tone="danger"></span>` | error |
+| required structure missing | `data-ulex-field` with unassociated label | error |
 | contrast regression in a theme | any token pair below floor | error |
 
 `--level=aa` (default) or `--level=aaa`. `--fix` for the mechanical ones.
@@ -449,15 +449,15 @@ A generated `AGENTS.md` block, injected by `ulex init` using the marker-block
 pattern helical already uses (`<!-- ULEX START -->` … `<!-- ULEX END -->`) so it can
 be regenerated in place. It is exhaustive by construction: every component,
 every axis, every legal value, the five state rules, and the sentence that
-matters most — *any `data-ux-*` attribute not listed here is invalid; run
-`ux-lint`.*
+matters most — *any `data-ulex-*` attribute not listed here is invalid; run
+`ulex-lint`.*
 
 ---
 
 ## 8. Component scope
 
 **v1 — earns its place from paratext or helical:**
-shell (nav + sidebar + main, with `--ux-nav-h` published) · button · button group ·
+shell (nav + sidebar + main, with `--ulex-nav-h` published) · button · button group ·
 link · field set (input, select, textarea, checkbox, radio, switch) · table
 (incl. numeric/mono cells) · card · badge · tag/chip · alert · toast · dialog ·
 details/accordion · tabs · breadcrumb · progress · meter · stacked bar · stat
@@ -471,8 +471,8 @@ tag input · upload · combobox
 Nav, sidebar, main and their sticky offsets are a single coordinated layout, not
 three components that each assume they are alone. This is the direct lesson of
 paratext: oat's topnav and sidebar are separately styled, so the app had to
-discover the nav's height itself. The shell publishes `--ux-nav-h` and
-`--ux-sidebar-w`, wraps at narrow widths without horizontal scroll, and marks
+discover the nav's height itself. The shell publishes `--ulex-nav-h` and
+`--ulex-sidebar-w`, wraps at narrow widths without horizontal scroll, and marks
 the current item with `aria-current="page"` — the convention helical already
 uses and oat has none for.
 
@@ -504,7 +504,7 @@ Not a component gallery. Two real rebuilds:
    (numeric mono cells, stacked bars, meters, stat figures, tone-driven tags)
    come from the library, not the app.
 
-Plus, for every documented example: `ux-lint --level=aa` clean, axe-core clean,
+Plus, for every documented example: `ulex-lint --level=aa` clean, axe-core clean,
 and no horizontal scroll at 320px.
 
 ---
@@ -516,17 +516,17 @@ handsome, and famously flammable. Free on npm, on a two-letter prefix that
 collides with nothing in the vocabulary (`sm`/`md`/`lg` are size *values*, not
 prefixes).
 
-`data-ux-tone` reads as though it were about user experience, which is a
+`data-ulex-tone` reads as though it were about user experience, which is a
 harmless accident and a memorable one. The namespace is reserved by this spec;
-the linter treats every unrecognised `data-ux-*` as an error, so an app using
-`data-ux-*` for its own purposes must either rename or configure an ignore
+the linter treats every unrecognised `data-ulex-*` as an error, so an app using
+`data-ulex-*` for its own purposes must either rename or configure an ignore
 list.
 
 Should the name ever change, the change is confined to:
 
 - `prefix` and `name` in `spec/vocabulary.json` (everything generated follows)
-- the `--ux-*` token names and `data-ux-*` attributes in source CSS
-- the `ux.*` layer names
+- the `--ulex-*` token names and `data-ulex-*` attributes in source CSS
+- the `ulex.*` layer names
 - package name, CLI name, repo name
 
 ---
@@ -534,7 +534,7 @@ Should the name ever change, the change is confined to:
 ## 12. Open questions
 
 1. **Light `quiet`.** Design work, not derivation. Ship dark-only first?
-2. **Density levels.** One `compact` switch, or a `--ux-density` scalar?
+2. **Density levels.** One `compact` switch, or a `--ulex-density` scalar?
    Scalar is elegant and much harder to hold at the 24px target floor.
 3. **How far does JS go?** Tabs and toasts genuinely need it. Does the library
    ship a dropdown, or point at the popover API?

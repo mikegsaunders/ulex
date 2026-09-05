@@ -2,7 +2,7 @@
   "$schema": "./vocabulary.schema.json",
   "version": "0.0.0-draft",
   "name": "ulex",
-  "prefix": "ux",
+  "prefix": "ulex",
   "_comment": "Single source of truth. CSS, docs, linter rules, AGENTS.md and editor completions are all generated from this file. The build fails if source CSS and this manifest disagree.",
 
   "conformance": {
@@ -17,27 +17,56 @@
 
   "axes": {
     "tone": {
-      "attribute": "data-ux-tone",
+      "attribute": "data-ulex-tone",
       "values": ["neutral", "accent", "danger", "success", "warning", "info"],
       "default": "neutral",
       "requiresSecondChannel": true,
       "_note": "1.4.1 — an element carrying a tone must also carry text, an aria-label, or a non-colour differentiator."
     },
-    "fill":  { "attribute": "data-ux-fill",  "values": ["solid", "soft", "outline", "ghost"], "default": "solid" },
-    "size":  { "attribute": "data-ux-size",  "values": ["sm", "md", "lg"], "default": "md" },
-    "shape": { "attribute": "data-ux-shape", "values": ["box", "pill", "square"], "default": "box" },
-    "align": { "attribute": "data-ux-align", "values": ["start", "center", "end"], "default": "start" }
+    "fill":  { "attribute": "data-ulex-fill",  "values": ["solid", "soft", "outline", "ghost"], "default": "solid" },
+    "size":  { "attribute": "data-ulex-size",  "values": ["sm", "md", "lg"], "default": "md" },
+    "shape": { "attribute": "data-ulex-shape", "values": ["box", "pill", "square"], "default": "box" },
+    "align": { "attribute": "data-ulex-align", "values": ["start", "center", "end"], "default": "start" }
   },
 
   "state": {
-    "_note": "State is never invented. These are the only state hooks; data-ux-* state attributes are a lint error.",
+    "_note": "State is never invented. These are the only state hooks; data-ulex-* state attributes are a lint error.",
     "allowed": ["disabled", "open", "hidden", "aria-current", "aria-expanded", "aria-selected", "aria-invalid", "aria-busy", "aria-disabled", ":focus-visible"],
-    "forbiddenPatterns": ["^data-ux-(active|open|selected|current|expanded|invalid|busy|disabled)$"]
+    "forbiddenPatterns": ["^data-ulex-(active|open|selected|current|expanded|invalid|busy|disabled)$"]
+  },
+
+  "migrations": {
+    "_comment": "Oat spellings and their ulex equivalents. The linter uses these to give migration help instead of a poor spelling guess, and to explain foreign utility classes.",
+    "attributes": {
+      "variant": "tone",
+      "data-variant": "data-ulex-tone",
+      "data-topnav": "data-ulex-nav",
+      "data-sidebar": "data-ulex-sidebar",
+      "data-sidebar-toggle": "data-ulex-sidebar-toggle"
+    },
+    "classes": {
+      "outline":   "data-ulex-fill=\"outline\"",
+      "ghost":     "data-ulex-fill=\"ghost\"",
+      "small":     "data-ulex-size=\"sm\"",
+      "large":     "data-ulex-size=\"lg\"",
+      "icon":      "data-ulex-shape=\"square\"",
+      "danger":    "data-ulex-tone=\"danger\"",
+      "secondary": "data-ulex-fill=\"soft\"",
+      "primary":   "the default -- no attribute needed"
+    }
+  },
+
+  "rootAttributes": {
+    "_comment": "Attributes valid on <html> or any container to switch theme/profile. Declared here so the linter does not hardcode them.",
+    "data-ulex-theme":   ["plain", "quiet"],
+    "data-ulex-mode":    ["light", "dark"],
+    "data-ulex-level":   ["aa", "aaa"],
+    "data-ulex-density": ["comfortable", "compact"]
   },
 
   "components": {
     "button": {
-      "match": ["button", "a[data-ux-button]", "input[type=submit]", "input[type=button]", "input[type=reset]"],
+      "match": ["button", "a[data-ulex-button]", "input[type=submit]", "input[type=button]", "input[type=reset]"],
       "axes": ["tone", "fill", "size", "shape"],
       "shape": { "values": ["box", "pill", "square"], "_note": "square = icon-only" },
       "a11y": {
@@ -46,13 +75,13 @@
         "rules": [
           { "id": "icon-only-name", "when": "no text content", "require": "aria-label or aria-labelledby", "severity": "error" },
           { "id": "no-fixed-height", "require": "min-height, not height", "severity": "error", "sc": "1.4.12" },
-          { "id": "anchor-needs-href", "when": "a[data-ux-button]", "require": "href", "severity": "error", "sc": "4.1.2" }
+          { "id": "anchor-needs-href", "when": "a[data-ulex-button]", "require": "href", "severity": "error", "sc": "4.1.2" }
         ]
       }
     },
 
     "buttonGroup": {
-      "match": ["[data-ux-group=\"button\"]"],
+      "match": ["[data-ulex-group=\"button\"]"],
       "axes": ["size"],
       "a11y": {
         "rules": [
@@ -63,13 +92,13 @@
     },
 
     "badge": {
-      "match": ["[data-ux-badge]"],
+      "match": ["[data-ulex-badge]"],
       "axes": ["tone", "fill", "size", "shape"],
       "a11y": { "rules": [{ "id": "tone-second-channel", "require": "text content or aria-label", "severity": "error", "sc": "1.4.1" }] }
     },
 
     "tag": {
-      "match": ["[data-ux-tag]"],
+      "match": ["[data-ulex-tag]"],
       "axes": ["tone", "fill", "size", "shape"],
       "a11y": {
         "minTarget": { "aa": 24, "aaa": 44, "_when": "interactive" },
@@ -78,7 +107,7 @@
     },
 
     "alert": {
-      "match": ["[data-ux-alert]"],
+      "match": ["[data-ulex-alert]"],
       "axes": ["tone", "fill"],
       "a11y": {
         "rules": [
@@ -89,29 +118,30 @@
     },
 
     "field": {
-      "match": ["[data-ux-field]"],
+      "match": ["[data-ulex-field]"],
       "axes": ["size", "tone"],
       "a11y": {
         "rules": [
           { "id": "label-association", "require": "label[for] matching control id, or a wrapping label", "severity": "error", "sc": "3.3.2" },
           { "id": "error-message-linked", "when": "aria-invalid=true", "require": "aria-describedby pointing at the message", "severity": "error", "sc": "3.3.1" },
-          { "id": "control-edge-contrast", "require": "--ux-edge-control >= 3:1", "severity": "error", "sc": "1.4.11" },
+          { "id": "control-edge-contrast", "require": "--ulex-edge-control >= 3:1", "severity": "error", "sc": "1.4.11" },
           { "id": "no-placeholder-as-label", "severity": "error", "sc": "3.3.2" }
         ]
       }
     },
 
     "shell": {
-      "match": ["[data-ux-shell]"],
-      "publishes": ["--ux-nav-h", "--ux-sidebar-w"],
-      "slots": ["data-ux-nav", "data-ux-sidebar", "data-ux-main"],
+      "match": ["[data-ulex-shell]"],
+      "publishes": ["--ulex-nav-h", "--ulex-sidebar-w"],
+      "slots": ["data-ulex-nav", "data-ulex-sidebar", "data-ulex-main",
+                "data-ulex-skip-link", "data-ulex-nav-spacer"],
       "a11y": {
         "rules": [
           { "id": "nav-name-when-multiple", "require": "aria-label on each nav when more than one", "severity": "error", "sc": "1.3.1" },
           { "id": "current-page", "require": "aria-current=\"page\" on the active item", "severity": "error" },
-          { "id": "focus-not-obscured", "require": "scroll-margin-block-start: var(--ux-nav-h) under sticky nav", "severity": "error", "sc": "2.4.11" },
+          { "id": "focus-not-obscured", "require": "scroll-margin-block-start: var(--ulex-nav-h) under sticky nav", "severity": "error", "sc": "2.4.11" },
           { "id": "reflow", "require": "nav wraps; no horizontal scroll at 320px", "severity": "error", "sc": "1.4.10" },
-          { "id": "skip-link", "require": "a skip link to [data-ux-main]", "severity": "error", "sc": "2.4.1" }
+          { "id": "skip-link", "require": "a skip link to [data-ulex-main]", "severity": "error", "sc": "2.4.1" }
         ]
       }
     },
@@ -131,7 +161,7 @@
     "table": {
       "match": ["table"],
       "axes": ["size"],
-      "cellModifiers": { "data-ux-cell": ["numeric", "meta"], "_note": "numeric = right-aligned, tabular-nums, --ux-font-meta" },
+      "cellModifiers": { "data-ulex-cell": ["numeric", "meta"], "_note": "numeric = right-aligned, tabular-nums, --ulex-font-meta" },
       "a11y": {
         "rules": [
           { "id": "headers", "require": "th with scope", "severity": "error", "sc": "1.3.1" },
@@ -141,20 +171,20 @@
     },
 
     "bar": {
-      "match": ["[data-ux-bar]"],
+      "match": ["[data-ulex-bar]"],
       "axes": ["size"],
-      "_note": "stacked proportional bar; segments carry data-ux-tone",
+      "_note": "stacked proportional bar; segments carry data-ulex-tone",
       "a11y": { "rules": [{ "id": "graphic-alt", "require": "role=img with aria-label giving the values as text", "severity": "error", "sc": "1.1.1" }] }
     },
 
     "stat": {
-      "match": ["[data-ux-stat]"],
+      "match": ["[data-ulex-stat]"],
       "axes": ["tone", "size"],
       "a11y": { "rules": [{ "id": "tone-second-channel", "require": "visible label text", "severity": "error", "sc": "1.4.1" }] }
     },
 
     "tabs": {
-      "match": ["[data-ux-tabs]"],
+      "match": ["[data-ulex-tabs]"],
       "axes": ["size"],
       "a11y": {
         "rules": [
@@ -164,8 +194,37 @@
       }
     },
 
+    "prose": {
+      "match": ["[data-ulex-prose]"],
+      "axes": ["size"],
+      "a11y": {
+        "rules": [
+          { "id": "measure", "require": "max-inline-size: var(--ulex-measure)", "severity": "error", "sc": "1.4.8" },
+          { "id": "never-justified", "severity": "error", "sc": "1.4.8" }
+        ]
+      }
+    },
+
+    "visuallyHidden": {
+      "match": ["[data-ulex-visually-hidden]"],
+      "axes": [],
+      "_note": "Clipped, not display:none — must stay in the accessibility tree.",
+      "a11y": { "rules": [] }
+    },
+
+    "skipLink": {
+      "match": ["[data-ulex-skip-link]"],
+      "axes": [],
+      "a11y": {
+        "rules": [
+          { "id": "targets-main", "require": "href pointing at the [data-ulex-main] id", "severity": "error", "sc": "2.4.1" },
+          { "id": "visible-on-focus", "severity": "error", "sc": "2.4.7" }
+        ]
+      }
+    },
+
     "tooltip": {
-      "match": ["[data-ux-tooltip]"],
+      "match": ["[data-ulex-tooltip]"],
       "optIn": true,
       "_note": "NEVER derived from [title]. Oat's global [title] transform is both a 1.4.10 reflow bug and a 1.4.13 failure.",
       "a11y": {
@@ -179,32 +238,32 @@
   },
 
   "tokens": {
-    "surfaces": ["--ux-bg", "--ux-surface", "--ux-surface-hi"],
+    "surfaces": ["--ulex-bg", "--ulex-surface", "--ulex-surface-hi"],
     "text": {
       "_contract": "every entry must meet the profile's textContrast against EVERY surface listed above",
-      "members": ["--ux-text", "--ux-text-dim", "--ux-text-subtle", "--ux-accent"]
+      "members": ["--ulex-text", "--ulex-text-dim", "--ulex-text-subtle", "--ulex-accent"]
     },
     "edges": {
-      "--ux-edge-subtle":  { "duty": "decoration", "minContrast": null },
-      "--ux-edge-control": { "duty": "control boundary", "minContrast": 3.0, "sc": "1.4.11" },
-      "--ux-edge-strong":  { "duty": "emphasis", "minContrast": 3.0, "sc": "1.4.11" },
-      "--ux-ring":         { "duty": "focus indicator", "minContrast": 3.0, "sc": "1.4.11 / 2.4.13", "minWidth": "2px" }
+      "--ulex-edge-subtle":  { "duty": "decoration", "minContrast": null },
+      "--ulex-edge-control": { "duty": "control boundary", "minContrast": 3.0, "sc": "1.4.11" },
+      "--ulex-edge-strong":  { "duty": "emphasis", "minContrast": 3.0, "sc": "1.4.11" },
+      "--ulex-ring":         { "duty": "focus indicator", "minContrast": 3.0, "sc": "1.4.11 / 2.4.13", "minWidth": "2px" }
     },
     "tones": {
       "_contract": "tone foregrounds meet textContrast; tone fills meet nonTextContrast",
-      "members": ["--ux-tone-accent", "--ux-tone-danger", "--ux-tone-success", "--ux-tone-warning", "--ux-tone-info"]
+      "members": ["--ulex-tone-accent", "--ulex-tone-danger", "--ulex-tone-success", "--ulex-tone-warning", "--ulex-tone-info"]
     },
     "type": {
-      "roles": ["--ux-font-sans", "--ux-font-mono", "--ux-font-meta"],
-      "_note": "--ux-font-meta is a semantic role (counts, ids, timestamps), not decoration. The quiet theme maps it to mono.",
-      "scale": "--ux-text-1 … --ux-text-8, all rem-based (1.4.4)"
+      "roles": ["--ulex-font-sans", "--ulex-font-mono", "--ulex-font-meta"],
+      "_note": "--ulex-font-meta is a semantic role (counts, ids, timestamps), not decoration. The quiet theme maps it to mono.",
+      "scale": "--ulex-text-1 … --ulex-text-8, all rem-based (1.4.4)"
     },
     "elevation": {
-      "members": ["--ux-shadow-sm", "--ux-shadow-md", "--ux-shadow-lg"],
+      "members": ["--ulex-shadow-sm", "--ulex-shadow-md", "--ulex-shadow-lg"],
       "_note": "must be settable to `none` by a theme without patching components"
     },
-    "layout": ["--ux-space-1 … --ux-space-16", "--ux-radius-sm|md|lg|full", "--ux-nav-h", "--ux-sidebar-w", "--ux-row-h", "--ux-measure"],
-    "motion": { "members": ["--ux-transition-fast", "--ux-transition"], "_note": "all uses gated on prefers-reduced-motion (2.3.3)" }
+    "layout": ["--ulex-space-1 … --ulex-space-16", "--ulex-radius-sm|md|lg|full", "--ulex-nav-h", "--ulex-sidebar-w", "--ulex-row-h", "--ulex-measure"],
+    "motion": { "members": ["--ulex-transition-fast", "--ulex-transition"], "_note": "all uses gated on prefers-reduced-motion (2.3.3)" }
   },
 
   "themes": {
@@ -212,5 +271,5 @@
     "quiet": { "modes": ["dark"], "basis": "zed / delta / helical", "elevation": false, "openQuestion": "light mode is design work, not derivation" }
   },
 
-  "layers": ["ux.theme", "ux.base", "ux.components", "ux.utilities"]
+  "layers": ["ulex.theme", "ulex.base", "ulex.components", "ulex.utilities"]
 }

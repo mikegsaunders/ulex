@@ -1,0 +1,37 @@
+# ulex
+
+CSS_FILES = src/css/01-contract.css \
+            src/css/00-base.css \
+            src/css/10-shell.css
+
+.PHONY: check lint contrast manifest test css size clean
+
+## Everything CI runs.
+check: manifest contrast lint test
+
+manifest:
+	@node tools/check-manifest.mjs
+
+contrast:
+	@node tools/contrast.mjs --level=aa
+	@node tools/contrast.mjs --level=aaa
+
+lint:
+	@node tools/lint.mjs examples
+
+test:
+	@node --test test/*.test.mjs
+
+css:
+	@mkdir -p dist
+	@cat $(CSS_FILES) > dist/ulex.css
+	@cat themes/plain.css > dist/ulex-plain.css
+	@cat themes/quiet.css > dist/ulex-quiet.css
+	@echo "dist/ulex.css: $$(wc -c < dist/ulex.css | tr -d ' ') bytes"
+
+size: css
+	@gzip -9 -kf dist/ulex.css
+	@echo "gzip: $$(wc -c < dist/ulex.css.gz | tr -d ' ') bytes"
+
+clean:
+	@rm -rf dist

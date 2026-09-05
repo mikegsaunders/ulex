@@ -1,0 +1,48 @@
+/* Structural half of the token contract: everything that is not colour.
+   Themes override what differs; these are the defaults both build on. */
+
+@layer ulex.theme {
+  :root {
+    --ulex-space-1: 0.25rem;  --ulex-space-2: 0.5rem;   --ulex-space-3: 0.75rem;
+    --ulex-space-4: 1rem;     --ulex-space-5: 1.25rem;  --ulex-space-6: 1.5rem;
+    --ulex-space-8: 2rem;     --ulex-space-10: 2.5rem;  --ulex-space-12: 3rem;
+    --ulex-space-16: 4rem;
+
+    /* rem throughout: px font sizes break 1.4.4 Resize Text */
+    --ulex-text-1: clamp(1.75rem, 1.5rem + 1.1vw, 2.25rem);
+    --ulex-text-2: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem);
+    --ulex-text-3: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+    --ulex-text-4: 1.125rem;
+    --ulex-text-5: 1rem;
+    --ulex-text-6: 0.9375rem;
+    --ulex-text-7: 0.875rem;
+    --ulex-text-8: 0.8125rem;
+
+    --ulex-leading: 1.5;              /* 1.4.8 floor */
+    --ulex-leading-prose: 1.6;
+    --ulex-weight-normal: 400;
+    --ulex-weight-medium: 500;
+    --ulex-weight-semibold: 600;
+
+    --ulex-transition-fast: 120ms cubic-bezier(0.4, 0, 0.2, 1);
+    --ulex-transition: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    --ulex-z-nav: 10;
+    --ulex-z-dropdown: 50;
+    --ulex-z-modal: 200;
+
+    /* Published by the shell so sticky offsets never need measuring. */
+    --ulex-nav-h: 3rem;
+    --ulex-sidebar-w: 15rem;
+
+    /* 2.5.8 Target Size (Minimum), AA. CSS px, deliberately: the success
+       criterion is defined in CSS px, not in the user's font size. */
+    --ulex-target-min: 24px;
+
+    --ulex-ring-width: 2px;           /* 2.4.13 floor */
+    --ulex-ring-offset: 2px;
+  }
+
+  /* 2.5.5 Target Size (Enhanced) */
+  [data-ulex-level="aaa"] { --ulex-target-min: 44px; }
+}

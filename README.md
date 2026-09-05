@@ -6,9 +6,8 @@ A lightweight, opinionated HTML + CSS UI component library with two themes,
 designed so that **an agent can write correct markup without having seen an
 example**, and a linter can prove it did.
 
-> Pre-alpha. This repository currently contains the specification, the
-> vocabulary manifest, the theme token sets, and the contrast checker.
-> No components yet.
+> Pre-alpha. The grammar, the accessibility contract, both themes, the linter
+> and the shell primitive exist. The rest of the components do not yet.
 
 ## Why
 
@@ -19,12 +18,12 @@ classes, semantic elements) with no derivable rule for choosing between them.
 button and reports nothing.
 
 The fix is a **closed, orthogonal, prefixed vocabulary** plus a linter that
-treats any unrecognised `data-ux-*` attribute as an error.
+treats any unrecognised `data-ulex-*` attribute as an error.
 
 ```html
 <button>Save</button>
-<button data-ux-tone="danger">Delete</button>
-<button data-ux-tone="danger" data-ux-fill="outline" data-ux-size="sm">Delete</button>
+<button data-ulex-tone="danger">Delete</button>
+<button data-ulex-tone="danger" data-ulex-fill="outline" data-ulex-size="sm">Delete</button>
 ```
 
 Five axes — `tone`, `fill`, `size`, `shape`, `align` — each a closed enum,
@@ -57,15 +56,74 @@ $ node tools/contrast.mjs --level=aaa
 OK  108/108 pairs pass at level AAA
 ```
 
+## The linter
+
+`ulex-lint` derives every rule from the manifest, so the two cannot drift. The
+central rule is only possible because the namespace is prefixed:
+
+> any `data-ulex-*` attribute the manifest does not declare is an error.
+
+Without a prefix a linter can validate the values of attributes it knows, but
+can never detect an *invented* attribute — which is the failure mode that
+started this project.
+
+```
+$ node tools/lint.mjs test/fixtures/bad.html
+
+    16:5   error  unknown-attribute
+         `data-ulex-varient` is not in the vocabulary. Oat's `variant` maps to `data-ulex-tone`.
+    19:5   error  unknown-value
+         `primary` is not a valid data-ulex-tone. Allowed: neutral, accent, danger, success, warning, info.
+    22:5   error  axis-unsupported
+         alert does not support `shape`. Supported here: tone, fill.
+    27:5   error  invented-state
+         `data-ulex-active` invents a state. Use the platform: disabled, open, hidden, aria-current, …
+    30:5   error  tone-second-channel [1.4.1]
+         carries a tone but no text, aria-label or other non-colour channel.
+    33:5   error  missing-accessible-name [4.1.2]
+         <button> has no accessible name -- "&#9881;" is a glyph, not a label.
+```
+
+Accessibility rules are part of the same pass, not a separate axe run: tone
+without a second channel, missing accessible names, unassociated labels,
+unnamed sibling `<nav>`s, `[title]` pressed into service as a tooltip.
+
+## The shell
+
+Nav, sidebar and main are one primitive, because three components that each
+assume they are alone is how paratext ended up measuring oat's nav in
+JavaScript. The shell publishes `--ulex-nav-h`, which 2.4.11 Focus Not
+Obscured needs to be known in CSS.
+
+Keeping that honest is the design problem: a nav that *wraps* is taller than
+its token says. Rather than measure, the shell removes the case — above the
+breakpoint the nav is one row and sticky, below it the nav wraps and is not
+sticky, so the offset is only consulted when it is known to be true.
+
+## Checks
+
+```
+make check      # manifest drift, contrast at AA and AAA, lint, tests
+make size       # built CSS, raw and gzipped
+```
+
 ## Layout
 
 ```
-SPEC.md                  the specification
-spec/vocabulary.json     single source of truth — CSS, docs, lint rules and
-                         AGENTS.md are all generated from this
-themes/plain.css         shadcn / oat lineage, light + dark
-themes/quiet.css         zed / delta / helical lineage, dark
-tools/contrast.mjs       token contrast checker (no dependencies)
+SPEC.md                    the specification
+spec/vocabulary.json       single source of truth — CSS, docs, lint rules and
+                           AGENTS.md are all generated from this
+src/css/01-contract.css    structural tokens
+src/css/00-base.css        base: focus, targets, motion, prose
+src/css/10-shell.css       the shell primitive
+themes/plain.css           shadcn / oat lineage, light + dark
+themes/quiet.css           zed / delta / helical lineage, dark
+tools/lint.mjs             ulex-lint
+tools/vocabulary.mjs       manifest derivation, shared by the tools
+tools/html.mjs             tolerant HTML parser
+tools/contrast.mjs         token contrast checker
+tools/check-manifest.mjs   fails the build if CSS and manifest disagree
+examples/shell.html        a correct page, linted in CI
 ```
 
 ## Acceptance tests
@@ -75,4 +133,4 @@ lines of workaround CSS are the actual test) and helical's board.
 
 ## Name
 
-**ulex**, prefix `ux`. See [SPEC.md §11](SPEC.md#11-name).
+**ulex**, prefix `ulex`. See [SPEC.md §11](SPEC.md#11-name).
