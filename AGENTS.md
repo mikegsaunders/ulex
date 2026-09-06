@@ -18,6 +18,7 @@ Defaults never need writing.
 | attribute | values | default |
 |---|---|---|
 | `data-ulex-tone` | `neutral` · `accent` · `danger` · `success` · `warning` · `info` | `neutral` |
+| `data-ulex-emphasis` | `strong` · `normal` · `quiet` | `normal` |
 | `data-ulex-fill` | `solid` · `soft` · `outline` · `ghost` | `solid` |
 | `data-ulex-size` | `sm` · `md` · `lg` | `md` |
 | `data-ulex-shape` | `box` · `pill` · `square` | `box` |
@@ -60,12 +61,12 @@ Bare semantic markup is always valid: `<button>`, `<table>`, `<dialog>`,
 | **accordion** | `details` | size | requires-element |
 | **progress** | `progress` | tone, size | accessible-name |
 | **meter** | `meter` | tone, size | accessible-name |
-| **cell** | `[data-ulex-cell]` | tone | tone-second-channel |
+| **cell** | `[data-ulex-cell]` | tone, emphasis | tone-second-channel |
 | **bar** | `[data-ulex-bar]` | size | graphic-alt, requires-slot |
 | **barSegment** | `[data-ulex-bar-segment]` | tone | — |
-| **stat** | `[data-ulex-stat]` | tone, size | requires-slot |
+| **stat** | `[data-ulex-stat]` | tone, size, emphasis | requires-slot |
 | **tabs** | `[data-ulex-tabs]` | size | aria-pattern, roving-tabindex |
-| **prose** | `[data-ulex-prose]` | size | measure, never-justified |
+| **prose** | `[data-ulex-prose]` | size, emphasis | measure, never-justified |
 | **visuallyHidden** | `[data-ulex-visually-hidden]` | — | — |
 | **skipLink** | `[data-ulex-skip-link]` | — | targets-main, visible-on-focus |
 | **tooltip** | `[data-ulex-tooltip]` | — | dismissible, hoverable, no-global-title |

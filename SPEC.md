@@ -32,11 +32,11 @@ and a machine cannot compute. Three specific failure modes follow:
    `--_variant-color`, which only `alert`, `badge` and `toast` read.
    `<button data-variant="success">` parses, validates, renders as primary, and
    reports nothing.
-2. **Unguessable combinations.** Nothing in the markup tells you that `danger`
+1. **Unguessable combinations.** Nothing in the markup tells you that `danger`
    is an attribute value but `outline` is a class. An agent that has seen both
    examples still cannot derive `<button data-variant="danger" class="outline">`
    as opposed to any of the three wrong spellings.
-3. **Collision-prone globals.** `.small`, `.large`, `.icon`, `.outline`,
+2. **Collision-prone globals.** `.small`, `.large`, `.icon`, `.outline`,
    `.ghost` are unnamespaced single words in the global class namespace of every
    app that includes the stylesheet.
 
@@ -108,13 +108,14 @@ is used only where no native element carries the semantics.
 
 ### 3.3 Axes
 
-Five orthogonal axes. Each is a closed enum. The **same axis name means the same
+Six orthogonal axes. Each is a closed enum. The **same axis name means the same
 thing on every component that supports it**, and the manifest declares which
 component supports which axis.
 
 | Attribute | Values | Meaning |
 |---|---|---|
 | `data-ulex-tone` | `neutral` `accent` `danger` `success` `warning` `info` | semantic colour role |
+| `data-ulex-emphasis` | `strong` `normal` `quiet` | loudness |
 | `data-ulex-fill` | `solid` `soft` `outline` `ghost` | visual weight |
 | `data-ulex-size` | `sm` `md` `lg` | scale |
 | `data-ulex-shape` | `box` `pill` `square` | corner/aspect treatment |
@@ -132,6 +133,25 @@ Consequently:
 
 An agent that has seen the first two can derive the third and fourth. That is
 the whole point, and it is the property oat lacks.
+
+`tone` and `emphasis` are the pair most easily confused, and keeping them apart
+is the reason there are six axes rather than five. `tone` selects *which thing
+this is* — danger, success. `emphasis` selects *how loudly it says so*. A zero
+in a table is not neutral-coloured, it is quiet; an overdue count is not
+quiet, it is danger; and a muttered overdue count is both:
+
+```html
+<td data-ulex-cell="numeric" data-ulex-emphasis="quiet">0</td>
+<td data-ulex-cell="numeric" data-ulex-tone="danger">6</td>
+<td data-ulex-cell="numeric" data-ulex-tone="danger" data-ulex-emphasis="quiet">6</td>
+```
+
+Where a component reads both, `emphasis` wins for text colour: you cannot be
+loud-red and quiet at the same time, and quiet is the more specific request.
+Each level resolves to one of the three verified text tokens rather than a
+mixed or faded colour, so no emphasis level can be quieter than AA allows —
+at AAA the dim and subtle tokens converge and `quiet` separates on weight
+alone, which is the contract working, not failing.
 
 ### 3.4 Structural attributes
 
@@ -544,29 +564,26 @@ Should the name ever change, the change is confined to:
 Each is a task in `.helical/tasks/`, so a decision taken there closes it here
 rather than leaving two records to disagree.
 
-1. **An emphasis axis?** — *ULX-2, open.* Building the table against helical
-   exposed a real gap. helical needs `.num.dim` and `.num.nil` (a de-emphasised
-   figure, and a placeholder for zero) and `.figure.dim`, and ulex has no way to
-   say "quieter". `tone` is the wrong home: it selects *meaning* — danger,
-   success — whereas dim selects *loudness*, and conflating them muddies the one
-   property the axes exist to have. The options are a sixth axis
-   (`data-ulex-emphasis="strong|normal|quiet"`, orthogonal and reusable well
-   beyond tables) or a `quiet` value on `tone` (free — `--ulex-text-subtle` is
-   already contrast-verified — but it makes the tone enum mean two things).
-   Blocks a faithful helical rebuild.
-2. **Light `quiet`.** — *ULX-12, open.* Design work, not derivation: helical is
+1. **Light `quiet`.** — *ULX-12, open.* Design work, not derivation: helical is
    dark-only and its palette is tuned for dark. Dark-only ships first.
-3. **Icons.** Out of scope, or a minimal set? Icon-only controls carry an
+2. **Icons.** Out of scope, or a minimal set? Icon-only controls carry an
    accessible-name rule either way, and the linter already enforces it.
-4. **APCA.** WCAG 2.2 ratios are the enforced standard here. Worth reporting
+3. **APCA.** WCAG 2.2 ratios are the enforced standard here. Worth reporting
    APCA Lc alongside as advisory, since it models dark-mode thin text better?
-5. **How much further does JS go?** — *partly settled.* Tabs and tooltip ship
+4. **How much further does JS go?** — *partly settled.* Tabs and tooltip ship
    scripts, each because the platform genuinely cannot express the behaviour:
    a roving tabindex, and the three things 1.4.13 asks of a tooltip. Dropdown is
    the next candidate, and the popover API may make it unnecessary.
 
 ### Settled since first draft
 
+- **An emphasis axis.** — *ULX-2, closed.* A sixth axis,
+  `data-ulex-emphasis="strong|normal|quiet"`, rather than a `quiet` value on
+  `tone`. The cheaper option was rejected because it would have made the tone
+  enum mean two things — meaning *and* loudness — and each axis meaning exactly
+  one thing is the property the grammar exists to have. Declared on `cell`,
+  `stat` and `prose`, which are the three places a need was actually
+  demonstrated; it is not declared anywhere it is not consumed. See §3.3.
 - **Density.** One `compact` switch, not a scalar. The scalar was elegant and
   much harder to hold at the 24px target floor, and density stopping at that
   floor is the point.

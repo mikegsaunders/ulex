@@ -4,37 +4,113 @@
   "name": "ulex",
   "prefix": "ulex",
   "_comment": "Single source of truth. CSS, docs, linter rules, AGENTS.md and editor completions are all generated from this file. The build fails if source CSS and this manifest disagree.",
-
   "conformance": {
     "standard": "WCAG 2.2",
     "enforced": "AA",
     "profiles": {
-      "aa":  { "textContrast": 4.5, "largeTextContrast": 3.0, "nonTextContrast": 3.0, "targetSize": 24, "measureMax": null },
-      "aaa": { "textContrast": 7.0, "largeTextContrast": 4.5, "nonTextContrast": 3.0, "targetSize": 44, "measureMax": 80 }
+      "aa": {
+        "textContrast": 4.5,
+        "largeTextContrast": 3,
+        "nonTextContrast": 3,
+        "targetSize": 24,
+        "measureMax": null
+      },
+      "aaa": {
+        "textContrast": 7,
+        "largeTextContrast": 4.5,
+        "nonTextContrast": 3,
+        "targetSize": 44,
+        "measureMax": 80
+      }
     },
-    "exempt": ["disabled", "aria-disabled=true", "decorative", "logotype"]
+    "exempt": [
+      "disabled",
+      "aria-disabled=true",
+      "decorative",
+      "logotype"
+    ]
   },
-
   "axes": {
     "tone": {
       "attribute": "data-ulex-tone",
-      "values": ["neutral", "accent", "danger", "success", "warning", "info"],
+      "values": [
+        "neutral",
+        "accent",
+        "danger",
+        "success",
+        "warning",
+        "info"
+      ],
       "default": "neutral",
       "requiresSecondChannel": true,
       "_note": "1.4.1 — an element carrying a tone must also carry text, an aria-label, or a non-colour differentiator."
     },
-    "fill":  { "attribute": "data-ulex-fill",  "values": ["solid", "soft", "outline", "ghost"], "default": "solid" },
-    "size":  { "attribute": "data-ulex-size",  "values": ["sm", "md", "lg"], "default": "md" },
-    "shape": { "attribute": "data-ulex-shape", "values": ["box", "pill", "square"], "default": "box" },
-    "align": { "attribute": "data-ulex-align", "values": ["start", "center", "end"], "default": "start" }
+    "emphasis": {
+      "attribute": "data-ulex-emphasis",
+      "values": [
+        "strong",
+        "normal",
+        "quiet"
+      ],
+      "default": "normal",
+      "_note": "Loudness, not meaning. tone selects which thing a element is (danger, success); emphasis selects how loudly it says it. They are orthogonal, and on a component that reads both, emphasis wins for text colour -- you cannot be loud-red and quiet at once. Every value maps to a token the contrast checker already verifies, so no level can be quieter than AA allows."
+    },
+    "fill": {
+      "attribute": "data-ulex-fill",
+      "values": [
+        "solid",
+        "soft",
+        "outline",
+        "ghost"
+      ],
+      "default": "solid"
+    },
+    "size": {
+      "attribute": "data-ulex-size",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md"
+    },
+    "shape": {
+      "attribute": "data-ulex-shape",
+      "values": [
+        "box",
+        "pill",
+        "square"
+      ],
+      "default": "box"
+    },
+    "align": {
+      "attribute": "data-ulex-align",
+      "values": [
+        "start",
+        "center",
+        "end"
+      ],
+      "default": "start"
+    }
   },
-
   "state": {
     "_note": "State is never invented. These are the only state hooks; data-ulex-* state attributes are a lint error.",
-    "allowed": ["disabled", "open", "hidden", "aria-current", "aria-expanded", "aria-selected", "aria-invalid", "aria-busy", "aria-disabled", ":focus-visible"],
-    "forbiddenPatterns": ["^data-ulex-(active|open|selected|current|expanded|invalid|busy|disabled)$"]
+    "allowed": [
+      "disabled",
+      "open",
+      "hidden",
+      "aria-current",
+      "aria-expanded",
+      "aria-selected",
+      "aria-invalid",
+      "aria-busy",
+      "aria-disabled",
+      ":focus-visible"
+    ],
+    "forbiddenPatterns": [
+      "^data-ulex-(active|open|selected|current|expanded|invalid|busy|disabled)$"
+    ]
   },
-
   "migrations": {
     "_comment": "Oat spellings and their ulex equivalents. The linter uses these to give migration help instead of a poor spelling guess, and to explain foreign utility classes.",
     "attributes": {
@@ -45,345 +121,782 @@
       "data-sidebar-toggle": "data-ulex-sidebar-toggle"
     },
     "classes": {
-      "outline":   "data-ulex-fill=\"outline\"",
-      "ghost":     "data-ulex-fill=\"ghost\"",
-      "small":     "data-ulex-size=\"sm\"",
-      "large":     "data-ulex-size=\"lg\"",
-      "icon":      "data-ulex-shape=\"square\"",
-      "danger":    "data-ulex-tone=\"danger\"",
+      "outline": "data-ulex-fill=\"outline\"",
+      "ghost": "data-ulex-fill=\"ghost\"",
+      "small": "data-ulex-size=\"sm\"",
+      "large": "data-ulex-size=\"lg\"",
+      "icon": "data-ulex-shape=\"square\"",
+      "danger": "data-ulex-tone=\"danger\"",
       "secondary": "data-ulex-fill=\"soft\"",
-      "primary":   "the default -- no attribute needed"
+      "primary": "the default -- no attribute needed"
     }
   },
-
   "rootAttributes": {
     "_comment": "Attributes valid on <html> or any container to switch theme/profile. Declared here so the linter does not hardcode them.",
-    "data-ulex-theme":   ["plain", "quiet"],
-    "data-ulex-mode":    ["light", "dark"],
-    "data-ulex-level":   ["aa", "aaa"],
-    "data-ulex-density": ["comfortable", "compact"]
+    "data-ulex-theme": [
+      "plain",
+      "quiet"
+    ],
+    "data-ulex-mode": [
+      "light",
+      "dark"
+    ],
+    "data-ulex-level": [
+      "aa",
+      "aaa"
+    ],
+    "data-ulex-density": [
+      "comfortable",
+      "compact"
+    ]
   },
-
   "components": {
     "button": {
-      "example": { "tag": "button", "text": "%tone% %fill%" },
-      "match": ["button", "a[data-ulex-button]", "input[type=submit]", "input[type=button]", "input[type=reset]"],
-      "axes": ["tone", "fill", "size", "shape"],
-      "shape": { "values": ["box", "pill", "square"], "_note": "square = icon-only" },
+      "example": {
+        "tag": "button",
+        "text": "%tone% %fill%"
+      },
+      "match": [
+        "button",
+        "a[data-ulex-button]",
+        "input[type=submit]",
+        "input[type=button]",
+        "input[type=reset]"
+      ],
+      "axes": [
+        "tone",
+        "fill",
+        "size",
+        "shape"
+      ],
+      "shape": {
+        "values": [
+          "box",
+          "pill",
+          "square"
+        ],
+        "_note": "square = icon-only"
+      },
       "a11y": {
         "requiresAccessibleName": true,
-        "minTarget": { "aa": 24, "aaa": 44 },
+        "minTarget": {
+          "aa": 24,
+          "aaa": 44
+        },
         "rules": [
-          { "id": "icon-only-name", "when": "no text content", "require": "aria-label or aria-labelledby", "severity": "error" },
-          { "id": "no-fixed-height", "require": "min-height, not height", "severity": "error", "sc": "1.4.12" },
-          { "id": "anchor-needs-href", "when": "a[data-ulex-button]", "require": "href", "severity": "error", "sc": "4.1.2" }
+          {
+            "id": "icon-only-name",
+            "when": "no text content",
+            "require": "aria-label or aria-labelledby",
+            "severity": "error"
+          },
+          {
+            "id": "no-fixed-height",
+            "require": "min-height, not height",
+            "severity": "error",
+            "sc": "1.4.12"
+          },
+          {
+            "id": "anchor-needs-href",
+            "when": "a[data-ulex-button]",
+            "require": "href",
+            "severity": "error",
+            "sc": "4.1.2"
+          }
         ]
       }
     },
-
     "buttonGroup": {
-      "match": ["[data-ulex-group=\"button\"]"],
-      "axes": ["size"],
+      "match": [
+        "[data-ulex-group=\"button\"]"
+      ],
+      "axes": [
+        "size"
+      ],
       "a11y": {
         "rules": [
-          { "id": "group-name", "require": "role=group with aria-label, or a fieldset/legend", "severity": "error" },
-          { "id": "no-li-wrapper", "_note": "unlike oat's menu.buttons, children are the controls themselves", "severity": "error" }
+          {
+            "id": "group-name",
+            "require": "role=group with aria-label, or a fieldset/legend",
+            "severity": "error"
+          },
+          {
+            "id": "no-li-wrapper",
+            "_note": "unlike oat's menu.buttons, children are the controls themselves",
+            "severity": "error"
+          }
         ]
       }
     },
-
     "badge": {
-      "example": { "tag": "span", "attribute": "data-ulex-badge", "text": "%tone% %fill%" },
-      "match": ["[data-ulex-badge]"],
-      "axes": ["tone", "fill", "size", "shape"],
-      "a11y": { "rules": [{ "id": "tone-second-channel", "require": "text content or aria-label", "severity": "error", "sc": "1.4.1" }] }
+      "example": {
+        "tag": "span",
+        "attribute": "data-ulex-badge",
+        "text": "%tone% %fill%"
+      },
+      "match": [
+        "[data-ulex-badge]"
+      ],
+      "axes": [
+        "tone",
+        "fill",
+        "size",
+        "shape"
+      ],
+      "a11y": {
+        "rules": [
+          {
+            "id": "tone-second-channel",
+            "require": "text content or aria-label",
+            "severity": "error",
+            "sc": "1.4.1"
+          }
+        ]
+      }
     },
-
     "tag": {
-      "example": { "tag": "span", "attribute": "data-ulex-tag", "text": "%tone% %fill%" },
-      "match": ["[data-ulex-tag]"],
-      "axes": ["tone", "fill", "size", "shape"],
+      "example": {
+        "tag": "span",
+        "attribute": "data-ulex-tag",
+        "text": "%tone% %fill%"
+      },
+      "match": [
+        "[data-ulex-tag]"
+      ],
+      "axes": [
+        "tone",
+        "fill",
+        "size",
+        "shape"
+      ],
       "a11y": {
-        "minTarget": { "aa": 24, "aaa": 44, "_when": "interactive" },
-        "rules": [{ "id": "tone-second-channel", "require": "text content or aria-label", "severity": "error", "sc": "1.4.1" }]
+        "minTarget": {
+          "aa": 24,
+          "aaa": 44,
+          "_when": "interactive"
+        },
+        "rules": [
+          {
+            "id": "tone-second-channel",
+            "require": "text content or aria-label",
+            "severity": "error",
+            "sc": "1.4.1"
+          }
+        ]
       }
     },
-
     "alert": {
-      "example": { "tag": "div", "attribute": "data-ulex-alert", "text": "%tone% %fill% — the message carries the meaning." },
-      "match": ["[data-ulex-alert]"],
-      "axes": ["tone", "fill"],
+      "example": {
+        "tag": "div",
+        "attribute": "data-ulex-alert",
+        "text": "%tone% %fill% — the message carries the meaning."
+      },
+      "match": [
+        "[data-ulex-alert]"
+      ],
+      "axes": [
+        "tone",
+        "fill"
+      ],
       "a11y": {
         "rules": [
-          { "id": "live-role-by-tone", "map": { "danger": "alert", "warning": "alert", "neutral": "status", "info": "status", "success": "status", "accent": "status" }, "severity": "error", "sc": "4.1.3" },
-          { "id": "tone-second-channel", "require": "text content", "severity": "error", "sc": "1.4.1" }
+          {
+            "id": "live-role-by-tone",
+            "map": {
+              "danger": "alert",
+              "warning": "alert",
+              "neutral": "status",
+              "info": "status",
+              "success": "status",
+              "accent": "status"
+            },
+            "severity": "error",
+            "sc": "4.1.3"
+          },
+          {
+            "id": "tone-second-channel",
+            "require": "text content",
+            "severity": "error",
+            "sc": "1.4.1"
+          }
         ]
       }
     },
-
     "field": {
-      "match": ["[data-ulex-field]"],
-      "axes": ["size", "tone"],
-      "slots": ["data-ulex-hint", "data-ulex-error", "data-ulex-field-row"],
+      "match": [
+        "[data-ulex-field]"
+      ],
+      "axes": [
+        "size",
+        "tone"
+      ],
+      "slots": [
+        "data-ulex-hint",
+        "data-ulex-error",
+        "data-ulex-field-row"
+      ],
       "a11y": {
         "rules": [
-          { "id": "label-association", "require": "label[for] matching control id, or a wrapping label", "severity": "error", "sc": "3.3.2" },
-          { "id": "error-message-linked", "when": "aria-invalid=true", "require": "aria-describedby pointing at the message", "severity": "error", "sc": "3.3.1" },
-          { "id": "control-edge-contrast", "require": "--ulex-edge-control >= 3:1", "severity": "error", "sc": "1.4.11" },
-          { "id": "no-placeholder-as-label", "severity": "error", "sc": "3.3.2" }
+          {
+            "id": "label-association",
+            "require": "label[for] matching control id, or a wrapping label",
+            "severity": "error",
+            "sc": "3.3.2"
+          },
+          {
+            "id": "error-message-linked",
+            "when": "aria-invalid=true",
+            "require": "aria-describedby pointing at the message",
+            "severity": "error",
+            "sc": "3.3.1"
+          },
+          {
+            "id": "control-edge-contrast",
+            "require": "--ulex-edge-control >= 3:1",
+            "severity": "error",
+            "sc": "1.4.11"
+          },
+          {
+            "id": "no-placeholder-as-label",
+            "severity": "error",
+            "sc": "3.3.2"
+          }
         ]
       }
     },
-
     "shell": {
-      "match": ["[data-ulex-shell]"],
-      "publishes": ["--ulex-nav-h", "--ulex-sidebar-w"],
-      "slots": ["data-ulex-nav", "data-ulex-sidebar", "data-ulex-main",
-                "data-ulex-skip-link", "data-ulex-nav-spacer"],
+      "match": [
+        "[data-ulex-shell]"
+      ],
+      "publishes": [
+        "--ulex-nav-h",
+        "--ulex-sidebar-w"
+      ],
+      "slots": [
+        "data-ulex-nav",
+        "data-ulex-sidebar",
+        "data-ulex-main",
+        "data-ulex-skip-link",
+        "data-ulex-nav-spacer"
+      ],
       "a11y": {
         "rules": [
-          { "id": "nav-name-when-multiple", "require": "aria-label on each nav when more than one", "severity": "error", "sc": "1.3.1" },
-          { "id": "current-page", "require": "aria-current=\"page\" on the active item", "severity": "error" },
-          { "id": "focus-not-obscured", "require": "scroll-margin-block-start: var(--ulex-nav-h) under sticky nav", "severity": "error", "sc": "2.4.11" },
-          { "id": "reflow", "require": "nav wraps; no horizontal scroll at 320px", "severity": "error", "sc": "1.4.10" },
-          { "id": "skip-link", "require": "a skip link to [data-ulex-main]", "severity": "error", "sc": "2.4.1" }
+          {
+            "id": "nav-name-when-multiple",
+            "require": "aria-label on each nav when more than one",
+            "severity": "error",
+            "sc": "1.3.1"
+          },
+          {
+            "id": "current-page",
+            "require": "aria-current=\"page\" on the active item",
+            "severity": "error"
+          },
+          {
+            "id": "focus-not-obscured",
+            "require": "scroll-margin-block-start: var(--ulex-nav-h) under sticky nav",
+            "severity": "error",
+            "sc": "2.4.11"
+          },
+          {
+            "id": "reflow",
+            "require": "nav wraps; no horizontal scroll at 320px",
+            "severity": "error",
+            "sc": "1.4.10"
+          },
+          {
+            "id": "skip-link",
+            "require": "a skip link to [data-ulex-main]",
+            "severity": "error",
+            "sc": "2.4.1"
+          }
         ]
       }
     },
-
     "dialog": {
-      "match": ["dialog"],
-      "axes": ["size"],
+      "match": [
+        "dialog"
+      ],
+      "axes": [
+        "size"
+      ],
       "a11y": {
         "rules": [
-          { "id": "dialog-name", "require": "aria-label or aria-labelledby", "severity": "error" },
-          { "id": "escape-closes", "severity": "error", "sc": "2.1.2" },
-          { "id": "focus-returns", "require": "focus returns to the invoker on close", "severity": "error", "sc": "2.4.3" }
+          {
+            "id": "dialog-name",
+            "require": "aria-label or aria-labelledby",
+            "severity": "error"
+          },
+          {
+            "id": "escape-closes",
+            "severity": "error",
+            "sc": "2.1.2"
+          },
+          {
+            "id": "focus-returns",
+            "require": "focus returns to the invoker on close",
+            "severity": "error",
+            "sc": "2.4.3"
+          }
         ]
       }
     },
-
     "table": {
-      "match": ["table"],
-      "axes": ["size"],
+      "match": [
+        "table"
+      ],
+      "axes": [
+        "size"
+      ],
       "cellModifiers": {
-        "data-ulex-cell": ["numeric", "meta", "bar"],
+        "data-ulex-cell": [
+          "numeric",
+          "meta",
+          "bar"
+        ],
         "_note": "numeric = right-aligned, tabular-nums, --ulex-font-meta; meta = quieter identifiers and timestamps; bar = the column holding a stacked bar"
       },
-      "slots": ["data-ulex-sticky-head"],
+      "slots": [
+        "data-ulex-sticky-head"
+      ],
       "a11y": {
         "rules": [
-          { "id": "table-headers", "require": "th with scope",
+          {
+            "id": "table-headers",
+            "require": "th with scope",
             "_note": "warn, not error: <th> inside <thead> is implicitly associated in a simple table. Being wrong-strict here trains people to ignore the linter.",
-            "severity": "warn", "sc": "1.3.1" },
-          { "id": "caption-or-name", "require": "caption or aria-label", "severity": "warn" }
+            "severity": "warn",
+            "sc": "1.3.1"
+          },
+          {
+            "id": "caption-or-name",
+            "require": "caption or aria-label",
+            "severity": "warn"
+          }
         ]
       }
     },
-
     "stack": {
-      "match": ["[data-ulex-stack]"],
-      "axes": ["size", "align"],
+      "match": [
+        "[data-ulex-stack]"
+      ],
+      "axes": [
+        "size",
+        "align"
+      ],
       "_note": "Vertical flow. Gap comes from `size`, horizontal placement from `align` -- no new axis. The whole utility surface is this and `row`; it is deliberately not going to grow.",
-      "a11y": { "rules": [] }
+      "a11y": {
+        "rules": []
+      }
     },
-
     "row": {
-      "match": ["[data-ulex-row]"],
-      "axes": ["size", "align"],
+      "match": [
+        "[data-ulex-row]"
+      ],
+      "axes": [
+        "size",
+        "align"
+      ],
       "_note": "A wrapping horizontal cluster. Wraps rather than scrolls, so it cannot break 1.4.10.",
-      "a11y": { "rules": [] }
+      "a11y": {
+        "rules": []
+      }
     },
-
     "card": {
-      "example": { "tag": "div", "attribute": "data-ulex-card", "text": "%tone% %fill%" },
-      "match": ["[data-ulex-card]", "a[data-ulex-card]"],
-      "axes": ["tone", "fill", "size"],
+      "example": {
+        "tag": "div",
+        "attribute": "data-ulex-card",
+        "text": "%tone% %fill%"
+      },
+      "match": [
+        "[data-ulex-card]",
+        "a[data-ulex-card]"
+      ],
+      "axes": [
+        "tone",
+        "fill",
+        "size"
+      ],
       "_note": "Parts are <header>, <footer> and the flow between them -- no slot attributes, because those elements already carry the meaning.",
       "a11y": {
         "rules": [
-          { "id": "tone-second-channel", "require": "card content", "severity": "error", "sc": "1.4.1" }
+          {
+            "id": "tone-second-channel",
+            "require": "card content",
+            "severity": "error",
+            "sc": "1.4.1"
+          }
         ]
       }
     },
-
     "accordion": {
-      "match": ["details"],
-      "axes": ["size"],
+      "match": [
+        "details"
+      ],
+      "axes": [
+        "size"
+      ],
       "_note": "Native <details>. The disclosure state is [open], which is both the styling hook and what the platform announces -- the reason data-ulex-open is forbidden.",
       "a11y": {
         "rules": [
-          { "id": "requires-element", "element": "summary",
+          {
+            "id": "requires-element",
+            "element": "summary",
             "_note": "without a <summary> the disclosure has no control and no accessible name",
-            "severity": "error", "sc": "4.1.2" }
+            "severity": "error",
+            "sc": "4.1.2"
+          }
         ]
       }
     },
-
     "progress": {
-      "match": ["progress"],
-      "axes": ["tone", "size"],
+      "match": [
+        "progress"
+      ],
+      "axes": [
+        "tone",
+        "size"
+      ],
       "_note": "A task advancing. The element carries its value in the accessibility tree already; only the name has to be supplied.",
-      "a11y": { "requiresAccessibleName": true, "rules": [] }
+      "a11y": {
+        "requiresAccessibleName": true,
+        "rules": []
+      }
     },
-
     "meter": {
-      "match": ["meter"],
-      "axes": ["tone", "size"],
+      "match": [
+        "meter"
+      ],
+      "axes": [
+        "tone",
+        "size"
+      ],
       "_note": "A measurement within a known range -- not a task advancing. Its optimum/suboptimum bands come from the element's own min/max/low/high, not from the tone axis.",
-      "a11y": { "requiresAccessibleName": true, "rules": [] }
+      "a11y": {
+        "requiresAccessibleName": true,
+        "rules": []
+      }
     },
-
     "cell": {
-      "match": ["[data-ulex-cell]"],
-      "axes": ["tone"],
+      "match": [
+        "[data-ulex-cell]"
+      ],
+      "axes": [
+        "tone",
+        "emphasis"
+      ],
       "_note": "A table cell modifier. Declared as a component in its own right because it takes the tone axis -- a numeric cell showing a blocked count is `data-ulex-cell=\"numeric\" data-ulex-tone=\"warning\"`. The legal values come from table.cellModifiers.",
       "a11y": {
         "rules": [
-          { "id": "tone-second-channel",
+          {
+            "id": "tone-second-channel",
             "_note": "the cell's own figure is the text channel",
-            "require": "cell content", "severity": "error", "sc": "1.4.1" }
+            "require": "cell content",
+            "severity": "error",
+            "sc": "1.4.1"
+          }
         ]
       }
     },
-
     "bar": {
       "example": {
-        "tag": "div", "attribute": "data-ulex-bar",
-        "attrs": { "role": "img", "aria-label": "3 done, 1 blocked" },
+        "tag": "div",
+        "attribute": "data-ulex-bar",
+        "attrs": {
+          "role": "img",
+          "aria-label": "3 done, 1 blocked"
+        },
         "html": "<span data-ulex-bar-segment data-ulex-tone=\"success\" style=\"--ulex-bar-part: 3\"></span><span data-ulex-bar-segment data-ulex-tone=\"warning\" style=\"--ulex-bar-part: 1\"></span>"
       },
-      "match": ["[data-ulex-bar]"],
-      "axes": ["size"],
+      "match": [
+        "[data-ulex-bar]"
+      ],
+      "axes": [
+        "size"
+      ],
       "_note": "stacked proportional bar; each segment is a barSegment carrying a tone and a --ulex-bar-part proportion",
       "a11y": {
         "rules": [
-          { "id": "graphic-alt", "require": "role=img with aria-label giving the values as text", "severity": "error", "sc": "1.1.1" },
-          { "id": "requires-slot", "slot": "data-ulex-bar-segment", "severity": "error" }
+          {
+            "id": "graphic-alt",
+            "require": "role=img with aria-label giving the values as text",
+            "severity": "error",
+            "sc": "1.1.1"
+          },
+          {
+            "id": "requires-slot",
+            "slot": "data-ulex-bar-segment",
+            "severity": "error"
+          }
         ]
       }
     },
-
     "barSegment": {
-      "match": ["[data-ulex-bar-segment]"],
-      "axes": ["tone"],
+      "match": [
+        "[data-ulex-bar-segment]"
+      ],
+      "axes": [
+        "tone"
+      ],
       "_note": "One band of a bar. It has no semantic element to stand on, so it carries an explicit attribute rather than being matched as 'any child' -- the same reason field declares hint and error but styles bare <label> and <input>. Its proportion is the --ulex-bar-part custom property, set inline.",
       "a11y": {
         "rules": [
-          { "id": "presentational-in-img",
+          {
+            "id": "presentational-in-img",
             "_note": "Children of role=img are presentational: the graphic's accessible name replaces its subtree, so a segment needs no text of its own. The tone-second-channel rule honours this rather than demanding text that would never be announced.",
-            "severity": "info", "sc": "1.4.1" }
+            "severity": "info",
+            "sc": "1.4.1"
+          }
         ]
       }
     },
-
     "stat": {
       "example": {
-        "tag": "div", "attribute": "data-ulex-stat",
+        "tag": "div",
+        "attribute": "data-ulex-stat",
         "html": "<span data-ulex-stat-value>42</span><span data-ulex-stat-label>%tone% %size%</span>"
       },
-      "match": ["[data-ulex-stat]"],
-      "axes": ["tone", "size"],
-      "slots": ["data-ulex-stat-value", "data-ulex-stat-label"],
+      "match": [
+        "[data-ulex-stat]"
+      ],
+      "axes": [
+        "tone",
+        "size",
+        "emphasis"
+      ],
+      "slots": [
+        "data-ulex-stat-value",
+        "data-ulex-stat-label"
+      ],
       "a11y": {
         "rules": [
-          { "id": "requires-slot", "slot": "data-ulex-stat-label",
+          {
+            "id": "requires-slot",
+            "slot": "data-ulex-stat-label",
             "_note": "a bare figure carries no meaning, and a toned figure with no label would be colour as the only channel",
-            "severity": "error", "sc": "1.4.1" }
+            "severity": "error",
+            "sc": "1.4.1"
+          }
         ]
       }
     },
-
     "tabs": {
-      "match": ["[data-ulex-tabs]"],
-      "axes": ["size"],
-      "slots": ["data-ulex-tabs-sync", "data-ulex-tab-key"],
+      "match": [
+        "[data-ulex-tabs]"
+      ],
+      "axes": [
+        "size"
+      ],
+      "slots": [
+        "data-ulex-tabs-sync",
+        "data-ulex-tab-key"
+      ],
       "_note": "Progressive: with no script every panel stays visible under its tab, so nothing is hidden behind a control that does not work. data-ulex-tabs-sync groups tab sets that switch together (choose Python in one code block and every block follows); tabs are matched across a group by visible label, or by data-ulex-tab-key where the labels differ.",
       "a11y": {
         "rules": [
-          { "id": "aria-pattern", "require": "role=tablist / tab / tabpanel with aria-selected and aria-controls", "severity": "error" },
-          { "id": "roving-tabindex", "require": "arrow-key navigation, single tab stop", "severity": "error", "sc": "2.1.1" }
+          {
+            "id": "aria-pattern",
+            "require": "role=tablist / tab / tabpanel with aria-selected and aria-controls",
+            "severity": "error"
+          },
+          {
+            "id": "roving-tabindex",
+            "require": "arrow-key navigation, single tab stop",
+            "severity": "error",
+            "sc": "2.1.1"
+          }
         ]
       }
     },
-
     "prose": {
-      "match": ["[data-ulex-prose]"],
-      "axes": ["size"],
+      "match": [
+        "[data-ulex-prose]"
+      ],
+      "axes": [
+        "size",
+        "emphasis"
+      ],
       "a11y": {
         "rules": [
-          { "id": "measure", "require": "max-inline-size: var(--ulex-measure)", "severity": "error", "sc": "1.4.8" },
-          { "id": "never-justified", "severity": "error", "sc": "1.4.8" }
+          {
+            "id": "measure",
+            "require": "max-inline-size: var(--ulex-measure)",
+            "severity": "error",
+            "sc": "1.4.8"
+          },
+          {
+            "id": "never-justified",
+            "severity": "error",
+            "sc": "1.4.8"
+          }
         ]
       }
     },
-
     "visuallyHidden": {
-      "match": ["[data-ulex-visually-hidden]"],
+      "match": [
+        "[data-ulex-visually-hidden]"
+      ],
       "axes": [],
       "_note": "Clipped, not display:none — must stay in the accessibility tree.",
-      "a11y": { "rules": [] }
+      "a11y": {
+        "rules": []
+      }
     },
-
     "skipLink": {
-      "match": ["[data-ulex-skip-link]"],
+      "match": [
+        "[data-ulex-skip-link]"
+      ],
       "axes": [],
       "a11y": {
         "rules": [
-          { "id": "targets-main", "require": "href pointing at the [data-ulex-main] id", "severity": "error", "sc": "2.4.1" },
-          { "id": "visible-on-focus", "severity": "error", "sc": "2.4.7" }
+          {
+            "id": "targets-main",
+            "require": "href pointing at the [data-ulex-main] id",
+            "severity": "error",
+            "sc": "2.4.1"
+          },
+          {
+            "id": "visible-on-focus",
+            "severity": "error",
+            "sc": "2.4.7"
+          }
         ]
       }
     },
-
     "tooltip": {
-      "match": ["[data-ulex-tooltip]"],
+      "match": [
+        "[data-ulex-tooltip]"
+      ],
       "optIn": true,
-      "slots": ["data-ulex-tooltip-bubble"],
+      "slots": [
+        "data-ulex-tooltip-bubble"
+      ],
       "_note": "NEVER derived from [title]. Oat's global [title] transform is both a 1.4.10 reflow bug and a 1.4.13 failure.",
       "a11y": {
         "rules": [
-          { "id": "dismissible", "require": "Escape dismisses without moving focus", "severity": "error", "sc": "1.4.13" },
-          { "id": "hoverable", "require": "pointer can move onto the tooltip without it closing", "severity": "error", "sc": "1.4.13" },
-          { "id": "no-global-title", "require": "library must not style [title]", "severity": "error" }
+          {
+            "id": "dismissible",
+            "require": "Escape dismisses without moving focus",
+            "severity": "error",
+            "sc": "1.4.13"
+          },
+          {
+            "id": "hoverable",
+            "require": "pointer can move onto the tooltip without it closing",
+            "severity": "error",
+            "sc": "1.4.13"
+          },
+          {
+            "id": "no-global-title",
+            "require": "library must not style [title]",
+            "severity": "error"
+          }
         ]
       }
     }
   },
-
   "tokens": {
-    "surfaces": ["--ulex-bg", "--ulex-surface", "--ulex-surface-hi"],
+    "surfaces": [
+      "--ulex-bg",
+      "--ulex-surface",
+      "--ulex-surface-hi"
+    ],
     "text": {
       "_contract": "every entry must meet the profile's textContrast against EVERY surface listed above",
-      "members": ["--ulex-text", "--ulex-text-dim", "--ulex-text-subtle", "--ulex-accent"]
+      "members": [
+        "--ulex-text",
+        "--ulex-text-dim",
+        "--ulex-text-subtle",
+        "--ulex-accent"
+      ]
     },
     "edges": {
-      "--ulex-edge-subtle":  { "duty": "decoration", "minContrast": null },
-      "--ulex-edge-control": { "duty": "control boundary", "minContrast": 3.0, "sc": "1.4.11" },
-      "--ulex-edge-strong":  { "duty": "emphasis", "minContrast": 3.0, "sc": "1.4.11" },
-      "--ulex-ring":         { "duty": "focus indicator", "minContrast": 3.0, "sc": "1.4.11 / 2.4.13", "minWidth": "2px" }
+      "--ulex-edge-subtle": {
+        "duty": "decoration",
+        "minContrast": null
+      },
+      "--ulex-edge-control": {
+        "duty": "control boundary",
+        "minContrast": 3,
+        "sc": "1.4.11"
+      },
+      "--ulex-edge-strong": {
+        "duty": "emphasis",
+        "minContrast": 3,
+        "sc": "1.4.11"
+      },
+      "--ulex-ring": {
+        "duty": "focus indicator",
+        "minContrast": 3,
+        "sc": "1.4.11 / 2.4.13",
+        "minWidth": "2px"
+      }
     },
     "tones": {
       "_contract": "tone foregrounds meet textContrast; tone fills meet nonTextContrast",
-      "members": ["--ulex-tone-accent", "--ulex-tone-danger", "--ulex-tone-success", "--ulex-tone-warning", "--ulex-tone-info"]
+      "members": [
+        "--ulex-tone-accent",
+        "--ulex-tone-danger",
+        "--ulex-tone-success",
+        "--ulex-tone-warning",
+        "--ulex-tone-info"
+      ]
     },
     "type": {
-      "roles": ["--ulex-font-sans", "--ulex-font-mono", "--ulex-font-meta"],
+      "roles": [
+        "--ulex-font-sans",
+        "--ulex-font-mono",
+        "--ulex-font-meta"
+      ],
       "_note": "--ulex-font-meta is a semantic role (counts, ids, timestamps), not decoration. The quiet theme maps it to mono.",
       "scale": "--ulex-text-1 … --ulex-text-8, all rem-based (1.4.4)"
     },
     "elevation": {
-      "members": ["--ulex-shadow-sm", "--ulex-shadow-md", "--ulex-shadow-lg"],
+      "members": [
+        "--ulex-shadow-sm",
+        "--ulex-shadow-md",
+        "--ulex-shadow-lg"
+      ],
       "_note": "must be settable to `none` by a theme without patching components"
     },
-    "layout": ["--ulex-space-1 … --ulex-space-16", "--ulex-radius-sm|md|lg|full", "--ulex-nav-h", "--ulex-sidebar-w", "--ulex-row-h", "--ulex-measure"],
-    "motion": { "members": ["--ulex-transition-fast", "--ulex-transition"], "_note": "all uses gated on prefers-reduced-motion (2.3.3)" }
+    "layout": [
+      "--ulex-space-1 … --ulex-space-16",
+      "--ulex-radius-sm|md|lg|full",
+      "--ulex-nav-h",
+      "--ulex-sidebar-w",
+      "--ulex-row-h",
+      "--ulex-measure"
+    ],
+    "motion": {
+      "members": [
+        "--ulex-transition-fast",
+        "--ulex-transition"
+      ],
+      "_note": "all uses gated on prefers-reduced-motion (2.3.3)"
+    }
   },
-
   "themes": {
-    "plain": { "modes": ["light", "dark"], "basis": "shadcn / oat", "elevation": true },
-    "quiet": { "modes": ["dark"], "basis": "zed / delta / helical", "elevation": false, "openQuestion": "light mode is design work, not derivation" }
+    "plain": {
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "basis": "shadcn / oat",
+      "elevation": true
+    },
+    "quiet": {
+      "modes": [
+        "dark"
+      ],
+      "basis": "zed / delta / helical",
+      "elevation": false,
+      "openQuestion": "light mode is design work, not derivation"
+    }
   },
-
-  "layers": ["ulex.theme", "ulex.base", "ulex.components", "ulex.utilities"]
+  "layers": [
+    "ulex.theme",
+    "ulex.base",
+    "ulex.components",
+    "ulex.utilities"
+  ]
 }

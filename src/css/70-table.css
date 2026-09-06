@@ -60,6 +60,15 @@
      <td data-ulex-cell="numeric" data-ulex-tone="danger">. */
   [data-ulex-cell="numeric"][data-ulex-tone] { color: var(--_ink); }
 
+  /* Loudness, from the emphasis axis. It is declared after the tone rule and
+     with equal specificity on purpose: on a cell that carries both, quiet
+     wins, because a muttered figure is quiet before it is red. This is the
+     `.num.dim` and `.num.nil` helical was hand-rolling. */
+  [data-ulex-cell][data-ulex-emphasis] {
+    color: var(--_emph, inherit);
+    font-weight: var(--_emph-weight, inherit);
+  }
+
   /* Identifiers, timestamps, shelfmarks -- quieter, and in the meta face. */
   [data-ulex-cell="meta"] {
     font-family: var(--ulex-font-meta);
