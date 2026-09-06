@@ -1,3 +1,8 @@
 node_modules/
 dist/
 .DS_Store
+
+# Captured third-party reference material for ULX-1 and ULX-11: oat's and
+# zensical's own markup and computed styles, kept locally for comparison.
+# Not ours to commit, and re-pullable from the URLs each file names.
+reference/
