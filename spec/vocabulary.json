@@ -1156,11 +1156,11 @@
     },
     "quiet": {
       "modes": [
+        "light",
         "dark"
       ],
       "basis": "zed / delta / helical",
-      "elevation": false,
-      "openQuestion": "light mode is design work, not derivation"
+      "elevation": false
     }
   },
   "layers": [

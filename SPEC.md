@@ -564,19 +564,25 @@ Should the name ever change, the change is confined to:
 Each is a task in `.helical/tasks/`, so a decision taken there closes it here
 rather than leaving two records to disagree.
 
-1. **Light `quiet`.** — *ULX-12, open.* Design work, not derivation: helical is
-   dark-only and its palette is tuned for dark. Dark-only ships first.
-2. **Icons.** Out of scope, or a minimal set? Icon-only controls carry an
+1. **Icons.** Out of scope, or a minimal set? Icon-only controls carry an
    accessible-name rule either way, and the linter already enforces it.
-3. **APCA.** WCAG 2.2 ratios are the enforced standard here. Worth reporting
+2. **APCA.** WCAG 2.2 ratios are the enforced standard here. Worth reporting
    APCA Lc alongside as advisory, since it models dark-mode thin text better?
-4. **How much further does JS go?** — *partly settled.* Tabs and tooltip ship
+3. **How much further does JS go?** — *partly settled.* Tabs and tooltip ship
    scripts, each because the platform genuinely cannot express the behaviour:
    a roving tabindex, and the three things 1.4.13 asks of a tooltip. Dropdown is
    the next candidate, and the popover API may make it unnecessary.
 
 ### Settled since first draft
 
+- **Light `quiet`.** — *ULX-12, closed.* Designed against the contract rather
+  than derived from the dark values: three text levels, edges split by duty,
+  tones clearing 4.5:1 on every surface. What carries over is the character —
+  blue-cast neutrals rather than pure grey, elevation as a step in lightness
+  rather than a shadow, and "raised" still meaning closer to white, the same
+  direction dark moves, so no component's surface logic changes. Passes at AA
+  and at AAA; the tightest margin is `--ulex-text-subtle` at 4.82:1 against a
+  4.5 floor. §6.
 - **An emphasis axis.** — *ULX-2, closed.* A sixth axis,
   `data-ulex-emphasis="strong|normal|quiet"`, rather than a `quiet` value on
   `tone`. The cheaper option was rejected because it would have made the tone

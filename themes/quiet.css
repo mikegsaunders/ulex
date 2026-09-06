@@ -93,3 +93,63 @@
      below it: soft carries no tint at AAA and reads as outline. */
   --ulex-fill-soft-mix: 0%;
 }
+
+/* @mode light */
+/* Light quiet.
+ *
+ * Not an inversion. helical's palette is tuned for dark, and flipping it gives
+ * muddy tones and hairlines that vanish, so this is designed against the same
+ * contract rather than derived from the values above: three text levels, edges
+ * split by duty, tones that clear 4.5:1 on every surface.
+ *
+ * What carries over is the character, not the numbers. The neutrals stay
+ * blue-cast rather than pure grey, the elevation stays a step in lightness
+ * rather than a shadow, and "raised" still means closer to white — the same
+ * direction the dark mode moves, so a component's surface logic is unchanged.
+ */
+[data-ulex-theme="quiet"][data-ulex-mode="light"] {
+  color-scheme: light;
+
+  --ulex-bg:          #eef1f5;
+  --ulex-surface:     #f8fafc;
+  --ulex-surface-hi:  #ffffff;
+
+  --ulex-text:        #1c1f26;
+  --ulex-text-dim:    #464c57;
+  --ulex-text-subtle: #626a77;
+  --ulex-accent:      #1f56b0;
+
+  --ulex-edge-subtle:  #d7dce3;
+  --ulex-edge-control: #7c8593;
+  --ulex-edge-strong:  #5d6674;
+  --ulex-ring:         #1f56b0;
+
+  --ulex-tone-accent:  #1f56b0;
+  --ulex-tone-danger:  #b02a1f;
+  --ulex-tone-success: #10643c;
+  --ulex-tone-warning: #7a4a05;
+  --ulex-tone-info:    #40506a;
+
+  --ulex-tone-neutral: #1c1f26;
+  --ulex-neutral-fill: #dfe4ea;
+  --ulex-neutral-on:   #1c1f26;
+
+  --ulex-on-tone: #ffffff;
+
+  --ulex-fill-soft-mix: 10%;
+}
+
+/* @profile aaa */
+/* At 7:1 the dim and subtle levels converge here as they do in the dark mode,
+   and every tone darkens onto the threshold. Soft carries no tint at AAA. */
+[data-ulex-theme="quiet"][data-ulex-mode="light"][data-ulex-level="aaa"] {
+  --ulex-text-dim:     #33383f;
+  --ulex-text-subtle:  #454b55;
+  --ulex-accent:       #17418a;
+  --ulex-tone-accent:  #17418a;
+  --ulex-tone-danger:  #8f2118;
+  --ulex-tone-success: #0c4d2e;
+  --ulex-tone-warning: #5e3904;
+  --ulex-tone-info:    #333f54;
+  --ulex-fill-soft-mix: 0%;
+}
