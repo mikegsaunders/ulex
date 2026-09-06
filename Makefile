@@ -42,6 +42,7 @@ check: gen manifest contrast lint test
 gen:
 	@node tools/gen-matrix.mjs
 	@node tools/gen-agents.mjs
+	@node tools/gen-docs.mjs
 
 manifest:
 	@node tools/check-manifest.mjs
@@ -51,7 +52,7 @@ contrast:
 	@node tools/contrast.mjs --level=aaa
 
 lint:
-	@node tools/lint.mjs examples
+	@node tools/lint.mjs examples docs
 
 test:
 	@node --test test/*.test.mjs

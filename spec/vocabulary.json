@@ -2,6 +2,7 @@
   "$schema": "./vocabulary.schema.json",
   "version": "0.0.0-draft",
   "name": "ulex",
+  "description": "A lightweight, opinionated HTML and CSS UI library with a closed, lintable vocabulary, two themes, and WCAG 2.2 AA as a build gate rather than an aspiration.",
   "prefix": "ulex",
   "_comment": "Single source of truth. CSS, docs, linter rules, AGENTS.md and editor completions are all generated from this file. The build fails if source CSS and this manifest disagree.",
   "conformance": {

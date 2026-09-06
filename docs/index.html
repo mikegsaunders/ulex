@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en" data-ulex-theme="quiet">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overview — ulex</title>
+  <link rel="stylesheet" href="../src/css/01-contract.css">
+  <link rel="stylesheet" href="../themes/quiet.css">
+  <link rel="stylesheet" href="../src/css/00-base.css">
+  <link rel="stylesheet" href="../src/css/02-axes.css">
+  <link rel="stylesheet" href="../src/css/03-layout.css">
+  <link rel="stylesheet" href="../src/css/10-shell.css">
+  <link rel="stylesheet" href="../src/css/12-breadcrumb.css">
+  <link rel="stylesheet" href="../src/css/15-card.css">
+  <link rel="stylesheet" href="../src/css/18-avatar.css">
+  <link rel="stylesheet" href="../src/css/20-button.css">
+  <link rel="stylesheet" href="../src/css/22-switch.css">
+  <link rel="stylesheet" href="../src/css/25-dialog.css">
+  <link rel="stylesheet" href="../src/css/28-pagination.css">
+  <link rel="stylesheet" href="../src/css/30-field.css">
+  <link rel="stylesheet" href="../src/css/35-accordion.css">
+  <link rel="stylesheet" href="../src/css/40-alert.css">
+  <link rel="stylesheet" href="../src/css/45-progress.css">
+  <link rel="stylesheet" href="../src/css/48-skeleton.css">
+  <link rel="stylesheet" href="../src/css/50-badge.css">
+  <link rel="stylesheet" href="../src/css/52-spinner.css">
+  <link rel="stylesheet" href="../src/css/55-tabs.css">
+  <link rel="stylesheet" href="../src/css/58-dropdown.css">
+  <link rel="stylesheet" href="../src/css/60-tag.css">
+  <link rel="stylesheet" href="../src/css/62-toast.css">
+  <link rel="stylesheet" href="../src/css/65-tooltip.css">
+  <link rel="stylesheet" href="../src/css/70-table.css">
+  <link rel="stylesheet" href="../src/css/80-bar.css">
+  <link rel="stylesheet" href="../src/css/90-stat.css">
+</head>
+<body>
+<div data-ulex-shell>
+  <a href="#main" data-ulex-skip-link>Skip to content</a>
+  <header data-ulex-nav>
+    <strong>ulex</strong>
+    <span data-ulex-badge data-ulex-fill="soft">v0.0.0-draft</span>
+  </header>
+  <nav data-ulex-sidebar aria-label="Documentation">
+    <a href="./index.html" aria-current="page">Overview</a>
+    <a href="./axes.html">Axes</a>
+    <a href="./accessibility.html">Accessibility</a>
+    <a href="./tokens.html">Tokens</a>
+    <a href="./button.html">button</a>
+    <a href="./button-group.html">buttonGroup</a>
+    <a href="./badge.html">badge</a>
+    <a href="./tag.html">tag</a>
+    <a href="./alert.html">alert</a>
+    <a href="./toast.html">toast</a>
+    <a href="./field.html">field</a>
+    <a href="./switch.html">switch</a>
+    <a href="./shell.html">shell</a>
+    <a href="./breadcrumb.html">breadcrumb</a>
+    <a href="./pagination.html">pagination</a>
+    <a href="./dialog.html">dialog</a>
+    <a href="./dropdown.html">dropdown</a>
+    <a href="./dropdown-menu.html">dropdownMenu</a>
+    <a href="./table.html">table</a>
+    <a href="./stack.html">stack</a>
+    <a href="./row.html">row</a>
+    <a href="./card.html">card</a>
+    <a href="./avatar.html">avatar</a>
+    <a href="./avatar-group.html">avatarGroup</a>
+    <a href="./accordion.html">accordion</a>
+    <a href="./progress.html">progress</a>
+    <a href="./skeleton.html">skeleton</a>
+    <a href="./spinner.html">spinner</a>
+    <a href="./meter.html">meter</a>
+    <a href="./cell.html">cell</a>
+    <a href="./bar.html">bar</a>
+    <a href="./bar-segment.html">barSegment</a>
+    <a href="./stat.html">stat</a>
+    <a href="./tabs.html">tabs</a>
+    <a href="./prose.html">prose</a>
+    <a href="./visually-hidden.html">visuallyHidden</a>
+    <a href="./skip-link.html">skipLink</a>
+    <a href="./tooltip.html">tooltip</a>
+  </nav>
+  <main id="main" data-ulex-main>
+
+    <h1>ulex</h1>
+    <p data-ulex-prose>A lightweight, opinionated HTML and CSS UI library with a closed, lintable vocabulary, two themes, and WCAG 2.2 AA as a build gate rather than an aspiration.</p>
+
+    <p data-ulex-prose>
+      Every page in this directory is generated from
+      <code>spec/vocabulary.json</code> by <code>tools/gen-docs.mjs</code>.
+      Nothing here is hand-written, so nothing here can disagree with the CSS,
+      the linter or the agent guide. Edit the manifest, run <code>make gen</code>.
+    </p>
+
+    <div data-ulex-row>
+      <div data-ulex-stat>
+        <b data-ulex-stat-value>34</b><span data-ulex-stat-label>Components</span></div>
+      <div data-ulex-stat>
+        <b data-ulex-stat-value>6</b><span data-ulex-stat-label>Axes</span></div>
+      <div data-ulex-stat>
+        <b data-ulex-stat-value>56</b>
+        <span data-ulex-stat-label>Enforced rules</span></div>
+    </div>
+
+    <h2>Components</h2>
+    <table data-ulex-size="sm">
+      <caption>Every component, what it matches, and the axes it supports</caption>
+      <thead>
+        <tr>
+          <th scope="col">Component</th>
+          <th scope="col">Matches</th>
+          <th scope="col">Axes</th>
+          <th scope="col" data-ulex-cell="numeric">Rules</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row"><a href="./button.html">button</a></th>
+          <td><code>button</code>, <code>a[data-ulex-button]</code>, <code>input[type=submit]</code>, <code>input[type=button]</code>, <code>input[type=reset]</code></td>
+          <td><span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">tone</span> <span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">fill</span> <span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">size</span> <span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">shape</span></td>
+          <td data-ulex-cell="numeric">3</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./button-group.html">buttonGroup</a></th>
+          <td><code>[data-ulex-group="button"]</code></td>
+          <td><span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">size</span></td>
+          <td data-ulex-cell="numeric">2</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./badge.html">badge</a></th>
+          <td><code>[data-ulex-badge]</code></td>
+          <td><span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">tone</span> <span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">fill</span> <span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">size</span> <span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">shape</span></td>
+          <td data-ulex-cell="numeric">1</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./tag.html">tag</a></th>
+          <td><code>[data-ulex-tag]</code></td>
+          <td><span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">tone</span> <span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">fill</span> <span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">size</span> <span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">shape</span></td>
+          <td data-ulex-cell="numeric">1</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./alert.html">alert</a></th>
+          <td><code>[data-ulex-alert]</code></td>
+          <td><span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">tone</span> <span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">fill</span></td>
+          <td data-ulex-cell="numeric">2</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./toast.html">toast</a></th>
+          <td><code>[data-ulex-toast]</code></td>
+          <td><span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">tone</span></td>
+          <td data-ulex-cell="numeric">3</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./field.html">field</a></th>
+          <td><code>[data-ulex-field]</code></td>
+          <td><span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">size</span> <span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">tone</span></td>
+          <td data-ulex-cell="numeric">4</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./switch.html">switch</a></th>
+          <td><code>input[type="checkbox"][role="switch"]</code></td>
+          <td><span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">size</span></td>
+          <td data-ulex-cell="numeric">2</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./shell.html">shell</a></th>
+          <td><code>[data-ulex-shell]</code></td>
+          <td data-ulex-cell="meta">&mdash;</td>
+          <td data-ulex-cell="numeric">5</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./breadcrumb.html">breadcrumb</a></th>
+          <td><code>nav[data-ulex-breadcrumb]</code></td>
+          <td data-ulex-cell="meta">&mdash;</td>
+          <td data-ulex-cell="numeric">3</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./pagination.html">pagination</a></th>
+          <td><code>nav[data-ulex-pagination]</code></td>
+          <td><span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">size</span></td>
+          <td data-ulex-cell="numeric">2</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./dialog.html">dialog</a></th>
+          <td><code>dialog</code></td>
+          <td><span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">size</span></td>
+          <td data-ulex-cell="numeric">3</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./dropdown.html">dropdown</a></th>
+          <td><code>[data-ulex-dropdown]</code></td>
+          <td data-ulex-cell="meta">&mdash;</td>
+          <td data-ulex-cell="numeric">2</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./dropdown-menu.html">dropdownMenu</a></th>
+          <td><code>[data-ulex-dropdown-menu]</code></td>
+          <td data-ulex-cell="meta">&mdash;</td>
+          <td data-ulex-cell="numeric">1</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./table.html">table</a></th>
+          <td><code>table</code></td>
+          <td><span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">size</span></td>
+          <td data-ulex-cell="numeric">2</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./stack.html">stack</a></th>
+          <td><code>[data-ulex-stack]</code></td>
+          <td><span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">size</span> <span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">align</span></td>
+          <td data-ulex-cell="numeric" data-ulex-emphasis="quiet">&mdash;</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./row.html">row</a></th>
+          <td><code>[data-ulex-row]</code></td>
+          <td><span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">size</span> <span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">align</span></td>
+          <td data-ulex-cell="numeric" data-ulex-emphasis="quiet">&mdash;</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./card.html">card</a></th>
+          <td><code>[data-ulex-card]</code>, <code>a[data-ulex-card]</code></td>
+          <td><span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">tone</span> <span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">fill</span> <span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">size</span></td>
+          <td data-ulex-cell="numeric">1</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./avatar.html">avatar</a></th>
+          <td><code>[data-ulex-avatar]</code></td>
+          <td><span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">size</span> <span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">shape</span></td>
+          <td data-ulex-cell="numeric">1</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./avatar-group.html">avatarGroup</a></th>
+          <td><code>[data-ulex-group="avatar"]</code></td>
+          <td><span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">size</span></td>
+          <td data-ulex-cell="numeric">1</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./accordion.html">accordion</a></th>
+          <td><code>details</code></td>
+          <td><span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">size</span></td>
+          <td data-ulex-cell="numeric">1</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./progress.html">progress</a></th>
+          <td><code>progress</code></td>
+          <td><span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">tone</span> <span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">size</span></td>
+          <td data-ulex-cell="numeric" data-ulex-emphasis="quiet">&mdash;</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./skeleton.html">skeleton</a></th>
+          <td><code>[data-ulex-skeleton]</code></td>
+          <td data-ulex-cell="meta">&mdash;</td>
+          <td data-ulex-cell="numeric">1</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./spinner.html">spinner</a></th>
+          <td><code>[data-ulex-spinner]</code></td>
+          <td><span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">size</span> <span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">tone</span></td>
+          <td data-ulex-cell="numeric">1</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./meter.html">meter</a></th>
+          <td><code>meter</code></td>
+          <td><span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">tone</span> <span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">size</span></td>
+          <td data-ulex-cell="numeric" data-ulex-emphasis="quiet">&mdash;</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./cell.html">cell</a></th>
+          <td><code>[data-ulex-cell]</code></td>
+          <td><span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">tone</span> <span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">emphasis</span></td>
+          <td data-ulex-cell="numeric">1</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./bar.html">bar</a></th>
+          <td><code>[data-ulex-bar]</code></td>
+          <td><span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">size</span></td>
+          <td data-ulex-cell="numeric">2</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./bar-segment.html">barSegment</a></th>
+          <td><code>[data-ulex-bar-segment]</code></td>
+          <td><span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">tone</span></td>
+          <td data-ulex-cell="numeric">1</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./stat.html">stat</a></th>
+          <td><code>[data-ulex-stat]</code></td>
+          <td><span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">tone</span> <span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">size</span> <span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">emphasis</span></td>
+          <td data-ulex-cell="numeric">1</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./tabs.html">tabs</a></th>
+          <td><code>[data-ulex-tabs]</code></td>
+          <td><span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">size</span></td>
+          <td data-ulex-cell="numeric">2</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./prose.html">prose</a></th>
+          <td><code>[data-ulex-prose]</code></td>
+          <td><span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">size</span> <span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">emphasis</span></td>
+          <td data-ulex-cell="numeric">2</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./visually-hidden.html">visuallyHidden</a></th>
+          <td><code>[data-ulex-visually-hidden]</code></td>
+          <td data-ulex-cell="meta">&mdash;</td>
+          <td data-ulex-cell="numeric" data-ulex-emphasis="quiet">&mdash;</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./skip-link.html">skipLink</a></th>
+          <td><code>[data-ulex-skip-link]</code></td>
+          <td data-ulex-cell="meta">&mdash;</td>
+          <td data-ulex-cell="numeric">2</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./tooltip.html">tooltip</a></th>
+          <td><code>[data-ulex-tooltip]</code></td>
+          <td data-ulex-cell="meta">&mdash;</td>
+          <td data-ulex-cell="numeric">3</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </main>
+</div>
+</body>
+</html>

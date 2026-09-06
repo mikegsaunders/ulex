@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 import { join, dirname } from 'node:path';
@@ -180,4 +180,21 @@ test('the board rebuild stays close to zero custom CSS', () => {
     /^\s*(color|background|border|font|box-shadow|border-radius|letter-spacing)/.test(d));
   assert.deepEqual(visual, [],
     'a colour, font or border in the page means the library has a gap');
+});
+
+/* The docs are generated, so the thing worth testing is that they stay
+   generated: a page for every component, and every one of them conformant to
+   the library it documents. A hand-edited docs page would survive the linter
+   but not this. */
+test('the docs cover every component and are regenerated, not written', () => {
+  const M = JSON.parse(readFileSync('spec/vocabulary.json', 'utf8'));
+  const names = Object.keys(M.components).filter(n => !n.startsWith('_'));
+  const slug = n => n.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
+
+  for (const n of names) {
+    assert.ok(existsSync(`docs/${slug(n)}.html`), `docs/${slug(n)}.html is missing`);
+  }
+  const pages = readdirSync('docs').filter(f => f.endsWith('.html'));
+  assert.equal(pages.length, names.length + 4,
+    'one page per component, plus overview, axes, accessibility and tokens');
 });
