@@ -16,6 +16,12 @@
   <link rel="stylesheet" href="../src/css/55-tabs.css">
   <link rel="stylesheet" href="../src/css/65-tooltip.css">
   <link rel="stylesheet" href="../src/css/10-shell.css">
+  <link rel="stylesheet" href="../src/css/12-breadcrumb.css">
+  <link rel="stylesheet" href="../src/css/18-avatar.css">
+  <link rel="stylesheet" href="../src/css/22-switch.css">
+  <link rel="stylesheet" href="../src/css/28-pagination.css">
+  <link rel="stylesheet" href="../src/css/48-skeleton.css">
+  <link rel="stylesheet" href="../src/css/52-spinner.css">
   <link rel="stylesheet" href="../src/css/20-button.css">
   <link rel="stylesheet" href="../src/css/30-field.css">
   <link rel="stylesheet" href="../src/css/40-alert.css">
@@ -343,6 +349,80 @@
         <tr><th scope="row">Maps</th><td data-ulex-cell="numeric">61</td></tr>
       </tbody>
     </table>
+
+    <h2>Navigation, people and waiting</h2>
+
+    <nav data-ulex-breadcrumb aria-label="Breadcrumb">
+      <ol>
+        <li><a href="#top">Collections</a></li>
+        <li><a href="#top">Manuscripts</a></li>
+        <li><a href="#top">Western</a></li>
+        <li><a href="#top" aria-current="page">MS.1400&ndash;1899</a></li>
+      </ol>
+    </nav>
+
+    <nav data-ulex-pagination aria-label="Results">
+      <ul>
+        <li><a href="#top" rel="prev">&larr; Previous</a></li>
+        <li><a href="#top">1</a></li>
+        <li><a href="#top">2</a></li>
+        <li><span aria-current="page">3</span></li>
+        <li><a href="#top">4</a></li>
+        <li aria-hidden="true">&hellip;</li>
+        <li><a href="#top">27</a></li>
+        <li><a href="#top" rel="next">Next &rarr;</a></li>
+      </ul>
+    </nav>
+
+    <div data-ulex-row>
+      <span data-ulex-group="avatar" role="group" aria-label="Catalogued by">
+        <figure data-ulex-avatar aria-label="Jane Doe">JD</figure>
+        <figure data-ulex-avatar aria-label="Alex Lee">AL</figure>
+        <figure data-ulex-avatar aria-label="Sam Ng">SN</figure>
+      </span>
+      <figure data-ulex-avatar data-ulex-size="lg" aria-label="National Library"
+              data-ulex-shape="box">NL</figure>
+      <label data-ulex-row>
+        <input type="checkbox" role="switch" checked>
+        Show catalogued items
+      </label>
+      <label data-ulex-row>
+        <input type="checkbox" role="switch" data-ulex-size="sm" disabled>
+        Include withdrawn
+      </label>
+    </div>
+
+    <p>
+      A spinner is a picture of waiting and is always <code>aria-hidden</code>;
+      the text beside it says what is being waited for. A skeleton is hidden the
+      same way, and the region announces itself once rather than once per
+      placeholder &mdash; which is what <code>role="status"</code> on every
+      skeleton would do.
+    </p>
+
+    <div data-ulex-row>
+      <span data-ulex-row>
+        <span data-ulex-spinner aria-hidden="true"></span>
+        <span>Fetching results</span>
+      </span>
+      <span data-ulex-row>
+        <span data-ulex-spinner data-ulex-size="lg" data-ulex-tone="accent"
+              aria-hidden="true"></span>
+        <span>Reindexing</span>
+      </span>
+    </div>
+
+    <article data-ulex-card aria-busy="true" aria-describedby="loading-note">
+      <p id="loading-note" data-ulex-visually-hidden>Loading the next collection</p>
+      <div data-ulex-row>
+        <span data-ulex-skeleton="block" aria-hidden="true"
+              style="inline-size: 3rem; min-block-size: 3rem;"></span>
+        <span data-ulex-stack style="flex: 1;">
+          <span data-ulex-skeleton="line" aria-hidden="true"></span>
+          <span data-ulex-skeleton="line" aria-hidden="true" style="inline-size: 60%;"></span>
+        </span>
+      </div>
+    </article>
 
     <h2>Badges and tags</h2>
 

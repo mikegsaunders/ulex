@@ -1,0 +1,53 @@
+/* Spinner -- a picture of waiting.
+ *
+ * Always aria-hidden, and the linter enforces it. The spinner says only that
+ * something is happening; what is happening is the job of the text beside it
+ * and of aria-busy on the region. A spinner that announces itself announces
+ * "image", which helps nobody.
+ *
+ *   <span data-ulex-row>
+ *     <span data-ulex-spinner aria-hidden="true"></span>
+ *     <span>Fetching results</span>
+ *   </span>
+ *
+ * 2.2.2 is why there is no full-page blocking variant: an indefinite spinner
+ * over the whole page is unstoppable moving content with nothing behind it.
+ */
+
+@layer ulex.components {
+
+  :where([data-ulex-spinner]) {
+    --_spinner-size: 1rem;
+    --_ink: var(--ulex-text-dim);
+
+    display: inline-block;
+    flex: none;
+    inline-size: var(--_spinner-size);
+    block-size: var(--_spinner-size);
+    vertical-align: middle;
+
+    border: 2px solid color-mix(in srgb, var(--_ink) 25%, transparent);
+    border-block-start-color: var(--_ink);
+    border-radius: var(--ulex-radius-full);
+    animation: ulex-spin 700ms linear infinite;
+  }
+
+  @keyframes ulex-spin { to { transform: rotate(1turn); } }
+
+  /* 2.3.3 -- reduced motion gets a pulse in place of rotation, not nothing:
+     the element must still say "working". The pulse is opacity between two
+     values well short of invisible, so it never reads as a flash. */
+  @media (prefers-reduced-motion: reduce) {
+    [data-ulex-spinner] {
+      animation: ulex-spin-still 1.6s ease-in-out infinite;
+      border-block-start-color: var(--_ink);
+    }
+    @keyframes ulex-spin-still {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0.45; }
+    }
+  }
+
+  [data-ulex-spinner][data-ulex-size="sm"] { --_spinner-size: 0.75rem; border-width: 1.5px; }
+  [data-ulex-spinner][data-ulex-size="lg"] { --_spinner-size: 1.5rem; border-width: 3px; }
+}

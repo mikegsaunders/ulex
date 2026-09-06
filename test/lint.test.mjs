@@ -130,3 +130,29 @@ test('a <label for> names a labelable element', () => {
     'progress named by <label for> must not be reported as unnamed:\n' +
     JSON.stringify(out.findings, null, 2));
 });
+
+test('the components added for oat parity carry their contract', () => {
+  const { out } = run(['test/fixtures/bad.html']);
+  const by = id => out.findings.filter(f => f.rule === id);
+
+  assert.ok(by('requires-name').some(f => /avatar/.test(f.message)),
+    'an avatar with neither a label nor initials must be caught');
+  assert.ok(by('requires-name').some(f => /breadcrumb/.test(f.message)),
+    'a landmark is named by aria-label, not by the links inside it');
+  assert.ok(by('requires-current').some(f => /pagination/.test(f.message)),
+    'a pager that styles the current page without marking it must be caught');
+  assert.equal(by('requires-attribute').length, 2,
+    'skeleton and spinner are decorative by contract and must be aria-hidden');
+});
+
+test('a decorative element is exempt from the tone rule', () => {
+  const { out } = run(['examples/shell.html']);
+  assert.equal(out.findings.filter(f => f.rule === 'tone-second-channel').length, 0,
+    'an aria-hidden spinner conveys nothing, so its tone cannot be the only channel');
+});
+
+test('the current item need not be a link to itself', () => {
+  const { out } = run(['examples/shell.html']);
+  assert.equal(out.findings.filter(f => f.rule === 'nav-current').length, 0,
+    'aria-current on a <span> is the better pagination markup and must pass');
+});

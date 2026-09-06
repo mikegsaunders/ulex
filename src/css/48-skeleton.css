@@ -1,0 +1,54 @@
+/* Skeleton -- the shape of content that has not arrived.
+ *
+ * Decorative by contract, and the linter enforces it: every skeleton is
+ * aria-hidden="true". oat marks each one role="status", which announces
+ * nothing at all (the element is empty) and creates one live region per
+ * placeholder, so a loading card can register five.
+ *
+ * The announcement belongs to the region that is loading, once:
+ *
+ *   <div aria-busy="true" aria-describedby="l">
+ *     <p id="l" data-ulex-visually-hidden>Loading results</p>
+ *     <div data-ulex-skeleton="line" aria-hidden="true"></div>
+ *   </div>
+ */
+
+@layer ulex.components {
+
+  :where([data-ulex-skeleton]) {
+    display: block;
+    background: var(--ulex-neutral-fill);
+    border-radius: var(--ulex-radius-sm);
+    /* Never a target and never selectable: there is nothing there yet. */
+    user-select: none;
+    pointer-events: none;
+  }
+
+  [data-ulex-skeleton="line"] {
+    block-size: 0.75em;
+    margin-block: 0.25em;
+    border-radius: var(--ulex-radius-full);
+  }
+  [data-ulex-skeleton="block"] {
+    block-size: 100%;
+    min-block-size: 3rem;
+    border-radius: var(--ulex-radius-md);
+  }
+
+  /* The shimmer. A background sweep rather than an opacity pulse, because a
+     pulse flashes the whole block and 2.3.1 counts flashes. */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-ulex-skeleton] {
+      background-image: linear-gradient(90deg,
+        transparent 0%,
+        color-mix(in srgb, var(--ulex-text-subtle) 12%, transparent) 50%,
+        transparent 100%);
+      background-size: 200% 100%;
+      animation: ulex-skeleton 1.4s ease-in-out infinite;
+    }
+    @keyframes ulex-skeleton {
+      from { background-position: 200% 0; }
+      to   { background-position: -200% 0; }
+    }
+  }
+}

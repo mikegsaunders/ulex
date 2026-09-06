@@ -52,14 +52,21 @@ Bare semantic markup is always valid: `<button>`, `<table>`, `<dialog>`,
 | **tag** | `[data-ulex-tag]` | tone, fill, size, shape | tone-second-channel |
 | **alert** | `[data-ulex-alert]` | tone, fill | live-role-by-tone, tone-second-channel |
 | **field** | `[data-ulex-field]` | size, tone | label-association, error-message-linked, control-edge-contrast, no-placeholder-as-label |
+| **switch** | `input[type="checkbox"][role="switch"]` | size | requires-name, target-size |
 | **shell** | `[data-ulex-shell]` | — | nav-name-when-multiple, current-page, focus-not-obscured, reflow, skip-link |
+| **breadcrumb** | `nav[data-ulex-breadcrumb]` | — | requires-name, requires-current, requires-element |
+| **pagination** | `nav[data-ulex-pagination]` | size | requires-name, requires-current |
 | **dialog** | `dialog` | size | dialog-name, escape-closes, focus-returns |
 | **table** | `table` | size | — |
 | **stack** | `[data-ulex-stack]` | size, align | — |
 | **row** | `[data-ulex-row]` | size, align | — |
 | **card** | `[data-ulex-card]`, `a[data-ulex-card]` | tone, fill, size | tone-second-channel |
+| **avatar** | `[data-ulex-avatar]` | size, shape | requires-name |
+| **avatarGroup** | `[data-ulex-group="avatar"]` | size | requires-name |
 | **accordion** | `details` | size | requires-element |
 | **progress** | `progress` | tone, size | accessible-name |
+| **skeleton** | `[data-ulex-skeleton]` | — | requires-attribute |
+| **spinner** | `[data-ulex-spinner]` | size, tone | requires-attribute |
 | **meter** | `meter` | tone, size | accessible-name |
 | **cell** | `[data-ulex-cell]` | tone, emphasis | tone-second-channel |
 | **bar** | `[data-ulex-bar]` | size | graphic-alt, requires-slot |

@@ -88,5 +88,22 @@
       <p>Are you sure?</p>
     </dialog>
 
+    <!-- an avatar with neither a label nor initials names nobody -->
+    <figure data-ulex-avatar></figure>
+
+    <!-- a landmark is named by aria-label, never by the links inside it -->
+    <nav data-ulex-breadcrumb>
+      <ol><li><a href="#a">Home</a></li><li><a href="#b">Deep</a></li></ol>
+    </nav>
+
+    <!-- a pager that styles the current page without marking it -->
+    <nav data-ulex-pagination aria-label="Results">
+      <ul><li><a href="#a">1</a></li><li><a href="#b">2</a></li></ul>
+    </nav>
+
+    <!-- decorative by contract: both of these must be aria-hidden -->
+    <div data-ulex-skeleton="line"></div>
+    <span data-ulex-spinner></span>
+
   </main>
 </div>

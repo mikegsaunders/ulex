@@ -1,0 +1,85 @@
+/* Switch -- a checkbox with role="switch", never a div.
+ *
+ * The platform gives keyboard operation, the checked state, form participation
+ * and the announced role for free. All four are commonly reimplemented and
+ * none of them is reimplemented correctly, so this file only paints: the state
+ * read is :checked, and there is no data attribute for it.
+ *
+ * The track is the target. It is held at --ulex-target-min on both axes so
+ * compact density cannot shrink it below the 2.5.8 floor.
+ */
+
+@layer ulex.components {
+
+  :where(input[type="checkbox"][role="switch"]) {
+    --_track-w: 2.25rem;
+    --_track-h: 1.25rem;
+    --_gap: 2px;
+
+    appearance: none;
+    flex: none;
+    inline-size: var(--_track-w);
+    block-size: var(--_track-h);
+    /* The painted track can be smaller than the target; the box never is. */
+    min-inline-size: var(--ulex-target-min);
+    min-block-size: var(--ulex-target-min);
+
+    display: inline-grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    padding: var(--_gap);
+    margin: 0;
+    vertical-align: middle;
+    cursor: pointer;
+
+    background: var(--ulex-neutral-fill);
+    border: 1px solid var(--ulex-edge-control);
+    border-radius: var(--ulex-radius-full);
+    transition: background var(--ulex-transition-fast),
+                border-color var(--ulex-transition-fast);
+  }
+
+  /* The thumb. A pseudo-element, so the markup stays one element. */
+  input[type="checkbox"][role="switch"]::before {
+    content: "";
+    inline-size: calc(var(--_track-h) - var(--_gap) * 2 - 2px);
+    block-size: calc(var(--_track-h) - var(--_gap) * 2 - 2px);
+    border-radius: var(--ulex-radius-full);
+    background: var(--ulex-text-dim);
+    transform: translateX(0);
+    transition: transform var(--ulex-transition-fast), background var(--ulex-transition-fast);
+  }
+
+  input[type="checkbox"][role="switch"]:checked {
+    background: var(--ulex-tone-accent);
+    border-color: var(--ulex-tone-accent);
+  }
+  input[type="checkbox"][role="switch"]:checked::before {
+    background: var(--ulex-on-tone);
+    transform: translateX(calc(var(--_track-w) - var(--_track-h)));
+  }
+
+  input[type="checkbox"][role="switch"]:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  /* 1.4.11 -- the on/off difference must survive forced colours, where our
+     background is replaced. The thumb position carries it, but a border on
+     the thumb is what makes the position visible against a flat canvas. */
+  @media (forced-colors: active) {
+    input[type="checkbox"][role="switch"]::before {
+      background: ButtonText;
+      border: 1px solid ButtonText;
+    }
+    input[type="checkbox"][role="switch"]:checked::before { background: Highlight; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    input[type="checkbox"][role="switch"],
+    input[type="checkbox"][role="switch"]::before { transition: none; }
+  }
+
+  input[type="checkbox"][role="switch"][data-ulex-size="sm"] { --_track-w: 1.875rem; --_track-h: 1rem; }
+  input[type="checkbox"][role="switch"][data-ulex-size="lg"] { --_track-w: 2.75rem; --_track-h: 1.5rem; }
+}

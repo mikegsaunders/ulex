@@ -1,0 +1,69 @@
+/* Avatar -- a person or thing, as a picture or as initials.
+ *
+ * The accessible name lives on the avatar, and the <img> inside is always
+ * alt="". Naming both makes a screen reader say the person twice, which is
+ * the most common way this component is got wrong.
+ *
+ * A group reuses data-ulex-group, the same attribute buttonGroup uses. A new
+ * attribute per kind of grouping would be several ways to say one thing.
+ */
+
+@layer ulex.components {
+
+  :where([data-ulex-avatar]) {
+    --_avatar-size: 2rem;
+
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--_avatar-size);
+    block-size: var(--_avatar-size);
+    margin: 0;
+    overflow: hidden;
+
+    background: var(--ulex-neutral-fill);
+    color: var(--ulex-text-dim);
+    border: 1px solid var(--ulex-edge-subtle);
+    border-radius: var(--ulex-radius-full);
+
+    font-family: var(--ulex-font-meta);
+    font-size: calc(var(--_avatar-size) * 0.4);
+    font-weight: var(--ulex-weight-medium);
+    line-height: 1;
+    text-transform: uppercase;
+    user-select: none;
+  }
+
+  [data-ulex-avatar] > img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  [data-ulex-avatar][data-ulex-size="sm"] { --_avatar-size: 1.5rem; }
+  [data-ulex-avatar][data-ulex-size="lg"] { --_avatar-size: 3rem; }
+
+  /* Round is the default because a face is round. `box` is the escape hatch
+     for a thing rather than a person -- a collection, an institution. */
+  [data-ulex-avatar][data-ulex-shape="box"]    { border-radius: var(--ulex-radius-md); }
+  [data-ulex-avatar][data-ulex-shape="square"] { border-radius: 0; }
+
+  /* ---------- the group ---------- */
+
+  :where([data-ulex-group="avatar"]) {
+    display: inline-flex;
+    align-items: center;
+  }
+  /* Overlap, with a ring cut out of the one behind so the edge stays legible
+     on any surface. margin, not a negative gap: gap cannot go negative. */
+  [data-ulex-group="avatar"] > [data-ulex-avatar] + [data-ulex-avatar] {
+    margin-inline-start: calc(var(--_avatar-size, 2rem) * -0.3);
+  }
+  [data-ulex-group="avatar"] > [data-ulex-avatar] {
+    box-shadow: 0 0 0 2px var(--ulex-surface);
+  }
+  [data-ulex-group="avatar"][data-ulex-size="sm"] > [data-ulex-avatar] { --_avatar-size: 1.5rem; }
+  [data-ulex-group="avatar"][data-ulex-size="lg"] > [data-ulex-avatar] { --_avatar-size: 3rem; }
+}

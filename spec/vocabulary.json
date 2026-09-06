@@ -364,6 +364,31 @@
         ]
       }
     },
+    "switch": {
+      "match": [
+        "input[type=\"checkbox\"][role=\"switch\"]"
+      ],
+      "axes": [
+        "size"
+      ],
+      "_note": "A checkbox with role=\"switch\" — not a div. The platform gives keyboard operation, the checked state and form participation for free, and none of the three can be reimplemented correctly. State is :checked, never a data attribute.",
+      "a11y": {
+        "rules": [
+          {
+            "id": "requires-name",
+            "require": "an associated <label>, or aria-label",
+            "severity": "error",
+            "sc": "4.1.2"
+          },
+          {
+            "id": "target-size",
+            "require": "the track is at least 24x24 including padding",
+            "severity": "error",
+            "sc": "2.5.8"
+          }
+        ]
+      }
+    },
     "shell": {
       "match": [
         "[data-ulex-shell]"
@@ -409,6 +434,68 @@
             "require": "a skip link to [data-ulex-main]",
             "severity": "error",
             "sc": "2.4.1"
+          }
+        ]
+      }
+    },
+    "breadcrumb": {
+      "match": [
+        "nav[data-ulex-breadcrumb]"
+      ],
+      "_note": "A <nav> holding an <ol>: the order is the meaning, so it is an ordered list. Separators are CSS, never text — oat puts \"/\" in an aria-hidden <li>, which is markup doing a stylesheet's job.",
+      "a11y": {
+        "rules": [
+          {
+            "id": "requires-name",
+            "require": "aria-label on the <nav>, since a page may have several",
+            "severity": "error",
+            "sc": "1.3.1",
+            "nameFrom": [
+              "aria-label",
+              "aria-labelledby"
+            ]
+          },
+          {
+            "id": "requires-current",
+            "value": "page",
+            "require": "the last crumb carries aria-current=\"page\"",
+            "severity": "error",
+            "sc": "4.1.2"
+          },
+          {
+            "id": "requires-element",
+            "element": "ol",
+            "severity": "error"
+          }
+        ]
+      }
+    },
+    "pagination": {
+      "match": [
+        "nav[data-ulex-pagination]"
+      ],
+      "axes": [
+        "size"
+      ],
+      "_note": "Links, not buttons: each page is a location with a URL. The current page is aria-current=\"page\" and is not a link to itself.",
+      "a11y": {
+        "rules": [
+          {
+            "id": "requires-name",
+            "require": "aria-label on the <nav>",
+            "severity": "error",
+            "sc": "1.3.1",
+            "nameFrom": [
+              "aria-label",
+              "aria-labelledby"
+            ]
+          },
+          {
+            "id": "requires-current",
+            "value": "page",
+            "require": "the current page carries aria-current=\"page\"",
+            "severity": "error",
+            "sc": "4.1.2"
           }
         ]
       }
@@ -529,6 +616,49 @@
         ]
       }
     },
+    "avatar": {
+      "match": [
+        "[data-ulex-avatar]"
+      ],
+      "axes": [
+        "size",
+        "shape"
+      ],
+      "_note": "The image inside is always alt=\"\" — the name belongs on the avatar, not on the picture, or a screen reader hears the person twice.",
+      "a11y": {
+        "rules": [
+          {
+            "id": "requires-name",
+            "require": "aria-label, or text content for initials",
+            "severity": "error",
+            "sc": "1.1.1"
+          }
+        ]
+      }
+    },
+    "avatarGroup": {
+      "match": [
+        "[data-ulex-group=\"avatar\"]"
+      ],
+      "axes": [
+        "size"
+      ],
+      "_note": "Reuses data-ulex-group, the same attribute buttonGroup uses. A new attribute per grouping would be five ways to say one thing.",
+      "a11y": {
+        "rules": [
+          {
+            "id": "requires-name",
+            "require": "role=\"group\" with aria-label naming the set",
+            "severity": "error",
+            "sc": "1.3.1",
+            "nameFrom": [
+              "aria-label",
+              "aria-labelledby"
+            ]
+          }
+        ]
+      }
+    },
     "accordion": {
       "match": [
         "details"
@@ -561,6 +691,50 @@
       "a11y": {
         "requiresAccessibleName": true,
         "rules": []
+      }
+    },
+    "skeleton": {
+      "match": [
+        "[data-ulex-skeleton]"
+      ],
+      "values": [
+        "line",
+        "block"
+      ],
+      "_note": "Decorative by contract. oat marks every skeleton role=\"status\", which announces nothing (the element is empty) and creates one live region per placeholder. Here the placeholder is aria-hidden and the region it sits in carries aria-busy, so the page says \"loading\" once.",
+      "a11y": {
+        "rules": [
+          {
+            "id": "requires-attribute",
+            "attribute": "aria-hidden",
+            "value": "true",
+            "require": "the placeholder is hidden from assistive technology",
+            "severity": "error",
+            "sc": "1.3.1"
+          }
+        ]
+      }
+    },
+    "spinner": {
+      "match": [
+        "[data-ulex-spinner]"
+      ],
+      "axes": [
+        "size",
+        "tone"
+      ],
+      "_note": "A picture of waiting, and nothing more. It is always aria-hidden; the text beside it is what says what is being waited for, and the container carries aria-busy. Honours prefers-reduced-motion.",
+      "a11y": {
+        "rules": [
+          {
+            "id": "requires-attribute",
+            "attribute": "aria-hidden",
+            "value": "true",
+            "require": "the spinner is hidden from assistive technology",
+            "severity": "error",
+            "sc": "1.3.1"
+          }
+        ]
       }
     },
     "meter": {

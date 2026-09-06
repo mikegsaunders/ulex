@@ -165,8 +165,14 @@ function lintFile(file) {
     const insideNamedGraphic = ancestors(el).some(a =>
       attrValue(a, 'role') === 'img' &&
       (attrValue(a, 'aria-label')?.trim() || hasAttr(a, 'aria-labelledby')));
+    /* An element hidden from assistive technology carries no information by
+       construction -- a decorative spinner is the case in point. Its colour
+       cannot be the only channel for something it never conveys, and the
+       meaning has to live in the text beside it either way. */
+    const decorative = attrValue(el, 'aria-hidden') === 'true'
+      || ancestors(el).some(a => attrValue(a, 'aria-hidden') === 'true');
     if (toneAttr && M.axes.tone.requiresSecondChannel
-        && !insideNamedGraphic && !hasNonColourChannel(el)) {
+        && !insideNamedGraphic && !decorative && !hasNonColourChannel(el)) {
       add(el, toneAttr, 'error', 'tone-second-channel',
         `carries a tone but no text, aria-label or other non-colour channel.`, '1.4.1');
     }
@@ -219,6 +225,55 @@ function lintFile(file) {
         if (!found) {
           add(el, null, rule.severity ?? 'error', 'requires-element',
             `<${el.tag}> needs a <${rule.element}>.`, rule.sc);
+        }
+      }
+    }
+
+    /* R5g -- the component must carry an accessible name.
+       Declarative, so a component says in the manifest that it needs naming
+       and this decides how: text content, aria-label, aria-labelledby, or a
+       <label> for the elements the HTML spec calls labelable. */
+    for (const c of mine) {
+      for (const rule of (c.spec.a11y?.rules ?? []).filter(r => r.id === 'requires-name')) {
+        /* Which sources count is the component's call, not this rule's.
+           Initials name an avatar; the links inside a <nav> do not name the
+           nav, so a landmark declares nameFrom without "text". */
+        const from = rule.nameFrom ?? ['aria-label', 'aria-labelledby', 'label', 'text'];
+        const named =
+          (from.includes('aria-label') && attrValue(el, 'aria-label')?.trim())
+          || (from.includes('aria-labelledby') && hasAttr(el, 'aria-labelledby'))
+          || (from.includes('label') && hasAssociatedLabel(el))
+          || (from.includes('text') && textOf(el).trim());
+        if (!named) {
+          add(el, null, rule.severity ?? 'error', 'requires-name',
+            `${c.name} has no accessible name: ${rule.require}.`, rule.sc);
+        }
+      }
+    }
+
+    /* R5h -- a navigation set must say which item you are on.
+       A breadcrumb or pager whose current position is styled but not marked
+       is a 4.1.2 failure: the highlight is invisible to anyone not looking. */
+    for (const c of mine) {
+      for (const rule of (c.spec.a11y?.rules ?? []).filter(r => r.id === 'requires-current')) {
+        let found = false;
+        walk(el, d => { if (attrValue(d, 'aria-current') === rule.value) found = true; });
+        if (!found) {
+          add(el, null, rule.severity ?? 'error', 'requires-current',
+            `${c.name} marks no current item: ${rule.require}.`, rule.sc);
+        }
+      }
+    }
+
+    /* R5i -- a plain attribute the component is not correct without.
+       Both users of this are decorative-by-contract: a skeleton and a spinner
+       must be aria-hidden, so the page announces "loading" once from the
+       region that is busy rather than once per placeholder. */
+    for (const c of mine) {
+      for (const rule of (c.spec.a11y?.rules ?? []).filter(r => r.id === 'requires-attribute')) {
+        if (attrValue(el, rule.attribute) !== rule.value) {
+          add(el, attr(el, rule.attribute), rule.severity ?? 'error', 'requires-attribute',
+            `${c.name} needs ${rule.attribute}="${rule.value}": ${rule.require}.`, rule.sc);
         }
       }
     }
@@ -372,7 +427,13 @@ function lintFile(file) {
   /* R9 -- current page, and R12 -- skip link */
   for (const n of navs) {
     let links = 0, current = 0;
-    walk(n, d => { if (d.tag === 'a' && hasAttr(d, 'href')) { links++; if (hasAttr(d, 'aria-current')) current++; } });
+    /* The marker is counted on any element, not only on links. The best
+       pagination markup makes the current page a <span> rather than a link to
+       the page you are already on, and the rule must not punish that. */
+    walk(n, d => {
+      if (d.tag === 'a' && hasAttr(d, 'href')) links++;
+      if (hasAttr(d, 'aria-current')) current++;
+    });
     if (links > 1 && current === 0) {
       add(n, null, 'warn', 'nav-current',
         `no link marks the current page with aria-current="page".`);

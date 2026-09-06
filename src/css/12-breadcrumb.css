@@ -1,0 +1,63 @@
+/* Breadcrumb -- where you are, as a trail.
+ *
+ * A <nav> holding an <ol>, because the order is the meaning. The separator is
+ * a pseudo-element: oat puts "/" in an aria-hidden <li>, which is markup doing
+ * a stylesheet's job and one more list item for a screen reader to skip past.
+ *
+ * The last crumb is aria-current="page" and the linter requires it. Styling
+ * the current position without marking it is a 4.1.2 failure -- the highlight
+ * is invisible to anyone not looking at it.
+ */
+
+@layer ulex.components {
+
+  :where(nav[data-ulex-breadcrumb]) > ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ulex-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--ulex-text-8);
+  }
+
+  nav[data-ulex-breadcrumb] li {
+    display: flex;
+    align-items: center;
+    gap: var(--ulex-space-1);
+    min-inline-size: 0;
+  }
+
+  nav[data-ulex-breadcrumb] li + li::before {
+    content: "/";
+    color: var(--ulex-text-subtle);
+    /* Decorative, and never selected or announced. */
+    user-select: none;
+  }
+
+  nav[data-ulex-breadcrumb] a {
+    color: var(--ulex-text-dim);
+    text-decoration: none;
+    border-radius: var(--ulex-radius-sm);
+    /* 2.5.8: a crumb is a target, so it gets the floor like any other link. */
+    min-block-size: var(--ulex-target-min);
+    display: inline-flex;
+    align-items: center;
+    padding-inline: var(--ulex-space-1);
+  }
+  nav[data-ulex-breadcrumb] a:hover { color: var(--ulex-text); text-decoration: underline; }
+
+  nav[data-ulex-breadcrumb] [aria-current="page"] {
+    color: var(--ulex-text);
+    font-weight: var(--ulex-weight-medium);
+  }
+
+  /* A long trail truncates the crumb, not the page. 1.4.10 -- no horizontal
+     scrollbar at 320px because someone has a deep hierarchy. */
+  nav[data-ulex-breadcrumb] li > :is(a, span) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

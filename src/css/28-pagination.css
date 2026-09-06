@@ -1,0 +1,71 @@
+/* Pagination -- moving between pages of a result set.
+ *
+ * Links, not buttons: each page is a location with a URL, and a button that
+ * navigates is a button lying about what it does. The current page is
+ * aria-current="page" and is deliberately not a link to itself.
+ *
+ * Every target is held at --ulex-target-min on both axes (2.5.8). A pager is
+ * exactly where small targets are traditionally worst, and it is also where
+ * mis-taps cost the most.
+ */
+
+@layer ulex.components {
+
+  :where(nav[data-ulex-pagination]) > ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ulex-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  nav[data-ulex-pagination] :is(a, span) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: var(--ulex-target-min);
+    min-block-size: var(--ulex-target-min);
+    padding-inline: var(--ulex-space-2);
+
+    font-family: var(--ulex-font-meta);
+    font-size: var(--ulex-text-8);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    text-decoration: none;
+
+    color: var(--ulex-text-dim);
+    background: transparent;
+    border: 1px solid var(--ulex-edge-subtle);
+    border-radius: var(--ulex-radius-sm);
+  }
+
+  nav[data-ulex-pagination] a:hover {
+    color: var(--ulex-text);
+    border-color: var(--ulex-edge-control);
+  }
+
+  nav[data-ulex-pagination] [aria-current="page"] {
+    color: var(--ulex-on-tone);
+    background: var(--ulex-tone-accent);
+    border-color: var(--ulex-tone-accent);
+    font-weight: var(--ulex-weight-medium);
+  }
+
+  /* A gap in the sequence. Marked in the markup as an <li> with no link, and
+     announced as nothing useful, so it is hidden rather than read as "dot dot
+     dot" between every page. */
+  nav[data-ulex-pagination] li[aria-hidden="true"] {
+    color: var(--ulex-text-subtle);
+    padding-inline: var(--ulex-space-1);
+    user-select: none;
+  }
+
+  nav[data-ulex-pagination][data-ulex-size="sm"] :is(a, span) { font-size: 0.6875rem; }
+  nav[data-ulex-pagination][data-ulex-size="lg"] :is(a, span) {
+    font-size: var(--ulex-text-7);
+    min-inline-size: 2rem;
+    min-block-size: 2rem;
+  }
+}
