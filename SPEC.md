@@ -456,15 +456,23 @@ matters most — *any `data-ulex-*` attribute not listed here is invalid; run
 
 ## 8. Component scope
 
-**v1 — earns its place from paratext or helical:**
-shell (nav + sidebar + main, with `--ulex-nav-h` published) · button · button group ·
-link · field set (input, select, textarea, checkbox, radio, switch) · table
-(incl. numeric/mono cells) · card · badge · tag/chip · alert · toast · dialog ·
-details/accordion · tabs · breadcrumb · progress · meter · stacked bar · stat
-figure · kbd · spinner · skeleton · prose block · visually-hidden
+**The built set is not listed here.** It is `spec/vocabulary.json`, rendered
+into `AGENTS.md` by `make gen`, and `make check` fails if the CSS and the
+manifest disagree. A prose list in this file would be a fourth place for the
+same facts to drift, which is the thing the manifest exists to prevent.
 
-**v2 — only on demand:** dropdown/menu · tooltip (opt-in) · pagination · avatar ·
-tag input · upload · combobox
+What belongs here is the scoping *decisions*:
+
+- **Deliberately excluded.** oat's tag input and upload, which are its heaviest
+  JavaScript; oat's twelve-column grid, which the two layout primitives
+  replace. The utility surface is closed at `stack` and `row` and will not grow
+  — see §12.
+- **Earns its place only from paratext or helical.** No component exists because
+  a gallery would look thin without it. Every one so far is traceable to markup
+  one of those two apps actually needed.
+- **Still to come:** oat parity (toast, dropdown, breadcrumb, pagination,
+  avatar, switch, skeleton, spinner) and the documentation profile. Both are
+  tracked as tasks rather than described here.
 
 ### 8.1 The shell is one primitive
 
@@ -533,22 +541,37 @@ Should the name ever change, the change is confined to:
 
 ## 12. Open questions
 
-1. **Light `quiet`.** Design work, not derivation. Ship dark-only first?
-2. **Density levels.** One `compact` switch, or a `--ulex-density` scalar?
-   Scalar is elegant and much harder to hold at the 24px target floor.
-3. **How far does JS go?** Tabs and toasts genuinely need it. Does the library
-   ship a dropdown, or point at the popover API?
-4. **Icons.** Out of scope, or a minimal set? Icon-only controls have an
-   accessible-name rule either way.
-5. **An emphasis axis?** Building the table against helical exposed a real gap.
-   helical needs `.num.dim` and `.num.nil` (a de-emphasised figure, and a
-   placeholder for zero) and `.figure.dim`, and ulex has no way to say
-   "quieter". `tone` is the wrong home: it selects *meaning* — danger, success —
-   whereas dim selects *loudness*, and conflating them muddies the one property
-   the axes exist to have. The options are a sixth axis
+Each is a task in `.helical/tasks/`, so a decision taken there closes it here
+rather than leaving two records to disagree.
+
+1. **An emphasis axis?** — *ULX-2, open.* Building the table against helical
+   exposed a real gap. helical needs `.num.dim` and `.num.nil` (a de-emphasised
+   figure, and a placeholder for zero) and `.figure.dim`, and ulex has no way to
+   say "quieter". `tone` is the wrong home: it selects *meaning* — danger,
+   success — whereas dim selects *loudness*, and conflating them muddies the one
+   property the axes exist to have. The options are a sixth axis
    (`data-ulex-emphasis="strong|normal|quiet"`, orthogonal and reusable well
    beyond tables) or a `quiet` value on `tone` (free — `--ulex-text-subtle` is
    already contrast-verified — but it makes the tone enum mean two things).
-   Deliberately not decided here.
-6. **APCA.** WCAG 2.2 ratios are the enforced standard here. Worth reporting
+   Blocks a faithful helical rebuild.
+2. **Light `quiet`.** — *ULX-12, open.* Design work, not derivation: helical is
+   dark-only and its palette is tuned for dark. Dark-only ships first.
+3. **Icons.** Out of scope, or a minimal set? Icon-only controls carry an
+   accessible-name rule either way, and the linter already enforces it.
+4. **APCA.** WCAG 2.2 ratios are the enforced standard here. Worth reporting
    APCA Lc alongside as advisory, since it models dark-mode thin text better?
+5. **How much further does JS go?** — *partly settled.* Tabs and tooltip ship
+   scripts, each because the platform genuinely cannot express the behaviour:
+   a roving tabindex, and the three things 1.4.13 asks of a tooltip. Dropdown is
+   the next candidate, and the popover API may make it unnecessary.
+
+### Settled since first draft
+
+- **Density.** One `compact` switch, not a scalar. The scalar was elegant and
+  much harder to hold at the 24px target floor, and density stopping at that
+  floor is the point.
+- **Soft fills.** The tint ceiling is a measured property of each palette, not a
+  design preference, so it is a token the contrast checker verifies. At AAA it
+  is `0%` and `soft` reads as `outline`.
+- **The utility surface.** Closed at `stack` and `row`, both justified by two
+  example pages independently hand-rolling them. Neither invents an axis.
