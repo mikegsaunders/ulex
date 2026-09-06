@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="../src/css/03-layout.css">
   <link rel="stylesheet" href="../src/css/10-shell.css">
   <link rel="stylesheet" href="../src/css/12-breadcrumb.css">
+  <link rel="stylesheet" href="../src/css/14-docsnav.css">
   <link rel="stylesheet" href="../src/css/15-card.css">
   <link rel="stylesheet" href="../src/css/18-avatar.css">
   <link rel="stylesheet" href="../src/css/20-button.css">
@@ -20,6 +21,8 @@
   <link rel="stylesheet" href="../src/css/30-field.css">
   <link rel="stylesheet" href="../src/css/35-accordion.css">
   <link rel="stylesheet" href="../src/css/40-alert.css">
+  <link rel="stylesheet" href="../src/css/42-admonition.css">
+  <link rel="stylesheet" href="../src/css/44-code.css">
   <link rel="stylesheet" href="../src/css/45-progress.css">
   <link rel="stylesheet" href="../src/css/48-skeleton.css">
   <link rel="stylesheet" href="../src/css/50-badge.css">
@@ -50,12 +53,16 @@
     <a href="./badge.html">badge</a>
     <a href="./tag.html">tag</a>
     <a href="./alert.html">alert</a>
+    <a href="./admonition.html">admonition</a>
     <a href="./toast.html">toast</a>
     <a href="./field.html">field</a>
     <a href="./switch.html">switch</a>
     <a href="./shell.html">shell</a>
+    <a href="./toc.html">toc</a>
+    <a href="./nav-tree.html">navTree</a>
     <a href="./breadcrumb.html">breadcrumb</a>
     <a href="./pagination.html">pagination</a>
+    <a href="./pager.html">pager</a>
     <a href="./dialog.html">dialog</a>
     <a href="./dropdown.html">dropdown</a>
     <a href="./dropdown-menu.html">dropdownMenu</a>
@@ -63,6 +70,8 @@
     <a href="./stack.html">stack</a>
     <a href="./row.html">row</a>
     <a href="./card.html">card</a>
+    <a href="./code.html">code</a>
+    <a href="./kbd.html">kbd</a>
     <a href="./avatar.html">avatar</a>
     <a href="./avatar-group.html">avatarGroup</a>
     <a href="./accordion.html">accordion</a>
@@ -87,7 +96,7 @@
       WCAG 2.2 AA is a build gate here, not an aspiration: every rule below is
       checked by <code>tools/lint.mjs</code> and every colour pair by
       <code>tools/contrast.mjs</code>, and <code>make check</code> fails on
-      either. 56 rules across 34 components,
+      either. 64 rules across 40 components,
       grouped by the success criterion they serve.
     </p>
 
@@ -115,16 +124,34 @@
     </table>
     <h2>1.3.1</h2>
     <table data-ulex-size="sm">
-      <caption>7 rules</caption>
+      <caption>11 rules</caption>
       <thead><tr>
         <th scope="col">Component</th><th scope="col">Rule</th>
         <th scope="col">Requires</th><th scope="col">Severity</th>
       </tr></thead>
       <tbody>
         <tr>
+          <th scope="row"><a href="./admonition.html">admonition</a></th>
+          <td><code>requires-slot</code></td>
+          <td>—</td>
+          <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
+        </tr>
+        <tr>
           <th scope="row"><a href="./shell.html">shell</a></th>
           <td><code>nav-name-when-multiple</code></td>
           <td>aria-label on each nav when more than one</td>
+          <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./toc.html">toc</a></th>
+          <td><code>requires-name</code></td>
+          <td>aria-label, since a docs page has several navs</td>
+          <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./nav-tree.html">navTree</a></th>
+          <td><code>requires-name</code></td>
+          <td>aria-label</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
@@ -137,6 +164,12 @@
           <th scope="row"><a href="./pagination.html">pagination</a></th>
           <td><code>requires-name</code></td>
           <td>aria-label on the &lt;nav&gt;</td>
+          <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./pager.html">pager</a></th>
+          <td><code>requires-name</code></td>
+          <td>aria-label</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
@@ -167,7 +200,7 @@
     </table>
     <h2>1.4.1</h2>
     <table data-ulex-size="sm">
-      <caption>8 rules</caption>
+      <caption>9 rules</caption>
       <thead><tr>
         <th scope="col">Component</th><th scope="col">Rule</th>
         <th scope="col">Requires</th><th scope="col">Severity</th>
@@ -189,6 +222,12 @@
           <th scope="row"><a href="./alert.html">alert</a></th>
           <td><code>tone-second-channel</code></td>
           <td>text content</td>
+          <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./admonition.html">admonition</a></th>
+          <td><code>tone-second-channel</code></td>
+          <td>the title states the kind in words</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
@@ -317,7 +356,7 @@
     </table>
     <h2>2.1.1</h2>
     <table data-ulex-size="sm">
-      <caption>2 rules</caption>
+      <caption>3 rules</caption>
       <thead><tr>
         <th scope="col">Component</th><th scope="col">Rule</th>
         <th scope="col">Requires</th><th scope="col">Severity</th>
@@ -327,6 +366,12 @@
           <th scope="row"><a href="./dropdown.html">dropdown</a></th>
           <td><code>menu-keyboard</code></td>
           <td>arrow keys move between items; Escape closes and returns focus</td>
+          <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./code.html">code</a></th>
+          <td><code>scrollable-region</code></td>
+          <td>the &lt;pre&gt; is focusable so a keyboard can scroll it</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
@@ -495,7 +540,7 @@
     </table>
     <h2>4.1.2</h2>
     <table data-ulex-size="sm">
-      <caption>6 rules</caption>
+      <caption>7 rules</caption>
       <thead><tr>
         <th scope="col">Component</th><th scope="col">Rule</th>
         <th scope="col">Requires</th><th scope="col">Severity</th>
@@ -511,6 +556,12 @@
           <th scope="row"><a href="./switch.html">switch</a></th>
           <td><code>requires-name</code></td>
           <td>an associated &lt;label&gt;, or aria-label</td>
+          <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./nav-tree.html">navTree</a></th>
+          <td><code>requires-current</code></td>
+          <td>the page you are on carries aria-current="page"</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
@@ -563,7 +614,7 @@
     </table>
     <h2>no SC</h2>
     <table data-ulex-size="sm">
-      <caption>11 rules</caption>
+      <caption>12 rules</caption>
       <thead><tr>
         <th scope="col">Component</th><th scope="col">Rule</th>
         <th scope="col">Requires</th><th scope="col">Severity</th>
@@ -616,6 +667,12 @@
           <td><code>caption-or-name</code></td>
           <td>caption or aria-label</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="warning">warn</span></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./code.html">code</a></th>
+          <td><code>requires-element</code></td>
+          <td>—</td>
+          <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
           <th scope="row"><a href="./bar.html">bar</a></th>

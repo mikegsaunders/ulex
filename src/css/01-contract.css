@@ -34,6 +34,7 @@
     /* Published by the shell so sticky offsets never need measuring. */
     --ulex-nav-h: 3rem;
     --ulex-sidebar-w: 15rem;
+    --ulex-toc-w: 13rem;
 
     --ulex-radius-full: 9999px;
 

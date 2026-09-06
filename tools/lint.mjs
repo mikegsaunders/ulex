@@ -426,6 +426,13 @@ function lintFile(file) {
 
   /* R9 -- current page, and R12 -- skip link */
   for (const n of navs) {
+    /* A <nav> that is a declared component states its own contract: breadcrumb
+       and navTree require a current item, a pager has none to mark (neither
+       previous nor next is where you are), and a toc's is set at runtime by
+       the scroll-spy. So this heuristic applies only to plain navs, and the
+       manifest decides for the rest. */
+    if (componentsFor(n).length) continue;
+
     let links = 0, current = 0;
     /* The marker is counted on any element, not only on links. The best
        pagination markup makes the current page a <span> rather than a link to

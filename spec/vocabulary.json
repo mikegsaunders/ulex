@@ -331,6 +331,34 @@
         ]
       }
     },
+    "admonition": {
+      "match": [
+        "[data-ulex-admonition]"
+      ],
+      "axes": [
+        "tone"
+      ],
+      "_note": "A titled callout, richer than alert: it has a heading, it may hold anything, and on a <details> it collapses. alert announces a change that just happened and is a live region; an admonition is part of the document and must never announce itself.",
+      "a11y": {
+        "rules": [
+          {
+            "id": "requires-slot",
+            "slot": "data-ulex-admonition-title",
+            "severity": "error",
+            "sc": "1.3.1"
+          },
+          {
+            "id": "tone-second-channel",
+            "require": "the title states the kind in words",
+            "severity": "error",
+            "sc": "1.4.1"
+          }
+        ]
+      },
+      "slots": [
+        "data-ulex-admonition-title"
+      ]
+    },
     "toast": {
       "match": [
         "[data-ulex-toast]"
@@ -447,14 +475,16 @@
       ],
       "publishes": [
         "--ulex-nav-h",
-        "--ulex-sidebar-w"
+        "--ulex-sidebar-w",
+        "--ulex-toc-w"
       ],
       "slots": [
         "data-ulex-nav",
         "data-ulex-sidebar",
         "data-ulex-main",
         "data-ulex-skip-link",
-        "data-ulex-nav-spacer"
+        "data-ulex-nav-spacer",
+        "data-ulex-toc"
       ],
       "a11y": {
         "rules": [
@@ -486,6 +516,54 @@
             "require": "a skip link to [data-ulex-main]",
             "severity": "error",
             "sc": "2.4.1"
+          }
+        ]
+      },
+      "_note": "One primitive, not three. With a [data-ulex-toc] it is the three-column documentation shell — nav across the top, tree on the left, contents on the right — and the columns collapse in order as the viewport narrows: contents first, then the tree."
+    },
+    "toc": {
+      "match": [
+        "nav[data-ulex-toc]"
+      ],
+      "_note": "Contents for one page, with scroll-spy. The spy sets aria-current on the entry for the section in view and nothing else — no class of its own, so the styling hook and the announcement are the same thing.",
+      "a11y": {
+        "rules": [
+          {
+            "id": "requires-name",
+            "nameFrom": [
+              "aria-label",
+              "aria-labelledby"
+            ],
+            "require": "aria-label, since a docs page has several navs",
+            "severity": "error",
+            "sc": "1.3.1"
+          }
+        ]
+      }
+    },
+    "navTree": {
+      "match": [
+        "nav[data-ulex-nav-tree]"
+      ],
+      "_note": "The site tree, with the trail to the current page open. Built from nested <ul> and <details>, so it works with no script and the open state is the platform's.",
+      "a11y": {
+        "rules": [
+          {
+            "id": "requires-name",
+            "nameFrom": [
+              "aria-label",
+              "aria-labelledby"
+            ],
+            "require": "aria-label",
+            "severity": "error",
+            "sc": "1.3.1"
+          },
+          {
+            "id": "requires-current",
+            "value": "page",
+            "require": "the page you are on carries aria-current=\"page\"",
+            "severity": "error",
+            "sc": "4.1.2"
           }
         ]
       }
@@ -548,6 +626,26 @@
             "require": "the current page carries aria-current=\"page\"",
             "severity": "error",
             "sc": "4.1.2"
+          }
+        ]
+      }
+    },
+    "pager": {
+      "match": [
+        "nav[data-ulex-pager]"
+      ],
+      "_note": "Previous and next in reading order. Distinct from pagination, which moves through pages of one list; this moves through a sequence of documents, so the links carry rel=\"prev\" and rel=\"next\".",
+      "a11y": {
+        "rules": [
+          {
+            "id": "requires-name",
+            "nameFrom": [
+              "aria-label",
+              "aria-labelledby"
+            ],
+            "require": "aria-label",
+            "severity": "error",
+            "sc": "1.3.1"
           }
         ]
       }
@@ -711,6 +809,36 @@
           }
         ]
       }
+    },
+    "code": {
+      "match": [
+        "[data-ulex-code]"
+      ],
+      "slots": [
+        "data-ulex-code-copy"
+      ],
+      "_note": "Wraps <pre><code>. Line numbers are a CSS counter on the wrapper, never markup, so copying gives the code and not the numbers — the single most common defect in a documentation code block.",
+      "a11y": {
+        "rules": [
+          {
+            "id": "requires-element",
+            "element": "pre",
+            "severity": "error"
+          },
+          {
+            "id": "scrollable-region",
+            "require": "the <pre> is focusable so a keyboard can scroll it",
+            "severity": "error",
+            "sc": "2.1.1"
+          }
+        ]
+      }
+    },
+    "kbd": {
+      "match": [
+        "kbd"
+      ],
+      "_note": "A key, styled from the element. No attribute: <kbd> already means this, and an attribute would be a second way to say it."
     },
     "avatar": {
       "match": [

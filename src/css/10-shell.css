@@ -32,6 +32,17 @@
     grid-template-columns: var(--ulex-sidebar-w) 1fr;
   }
 
+  /* The documentation shell: tree, document, contents. Still one primitive —
+     a third column, not a second component — so --ulex-nav-h and the sticky
+     rules below go on holding for all three. */
+  [data-ulex-shell]:has(> [data-ulex-toc]) {
+    grid-template-columns: var(--ulex-sidebar-w) 1fr var(--ulex-toc-w);
+  }
+  [data-ulex-shell]:has(> [data-ulex-toc]):not(:has(> [data-ulex-sidebar])) {
+    grid-template-columns: 1fr var(--ulex-toc-w);
+  }
+  [data-ulex-toc] { padding: var(--ulex-space-4); min-inline-size: 0; }
+
   /* ---------- skip link (2.4.1) ---------- */
 
   [data-ulex-skip-link] {
@@ -167,6 +178,7 @@
      exist, and the sidebar stacks above main instead of beside it. */
   @media (max-width: 47.999rem) {
     [data-ulex-shell]:has(> [data-ulex-sidebar]) { grid-template-columns: 1fr; }
+    [data-ulex-shell]:has(> [data-ulex-toc]) { grid-template-columns: 1fr; }
     [data-ulex-sidebar] {
       flex-direction: row;
       flex-wrap: wrap;

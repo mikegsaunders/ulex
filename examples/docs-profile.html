@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-ulex-theme="quiet">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ulex — the documentation profile</title>
+  <link rel="stylesheet" href="../src/css/01-contract.css">
+  <link rel="stylesheet" href="../themes/quiet.css">
+  <link rel="stylesheet" href="../src/css/00-base.css">
+  <link rel="stylesheet" href="../src/css/02-axes.css">
+  <link rel="stylesheet" href="../src/css/03-layout.css">
+  <link rel="stylesheet" href="../src/css/10-shell.css">
+  <link rel="stylesheet" href="../src/css/12-breadcrumb.css">
+  <link rel="stylesheet" href="../src/css/14-docsnav.css">
+  <link rel="stylesheet" href="../src/css/15-card.css">
+  <link rel="stylesheet" href="../src/css/20-button.css">
+  <link rel="stylesheet" href="../src/css/40-alert.css">
+  <link rel="stylesheet" href="../src/css/42-admonition.css">
+  <link rel="stylesheet" href="../src/css/44-code.css">
+  <link rel="stylesheet" href="../src/css/50-badge.css">
+  <link rel="stylesheet" href="../src/css/60-tag.css">
+</head>
+<body>
+
+<div data-ulex-shell>
+  <a href="#main" data-ulex-skip-link>Skip to content</a>
+
+  <header data-ulex-nav>
+    <strong>ulex</strong>
+    <span data-ulex-badge data-ulex-fill="soft">docs profile</span>
+  </header>
+
+  <nav data-ulex-sidebar data-ulex-nav-tree aria-label="Documentation">
+    <ul>
+      <li><a href="#main">Overview</a></li>
+      <li>
+        <details open>
+          <summary>The grammar</summary>
+          <ul>
+            <li><a href="#axes">Axes</a></li>
+            <li><a href="#profile" aria-current="page">The docs profile</a></li>
+          </ul>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>Reference</summary>
+          <ul>
+            <li><a href="#code">Code blocks</a></li>
+            <li><a href="#keys">Keys</a></li>
+          </ul>
+        </details>
+      </li>
+    </ul>
+  </nav>
+
+  <main id="main" data-ulex-main>
+
+    <nav data-ulex-breadcrumb aria-label="Breadcrumb">
+      <ol>
+        <li><a href="#main">Docs</a></li>
+        <li><a href="#main">The grammar</a></li>
+        <li><a href="#main" aria-current="page">The docs profile</a></li>
+      </ol>
+    </nav>
+
+    <h1 id="profile">The documentation profile</h1>
+
+    <p data-ulex-prose>
+      A profile, not a third theme. Everything here works in both existing
+      themes and in both modes, because none of it introduces a colour of its
+      own &mdash; each component reads the same tokens every other component
+      reads.
+    </p>
+
+    <h2 id="axes">Admonitions</h2>
+
+    <p data-ulex-prose>
+      An admonition is not an alert. An alert announces something that just
+      happened and is a live region; an admonition was always on the page, and
+      announcing it would interrupt the reader with prose they were going to
+      reach anyway.
+    </p>
+
+    <div data-ulex-admonition data-ulex-tone="info">
+      <p data-ulex-admonition-title>Note</p>
+      <p>The title states the kind in words, so the tone is never the only
+      channel. The linter requires the title for that reason.</p>
+    </div>
+
+    <div data-ulex-admonition data-ulex-tone="warning">
+      <p data-ulex-admonition-title>Careful</p>
+      <p>Density stops at the 24&nbsp;px target floor. It is not a scalar.</p>
+    </div>
+
+    <details data-ulex-admonition data-ulex-tone="success">
+      <summary data-ulex-admonition-title>Collapsible, and the state is the platform&rsquo;s</summary>
+      <p>On a <code>&lt;details&gt;</code> it collapses. There is no
+      <code>data-ulex-open</code>, because <code>[open]</code> already exists.</p>
+    </details>
+
+    <h2 id="code">Code blocks</h2>
+
+    <p data-ulex-prose>
+      Line numbers are a CSS counter on the wrapper, never markup. A number in
+      the DOM is a number in the clipboard, which is the most common defect in
+      a documentation code block.
+    </p>
+
+    <div data-ulex-code aria-label="a minimal ulex page">
+      <pre><code>&lt;button data-ulex-tone="danger"&gt;Delete&lt;/button&gt;</code></pre>
+    </div>
+
+    <div data-ulex-code="numbered" aria-label="the emphasis axis on a table cell">
+      <pre><code><span>&lt;td data-ulex-cell="numeric"&gt;1,204&lt;/td&gt;</span><span>&lt;td data-ulex-cell="numeric" data-ulex-emphasis="quiet"&gt;0&lt;/td&gt;</span><span>&lt;td data-ulex-cell="numeric" data-ulex-tone="danger"&gt;6&lt;/td&gt;</span></code></pre>
+    </div>
+
+    <h2 id="keys">Keys</h2>
+
+    <p data-ulex-prose>
+      Press <kbd>Esc</kbd> to dismiss a tooltip without moving focus, or
+      <kbd>Ctrl</kbd> + <kbd>C</kbd> if the copy button is unavailable.
+      <code>&lt;kbd&gt;</code> already means this, so there is no attribute.
+    </p>
+
+    <nav data-ulex-pager aria-label="Documentation pages">
+      <a href="#main" rel="prev"><span>Previous</span>Axes</a>
+      <a href="#main" rel="next"><span>Next</span>Tokens</a>
+    </nav>
+
+  </main>
+
+  <nav data-ulex-toc aria-label="On this page">
+    <ul>
+      <li><a href="#profile">The documentation profile</a></li>
+      <li><a href="#axes">Admonitions</a></li>
+      <li><a href="#code">Code blocks</a></li>
+      <li><a href="#keys">Keys</a></li>
+    </ul>
+  </nav>
+</div>
+
+<script src="../src/js/40-docs.js"></script>
+</body>
+</html>

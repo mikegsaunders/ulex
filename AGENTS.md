@@ -51,12 +51,16 @@ Bare semantic markup is always valid: `<button>`, `<table>`, `<dialog>`,
 | **badge** | `[data-ulex-badge]` | tone, fill, size, shape | tone-second-channel |
 | **tag** | `[data-ulex-tag]` | tone, fill, size, shape | tone-second-channel |
 | **alert** | `[data-ulex-alert]` | tone, fill | live-role-by-tone, tone-second-channel |
+| **admonition** | `[data-ulex-admonition]` | tone | requires-slot, tone-second-channel |
 | **toast** | `[data-ulex-toast]` | tone | live-role-by-tone, tone-second-channel, dismissible |
 | **field** | `[data-ulex-field]` | size, tone | label-association, error-message-linked, control-edge-contrast, no-placeholder-as-label |
 | **switch** | `input[type="checkbox"][role="switch"]` | size | requires-name, target-size |
 | **shell** | `[data-ulex-shell]` | — | nav-name-when-multiple, current-page, focus-not-obscured, reflow, skip-link |
+| **toc** | `nav[data-ulex-toc]` | — | requires-name |
+| **navTree** | `nav[data-ulex-nav-tree]` | — | requires-name, requires-current |
 | **breadcrumb** | `nav[data-ulex-breadcrumb]` | — | requires-name, requires-current, requires-element |
 | **pagination** | `nav[data-ulex-pagination]` | size | requires-name, requires-current |
+| **pager** | `nav[data-ulex-pager]` | — | requires-name |
 | **dialog** | `dialog` | size | dialog-name, escape-closes, focus-returns |
 | **dropdown** | `[data-ulex-dropdown]` | — | requires-slot, menu-keyboard |
 | **dropdownMenu** | `[data-ulex-dropdown-menu]` | — | requires-name |
@@ -64,6 +68,8 @@ Bare semantic markup is always valid: `<button>`, `<table>`, `<dialog>`,
 | **stack** | `[data-ulex-stack]` | size, align | — |
 | **row** | `[data-ulex-row]` | size, align | — |
 | **card** | `[data-ulex-card]`, `a[data-ulex-card]` | tone, fill, size | tone-second-channel |
+| **code** | `[data-ulex-code]` | — | requires-element, scrollable-region |
+| **kbd** | `kbd` | — | — |
 | **avatar** | `[data-ulex-avatar]` | size, shape | requires-name |
 | **avatarGroup** | `[data-ulex-group="avatar"]` | size | requires-name |
 | **accordion** | `details` | size | requires-element |

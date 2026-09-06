@@ -1,0 +1,52 @@
+/* Admonition -- a titled callout that is part of the document.
+ *
+ * The difference from alert is not visual, it is temporal. An alert announces
+ * something that just happened and is a live region; an admonition was always
+ * on the page, and announcing it would interrupt the reader with prose they
+ * were going to reach anyway. So this carries no role and no aria-live, and
+ * the linter does not offer it the live-region rule at all.
+ *
+ * On a <details> it collapses, and the open state is the platform's.
+ */
+
+@layer ulex.components {
+
+  :where([data-ulex-admonition]) {
+    --_ink: var(--ulex-text-dim);
+
+    display: block;
+    margin-block: var(--ulex-space-4);
+    padding: var(--ulex-space-3) var(--ulex-space-4);
+
+    background: color-mix(in srgb, var(--_ink) var(--ulex-fill-soft-mix), var(--ulex-surface));
+    color: var(--ulex-text);
+    border: 1px solid var(--ulex-edge-subtle);
+    /* The tone as a stripe. It is never the only channel -- the title says
+       which kind it is in words, and the linter requires the title. */
+    border-inline-start: 3px solid var(--_ink);
+    border-radius: var(--ulex-radius-md);
+  }
+
+  [data-ulex-admonition-title] {
+    display: flex;
+    align-items: center;
+    gap: var(--ulex-space-2);
+    margin: 0 0 var(--ulex-space-2);
+    font-size: var(--ulex-text-7);
+    font-weight: var(--ulex-weight-semibold);
+    color: var(--_ink);
+  }
+
+  /* As a <summary> the title is also the control, so it takes the target
+     floor and a pointer. */
+  summary[data-ulex-admonition-title] {
+    min-block-size: var(--ulex-target-min);
+    cursor: pointer;
+    margin-block-end: 0;
+  }
+  details[data-ulex-admonition][open] > [data-ulex-admonition-title] {
+    margin-block-end: var(--ulex-space-2);
+  }
+
+  [data-ulex-admonition] > :last-child { margin-block-end: 0; }
+}

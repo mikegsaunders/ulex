@@ -17,6 +17,7 @@ import { findChrome, withPage as openPage } from './cdp.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PAGE = pathToFileURL(join(ROOT, 'examples/shell.html')).href;
+const DOCS = pathToFileURL(join(ROOT, 'examples/docs-profile.html')).href;
 const EXE = findChrome();
 
 const suite = EXE ? test : test.skip;
@@ -26,6 +27,7 @@ if (!EXE) {
 }
 
 const withPage = (fn, opts) => openPage(EXE, PAGE, fn, opts);
+const withDocs = (fn, opts) => openPage(EXE, DOCS, fn, opts);
 
 suite('tabs: one panel per group, and one tab stop', async () => {
   await withPage(async page => {
@@ -190,4 +192,56 @@ suite('toast: the timer holds while the pointer is on it', async () => {
     assert.ok(await page.evaluate(() => !!document.querySelector('[data-ulex-toast]')),
       'hovering past the duration must keep it — reading it is enough to hold it');
   });
+});
+
+suite('the docs profile is three columns that collapse in order', async () => {
+  for (const [width, columns] of [[1400, 3], [900, 3], [600, 1]]) {
+    await withDocs(async (page, errors) => {
+      const cols = await page.evaluate(() =>
+        getComputedStyle(document.querySelector('[data-ulex-shell]'))
+          .gridTemplateColumns.split(' ').length);
+      assert.equal(cols, columns, `at ${width}px the shell should have ${columns} column(s)`);
+      assert.ok(await page.evaluate(() =>
+        document.documentElement.scrollWidth <= document.documentElement.clientWidth),
+        `no horizontal overflow at ${width}px`);
+      assert.deepEqual(errors, [], `no page errors at ${width}px`);
+    }, { viewport: { width, height: 900 } });
+  }
+});
+
+suite('the copy button is created, not authored, and copies the code alone', async () => {
+  await withDocs(async page => {
+    assert.equal(await page.evaluate(() =>
+      document.querySelectorAll('[data-ulex-code-copy]').length), 2,
+      'one per code block, added by the script');
+    assert.equal(await page.getAttribute('[data-ulex-code-copy]', 'aria-label'),
+      'Copy a minimal ulex page', 'the name says what it copies');
+
+    assert.ok(await page.evaluate(() =>
+      [...document.querySelectorAll('[data-ulex-code] pre')].every(p => p.tabIndex === 0)),
+      'a block that scrolls must be scrollable from the keyboard');
+
+    /* Line numbers are a CSS counter, so they are not in the text that would
+       reach the clipboard. This is the defect the component exists to avoid. */
+    assert.ok(await page.evaluate(() =>
+      !/^\s*1/.test(document.querySelector('[data-ulex-code="numbered"] pre').textContent)),
+      'line numbers must not be part of the copied text');
+  });
+});
+
+suite('the scroll-spy always marks exactly one section', async () => {
+  await withDocs(async page => {
+    const current = () => page.evaluate(() =>
+      [...document.querySelectorAll('[data-ulex-toc] [aria-current]')]
+        .map(a => a.textContent.trim()));
+
+    assert.deepEqual(await current(), ['The documentation profile'],
+      'above the first heading, the first entry is the honest answer');
+
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.wait(250);
+    assert.deepEqual(await current(), ['Keys'],
+      'at the foot of the page the last section is current, ' +
+      'even though it can never reach the top');
+  }, { viewport: { width: 1400, height: 500 } });
 });

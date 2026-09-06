@@ -6,6 +6,7 @@ CSS_FILES = src/css/01-contract.css \
             src/css/03-layout.css \
             src/css/10-shell.css \
             src/css/12-breadcrumb.css \
+            src/css/14-docsnav.css \
             src/css/15-card.css \
             src/css/18-avatar.css \
             src/css/20-button.css \
@@ -15,6 +16,8 @@ CSS_FILES = src/css/01-contract.css \
             src/css/30-field.css \
             src/css/35-accordion.css \
             src/css/40-alert.css \
+            src/css/42-admonition.css \
+            src/css/44-code.css \
             src/css/45-progress.css \
             src/css/48-skeleton.css \
             src/css/50-badge.css \
@@ -31,7 +34,8 @@ CSS_FILES = src/css/01-contract.css \
 JS_FILES = src/js/00-tabs.js \
            src/js/10-tooltip.js \
            src/js/20-dropdown.js \
-           src/js/30-toast.js
+           src/js/30-toast.js \
+           src/js/40-docs.js
 
 .PHONY: check lint contrast manifest test browser css js size gen tasks clean
 

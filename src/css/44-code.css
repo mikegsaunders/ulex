@@ -1,0 +1,95 @@
+/* Code block -- a <pre><code> with a copy button and optional line numbers.
+ *
+ * Line numbers are a CSS counter on the wrapper, never markup. A number that
+ * lives in the DOM is a number that lands in the clipboard, which is the most
+ * common defect in a documentation code block and the reason this is worth a
+ * component rather than a page-level style.
+ *
+ * The <pre> is focusable, because a block that scrolls must be scrollable by
+ * keyboard (2.1.1). That is also why the copy button is not the only way to
+ * get at long lines.
+ */
+
+@layer ulex.components {
+
+  :where([data-ulex-code]) {
+    position: relative;
+    margin-block: var(--ulex-space-4);
+    background: var(--ulex-surface);
+    border: 1px solid var(--ulex-edge-subtle);
+    border-radius: var(--ulex-radius-md);
+    overflow: hidden;
+  }
+
+  [data-ulex-code] > pre {
+    margin: 0;
+    padding: var(--ulex-space-3) var(--ulex-space-4);
+    /* 1.4.10 -- the block scrolls, the page never does. */
+    overflow-x: auto;
+    font-family: var(--ulex-font-mono);
+    font-size: var(--ulex-text-8);
+    line-height: 1.5;
+  }
+  [data-ulex-code] > pre:focus-visible {
+    outline: var(--ulex-ring-width) solid var(--ulex-ring);
+    outline-offset: calc(var(--ulex-ring-offset) * -1);
+  }
+
+  [data-ulex-code-copy] {
+    position: absolute;
+    inset-block-start: var(--ulex-space-2);
+    inset-inline-end: var(--ulex-space-2);
+    min-inline-size: var(--ulex-target-min);
+    min-block-size: var(--ulex-target-min);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding-inline: var(--ulex-space-2);
+
+    font: inherit;
+    font-size: var(--ulex-text-8);
+    color: var(--ulex-text-subtle);
+    background: var(--ulex-surface-hi);
+    border: 1px solid var(--ulex-edge-subtle);
+    border-radius: var(--ulex-radius-sm);
+    cursor: pointer;
+  }
+  [data-ulex-code-copy]:hover { color: var(--ulex-text); }
+
+  /* ---------- line numbers ---------- */
+
+  [data-ulex-code="numbered"] > pre > code {
+    counter-reset: ulex-line;
+    display: block;
+  }
+  [data-ulex-code="numbered"] > pre > code > span {
+    counter-increment: ulex-line;
+    display: block;
+  }
+  [data-ulex-code="numbered"] > pre > code > span::before {
+    content: counter(ulex-line);
+    display: inline-block;
+    inline-size: 2.5ch;
+    margin-inline-end: var(--ulex-space-3);
+    text-align: end;
+    color: var(--ulex-text-subtle);
+    /* Not text as far as selection or the clipboard is concerned. */
+    user-select: none;
+  }
+
+  /* ---------- a key ---------- */
+
+  :where(kbd) {
+    display: inline-block;
+    padding: 0.1em 0.4em;
+    font-family: var(--ulex-font-mono);
+    font-size: 0.85em;
+    line-height: 1.4;
+    color: var(--ulex-text);
+    background: var(--ulex-surface-hi);
+    border: 1px solid var(--ulex-edge-control);
+    border-block-end-width: 2px;
+    border-radius: var(--ulex-radius-sm);
+    white-space: nowrap;
+  }
+}

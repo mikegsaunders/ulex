@@ -1,0 +1,105 @@
+/* The documentation navigation set: the site tree, the page contents, and the
+ * pager between documents.
+ *
+ * All three are <nav> landmarks, which is why each one's name is a linter
+ * error rather than a suggestion: a page with three unnamed navs gives a
+ * screen-reader user three identical entries in the landmark list.
+ */
+
+@layer ulex.components {
+
+  /* ---------- the tree ---------- */
+
+  :where(nav[data-ulex-nav-tree]) ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* Nesting is an indent on the child list, so depth costs one rule rather
+     than one rule per level. */
+  nav[data-ulex-nav-tree] ul ul {
+    margin-inline-start: var(--ulex-space-3);
+    border-inline-start: 1px solid var(--ulex-edge-subtle);
+    padding-inline-start: var(--ulex-space-2);
+  }
+
+  nav[data-ulex-nav-tree] :is(a, summary) {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--ulex-target-min);
+    padding-inline: var(--ulex-space-2);
+    font-size: var(--ulex-text-8);
+    color: var(--ulex-text-dim);
+    text-decoration: none;
+    border-radius: var(--ulex-radius-sm);
+  }
+  nav[data-ulex-nav-tree] summary { cursor: pointer; font-weight: var(--ulex-weight-medium); }
+  nav[data-ulex-nav-tree] :is(a, summary):hover {
+    background: var(--ulex-surface-hi);
+    color: var(--ulex-text);
+  }
+  nav[data-ulex-nav-tree] a[aria-current="page"] {
+    color: var(--ulex-accent);
+    background: var(--ulex-surface-hi);
+    font-weight: var(--ulex-weight-medium);
+  }
+
+  /* ---------- contents, with scroll-spy ---------- */
+
+  :where(nav[data-ulex-toc]) {
+    position: sticky;
+    inset-block-start: calc(var(--ulex-nav-h) + var(--ulex-space-4));
+    max-block-size: calc(100dvh - var(--ulex-nav-h) - var(--ulex-space-8));
+    overflow-y: auto;
+    font-size: var(--ulex-text-8);
+  }
+  nav[data-ulex-toc] ul { margin: 0; padding: 0; list-style: none; }
+  nav[data-ulex-toc] ul ul { margin-inline-start: var(--ulex-space-3); }
+
+  nav[data-ulex-toc] a {
+    display: block;
+    padding: 0.25rem var(--ulex-space-2);
+    color: var(--ulex-text-subtle);
+    text-decoration: none;
+    /* The trail down the side of the contents, which the current entry
+       brightens. A border rather than a background, so the indent still
+       reads as hierarchy. */
+    border-inline-start: 2px solid var(--ulex-edge-subtle);
+  }
+  nav[data-ulex-toc] a:hover { color: var(--ulex-text); }
+  nav[data-ulex-toc] a[aria-current="true"] {
+    color: var(--ulex-accent);
+    border-inline-start-color: var(--ulex-accent);
+  }
+
+  /* ---------- the pager ---------- */
+
+  :where(nav[data-ulex-pager]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ulex-space-3);
+    margin-block-start: var(--ulex-space-8);
+    padding-block-start: var(--ulex-space-4);
+    border-block-start: 1px solid var(--ulex-edge-subtle);
+  }
+  nav[data-ulex-pager] a {
+    flex: 1 1 12rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-block-size: var(--ulex-target-min);
+    padding: var(--ulex-space-2) var(--ulex-space-3);
+    color: var(--ulex-text);
+    text-decoration: none;
+    border: 1px solid var(--ulex-edge-subtle);
+    border-radius: var(--ulex-radius-md);
+  }
+  nav[data-ulex-pager] a:hover { border-color: var(--ulex-edge-control); }
+  /* "Next" sits at the end and reads from the right, which is the one place
+     in the library where alignment carries meaning rather than taste. */
+  nav[data-ulex-pager] a[rel="next"] { text-align: end; }
+  nav[data-ulex-pager] a > span {
+    font-size: var(--ulex-text-8);
+    color: var(--ulex-text-subtle);
+  }
+}
