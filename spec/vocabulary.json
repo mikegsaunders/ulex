@@ -297,6 +297,8 @@
     "tabs": {
       "match": ["[data-ulex-tabs]"],
       "axes": ["size"],
+      "slots": ["data-ulex-tabs-sync", "data-ulex-tab-key"],
+      "_note": "Progressive: with no script every panel stays visible under its tab, so nothing is hidden behind a control that does not work. data-ulex-tabs-sync groups tab sets that switch together (choose Python in one code block and every block follows); tabs are matched across a group by visible label, or by data-ulex-tab-key where the labels differ.",
       "a11y": {
         "rules": [
           { "id": "aria-pattern", "require": "role=tablist / tab / tabpanel with aria-selected and aria-controls", "severity": "error" },
@@ -337,6 +339,7 @@
     "tooltip": {
       "match": ["[data-ulex-tooltip]"],
       "optIn": true,
+      "slots": ["data-ulex-tooltip-bubble"],
       "_note": "NEVER derived from [title]. Oat's global [title] transform is both a 1.4.10 reflow bug and a 1.4.13 failure.",
       "a11y": {
         "rules": [

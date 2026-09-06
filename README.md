@@ -7,9 +7,9 @@ designed so that **an agent can write correct markup without having seen an
 example**, and a linter can prove it did.
 
 > Pre-alpha. The grammar, the accessibility contract, both themes, the linter,
-> and the shell, layout primitives, button, card, field, dialog, accordion,
-> alert, progress, meter, badge, tag, table, bar and stat components exist.
-> Tabs and tooltip do not yet.
+> and every component the vocabulary declares now exists. Remaining work is
+> oat parity (toast, dropdown, breadcrumb, pagination, avatar, switch) and the
+> documentation profile.
 
 ## Why
 
@@ -164,6 +164,27 @@ oat's `.mt-2` / `.mb-6` / `.p-4` sprawl is not, so it is not here.
 Neither invents an axis: gap comes from `size` and horizontal placement from
 `align`, both meaning what they already mean elsewhere. That gave `align` its
 first consumer.
+
+## The only two scripts
+
+Tabs and tooltip are the sole components that need JavaScript, and both earn
+it. Tabs manage a roving tabindex and can sync across groups — choose Python
+in one code block and every block on the page follows, remembered next visit.
+Tooltip exists because 1.4.13 asks for three behaviours CSS cannot provide:
+dismissible with Escape *without moving focus*, hoverable, and persistent.
+
+Neither invents state. Tabs are `aria-selected` and `[hidden]`; the scripts set
+no class of their own. With no script at all, every tab panel stays visible
+under its tab — nothing is hidden behind a control that no longer works, which
+is the failure mode of hiding panels in the markup.
+
+`test/browser.test.mjs` drives both in Chromium, including the no-script case.
+It skips when playwright-core is not installed.
+
+```
+make browser
+# pass 6  # fail 0
+```
 
 ## Checks
 

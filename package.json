@@ -1,0 +1,23 @@
+{
+  "name": "ulex",
+  "version": "0.0.0",
+  "description": "A lightweight, opinionated HTML + CSS UI library with a closed, lintable vocabulary and WCAG 2.2 AA as a build gate",
+  "license": "MIT",
+  "type": "module",
+  "files": ["dist", "src", "themes", "spec", "SPEC.md", "AGENTS.md"],
+  "exports": {
+    "./ulex.css": "./dist/ulex.css",
+    "./ulex.js": "./dist/ulex.js",
+    "./themes/plain.css": "./themes/plain.css",
+    "./themes/quiet.css": "./themes/quiet.css",
+    "./vocabulary.json": "./spec/vocabulary.json"
+  },
+  "scripts": {
+    "check": "make check",
+    "browser": "make browser"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.49.0"
+  },
+  "//": "The library itself has no runtime dependencies. playwright-core is dev-only, and the browser tests skip without it."
+}

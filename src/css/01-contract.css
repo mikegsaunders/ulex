@@ -52,4 +52,19 @@
 
   /* 2.5.5 Target Size (Enhanced) */
   [data-ulex-level="aaa"] { --ulex-target-min: 44px; }
+
+  /* Density tightens spacing and row height, and nothing else. It deliberately
+     does NOT touch --ulex-target-min: a denser table may have shorter rows,
+     but the thing you click still clears 24x24 (2.5.8). Where a design wants a
+     row shorter than that, the row is not the target -- a padded child is. */
+  [data-ulex-density="compact"] {
+    --ulex-space-2: 0.375rem;
+    --ulex-space-3: 0.5rem;
+    --ulex-space-4: 0.75rem;
+    --ulex-space-5: 0.875rem;
+    --ulex-space-6: 1rem;
+    --ulex-space-8: 1.25rem;
+    --ulex-row-h: 1.625rem;
+    --ulex-leading: 1.5;          /* 1.4.8 floor holds at every density */
+  }
 }

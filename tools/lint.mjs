@@ -223,6 +223,45 @@ function lintFile(file) {
       }
     }
 
+    /* R5f -- the tabs ARIA pattern. Roving tabindex cannot be checked
+       statically (the script sets it), so this checks the wiring the markup
+       must supply: the roles, and each tab pointing at a real panel. */
+    for (const c of mine) {
+      const rule = (c.spec.a11y?.rules ?? []).find(r => r.id === 'aria-pattern');
+      if (!rule) continue;
+      let list = null;
+      const tabs = [], panels = [];
+      walk(el, d => {
+        if (attrValue(d, 'role') === 'tablist') list ??= d;
+        if (attrValue(d, 'role') === 'tab') tabs.push(d);
+        if (attrValue(d, 'role') === 'tabpanel') panels.push(d);
+      });
+      if (!list) {
+        add(el, null, rule.severity ?? 'error', 'aria-pattern',
+          `tabs need a [role="tablist"].`, rule.sc);
+      }
+      if (list && !attrValue(list, 'aria-label')?.trim() && !hasAttr(list, 'aria-labelledby')) {
+        add(list, null, rule.severity ?? 'error', 'aria-pattern',
+          `[role="tablist"] needs a name.`, rule.sc);
+      }
+      const panelIds = new Set(panels.map(p => attrValue(p, 'id')).filter(Boolean));
+      for (const t of tabs) {
+        const controls = attrValue(t, 'aria-controls');
+        if (!controls || !panelIds.has(controls)) {
+          add(t, null, rule.severity ?? 'error', 'aria-pattern',
+            `[role="tab"] must point at a [role="tabpanel"] with aria-controls.`, rule.sc);
+        }
+        if (!hasAttr(t, 'aria-selected')) {
+          add(t, null, rule.severity ?? 'error', 'aria-pattern',
+            `[role="tab"] needs aria-selected.`, rule.sc);
+        }
+      }
+      if (tabs.length !== panels.length) {
+        add(el, null, rule.severity ?? 'error', 'aria-pattern',
+          `${tabs.length} tab(s) but ${panels.length} panel(s).`, rule.sc);
+      }
+    }
+
     /* R6 -- accessible name where the manifest requires one */
     const needsName = mine.filter(c => c.spec.a11y?.requiresAccessibleName);
     if (needsName.length) {

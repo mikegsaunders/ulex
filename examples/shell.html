@@ -13,6 +13,8 @@
   <link rel="stylesheet" href="../src/css/25-dialog.css">
   <link rel="stylesheet" href="../src/css/35-accordion.css">
   <link rel="stylesheet" href="../src/css/45-progress.css">
+  <link rel="stylesheet" href="../src/css/55-tabs.css">
+  <link rel="stylesheet" href="../src/css/65-tooltip.css">
   <link rel="stylesheet" href="../src/css/10-shell.css">
   <link rel="stylesheet" href="../src/css/20-button.css">
   <link rel="stylesheet" href="../src/css/30-field.css">
@@ -26,6 +28,9 @@
     /* Page furniture only. The stack and row this page used to hand-roll are
        now data-ulex-stack and data-ulex-row — that duplication across two
        example pages is exactly what justified adding them. */
+    pre    { margin: 0; padding: .75rem; overflow-x: auto; background: var(--ulex-bg);
+             border: 1px solid var(--ulex-edge-subtle); border-radius: var(--ulex-radius-md);
+             font-family: var(--ulex-font-mono); font-size: .75rem; }
     .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
              gap: .75rem; }
   </style>
@@ -283,6 +288,62 @@
       </form>
     </dialog>
 
+
+    <h2>Tabs</h2>
+
+    <p>
+      Both groups carry <code>data-ulex-tabs-sync="lang"</code>, so choosing a
+      language in one switches the other and is remembered on the next visit.
+      With no script, every panel stays visible under its tab — nothing is
+      hidden behind a control that does not work.
+    </p>
+
+    <div data-ulex-stack>
+    <div data-ulex-tabs data-ulex-tabs-sync="lang" data-ulex-size="sm">
+      <div role="tablist" aria-label="Install">
+        <button role="tab" id="i-py" aria-controls="ip-py" aria-selected="true">Python</button>
+        <button role="tab" id="i-rs" aria-controls="ip-rs" aria-selected="false">Rust</button>
+        <button role="tab" id="i-js" aria-controls="ip-js" aria-selected="false">Node</button>
+      </div>
+      <div role="tabpanel" id="ip-py" aria-labelledby="i-py"><pre>uv add ulex</pre></div>
+      <div role="tabpanel" id="ip-rs" aria-labelledby="i-rs"><pre>cargo add ulex</pre></div>
+      <div role="tabpanel" id="ip-js" aria-labelledby="i-js"><pre>npm i ulex</pre></div>
+    </div>
+
+    <div data-ulex-tabs data-ulex-tabs-sync="lang" data-ulex-size="sm">
+      <div role="tablist" aria-label="Usage">
+        <button role="tab" id="u-py" aria-controls="up-py" aria-selected="true">Python</button>
+        <button role="tab" id="u-rs" aria-controls="up-rs" aria-selected="false">Rust</button>
+        <button role="tab" id="u-js" aria-controls="up-js" aria-selected="false">Node</button>
+      </div>
+      <div role="tabpanel" id="up-py" aria-labelledby="u-py"><pre>from ulex import render</pre></div>
+      <div role="tabpanel" id="up-rs" aria-labelledby="u-rs"><pre>use ulex::render;</pre></div>
+      <div role="tabpanel" id="up-js" aria-labelledby="u-js"><pre>import { render } from "ulex";</pre></div>
+    </div>
+    </div>
+
+    <h2>Tooltip and density</h2>
+
+    <div data-ulex-row>
+      <button data-ulex-fill="outline"
+              data-ulex-tooltip="Dismissible with Escape, hoverable, and it stays until you leave — 1.4.13.">
+        Hover or focus me
+      </button>
+      <span data-ulex-badge data-ulex-fill="soft"
+            data-ulex-tooltip="Never derived from [title].">opt-in only</span>
+    </div>
+
+    <table data-ulex-size="sm" data-ulex-density="compact">
+      <caption>The same table at compact density — tighter rows, same 24px targets</caption>
+      <thead>
+        <tr><th scope="col">Collection</th><th scope="col" data-ulex-cell="numeric">Open</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Manuscripts</th><td data-ulex-cell="numeric">148</td></tr>
+        <tr><th scope="row">Maps</th><td data-ulex-cell="numeric">61</td></tr>
+      </tbody>
+    </table>
+
     <h2>Badges and tags</h2>
 
     <p>
@@ -311,5 +372,7 @@
   </main>
 </div>
 
+<script src="../src/js/00-tabs.js"></script>
+<script src="../src/js/10-tooltip.js"></script>
 </body>
 </html>

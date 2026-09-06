@@ -1,14 +1,15 @@
 ---
 id: ULX-5
 title: Build tooltip
-status: todo
+status: done
 horizon: next
 flow: clear
 labels:
   - components
   - a11y
 created: '2026-09-05'
-updated: '2026-09-05'
+updated: '2026-09-06'
+outcome: Built as script, because 1.4.13 asks for three behaviours CSS cannot provide. Opt-in only, never derived from [title], and clamped inside the viewport.
 ---
 
 Declared, unstyled, and opt-in only. Must satisfy 1.4.13: dismissible with Escape without moving focus, hoverable, and persistent.

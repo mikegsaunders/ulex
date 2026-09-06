@@ -1,0 +1,35 @@
+/* Tooltip -- opt-in, never derived from [title].
+ *
+ * oat transforms every [title] into a tooltip. That is two failures at once:
+ * the hidden ::after still counts toward scrollWidth, giving a permanent
+ * horizontal scrollbar (1.4.10), and a CSS-only tooltip cannot be dismissed
+ * with Escape (1.4.13). paratext carries a nine-line comment about the first.
+ *
+ * So this is opt-in, and it is JavaScript, because 1.4.13 asks for three
+ * behaviours CSS cannot provide: dismissible without moving focus, hoverable,
+ * and persistent until dismissed.
+ */
+
+@layer ulex.components {
+
+  [data-ulex-tooltip-bubble] {
+    position: fixed;
+    z-index: var(--ulex-z-modal);
+    max-inline-size: 22rem;
+    margin: 0;
+    padding: var(--ulex-space-2) var(--ulex-space-3);
+    background: var(--ulex-surface-hi);
+    color: var(--ulex-text);
+    font-size: var(--ulex-text-8);
+    line-height: var(--ulex-leading);
+    border: 1px solid var(--ulex-edge-control);
+    border-radius: var(--ulex-radius-md);
+    box-shadow: var(--ulex-shadow-md);
+    /* Placed by script, so it can be clamped into the viewport rather than
+       overflowing it -- the whole point of not doing this in CSS. */
+    inset-block-start: 0;
+    inset-inline-start: 0;
+  }
+
+  [data-ulex-tooltip-bubble][hidden] { display: none; }
+}

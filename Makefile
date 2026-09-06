@@ -13,12 +13,17 @@ CSS_FILES = src/css/01-contract.css \
             src/css/40-alert.css \
             src/css/45-progress.css \
             src/css/50-badge.css \
+            src/css/55-tabs.css \
             src/css/60-tag.css \
+            src/css/65-tooltip.css \
             src/css/70-table.css \
             src/css/80-bar.css \
             src/css/90-stat.css
 
-.PHONY: check lint contrast manifest test css size gen tasks clean
+JS_FILES = src/js/00-tabs.js \
+           src/js/10-tooltip.js
+
+.PHONY: check lint contrast manifest test browser css js size gen tasks clean
 
 ## Everything CI runs.
 check: gen manifest contrast lint test
@@ -41,6 +46,11 @@ lint:
 test:
 	@node --test test/*.test.mjs
 
+## Behavioural tests for tabs and tooltip. Needs Chromium:
+##   npm i -D playwright-core && npx playwright install chromium
+browser:
+	@node --test test/browser.test.mjs
+
 css:
 	@mkdir -p dist
 	@cat $(CSS_FILES) > dist/ulex.css
@@ -48,9 +58,15 @@ css:
 	@cat themes/quiet.css > dist/ulex-quiet.css
 	@echo "dist/ulex.css: $$(wc -c < dist/ulex.css | tr -d ' ') bytes"
 
-size: css
-	@gzip -9 -kf dist/ulex.css
-	@echo "gzip: $$(wc -c < dist/ulex.css.gz | tr -d ' ') bytes"
+js:
+	@mkdir -p dist
+	@for f in $(JS_FILES); do node --check $$f || exit 1; done
+	@cat $(JS_FILES) > dist/ulex.js
+	@echo "dist/ulex.js: $$(wc -c < dist/ulex.js | tr -d ' ') bytes"
+
+size: css js
+	@gzip -9 -kf dist/ulex.css dist/ulex.js
+	@echo "gzip: css $$(wc -c < dist/ulex.css.gz | tr -d ' ')  js $$(wc -c < dist/ulex.js.gz | tr -d ' ') bytes"
 
 ## The backlog, if helical is installed.
 tasks:

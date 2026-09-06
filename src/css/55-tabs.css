@@ -1,0 +1,63 @@
+/* Tabs.
+ *
+ * The state is entirely ARIA: aria-selected on the tab, [hidden] on the panel.
+ * There is no data-ulex-active, because the thing that makes a tab look
+ * chosen has to be the thing that announces it as chosen.
+ *
+ * Without JavaScript every panel stays visible, stacked under its tab. That is
+ * degraded but whole -- no content is hidden behind a control that no longer
+ * works, which is the failure mode of hiding panels in the markup.
+ */
+
+@layer ulex.components {
+
+  :where([data-ulex-tabs]) { display: block; }
+
+  [data-ulex-tabs] [role="tablist"] {
+    display: flex;
+    flex-wrap: wrap;              /* 1.4.10 -- tabs wrap, they never scroll the page */
+    gap: var(--ulex-space-1);
+    border-block-end: 1px solid var(--ulex-edge-subtle);
+  }
+
+  [data-ulex-tabs] [role="tab"] {
+    --_ink: var(--ulex-accent);
+
+    min-block-size: max(2rem, var(--ulex-target-min));
+    padding: var(--ulex-space-2) var(--ulex-space-3);
+    background: transparent;
+    color: var(--ulex-text-dim);
+    font: inherit;
+    font-size: var(--ulex-text-7);
+    font-weight: var(--ulex-weight-medium);
+    border: 0;
+    border-block-end: 2px solid transparent;
+    margin-block-end: -1px;
+    border-radius: var(--ulex-radius-sm) var(--ulex-radius-sm) 0 0;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  [data-ulex-tabs] [role="tab"]:hover { color: var(--ulex-text); background: var(--ulex-surface-hi); }
+
+  /* Selected is marked twice over: colour, and a rule beneath. Colour alone
+     would fail 1.4.1 for the same reason it does everywhere else. */
+  [data-ulex-tabs] [role="tab"][aria-selected="true"] {
+    color: var(--ulex-text);
+    border-block-end-color: var(--_ink);
+    font-weight: var(--ulex-weight-semibold);
+  }
+
+  [data-ulex-tabs] [role="tabpanel"] { padding-block-start: var(--ulex-space-4); }
+  [data-ulex-tabs] [role="tabpanel"]:focus { outline: none; }
+
+  [data-ulex-tabs][data-ulex-size="sm"] [role="tab"] {
+    min-block-size: max(1.75rem, var(--ulex-target-min));
+    padding: var(--ulex-space-1) var(--ulex-space-2);
+    font-size: var(--ulex-text-8);
+  }
+  [data-ulex-tabs][data-ulex-size="lg"] [role="tab"] {
+    min-block-size: max(2.5rem, var(--ulex-target-min));
+    padding: var(--ulex-space-3) var(--ulex-space-4);
+    font-size: var(--ulex-text-5);
+  }
+}
