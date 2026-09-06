@@ -1,0 +1,56 @@
+# Everything the project claims about itself, on every push.
+#
+# `make check` is the whole gate: the manifest and the CSS must agree, both
+# themes must pass contrast at AA and AAA, both example pages must lint clean,
+# and the tests — including the six that drive a real browser — must pass.
+#
+# There is nothing to install. ulex has no dependencies, and the browser tests
+# use the Chrome the runner image already ships, so there is no npm install and
+# no browser download step. If that ever stops being true, this file growing is
+# the signal.
+name: check
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # Fail loudly here rather than letting the browser tests skip silently:
+      # a green run that quietly tested six fewer things is worse than a red one.
+      - name: Confirm a browser is present
+        run: |
+          test -x /usr/bin/google-chrome || {
+            echo "::error::No Chrome on the runner — the browser tests would skip."
+            exit 1
+          }
+          /usr/bin/google-chrome --version
+
+      - name: make check
+        run: make check
+
+      # The manifest is only a single source of truth if the generated files
+      # are actually regenerated. `make check` runs `gen` first, so anything
+      # dirty here means someone edited a derived file by hand.
+      - name: Confirm nothing generated is stale
+        run: |
+          git diff --exit-code || {
+            echo "::error::Generated files are stale. Run 'make gen' and commit."
+            exit 1
+          }
+
+      - name: Build, and report the size
+        run: make size
