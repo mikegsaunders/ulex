@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 import { join, dirname } from 'node:path';
@@ -155,4 +156,28 @@ test('the current item need not be a link to itself', () => {
   const { out } = run(['examples/shell.html']);
   assert.equal(out.findings.filter(f => f.rule === 'nav-current').length, 0,
     'aria-current on a <span> is the better pagination markup and must pass');
+});
+
+/* The acceptance test's own acceptance test.
+ *
+ * examples/board.html rebuilds helical's board, whose real stylesheet is 629
+ * lines. The measure of the rebuild is not that it looks right — it is how
+ * little CSS the page needed. If this budget starts creeping up, the library
+ * has developed a gap and the honest thing is to fail here rather than to
+ * quietly absorb it into the page. */
+test('the board rebuild stays close to zero custom CSS', () => {
+  const src = readFileSync('examples/board.html', 'utf8');
+  const style = /<style>([\s\S]*?)<\/style>/.exec(src)?.[1] ?? '';
+  const body = style.replace(/\/\*[\s\S]*?\*\//g, '');
+  const decls = body.match(/[a-z-]+\s*:[^;{]+;/g) ?? [];
+
+  assert.ok(decls.length <= 10,
+    `the page carries ${decls.length} declarations; the budget is 10:\n${decls.join('\n')}`);
+
+  /* Layout is the page's business. Anything visual belongs to a component,
+     so its appearance here means something is missing from the library. */
+  const visual = decls.filter(d =>
+    /^\s*(color|background|border|font|box-shadow|border-radius|letter-spacing)/.test(d));
+  assert.deepEqual(visual, [],
+    'a colour, font or border in the page means the library has a gap');
 });

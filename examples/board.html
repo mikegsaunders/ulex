@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en" data-ulex-theme="quiet">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ulex — helical's board rebuilt</title>
+  <link rel="stylesheet" href="../src/css/01-contract.css">
+  <link rel="stylesheet" href="../themes/quiet.css">
+  <link rel="stylesheet" href="../src/css/00-base.css">
+  <link rel="stylesheet" href="../src/css/02-axes.css">
+  <link rel="stylesheet" href="../src/css/03-layout.css">
+  <link rel="stylesheet" href="../src/css/10-shell.css">
+  <link rel="stylesheet" href="../src/css/12-breadcrumb.css">
+  <link rel="stylesheet" href="../src/css/15-card.css">
+  <link rel="stylesheet" href="../src/css/20-button.css">
+  <link rel="stylesheet" href="../src/css/30-field.css">
+  <link rel="stylesheet" href="../src/css/45-progress.css">
+  <link rel="stylesheet" href="../src/css/50-badge.css">
+  <link rel="stylesheet" href="../src/css/60-tag.css">
+  <link rel="stylesheet" href="../src/css/70-table.css">
+  <link rel="stylesheet" href="../src/css/80-bar.css">
+  <link rel="stylesheet" href="../src/css/90-stat.css">
+  <style>
+    /* ---------------------------------------------------------------------
+       This is the whole of the custom CSS, and it is the point of the page.
+       helical's board carries 629 lines of stylesheet. Everything below is
+       what did not come from the library: seven declarations, all of them
+       page-level layout — one grid, its narrow-screen collapse, and one lane
+       height. Not one is a component, a colour, a font or a border. If this
+       block ever grows one of those, the library has a gap, and
+       test/lint.test.mjs fails to make sure the gap is noticed.
+       --------------------------------------------------------------------- */
+    .lanes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+             gap: var(--ulex-space-4); align-items: start; }
+    @media (max-width: 60rem) { .lanes { grid-template-columns: 1fr; } }
+    .lane-rows { max-block-size: 26rem; overflow-y: auto; }
+  </style>
+</head>
+<body>
+
+<div data-ulex-shell>
+  <a href="#main" data-ulex-skip-link>Skip to content</a>
+
+  <header data-ulex-nav>
+    <strong>helical</strong>
+    <nav data-ulex-breadcrumb aria-label="Breadcrumb">
+      <ol>
+        <li><a href="#main">Projects</a></li>
+        <li><a href="#main" aria-current="page">ulex</a></li>
+      </ol>
+    </nav>
+  </header>
+
+  <main id="main" data-ulex-main>
+
+    <h1>ulex</h1>
+
+    <p data-ulex-prose data-ulex-emphasis="quiet">
+      helical's board and stats, rebuilt with nothing but ulex. The dense
+      primitives &mdash; numeric mono cells, stacked bars, meters, stat figures
+      and tone-driven tags &mdash; all come from the library. The page-level CSS
+      is seven declarations, listed in the head, against helical&rsquo;s 629-line
+      stylesheet &mdash; and none of the seven is a component.
+    </p>
+
+    <h2>Totals</h2>
+
+    <div data-ulex-row>
+      <div data-ulex-stat>
+        <b data-ulex-stat-value>5</b><span data-ulex-stat-label>Open</span>
+      </div>
+      <div data-ulex-stat data-ulex-emphasis="quiet">
+        <b data-ulex-stat-value>9</b><span data-ulex-stat-label>Done</span>
+      </div>
+      <div data-ulex-stat data-ulex-tone="warning">
+        <b data-ulex-stat-value>0</b><span data-ulex-stat-label>Blocked</span>
+      </div>
+      <div data-ulex-stat data-ulex-tone="danger">
+        <b data-ulex-stat-value>0</b><span data-ulex-stat-label>Undecided</span>
+      </div>
+    </div>
+
+    <h2>By project</h2>
+
+    <table data-ulex-size="sm">
+      <caption>Task counts by project, with the horizon mix as a stacked bar</caption>
+      <thead>
+        <tr>
+          <th scope="col">Project</th>
+          <th scope="col" data-ulex-cell="numeric">Open</th>
+          <th scope="col" data-ulex-cell="numeric">Now</th>
+          <th scope="col" data-ulex-cell="numeric">Next</th>
+          <th scope="col" data-ulex-cell="numeric">Future</th>
+          <th scope="col" data-ulex-cell="numeric">Blocked</th>
+          <th scope="col" data-ulex-cell="numeric">Undecided</th>
+          <th scope="col" data-ulex-cell="numeric">Done</th>
+          <th scope="col" data-ulex-cell="bar">Mix</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row"><a href="#main">ulex</a></th>
+          <td data-ulex-cell="numeric">5</td>
+          <td data-ulex-cell="numeric">5</td>
+          <td data-ulex-cell="numeric">6</td>
+          <td data-ulex-cell="numeric">3</td>
+          <td data-ulex-cell="numeric" data-ulex-emphasis="quiet">&mdash;</td>
+          <td data-ulex-cell="numeric" data-ulex-emphasis="quiet">&mdash;</td>
+          <td data-ulex-cell="numeric" data-ulex-emphasis="quiet">9</td>
+          <td data-ulex-cell="bar">
+            <div data-ulex-bar role="img" aria-label="5 now, 6 next, 3 future">
+              <span data-ulex-bar-segment data-ulex-tone="accent" style="--ulex-bar-part: 5"></span>
+              <span data-ulex-bar-segment data-ulex-tone="info" style="--ulex-bar-part: 6"></span>
+              <span data-ulex-bar-segment data-ulex-tone="neutral" style="--ulex-bar-part: 3"></span>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="#main">paratext</a></th>
+          <td data-ulex-cell="numeric">12</td>
+          <td data-ulex-cell="numeric">3</td>
+          <td data-ulex-cell="numeric">6</td>
+          <td data-ulex-cell="numeric">9</td>
+          <td data-ulex-cell="numeric" data-ulex-tone="warning">2</td>
+          <td data-ulex-cell="numeric" data-ulex-emphasis="quiet">&mdash;</td>
+          <td data-ulex-cell="numeric" data-ulex-emphasis="quiet">31</td>
+          <td data-ulex-cell="bar">
+            <div data-ulex-bar role="img" aria-label="3 now, 6 next, 9 future, 2 blocked">
+              <span data-ulex-bar-segment data-ulex-tone="accent" style="--ulex-bar-part: 3"></span>
+              <span data-ulex-bar-segment data-ulex-tone="info" style="--ulex-bar-part: 6"></span>
+              <span data-ulex-bar-segment data-ulex-tone="neutral" style="--ulex-bar-part: 9"></span>
+              <span data-ulex-bar-segment data-ulex-tone="warning" style="--ulex-bar-part: 2"></span>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="#main">routemap</a></th>
+          <td data-ulex-cell="numeric">4</td>
+          <td data-ulex-cell="numeric">1</td>
+          <td data-ulex-cell="numeric">2</td>
+          <td data-ulex-cell="numeric">1</td>
+          <td data-ulex-cell="numeric" data-ulex-emphasis="quiet">&mdash;</td>
+          <td data-ulex-cell="numeric" data-ulex-tone="danger">1</td>
+          <td data-ulex-cell="numeric" data-ulex-emphasis="quiet">18</td>
+          <td data-ulex-cell="bar">
+            <div data-ulex-bar role="img" aria-label="1 now, 2 next, 1 future, 1 undecided">
+              <span data-ulex-bar-segment data-ulex-tone="accent" style="--ulex-bar-part: 1"></span>
+              <span data-ulex-bar-segment data-ulex-tone="info" style="--ulex-bar-part: 2"></span>
+              <span data-ulex-bar-segment data-ulex-tone="neutral" style="--ulex-bar-part: 1"></span>
+              <span data-ulex-bar-segment data-ulex-tone="danger" style="--ulex-bar-part: 1"></span>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Labels</h2>
+
+    <table data-ulex-size="sm">
+      <caption>Labels across the project, most used first</caption>
+      <thead>
+        <tr>
+          <th scope="col">Label</th>
+          <th scope="col">Share</th>
+          <th scope="col" data-ulex-cell="numeric">Tasks</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row"><span data-ulex-tag data-ulex-tone="info" data-ulex-fill="soft">components</span></th>
+          <td><meter value="8" min="0" max="8" aria-label="components, 8 of 8 tasks">8 of 8</meter></td>
+          <td data-ulex-cell="numeric">8</td>
+        </tr>
+        <tr>
+          <th scope="row"><span data-ulex-tag data-ulex-tone="accent" data-ulex-fill="soft">themes</span></th>
+          <td><meter value="4" min="0" max="8" aria-label="themes, 4 of 8 tasks">4 of 8</meter></td>
+          <td data-ulex-cell="numeric">4</td>
+        </tr>
+        <tr>
+          <th scope="row"><span data-ulex-tag data-ulex-tone="neutral" data-ulex-fill="soft">docs</span></th>
+          <td><meter value="3" min="0" max="8" aria-label="docs, 3 of 8 tasks">3 of 8</meter></td>
+          <td data-ulex-cell="numeric">3</td>
+        </tr>
+        <tr>
+          <th scope="row"><span data-ulex-tag data-ulex-tone="success" data-ulex-fill="soft">a11y</span></th>
+          <td><meter value="3" min="0" max="8" aria-label="a11y, 3 of 8 tasks">3 of 8</meter></td>
+          <td data-ulex-cell="numeric">3</td>
+        </tr>
+        <tr>
+          <th scope="row"><span data-ulex-tag data-ulex-tone="neutral" data-ulex-fill="soft">infra</span></th>
+          <td><meter value="3" min="0" max="8" aria-label="infra, 3 of 8 tasks">3 of 8</meter></td>
+          <td data-ulex-cell="numeric">3</td>
+        </tr>
+        <tr>
+          <th scope="row"><span data-ulex-tag data-ulex-tone="neutral" data-ulex-fill="soft">tooling</span></th>
+          <td><meter value="1" min="0" max="8" aria-label="tooling, 1 of 8 tasks">1 of 8</meter></td>
+          <td data-ulex-cell="numeric" data-ulex-emphasis="quiet">1</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Board</h2>
+
+    <div class="lanes">
+      <section data-ulex-card>
+        <h3>
+          Todo
+          <span data-ulex-badge data-ulex-shape="square" data-ulex-tone="neutral">5</span>
+        </h3>
+        <div class="lane-rows" data-ulex-stack>
+          <article data-ulex-card data-ulex-size="sm">
+            <a href="#main"><strong>Rebuild paratext&rsquo;s review UI</strong></a>
+            <div data-ulex-row>
+              <span data-ulex-tag data-ulex-tone="accent" data-ulex-size="sm">next</span>
+              <span data-ulex-tag data-ulex-tone="danger" data-ulex-size="sm">high</span>
+              <span data-ulex-tag data-ulex-tone="info" data-ulex-fill="soft" data-ulex-size="sm">components</span>
+            </div>
+          </article>
+          <article data-ulex-card data-ulex-size="sm">
+            <a href="#main"><strong>Rebuild helical&rsquo;s board in the quiet theme</strong></a>
+            <div data-ulex-row>
+              <span data-ulex-tag data-ulex-tone="accent" data-ulex-size="sm">next</span>
+              <span data-ulex-tag data-ulex-tone="accent" data-ulex-fill="soft" data-ulex-size="sm">themes</span>
+            </div>
+          </article>
+          <article data-ulex-card data-ulex-size="sm">
+            <a href="#main"><strong>Generate the docs site from the manifest</strong></a>
+            <div data-ulex-row>
+              <span data-ulex-tag data-ulex-tone="accent" data-ulex-size="sm">next</span>
+              <span data-ulex-tag data-ulex-tone="neutral" data-ulex-fill="soft" data-ulex-size="sm">tooling</span>
+            </div>
+          </article>
+          <article data-ulex-card data-ulex-size="sm">
+            <a href="#main"><strong>Light mode for the quiet theme</strong></a>
+            <div data-ulex-row>
+              <span data-ulex-tag data-ulex-tone="neutral" data-ulex-size="sm">future</span>
+              <span data-ulex-tag data-ulex-tone="success" data-ulex-fill="soft" data-ulex-size="sm">a11y</span>
+            </div>
+          </article>
+          <article data-ulex-card data-ulex-size="sm">
+            <a href="#main"><strong>Open the docs profile</strong></a>
+            <div data-ulex-row>
+              <span data-ulex-tag data-ulex-tone="neutral" data-ulex-size="sm">future</span>
+              <span data-ulex-tag data-ulex-tone="neutral" data-ulex-fill="soft" data-ulex-size="sm">docs</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section data-ulex-card>
+        <h3>
+          Doing
+          <span data-ulex-badge data-ulex-shape="square" data-ulex-tone="neutral">0</span>
+        </h3>
+        <p data-ulex-emphasis="quiet" data-ulex-prose>Nothing here.</p>
+      </section>
+
+      <section data-ulex-card>
+        <h3>
+          Done
+          <span data-ulex-badge data-ulex-shape="square" data-ulex-tone="success">9</span>
+        </h3>
+        <div class="lane-rows" data-ulex-stack>
+          <article data-ulex-card data-ulex-size="sm">
+            <a href="#main"><strong>Finish oat parity</strong></a>
+            <div data-ulex-row>
+              <span data-ulex-tag data-ulex-tone="success" data-ulex-size="sm">done</span>
+              <span data-ulex-tag data-ulex-tone="info" data-ulex-fill="soft" data-ulex-size="sm">components</span>
+            </div>
+          </article>
+          <article data-ulex-card data-ulex-size="sm">
+            <a href="#main"><strong>Decide whether to add an emphasis axis</strong></a>
+            <div data-ulex-row>
+              <span data-ulex-tag data-ulex-tone="success" data-ulex-size="sm">done</span>
+              <span data-ulex-tag data-ulex-tone="info" data-ulex-fill="soft" data-ulex-size="sm">components</span>
+            </div>
+          </article>
+          <article data-ulex-card data-ulex-size="sm">
+            <a href="#main"><strong>Run make check in CI</strong></a>
+            <div data-ulex-row>
+              <span data-ulex-tag data-ulex-tone="success" data-ulex-size="sm">done</span>
+              <span data-ulex-tag data-ulex-tone="neutral" data-ulex-fill="soft" data-ulex-size="sm">infra</span>
+            </div>
+          </article>
+          <article data-ulex-card data-ulex-size="sm">
+            <a href="#main"><strong>Read the design reference pages</strong></a>
+            <div data-ulex-row>
+              <span data-ulex-tag data-ulex-tone="success" data-ulex-size="sm">done</span>
+              <span data-ulex-tag data-ulex-tone="neutral" data-ulex-fill="soft" data-ulex-size="sm">docs</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+  </main>
+</div>
+
+</body>
+</html>
