@@ -16,8 +16,5 @@
     "check": "make check",
     "browser": "make browser"
   },
-  "devDependencies": {
-    "playwright-core": "^1.49.0"
-  },
-  "//": "The library itself has no runtime dependencies. playwright-core is dev-only, and the browser tests skip without it."
+  "//": "No dependencies at all, runtime or dev. The browser tests drive a Chrome the machine already has over CDP; they skip when there is none."
 }

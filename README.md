@@ -178,8 +178,11 @@ no class of their own. With no script at all, every tab panel stays visible
 under its tab — nothing is hidden behind a control that no longer works, which
 is the failure mode of hiding panels in the markup.
 
-`test/browser.test.mjs` drives both in Chromium, including the no-script case.
-It skips when playwright-core is not installed.
+`test/browser.test.mjs` drives both in Chrome, including the no-script case.
+It needs no packages installed: `test/cdp.mjs` is a small DevTools Protocol
+driver over Node's own WebSocket, and it uses a browser the machine already
+has. It skips, saying so, when there is none — set `ULEX_CHROME` if yours is
+somewhere unusual.
 
 ```
 make browser

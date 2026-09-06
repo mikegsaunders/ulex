@@ -46,8 +46,8 @@ lint:
 test:
 	@node --test test/*.test.mjs
 
-## Behavioural tests for tabs and tooltip. Needs Chromium:
-##   npm i -D playwright-core && npx playwright install chromium
+## Behavioural tests for tabs and tooltip. Needs a Chrome or Chromium on the
+## machine and nothing else; set ULEX_CHROME if it is somewhere unusual.
 browser:
 	@node --test test/browser.test.mjs
 

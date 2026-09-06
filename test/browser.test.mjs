@@ -5,40 +5,27 @@
  * check cannot reach: roving tabindex, arrow keys, sync across groups, and
  * the three things 1.4.13 asks of a tooltip are all runtime behaviour.
  *
- * Skipped when playwright-core is not installed, so `make check` still runs
- * for someone who has not set it up. `make browser` says how.
+ * Driven over CDP by test/cdp.mjs, which needs no packages installed — only
+ * a Chrome or Chromium on the machine. Skipped, with the reason printed, when
+ * there is none; `make browser` says what to do about it.
  */
-import { test, skip } from 'node:test';
+import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { existsSync } from 'node:fs';
+import { findChrome, withPage as openPage } from './cdp.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PAGE = pathToFileURL(join(ROOT, 'examples/shell.html')).href;
-const EXE = process.env.ULEX_CHROMIUM ?? '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
+const EXE = findChrome();
 
-let chromium = null;
-try { ({ chromium } = await import('playwright-core')); } catch { /* not installed */ }
-
-const unavailable = !chromium || !existsSync(EXE);
-const suite = unavailable ? test.skip : test;
-if (unavailable) {
-  console.log('# browser tests skipped: playwright-core or Chromium not available');
+const suite = EXE ? test : test.skip;
+if (!EXE) {
+  console.log('# browser tests skipped: no Chrome or Chromium found ' +
+              '(set ULEX_CHROME to one)');
 }
 
-async function withPage(fn, contextOpts = {}) {
-  const browser = await chromium.launch({ executablePath: EXE, args: ['--no-sandbox'] });
-  try {
-    const ctx = await browser.newContext({ viewport: { width: 1200, height: 900 }, ...contextOpts });
-    const page = await ctx.newPage();
-    const errors = [];
-    page.on('pageerror', e => errors.push(String(e)));
-    await page.goto(PAGE);
-    await page.waitForTimeout(250);
-    await fn(page, errors);
-  } finally { await browser.close(); }
-}
+const withPage = (fn, opts) => openPage(EXE, PAGE, fn, opts);
 
 suite('tabs: one panel per group, and one tab stop', async () => {
   await withPage(async page => {
@@ -68,20 +55,20 @@ suite('tabs: choosing one syncs every group sharing its key', async () => {
 suite('tabs: arrow keys, Home and End move within the group', async () => {
   await withPage(async page => {
     await page.focus('#i-py');
-    await page.keyboard.press('ArrowRight');
+    await page.press('ArrowRight');
     assert.equal(await page.evaluate(() => document.activeElement.id), 'i-rs');
     assert.equal(await page.getAttribute('#i-rs', 'aria-selected'), 'true');
-    await page.keyboard.press('End');
+    await page.press('End');
     assert.equal(await page.evaluate(() => document.activeElement.id), 'i-js');
-    await page.keyboard.press('ArrowRight');
+    await page.press('ArrowRight');
     assert.equal(await page.evaluate(() => document.activeElement.id), 'i-py', 'wraps');
   });
 });
 
 suite('tooltip satisfies 1.4.13 and stays in the viewport', async () => {
   await withPage(async page => {
-    await page.locator('[data-ulex-tooltip]').first().hover();
-    await page.waitForTimeout(120);
+    await page.hover('[data-ulex-tooltip]');
+    await page.wait(120);
 
     assert.ok(await page.evaluate(() => {
       const t = document.querySelector('[data-ulex-tooltip-bubble]');
@@ -99,8 +86,8 @@ suite('tooltip satisfies 1.4.13 and stays in the viewport', async () => {
     }), 'clamped inside the viewport');
 
     const before = await page.evaluate(() => document.activeElement.tagName);
-    await page.keyboard.press('Escape');
-    await page.waitForTimeout(60);
+    await page.press('Escape');
+    await page.wait(60);
     assert.ok(await page.evaluate(() =>
       document.querySelector('[data-ulex-tooltip-bubble]').hidden), 'Escape dismisses');
     assert.equal(await page.evaluate(() => document.activeElement.tagName), before,
@@ -117,7 +104,7 @@ suite('with no script, no content is hidden', async () => {
     });
     assert.equal(r.visible, r.total,
       'every panel stays visible when tabs.js never runs');
-  }, { javaScriptEnabled: false });
+  }, { scripts: false });
 });
 
 suite('the page reflows and raises no errors', async () => {
