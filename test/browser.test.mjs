@@ -115,3 +115,79 @@ suite('the page reflows and raises no errors', async () => {
     assert.deepEqual(errors, [], 'no page errors');
   });
 });
+
+suite('dropdown: the platform opens it, the script makes it a menu', async () => {
+  await withPage(async page => {
+    const focused = () => page.evaluate(() =>
+      document.activeElement.textContent.trim().slice(0, 20));
+
+    assert.equal(await page.getAttribute('[popovertarget=actions-menu]', 'aria-expanded'),
+      'false', 'closed to begin with');
+
+    await page.click('[popovertarget="actions-menu"]');
+    await page.wait(150);
+    assert.equal(await page.getAttribute('[popovertarget=actions-menu]', 'aria-expanded'),
+      'true', 'the trigger announces the open state');
+    assert.equal(await focused(), 'Open in viewer', 'focus enters the menu');
+
+    assert.ok(await page.evaluate(() => {
+      const r = document.querySelector('#actions-menu').getBoundingClientRect();
+      return r.left >= 0 && r.top >= 0 &&
+        r.right <= document.documentElement.clientWidth &&
+        r.bottom <= document.documentElement.clientHeight;
+    }), 'placed inside the viewport');
+
+    await page.press('ArrowDown');
+    assert.equal(await focused(), 'Export MARC');
+    await page.press('End');
+    assert.equal(await focused(), 'Withdraw');
+    await page.press('ArrowDown');
+    assert.equal(await focused(), 'Open in viewer', 'wraps');
+
+    await page.press('Escape');
+    await page.wait(150);
+    assert.equal(await focused(), 'Actions', 'Escape returns focus to the trigger');
+    assert.equal(await page.getAttribute('[popovertarget=actions-menu]', 'aria-expanded'), 'false');
+  });
+});
+
+suite('toast: the tone chooses the politeness, and it can be dismissed', async () => {
+  await withPage(async page => {
+    await page.click('#toast-ok');
+    await page.wait(150);
+    assert.deepEqual(await page.evaluate(() => {
+      const r = document.querySelector('[data-ulex-toast-region]');
+      const t = document.querySelector('[data-ulex-toast]');
+      return { role: r.getAttribute('role'), live: r.getAttribute('aria-live'),
+               tone: t.getAttribute('data-ulex-tone'),
+               close: !!t.querySelector('[data-ulex-toast-close]') };
+    }), { role: 'status', live: 'polite', tone: 'success', close: true },
+      'a success toast is announced politely and carries a close button');
+
+    await page.click('#toast-bad');
+    await page.wait(150);
+    assert.ok(await page.evaluate(() =>
+      !!document.querySelector('[data-ulex-toast-region][role=alert][aria-live=assertive]')),
+      'danger gets its own assertive region, not the polite queue');
+
+    /* 2.2.1 -- the close button is what makes the timer optional. */
+    const before = await page.evaluate(() =>
+      document.querySelectorAll('[data-ulex-toast]').length);
+    await page.click('[data-ulex-toast-close]');
+    await page.wait(100);
+    const after = await page.evaluate(() =>
+      document.querySelectorAll('[data-ulex-toast]').length);
+    assert.equal(after, before - 1, 'the close button dismisses exactly one toast');
+  });
+});
+
+suite('toast: the timer holds while the pointer is on it', async () => {
+  await withPage(async page => {
+    await page.evaluate(() => window.ulex.toast('Held', { duration: 400 }));
+    await page.wait(80);
+    await page.hover('[data-ulex-toast]');
+    await page.wait(700);
+    assert.ok(await page.evaluate(() => !!document.querySelector('[data-ulex-toast]')),
+      'hovering past the duration must keep it — reading it is enough to hold it');
+  });
+});

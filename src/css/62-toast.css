@@ -1,0 +1,88 @@
+/* Toast -- a transient message, announced once.
+ *
+ * One live region per placement, created on first use. The tone chooses the
+ * politeness exactly as it does for alert, so an urgent message is not queued
+ * politely behind whatever the user was already hearing.
+ *
+ * 2.2.1 is the reason for three things that are not optional here: every toast
+ * carries a close button, the timer pauses on hover and on focus, and a
+ * duration of 0 means it stays until dismissed. Content that disappears on a
+ * timer with no way to hold it is a failure, and a toast is the most common
+ * place to commit it.
+ */
+
+@layer ulex.components {
+
+  :where([data-ulex-toast-region]) {
+    position: fixed;
+    z-index: var(--ulex-z-modal);
+    display: flex;
+    flex-direction: column;
+    gap: var(--ulex-space-2);
+    padding: var(--ulex-space-4);
+    /* The region spans the edge so toasts line up, but only the toasts
+       themselves take the pointer -- the rest of the page stays clickable. */
+    pointer-events: none;
+    max-inline-size: min(26rem, 100vw);
+  }
+  [data-ulex-toast-region] > * { pointer-events: auto; }
+
+  [data-ulex-toast-region][data-ulex-toast-placement^="top"]    { inset-block-start: 0; }
+  [data-ulex-toast-region][data-ulex-toast-placement^="bottom"] { inset-block-end: 0;
+                                                                  flex-direction: column-reverse; }
+  [data-ulex-toast-region][data-ulex-toast-placement$="start"]  { inset-inline-start: 0; }
+  [data-ulex-toast-region][data-ulex-toast-placement$="end"]    { inset-inline-end: 0; }
+  [data-ulex-toast-region][data-ulex-toast-placement$="center"] {
+    inset-inline: 0;
+    margin-inline: auto;
+    align-items: center;
+  }
+
+  :where([data-ulex-toast]) {
+    --_ink: var(--ulex-text-dim);
+
+    display: flex;
+    align-items: flex-start;
+    gap: var(--ulex-space-3);
+    inline-size: 100%;
+    padding: var(--ulex-space-3) var(--ulex-space-4);
+
+    font-size: var(--ulex-text-8);
+    line-height: var(--ulex-leading);
+
+    background: var(--ulex-surface-hi);
+    color: var(--ulex-text);
+    border: 1px solid var(--ulex-edge-subtle);
+    /* The tone as an edge rather than a wash: it must read at AA against the
+       surface, and a coloured stripe is a second channel the text can keep. */
+    border-inline-start: 3px solid var(--_ink);
+    border-radius: var(--ulex-radius-md);
+    box-shadow: var(--ulex-shadow-lg);
+  }
+
+  [data-ulex-toast] > [data-ulex-toast-close] {
+    flex: none;
+    margin-inline-start: auto;
+    min-inline-size: var(--ulex-target-min);
+    min-block-size: var(--ulex-target-min);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    font: inherit;
+    color: var(--ulex-text-subtle);
+    background: transparent;
+    border: 0;
+    border-radius: var(--ulex-radius-sm);
+    cursor: pointer;
+  }
+  [data-ulex-toast] > [data-ulex-toast-close]:hover { color: var(--ulex-text); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-ulex-toast] { animation: ulex-toast-in var(--ulex-transition) both; }
+    @keyframes ulex-toast-in {
+      from { opacity: 0; transform: translateY(-0.25rem); }
+      to   { opacity: 1; transform: none; }
+    }
+  }
+}

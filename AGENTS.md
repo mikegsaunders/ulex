@@ -51,12 +51,15 @@ Bare semantic markup is always valid: `<button>`, `<table>`, `<dialog>`,
 | **badge** | `[data-ulex-badge]` | tone, fill, size, shape | tone-second-channel |
 | **tag** | `[data-ulex-tag]` | tone, fill, size, shape | tone-second-channel |
 | **alert** | `[data-ulex-alert]` | tone, fill | live-role-by-tone, tone-second-channel |
+| **toast** | `[data-ulex-toast]` | tone | live-role-by-tone, tone-second-channel, dismissible |
 | **field** | `[data-ulex-field]` | size, tone | label-association, error-message-linked, control-edge-contrast, no-placeholder-as-label |
 | **switch** | `input[type="checkbox"][role="switch"]` | size | requires-name, target-size |
 | **shell** | `[data-ulex-shell]` | — | nav-name-when-multiple, current-page, focus-not-obscured, reflow, skip-link |
 | **breadcrumb** | `nav[data-ulex-breadcrumb]` | — | requires-name, requires-current, requires-element |
 | **pagination** | `nav[data-ulex-pagination]` | size | requires-name, requires-current |
 | **dialog** | `dialog` | size | dialog-name, escape-closes, focus-returns |
+| **dropdown** | `[data-ulex-dropdown]` | — | requires-slot, menu-keyboard |
+| **dropdownMenu** | `[data-ulex-dropdown-menu]` | — | requires-name |
 | **table** | `table` | size | — |
 | **stack** | `[data-ulex-stack]` | size, align | — |
 | **row** | `[data-ulex-row]` | size, align | — |
@@ -84,6 +87,7 @@ Bare semantic markup is always valid: `<button>`, `<table>`, `<dialog>`,
 - `data-ulex-mode`: `light` · `dark`
 - `data-ulex-level`: `aa` · `aaa`
 - `data-ulex-density`: `comfortable` · `compact`
+- `data-ulex-toast-placement`: `top-start` · `top-center` · `top-end` · `bottom-start` · `bottom-center` · `bottom-end`
 
 ### Accessibility
 

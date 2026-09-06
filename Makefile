@@ -20,14 +20,18 @@ CSS_FILES = src/css/01-contract.css \
             src/css/50-badge.css \
             src/css/52-spinner.css \
             src/css/55-tabs.css \
+            src/css/58-dropdown.css \
             src/css/60-tag.css \
+            src/css/62-toast.css \
             src/css/65-tooltip.css \
             src/css/70-table.css \
             src/css/80-bar.css \
             src/css/90-stat.css
 
 JS_FILES = src/js/00-tabs.js \
-           src/js/10-tooltip.js
+           src/js/10-tooltip.js \
+           src/js/20-dropdown.js \
+           src/js/30-toast.js
 
 .PHONY: check lint contrast manifest test browser css js size gen tasks clean
 

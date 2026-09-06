@@ -1,0 +1,74 @@
+/* Dropdown -- a menu hung off a trigger.
+ *
+ * Built on the popover API, which supplies the top layer, light dismiss and
+ * Escape without a line of script. oat wraps the same idea in a custom element
+ * (<ot-dropdown>); the wrapper here is a plain attribute, because the element
+ * bought nothing the platform was not already giving.
+ *
+ * The script adds only what the platform does not: arrow-key movement between
+ * items, aria-expanded on the trigger, and placement that stays inside the
+ * viewport. With no script at all the menu still opens and closes, because
+ * popovertarget is markup.
+ */
+
+@layer ulex.components {
+
+  :where([data-ulex-dropdown]) { display: inline-block; position: relative; }
+
+  :where([data-ulex-dropdown-menu]) {
+    /* Positioned by the script, which is why these start at zero rather than
+       at a guess: an unplaced menu in the top layer would otherwise flash in
+       the middle of the viewport before the first measurement. */
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    z-index: var(--ulex-z-dropdown);
+
+    min-inline-size: 10rem;
+    max-inline-size: min(20rem, calc(100vw - var(--ulex-space-4)));
+    padding: var(--ulex-space-1);
+
+    background: var(--ulex-surface-hi);
+    color: var(--ulex-text);
+    border: 1px solid var(--ulex-edge-subtle);
+    border-radius: var(--ulex-radius-md);
+    box-shadow: var(--ulex-shadow-lg);
+  }
+
+  [data-ulex-dropdown-menu]::backdrop { background: transparent; }
+
+  [data-ulex-dropdown-menu] > :is(button, a) {
+    display: flex;
+    align-items: center;
+    gap: var(--ulex-space-2);
+    inline-size: 100%;
+    /* 2.5.8 -- a menu item is a target like any other. */
+    min-block-size: var(--ulex-target-min);
+    padding: var(--ulex-space-1) var(--ulex-space-2);
+
+    font: inherit;
+    font-size: var(--ulex-text-8);
+    text-align: start;
+    text-decoration: none;
+    color: var(--ulex-text-dim);
+
+    background: transparent;
+    border: 0;
+    border-radius: var(--ulex-radius-sm);
+    cursor: pointer;
+  }
+
+  [data-ulex-dropdown-menu] > :is(button, a):hover,
+  [data-ulex-dropdown-menu] > :is(button, a):focus-visible {
+    background: var(--ulex-neutral-fill);
+    color: var(--ulex-text);
+  }
+
+  [data-ulex-dropdown-menu] > :is(button, a)[data-ulex-tone] { color: var(--_ink); }
+
+  [data-ulex-dropdown-menu] > hr {
+    margin: var(--ulex-space-1) 0;
+    border: 0;
+    border-block-start: 1px solid var(--ulex-edge-subtle);
+  }
+}

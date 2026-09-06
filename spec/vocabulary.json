@@ -148,6 +148,14 @@
     "data-ulex-density": [
       "comfortable",
       "compact"
+    ],
+    "data-ulex-toast-placement": [
+      "top-start",
+      "top-center",
+      "top-end",
+      "bottom-start",
+      "bottom-center",
+      "bottom-end"
     ]
   },
   "components": {
@@ -318,6 +326,49 @@
             "require": "text content",
             "severity": "error",
             "sc": "1.4.1"
+          }
+        ]
+      }
+    },
+    "toast": {
+      "match": [
+        "[data-ulex-toast]"
+      ],
+      "slots": [
+        "data-ulex-toast-region",
+        "data-ulex-toast-close"
+      ],
+      "axes": [
+        "tone"
+      ],
+      "optIn": true,
+      "_note": "Announced from one live region per placement, created once. The tone picks the politeness the same way alert does, so an urgent message is not read politely after whatever the user was already hearing. Auto-dismiss pauses on hover and on focus and every toast carries a close button, because content that vanishes on a timer is 2.2.1.",
+      "a11y": {
+        "rules": [
+          {
+            "id": "live-role-by-tone",
+            "map": {
+              "danger": "alert",
+              "warning": "alert",
+              "neutral": "status",
+              "info": "status",
+              "success": "status",
+              "accent": "status"
+            },
+            "severity": "error",
+            "sc": "4.1.3"
+          },
+          {
+            "id": "tone-second-channel",
+            "require": "text content",
+            "severity": "error",
+            "sc": "1.4.1"
+          },
+          {
+            "id": "dismissible",
+            "require": "a close button, and the timer pauses on hover or focus",
+            "severity": "error",
+            "sc": "2.2.1"
           }
         ]
       }
@@ -524,6 +575,50 @@
             "require": "focus returns to the invoker on close",
             "severity": "error",
             "sc": "2.4.3"
+          }
+        ]
+      }
+    },
+    "dropdown": {
+      "match": [
+        "[data-ulex-dropdown]"
+      ],
+      "slots": [
+        "data-ulex-dropdown-menu"
+      ],
+      "_note": "Built on the popover API, so the platform supplies the top layer, light dismiss and Escape. The script adds only what the platform does not: arrow-key movement between items, aria-expanded on the trigger, and placement that stays inside the viewport. With no script the menu still opens — popovertarget is markup, not JavaScript.",
+      "a11y": {
+        "rules": [
+          {
+            "id": "requires-slot",
+            "slot": "data-ulex-dropdown-menu",
+            "severity": "error"
+          },
+          {
+            "id": "menu-keyboard",
+            "require": "arrow keys move between items; Escape closes and returns focus",
+            "severity": "error",
+            "sc": "2.1.1"
+          }
+        ]
+      }
+    },
+    "dropdownMenu": {
+      "match": [
+        "[data-ulex-dropdown-menu]"
+      ],
+      "_note": "Carries role=\"menu\" and its own name. The trigger's label names the trigger; a menu that borrows it is unnamed as far as the menu goes.",
+      "a11y": {
+        "rules": [
+          {
+            "id": "requires-name",
+            "nameFrom": [
+              "aria-label",
+              "aria-labelledby"
+            ],
+            "require": "aria-label on the menu itself",
+            "severity": "error",
+            "sc": "4.1.2"
           }
         ]
       }

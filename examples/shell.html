@@ -14,6 +14,8 @@
   <link rel="stylesheet" href="../src/css/35-accordion.css">
   <link rel="stylesheet" href="../src/css/45-progress.css">
   <link rel="stylesheet" href="../src/css/55-tabs.css">
+  <link rel="stylesheet" href="../src/css/58-dropdown.css">
+  <link rel="stylesheet" href="../src/css/62-toast.css">
   <link rel="stylesheet" href="../src/css/65-tooltip.css">
   <link rel="stylesheet" href="../src/css/10-shell.css">
   <link rel="stylesheet" href="../src/css/12-breadcrumb.css">
@@ -424,6 +426,39 @@
       </div>
     </article>
 
+    <h2>Menus and messages</h2>
+
+    <p>
+      The dropdown is the popover API with three things added: arrow keys, so
+      the menu is one tab stop; <code>aria-expanded</code> on the trigger; and
+      placement that stays inside the viewport. With no script it still opens
+      &mdash; <code>popovertarget</code> is markup.
+    </p>
+
+    <div data-ulex-row>
+      <span data-ulex-dropdown>
+        <button popovertarget="actions-menu" data-ulex-fill="outline"
+                aria-expanded="false">Actions</button>
+        <div data-ulex-dropdown-menu popover id="actions-menu"
+             role="menu" aria-label="Actions for Maps">
+          <button role="menuitem" type="button">Open in viewer</button>
+          <button role="menuitem" type="button">Export MARC</button>
+          <a role="menuitem" href="#top">Permalink</a>
+          <hr>
+          <button role="menuitem" type="button" data-ulex-tone="danger">Withdraw</button>
+        </div>
+      </span>
+
+      <button type="button" id="toast-ok"
+              onclick="ulex.toast('Export queued', { tone: 'success' })">
+        Announce politely
+      </button>
+      <button type="button" id="toast-bad" data-ulex-tone="danger" data-ulex-fill="outline"
+              onclick="ulex.toast('Export failed \u2014 check the log', { tone: 'danger' })">
+        Announce urgently
+      </button>
+    </div>
+
     <h2>Badges and tags</h2>
 
     <p>
@@ -454,5 +489,7 @@
 
 <script src="../src/js/00-tabs.js"></script>
 <script src="../src/js/10-tooltip.js"></script>
+<script src="../src/js/20-dropdown.js"></script>
+<script src="../src/js/30-toast.js"></script>
 </body>
 </html>
