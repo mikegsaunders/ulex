@@ -558,45 +558,8 @@ Should the name ever change, the change is confined to:
 
 ---
 
-## 12. Open questions
+## 12. Open questions and decisions
 
-Each is a task in `.helical/tasks/`, so a decision taken there closes it here
-rather than leaving two records to disagree.
-
-1. **Icons.** Out of scope, or a minimal set? Icon-only controls carry an
-   accessible-name rule either way, and the linter already enforces it.
-2. **APCA.** WCAG 2.2 ratios are the enforced standard here. Worth reporting
-   APCA Lc alongside as advisory, since it models dark-mode thin text better?
-3. **How much further does JS go?** — *partly settled.* Tabs and tooltip ship
-   scripts, each because the platform genuinely cannot express the behaviour:
-   a roving tabindex, and the three things 1.4.13 asks of a tooltip. Dropdown is
-   the next candidate, and the popover API may make it unnecessary.
-
-### Settled since first draft
-
-- **Light `quiet`.** — *ULX-12, closed.* Designed against the contract rather
-  than derived from the dark values: three text levels, edges split by duty,
-  tones clearing 4.5:1 on every surface. What carries over is the character —
-  blue-cast neutrals rather than pure grey, elevation as a step in lightness
-  rather than a shadow, and "raised" still meaning closer to white, the same
-  direction dark moves, so no component's surface logic changes. Passes at AA
-  and at AAA; the tightest margin is `--ulex-text-subtle` at 4.82:1 against a
-  4.5 floor. §6.
-- **An emphasis axis.** — *ULX-2, closed.* A sixth axis,
-  `data-ulex-emphasis="strong|normal|quiet"`, rather than a `quiet` value on
-  `tone`. The cheaper option was rejected because it would have made the tone
-  enum mean two things — meaning *and* loudness — and each axis meaning exactly
-  one thing is the property the grammar exists to have. Declared on `cell`,
-  `stat` and `prose`, which are the three places a need was actually
-  demonstrated; it is not declared anywhere it is not consumed. See §3.3.
-- **Density.** Removed. It was one `compact` switch, and it never earned its
-  place: `quiet` is already dense by its own type scale, so compact-quiet
-  barely differed from quiet, and the only real use — a denser table — was
-  already said by `size="sm"`. The one example that used it set both on the
-  same table, which is two ways to say one thing, the drift the grammar
-  exists to prevent. Regional density is `size` on table, stack and row.
-- **Soft fills.** The tint ceiling is a measured property of each palette, not a
-  design preference, so it is a token the contrast checker verifies. At AAA it
-  is `0%` and `soft` reads as `outline`.
-- **The utility surface.** Closed at `stack` and `row`, both justified by two
-  example pages independently hand-rolling them. Neither invents an axis.
+These live in `.helical/tasks/`, not here. This document describes the design
+as it stands; the record of how it got there, and what is still undecided,
+belongs to the backlog.

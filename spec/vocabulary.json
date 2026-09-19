@@ -1187,7 +1187,7 @@
       "slots": [
         "data-ulex-tooltip-bubble"
       ],
-      "_note": "NEVER derived from [title]: a global [title] transform is both a 1.4.10 reflow bug and a 1.4.13 failure.",
+      "_note": "Opt-in with data-ulex-tooltip, and never derived from [title]: a global [title] transform leaves a hidden element that widens the page (1.4.10) and a tooltip that Escape cannot dismiss (1.4.13).",
       "a11y": {
         "rules": [
           {
@@ -1218,7 +1218,7 @@
       "--ulex-surface-hi"
     ],
     "text": {
-      "_contract": "every entry must meet the profile's textContrast against EVERY surface listed above",
+      "_contract": "every entry must meet the profile's textContrast against every surface listed above",
       "members": [
         "--ulex-text",
         "--ulex-text-dim",

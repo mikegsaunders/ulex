@@ -1,13 +1,18 @@
 <!-- ULEX START -->
 ## ulex
 
-This repository builds **ulex**, an HTML + CSS UI library. Its whole point is
-that you can compose markup you have never seen an example of and be right —
-and that a linter proves it.
+This repository builds ulex, an HTML and CSS UI library designed so you can
+compose markup you have not seen an example of and be right, with a linter to
+confirm it.
 
-**The one rule:** any `data-ulex-*` attribute not listed below is an error.
-Run `node tools/lint.mjs <paths>` and fix what it says. Do not invent
-attributes, and do not reach for another library's class names.
+Build pages from the vocabulary below: semantic elements first, then the
+`data-ulex-*` attributes listed here. The vocabulary is closed, so the linter
+reports any `data-ulex-*` attribute it does not list; that is how it catches
+a misspelling or a guess before it reaches a page. Classes from other libraries
+have no effect here, for the same reason.
+
+After writing markup, run `node tools/lint.mjs <paths>` and fix what it
+reports. Its messages name the attribute, axis or component to use instead.
 
 ### Axes
 
@@ -30,19 +35,22 @@ Defaults never need writing.
 <button data-ulex-tone="danger" data-ulex-fill="outline" data-ulex-size="sm">Delete</button>
 ```
 
-### State is never invented
+### State comes from the platform
 
-State comes from the platform. These are the only hooks:
+Express state with the attributes and pseudo-classes the platform already has:
 
 `disabled` · `open` · `hidden` · `aria-current` · `aria-expanded` · `aria-selected` · `aria-invalid` · `aria-busy` · `aria-disabled` · `:focus-visible`
 
-There is no `data-ulex-active`, no `data-ulex-open`, no `.is-selected`.
-The thing that makes it look selected must be the thing that announces it.
+These are what assistive technology announces, so styling the same hook keeps
+what a component looks like and what it announces in step. A state attribute of
+the library's own, such as `data-ulex-active`, would show a state nobody hears,
+and the linter reports one.
 
 ### No inline style
 
-`style` is not part of the vocabulary. It may set only a component's declared
-**inputs** — a per-element value that cannot be an axis — and nothing else:
+Appearance comes from axes and components, so it stays consistent and
+contrast-checked. Use `style` only for a component's declared inputs —
+per-element values that cannot be an axis:
 
 - **skeleton** `--ulex-skeleton-w` — the placeholder's width, as any CSS length or percentage; defaults to the full width
 - **barSegment** `--ulex-bar-part` — this segment's share of the bar, as a plain number; the bar sums them
@@ -52,8 +60,9 @@ The thing that makes it look selected must be the thing that announces it.
 <p style="color: red">…</p>                                                           <!-- lint error -->
 ```
 
-If a design needs something the axes and components cannot say, that is a gap
-in the library to raise, not something to patch in the markup.
+If a design needs something the axes and components cannot express, raise it as
+a gap in the library; a patch in the markup would bypass the contrast checks
+that every axis value has passed.
 
 ### Components
 
@@ -111,10 +120,10 @@ Bare semantic markup is always valid: `<button>`, `<table>`, `<dialog>`,
 
 ### Accessibility
 
-WCAG WCAG 2.2 level **AA** is an enforced build gate, not an
-aspiration; an opt-in AAA profile exists. Colour is never the only channel, a
-glyph is not an accessible name, and low contrast is legitimate only on
-disabled controls.
+WCAG 2.2 level AA is a build gate, and an opt-in AAA profile
+exists. In practice: give every toned element text or a label as well as its
+colour, give icon-only controls an `aria-label` (a glyph is not a name), and
+keep low contrast for disabled controls, which the standard exempts.
 
 ### Commands
 
@@ -126,12 +135,13 @@ make size      # built CSS, raw and gzipped
 
 ### Where things live
 
-- `SPEC.md` — the reasoning behind all of the above, and the open questions
-- `spec/vocabulary.json` — the single source of truth; **edit this first**,
-  then the CSS. `make check` fails if they disagree
+- `SPEC.md` — the reasoning behind all of the above
+- `spec/vocabulary.json` — the single source of truth. Change it before the
+  CSS; `make check` fails while the two disagree
 - `src/css/` — components; `themes/` — token sets
 - `.helical/tasks/` — the backlog, as markdown
 
-Adding a component means adding it to the manifest **and** the CSS. The drift
-check exists because either one alone is a bug.
+To add a component, declare it in the manifest and then write its CSS. The
+drift check fails on either one alone, because a component the manifest does
+not know is one the linter cannot check.
 <!-- ULEX END -->

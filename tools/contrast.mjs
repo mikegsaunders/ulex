@@ -4,7 +4,7 @@
  *
  * Reads the accessibility contract from spec/vocabulary.json and the token
  * values from themes/*.css, then verifies every foreground token against
- * EVERY surface it is allowed to appear on -- the cartesian product, not a
+ * every surface it is allowed to appear on -- the cartesian product, not a
  * spot check. Exits non-zero on failure so CI blocks a palette regression.
  *
  * Usage: node tools/contrast.mjs [--level=aa|aaa] [--json]

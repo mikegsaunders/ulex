@@ -1,4 +1,4 @@
-/* Shell -- nav, sidebar and main as ONE coordinated primitive.
+/* Shell -- nav, sidebar and main as one coordinated primitive.
  *
  * Three components that each assume they are alone is the classic bug: a
  * topnav and a sidebar styled separately, publishing neither's height, so
@@ -11,7 +11,7 @@
  * design problem, because a nav that WRAPS is taller than its token says,
  * and a stale offset hides the focused element behind the header. Rather
  * than measure, the shell removes the case: above the breakpoint the nav is
- * one row and sticky, and below it the nav may wrap and is NOT sticky. The
+ * one row and sticky, and below it the nav may wrap and is not sticky. The
  * offset is therefore only ever consulted when it is known to be correct.
  *
  * The breakpoint is 48rem, written literally: media queries cannot read

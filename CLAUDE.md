@@ -1,16 +1,18 @@
 # ulex
 
-Start with **`AGENTS.md`** — it is generated from `spec/vocabulary.json` by
-`make gen` and lists every component, axis and legal value. It is not
-duplicated here, because two copies of the same facts is exactly the drift
-this project is built to prevent.
+Start with `AGENTS.md`. It is generated from `spec/vocabulary.json` by
+`make gen` and lists every component, axis and legal value; it is not repeated
+here, because two copies of the same facts would drift apart.
 
 Then, as needed:
 
-- `SPEC.md` — why the library is shaped the way it is, and the open questions
-- `.helical/tasks/` — the backlog and the decisions still waiting on a human
-- `make check` — run this before pushing; it must be green
+- `SPEC.md` — why the library is shaped the way it is
+- `.helical/tasks/` — the backlog, and decisions waiting on a human
+- `make check` — run before pushing; it needs to pass
 
-One rule above all others: **any `data-ulex-*` attribute the manifest does not
-declare is an error.** Add to `spec/vocabulary.json` first, then the CSS —
-`make check` fails if they disagree.
+The vocabulary is closed: the linter reports any `data-ulex-*` attribute the
+manifest does not declare. So a new attribute starts in `spec/vocabulary.json`,
+then the CSS, and `make check` fails while the two disagree.
+
+Record decisions in the relevant `.helical/tasks/` item rather than in SPEC.md,
+which describes the design as it stands.

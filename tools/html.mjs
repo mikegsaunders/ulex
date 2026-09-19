@@ -2,7 +2,7 @@
  * Minimal tolerant HTML parser.
  *
  * Enough to lint authored markup: element names, attributes with source
- * positions, text content, and parent/child structure. Deliberately NOT a
+ * positions, text content, and parent/child structure. Deliberately not a
  * spec-compliant parser -- it tolerates template syntax ({{ }}, {% %}, <?php)
  * by treating it as text, and recovers from mismatched close tags rather than
  * throwing. No dependencies.

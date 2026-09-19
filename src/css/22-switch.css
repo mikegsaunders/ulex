@@ -20,7 +20,7 @@
     flex: none;
     inline-size: var(--_track-w);
     block-size: var(--_track-h);
-    /* The box IS the painted track, at every size. It used to carry
+    /* The box is the painted track, at every size. It used to carry
        min-block-size: 24px, which stretched the small and medium tracks to
        the large one's height while the thumb kept its real size. The 2.5.8
        floor is met instead by its spacing exception: the block margin below

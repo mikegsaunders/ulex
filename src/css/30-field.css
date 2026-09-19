@@ -1,6 +1,6 @@
 /* Field -- label, control, hint, error, as one unit.
  *
- * The label is not decoration around an input; the association IS the
+ * The label is not decoration around an input; the association is the
  * component, which is why the linter treats an unassociated label as an error
  * rather than a warning (3.3.2), and why a placeholder standing in for a label
  * is rejected outright.
