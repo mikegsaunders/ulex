@@ -71,6 +71,21 @@ $ node tools/lint.mjs page.html
          `style` sets `color`, which is not a component input. Use an axis or a component.
 ```
 
+## For agents
+
+`skill/ulex/` is an agent skill, generated from the manifest like everything
+else: the workflow, the vocabulary, a worked example per component, and the
+linter as the check. Install it where agents look for skills:
+
+```bash
+npx ulex skill install            # ~/.agents/skills (Codex, pi, …) and ~/.claude/skills
+npx ulex skill install --project  # ./.agents/skills and ./.claude/skills, committed with the repo
+npx ulex lint <files>             # the check the skill tells agents to run
+```
+
+It copies by default, so an installed skill does not shift when `node_modules`
+does; `--link` symlinks instead.
+
 ## Extending
 
 A page that needs something the vocabulary lacks declares it as an extension:

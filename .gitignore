@@ -6,3 +6,6 @@ dist/
 # zensical's own markup and computed styles, kept locally for comparison.
 # Not ours to commit, and re-pullable from the URLs each file names.
 reference/
+
+# skill-creator evaluation runs: generated, reviewed, not committed.
+skill/ulex-workspace/

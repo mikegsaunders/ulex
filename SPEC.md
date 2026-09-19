@@ -146,12 +146,12 @@ quiet, it is danger; and a muttered overdue count is both:
 <td data-ulex-cell="numeric" data-ulex-tone="danger" data-ulex-emphasis="quiet">6</td>
 ```
 
-Where a component reads both, `emphasis` wins for text colour: you cannot be
-loud-red and quiet at the same time, and quiet is the more specific request.
-Each level resolves to one of the three verified text tokens rather than a
-mixed or faded colour, so no emphasis level can be quieter than AA allows —
-at AAA the dim and subtle tokens converge and `quiet` separates on weight
-alone, which is the contract working, not failing.
+Where a component reads both, `quiet` wins for text colour — a muted figure is
+muted whatever it means — while `strong` only adds weight, so a loud danger
+figure stays danger. Each colour resolves to one of the three verified text
+tokens or a verified tone rather than a mixed or faded colour, so no emphasis
+level can be quieter than AA allows — at AAA the dim and subtle tokens converge
+and `quiet` separates on weight alone.
 
 ### 3.4 Structural attributes
 

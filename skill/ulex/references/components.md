@@ -237,10 +237,25 @@ One primitive, not three. With a [data-ulex-toc] it is the three-column document
 - **The linter checks:** aria-label on each nav when more than one; aria-current="page" on the active item; scroll-margin-block-start: var(--ulex-nav-h) under sticky nav; nav wraps; no horizontal scroll at 320px; a skip link to [data-ulex-main]
 
 ```html
-<p data-ulex-prose data-ulex-emphasis="quiet">
-  This page is the shell: nav across the top, a tree on the left, contents
-  on the right. Narrow the window and the columns collapse in order.
-</p>
+<body>
+  <div data-ulex-shell>
+    <a href="#main" data-ulex-skip-link>Skip to content</a>
+    <header data-ulex-nav>
+      <strong>Catalogue</strong>
+      <a href="#main" aria-current="page">Collections</a>
+      <a href="#main">Reports</a>
+      <span data-ulex-nav-spacer></span>
+      <button data-ulex-fill="ghost" data-ulex-size="sm">Sign out</button>
+    </header>
+    <nav data-ulex-sidebar aria-label="Collections">
+      <a href="#main" aria-current="page">Manuscripts</a>
+      <a href="#main">Maps</a>
+    </nav>
+    <main id="main" data-ulex-main>
+      <h1>Manuscripts</h1>
+    </main>
+  </div>
+</body>
 ```
 
 ## breadcrumb
@@ -679,10 +694,9 @@ Clipped, not display:none — must stay in the accessibility tree.
 - **The linter checks:** href pointing at the [data-ulex-main] id
 
 ```html
-<p data-ulex-prose data-ulex-emphasis="quiet">
-  Press <kbd>Tab</kbd> from the top of this page: the first stop is a skip
-  link to the content, visible only while it has focus.
-</p>
+<a href="#main" data-ulex-skip-link>Skip to content</a>
+<!-- … the page's nav … -->
+<main id="main" data-ulex-main>…</main>
 ```
 
 ## tooltip

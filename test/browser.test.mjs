@@ -484,3 +484,24 @@ suite('inline code is a chip, and highlights when it names a language', async ()
     assert.ok(r.langTokens.includes('function') && r.langTokens.includes('number'), 'a named language highlights inline');
   });
 });
+
+/* Found by the skill evaluation: danger + strong rendered as plain text. */
+suite('strong emphasis adds weight and keeps the tone; quiet mutes it', async () => {
+  await withGallery(async page => {
+    const r = await page.evaluate(() => {
+      const t = document.createElement('table');
+      t.innerHTML = `<tbody><tr>
+        <td data-ulex-cell="numeric" data-ulex-tone="danger">1</td>
+        <td data-ulex-cell="numeric" data-ulex-tone="danger" data-ulex-emphasis="strong">2</td>
+        <td data-ulex-cell="numeric" data-ulex-tone="danger" data-ulex-emphasis="quiet">3</td>
+      </tr></tbody>`;
+      document.querySelector('main').append(t);
+      const [plain, strong, quiet] = [...t.querySelectorAll('td')].map(getComputedStyle);
+      return { plain: plain.color, strong: strong.color, strongWeight: strong.fontWeight,
+               quiet: quiet.color };
+    });
+    assert.equal(r.strong, r.plain, 'danger + strong keeps the danger colour');
+    assert.equal(r.strongWeight, '600', 'and gets louder in weight');
+    assert.notEqual(r.quiet, r.plain, 'danger + quiet is muted');
+  });
+});

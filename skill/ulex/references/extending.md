@@ -18,7 +18,7 @@ finds the nearest one, the way most linters find their configuration.
 
 ## Write its CSS
 
-The build (`make check`, or `node tools/check-extensions.mjs`) holds extension
+The build (`npx ulex check-extensions`, or `make check` in the ulex repository) holds extension
 CSS to four things, each for a reason:
 
 - everything sits in `@layer ulex.extensions`, so it layers predictably above

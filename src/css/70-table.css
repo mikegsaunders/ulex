@@ -67,10 +67,9 @@
      with equal specificity on purpose: on a cell that carries both, quiet
      wins, because a muttered figure is quiet before it is red. This is the
      `.num.dim` and `.num.nil` helical was hand-rolling. */
-  [data-ulex-cell][data-ulex-emphasis] {
-    color: var(--_emph, inherit);
-    font-weight: var(--_emph-weight, inherit);
-  }
+  [data-ulex-cell][data-ulex-emphasis] { font-weight: var(--_emph-weight, inherit); }
+  /* Only quiet recolours, so a strong danger figure keeps the tone rule's ink. */
+  [data-ulex-cell][data-ulex-emphasis="quiet"] { color: var(--_emph); }
 
   /* Identifiers, timestamps, shelfmarks -- quieter, and in the meta face. */
   [data-ulex-cell="meta"] {

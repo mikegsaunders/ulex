@@ -34,6 +34,11 @@ const demoSrc = readFileSync(join(ROOT, 'spec/demos.html'), 'utf8');
 const demos = new Map([...demoSrc.matchAll(
   /<template\s+data-demo="([^"]+)"[^>]*?(?:data-also="([^"]*)")?\s*>([\s\S]*?)<\/template>/g)]
   .map(([, name, , html]) => [name, html.replace(/^\n/, '').replace(/\s+$/, '')]));
+/* Components that are the page itself have a prose demo in the gallery and a
+   markup example here, written for the skill. */
+for (const [, name, html] of demoSrc.matchAll(/<template\s+data-example="([^"]+)"\s*>([\s\S]*?)<\/template>/g)) {
+  demos.set(name, html.replace(/^\n/, '').replace(/\s+$/, ''));
+}
 const dedent = s => {
   const lines = s.split('\n');
   const pad = Math.min(...lines.filter(l => l.trim()).map(l => l.match(/^ */)[0].length));
@@ -57,7 +62,7 @@ const inputs = components.flatMap(([n, c]) => Object.entries(c.inputs ?? {})
 
 writeFileSync(join(OUT, 'SKILL.md'), `---
 name: ${M.name}
-description: Write and edit HTML with the ${M.name} design language — semantic elements refined by a closed set of data-${P}-* attributes, checked by a linter. Use this whenever you build or change UI markup in a project that uses ${M.name} (you will see data-${P}-* attributes, ${M.name}.css, or a ulex.extend.json), whether that is a page, form, table, dashboard, dialog, navigation or documentation page, and whenever ulex-lint reports errors — even if the request does not mention ${M.name} by name.
+description: Write and edit HTML with the ${M.name} design language — semantic elements refined by a closed set of data-${P}-* attributes, checked by a linter. Use this whenever you build or change UI markup in a project that uses ${M.name} (you will see data-${P}-* attributes, ${M.name}.css, or a ulex.extend.json), whether that is a page, form, table, dashboard, dialog, navigation or documentation page, and whenever the ulex linter reports errors — even if the request does not mention ${M.name} by name.
 ---
 
 # ${M.name}
@@ -75,7 +80,7 @@ element, refined where needed by a small, closed vocabulary of attributes.
 2. **Refine with the vocabulary below** — axes to vary a component, component
    attributes where no element carries the meaning. Every attribute an agent
    may use is listed here or in the reference files.
-3. **Lint, and fix what it reports.** Run \`npx ulex-lint <files>\` (in the
+3. **Lint, and fix what it reports.** Run \`npx ulex lint <files>\` (in the
    ${M.name} repository itself, \`node tools/lint.mjs <files>\`). Its messages name
    the attribute, axis or component to use instead, so a fix is usually one
    edit. Repeat until it reports nothing.
@@ -215,7 +220,7 @@ finds the nearest one, the way most linters find their configuration.
 
 ## Write its CSS
 
-The build (\`make check\`, or \`node tools/check-extensions.mjs\`) holds extension
+The build (\`npx ulex check-extensions\`, or \`make check\` in the ulex repository) holds extension
 CSS to four things, each for a reason:
 
 - everything sits in \`@layer ulex.extensions\`, so it layers predictably above

@@ -1,6 +1,6 @@
 ---
 name: ulex
-description: Write and edit HTML with the ulex design language — semantic elements refined by a closed set of data-ulex-* attributes, checked by a linter. Use this whenever you build or change UI markup in a project that uses ulex (you will see data-ulex-* attributes, ulex.css, or a ulex.extend.json), whether that is a page, form, table, dashboard, dialog, navigation or documentation page, and whenever ulex-lint reports errors — even if the request does not mention ulex by name.
+description: Write and edit HTML with the ulex design language — semantic elements refined by a closed set of data-ulex-* attributes, checked by a linter. Use this whenever you build or change UI markup in a project that uses ulex (you will see data-ulex-* attributes, ulex.css, or a ulex.extend.json), whether that is a page, form, table, dashboard, dialog, navigation or documentation page, and whenever the ulex linter reports errors — even if the request does not mention ulex by name.
 ---
 
 # ulex
@@ -18,7 +18,7 @@ element, refined where needed by a small, closed vocabulary of attributes.
 2. **Refine with the vocabulary below** — axes to vary a component, component
    attributes where no element carries the meaning. Every attribute an agent
    may use is listed here or in the reference files.
-3. **Lint, and fix what it reports.** Run `npx ulex-lint <files>` (in the
+3. **Lint, and fix what it reports.** Run `npx ulex lint <files>` (in the
    ulex repository itself, `node tools/lint.mjs <files>`). Its messages name
    the attribute, axis or component to use instead, so a fix is usually one
    edit. Repeat until it reports nothing.

@@ -14,7 +14,8 @@
     "tools/lint.mjs",
     "tools/check-extensions.mjs",
     "tools/vocabulary.mjs",
-    "tools/html.mjs"
+    "tools/html.mjs",
+    "tools/cli.mjs"
   ],
   "exports": {
     "./ulex.css": "./dist/ulex.css",
@@ -31,7 +32,6 @@
   },
   "//": "No dependencies at all, runtime or dev. The browser tests drive a Chrome the machine already has over CDP; they skip when there is none. SPEC.md is design rationale for developing ulex and is not shipped.",
   "bin": {
-    "ulex-lint": "tools/lint.mjs",
-    "ulex-check-extensions": "tools/check-extensions.mjs"
+    "ulex": "tools/cli.mjs"
   }
 }

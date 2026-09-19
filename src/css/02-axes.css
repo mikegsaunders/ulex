@@ -45,7 +45,9 @@
  * into tone was the alternative considered in ULX-2 and rejected, because it
  * would make the tone enum mean two things and the axes exist to each mean one.
  *
- * Unlike tone this sets `--_emph`, not `--_ink`, so a component opts in by
+ * `quiet` replaces the text colour with the subtle level, whatever the tone;
+ * `strong` only adds weight, so a toned figure keeps its colour and gets
+ * louder. Unlike tone this sets `--_emph`, not `--_ink`, so a component opts in by
  * reading `var(--_emph, <its own default>)`. On a component that does not, the
  * property is inert -- the linter, not the cascade, is what rejects it.
  *
@@ -61,7 +63,11 @@
  */
 
 @layer ulex.components {
-  [data-ulex-emphasis="strong"] { --_emph: var(--ulex-text);
+  /* strong is weight alone. Setting a colour here replaced a tone's ink with
+     plain text, so danger + strong rendered as an ordinary figure -- louder in
+     weight, but no longer saying danger. quiet does replace the colour, because
+     muting is what it is for. */
+  [data-ulex-emphasis="strong"] { --_emph: initial;
                                   --_emph-weight: var(--ulex-weight-semibold); }
   [data-ulex-emphasis="normal"] { --_emph: initial;
                                   --_emph-weight: initial; }

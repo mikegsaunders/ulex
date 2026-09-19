@@ -54,7 +54,7 @@
         "quiet"
       ],
       "default": "normal",
-      "_note": "Loudness, not meaning. tone selects which thing a element is (danger, success); emphasis selects how loudly it says it. They are orthogonal, and on a component that reads both, emphasis wins for text colour -- you cannot be loud-red and quiet at once. Every value maps to a token the contrast checker already verifies, so no level can be quieter than AA allows."
+      "_note": "Loudness, not meaning. tone selects which thing an element is (danger, success); emphasis selects how loudly it says it, and the two combine. quiet mutes: it replaces the text colour with the subtle level, whatever the tone. strong adds weight and keeps the tone's colour, so a danger figure stays danger. Every level maps to a token the contrast checker already verifies."
     },
     "fill": {
       "attribute": "data-ulex-fill",

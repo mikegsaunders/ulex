@@ -539,3 +539,50 @@ curl -s "https://example.org/records/$ID" | jq -r '.shelfmark'</code></pre>
     Delete<span data-ulex-visually-hidden> the Maps collection</span>
   </button>
 </template>
+
+<!-- ===================== Skill-only examples =====================
+
+  Some components are the page itself -- the gallery is a shell, with a skip
+  link and a contents list -- so their gallery demo is a sentence rather than
+  markup. These give the agent skill a worked example instead. They are not
+  rendered in the gallery.
+-->
+
+<template data-example="shell">
+  <body>
+    <div data-ulex-shell>
+      <a href="#main" data-ulex-skip-link>Skip to content</a>
+      <header data-ulex-nav>
+        <strong>Catalogue</strong>
+        <a href="#main" aria-current="page">Collections</a>
+        <a href="#main">Reports</a>
+        <span data-ulex-nav-spacer></span>
+        <button data-ulex-fill="ghost" data-ulex-size="sm">Sign out</button>
+      </header>
+      <nav data-ulex-sidebar aria-label="Collections">
+        <a href="#main" aria-current="page">Manuscripts</a>
+        <a href="#main">Maps</a>
+      </nav>
+      <main id="main" data-ulex-main>
+        <h1>Manuscripts</h1>
+      </main>
+    </div>
+  </body>
+</template>
+
+<template data-example="skipLink">
+  <a href="#main" data-ulex-skip-link>Skip to content</a>
+  <!-- … the page's nav … -->
+  <main id="main" data-ulex-main>…</main>
+</template>
+
+<template data-example="toc">
+  <!-- the third column of a documentation shell, after <main> -->
+  <nav data-ulex-toc aria-label="On this page">
+    <ul>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#request">Request</a></li>
+      <li><a href="#response">Response</a></li>
+    </ul>
+  </nav>
+</template>

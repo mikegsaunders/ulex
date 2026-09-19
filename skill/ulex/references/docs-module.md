@@ -46,10 +46,14 @@ Contents for one page, with scroll-spy. The spy sets aria-current on the entry f
 - **The linter checks:** aria-label, since a docs page has several navs
 
 ```html
-<p data-ulex-prose data-ulex-emphasis="quiet">
-  The contents list for this page is the real thing: it tracks the gallery
-  section you are reading.
-</p>
+<!-- the third column of a documentation shell, after <main> -->
+<nav data-ulex-toc aria-label="On this page">
+  <ul>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#request">Request</a></li>
+    <li><a href="#response">Response</a></li>
+  </ul>
+</nav>
 ```
 
 ## nav tree
