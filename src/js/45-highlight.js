@@ -126,7 +126,10 @@
     el.appendChild(frag);
   }
 
-  document.querySelectorAll('[data-ulex-code] pre > code').forEach(function (code) {
+  /* Blocks, and inline code that names its language. Inline code without a
+     class is left as a plain chip: a fragment like `aaa` has no language to
+     be highlighted against, and guessing would colour prose at random. */
+  document.querySelectorAll('[data-ulex-code] pre > code, :not(pre) > code[class*="lang"]').forEach(function (code) {
     var lang = langOf(code);
     if (!lang) return;
     /* A numbered block keeps one span per line for its CSS counter, so each

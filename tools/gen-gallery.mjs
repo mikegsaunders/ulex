@@ -219,7 +219,9 @@ body { margin: 0; color: var(--${P}-text); font-family: var(--${P}-font-sans);
        font-size: var(--${P}-text-5); line-height: var(--${P}-leading); }`;
 
   const css = cssFiles.map(f => `/* ${f} */\n` + readFileSync(join(ROOT, f), 'utf8')).join('\n');
-  const js = jsFiles.map(f => `/* ${f} */\n` + readFileSync(join(ROOT, f), 'utf8')).join('\n');
+  /* One <script> per file, as the linked page has: an exception in one
+     script must not silently stop every script after it. */
+  const js = jsFiles.map(f => `<script>/* ${f} */\n${readFileSync(join(ROOT, f), 'utf8')}</script>`).join('\n');
   mkdirSync(join(ROOT, 'dist'), { recursive: true });
   const out = `<title>${esc(title)}</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -229,9 +231,7 @@ ${hostShim}
 </style>
 <script>${pageScript}</script>
 ${body}
-<script>
 ${js}
-</script>
 `;
   writeFileSync(join(ROOT, 'dist/gallery.html'), out);
   console.log(`dist/gallery.html: ${demos.length} demos, ${(out.length / 1024).toFixed(0)} KB, self-contained`);

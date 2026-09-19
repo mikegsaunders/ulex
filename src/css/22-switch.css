@@ -20,15 +20,23 @@
     flex: none;
     inline-size: var(--_track-w);
     block-size: var(--_track-h);
-    /* The painted track can be smaller than the target; the box never is. */
+    /* The box IS the painted track, at every size. It used to carry
+       min-block-size: 24px, which stretched the small and medium tracks to
+       the large one's height while the thumb kept its real size. The 2.5.8
+       floor is met instead by its spacing exception: the block margin below
+       reserves room for a 24px target circle centred on the track, so no
+       neighbouring target can intrude on it. The width already clears 24px
+       at every size. min-block-size is reset because the base layer gives
+       every input the floor. */
     min-inline-size: var(--ulex-target-min);
-    min-block-size: var(--ulex-target-min);
+    min-block-size: 0;
+    margin-block: max(0px, (var(--ulex-target-min) - var(--_track-h)) / 2);
 
     display: inline-grid;
     grid-template-columns: 1fr;
     align-items: center;
     padding: var(--_gap);
-    margin: 0;
+    margin-inline: 0;
     vertical-align: middle;
     cursor: pointer;
 

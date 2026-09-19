@@ -64,6 +64,21 @@
   :is(h5, h6) { font-size: var(--ulex-text-6); }
   p { margin-block: 0 var(--ulex-space-4); }
 
+  /* Inline code reads as code without an attribute: the meta face and a
+     raised chip. Text keeps its inherited colour, and every text level is
+     verified on surface-hi, so the chip cannot cost contrast. Code inside a
+     <pre> is a block's business, not this rule's. */
+  :where(code, samp):not(pre > *) {
+    font-family: var(--ulex-font-mono);
+    font-size: 0.875em;
+    padding: 0.1em 0.35em;
+    background: var(--ulex-surface-hi);
+    border: 1px solid var(--ulex-edge-subtle);
+    border-radius: var(--ulex-radius-sm);
+    overflow-wrap: anywhere;   /* 1.4.10 -- a long identifier wraps, never scrolls the page */
+  }
+  :where(pre) { font-family: var(--ulex-font-mono); }
+
   img, svg, video { max-inline-size: 100%; height: auto; }
 
   /* 1.1.1 -- a decorative graphic must say so; anything else needs a name.

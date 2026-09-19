@@ -38,7 +38,7 @@ JS_FILES = src/js/00-tabs.js \
            src/js/40-docs.js \
            src/js/45-highlight.js
 
-.PHONY: bundle check lint contrast manifest test browser css js size gen tasks clean
+.PHONY: serve bundle check lint contrast manifest test browser css js size gen tasks clean
 
 ## Everything CI runs.
 check: gen manifest contrast lint test
@@ -90,6 +90,11 @@ tasks:
 	@helical ls 2>/dev/null || \
 	 (echo "helical not installed — tasks are markdown in .helical/tasks/:"; \
 	  grep -h "^title:" .helical/tasks/*.md | sed "s/^title: /  · /")
+
+## The examples and docs on http://localhost:4173, as top-level pages whose
+## DOM and console browser tooling can read. PORT=... to change it.
+serve: gen
+	@node tools/serve.mjs
 
 ## One self-contained page: every component, every stylesheet and script
 ## inlined, no <html>/<head>/<body>. Opens from disk; publishable as is.

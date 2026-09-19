@@ -38,8 +38,11 @@
   :where(table) tbody tr:hover { background: var(--ulex-surface-hi); }
   :where(table) th[scope="row"] { font-weight: var(--ulex-weight-semibold); }
 
+  /* Padded like a cell. Every table in main is display:block so it can scroll
+     sideways (1.4.10), and a block table draws its border around the caption
+     too -- with only a bottom pad, the caption sat flush against that border. */
   :where(table) caption {
-    padding-block-end: var(--ulex-space-2);
+    padding: var(--ulex-space-2) var(--ulex-space-3);
     color: var(--ulex-text-dim);
     font-size: var(--ulex-text-8);
     text-align: start;

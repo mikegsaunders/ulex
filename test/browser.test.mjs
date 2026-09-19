@@ -337,7 +337,7 @@ const CONTRAST = `function (a, b) {
 suite('highlighting marks tokens and leaves the copied text alone', async () => {
   await withGallery(async page => {
     const r = await page.evaluate(() => {
-      const code = document.querySelector('code.language-python');
+      const code = document.querySelector('[data-ulex-code] code.language-python');
       const kinds = t => [...code.querySelectorAll(`[data-ulex-token="${t}"]`)].map(s => s.textContent);
       return { keyword: kinds('keyword'), string: kinds('string'), comment: kinds('comment'),
                fn: kinds('function'), text: code.textContent };
@@ -408,5 +408,70 @@ suite('a sticky table header never covers the first row', async () => {
                row: t.querySelector('tbody tr').getBoundingClientRect().top };
     });
     assert.ok(r.row >= r.head - 1, `first row starts at ${r.row}, below the header at ${r.head}`);
+  });
+});
+
+suite('a switch is as tall as its size, and its thumb fits its track', async () => {
+  await withGallery(async page => {
+    const r = await page.evaluate(() => {
+      const box = sel => {
+        const el = document.querySelector('#c-switch ' + sel);
+        const b = el.getBoundingClientRect(), t = getComputedStyle(el, '::before');
+        return { h: b.height, thumb: parseFloat(t.height) };
+      };
+      return {
+        sm: box('input[data-ulex-size="sm"]'),
+        md: box('input[role=switch]:not([data-ulex-size])'),
+        lg: box('input[data-ulex-size="lg"]'),
+      };
+    });
+    assert.ok(r.sm.h < r.md.h && r.md.h < r.lg.h, `heights grow with size: ${r.sm.h}, ${r.md.h}, ${r.lg.h}`);
+    for (const [k, v] of Object.entries(r)) {
+      /* The thumb sits inside the track with a 2px gap and a 1px border each side. */
+      assert.equal(v.h - v.thumb, 6, `${k}: thumb ${v.thumb}px in a ${v.h}px track`);
+    }
+  });
+});
+
+suite('a button group is rounded at its ends and square between', async () => {
+  await withGallery(async page => {
+    const r = await page.evaluate(() => {
+      const bs = [...document.querySelectorAll('[data-ulex-group="button"] > button')];
+      const rad = (b, c) => parseFloat(getComputedStyle(b)[c]);
+      return { first: rad(bs[0], 'borderTopLeftRadius'), last: rad(bs.at(-1), 'borderBottomRightRadius'),
+               inner: rad(bs[0], 'borderTopRightRadius') + rad(bs[1], 'borderTopLeftRadius') };
+    });
+    assert.ok(r.first > 0 && r.last > 0, `ends are rounded: ${r.first}, ${r.last}`);
+    assert.equal(r.inner, 0, 'the joins between buttons are square');
+  });
+});
+
+suite('a table caption is inset like its cells', async () => {
+  await withGallery(async page => {
+    const r = await page.evaluate(() => {
+      const t = document.querySelector('#c-table table');
+      const cap = t.querySelector('caption').getBoundingClientRect();
+      const text = document.createRange(); text.selectNodeContents(t.querySelector('caption'));
+      const cell = t.querySelector('thead th');
+      return { capInset: text.getBoundingClientRect().left - t.getBoundingClientRect().left,
+               cellInset: parseFloat(getComputedStyle(cell).paddingLeft) };
+    });
+    assert.ok(r.capInset >= r.cellInset, `caption text is ${r.capInset}px in; cells are ${r.cellInset}px`);
+  });
+});
+
+suite('inline code is a chip, and highlights when it names a language', async () => {
+  await withGallery(async page => {
+    const r = await page.evaluate(() => {
+      const plain = [...document.querySelectorAll('#c-prose p code')].find(c => !c.className);
+      const lang = document.querySelector('#c-prose code.language-python');
+      const cs = getComputedStyle(plain);
+      return { bg: cs.backgroundColor, pad: parseFloat(cs.paddingLeft), mono: /mono|consol|menlo/i.test(cs.fontFamily),
+               plainTokens: plain.querySelectorAll('[data-ulex-token]').length,
+               langTokens: [...lang.querySelectorAll('[data-ulex-token]')].map(t => t.dataset.ulexToken) };
+    });
+    assert.ok(r.bg !== 'rgba(0, 0, 0, 0)' && r.pad > 0 && r.mono, 'plain inline code is a mono chip');
+    assert.equal(r.plainTokens, 0, 'without a language nothing is guessed');
+    assert.ok(r.langTokens.includes('function') && r.langTokens.includes('number'), 'a named language highlights inline');
   });
 });

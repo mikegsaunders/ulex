@@ -147,11 +147,14 @@
     gap: 0;
   }
   [data-ulex-group="button"] > :is(button, a[data-ulex-button]) { border-radius: 0; }
-  [data-ulex-group="button"] > :first-child {
+  /* The ends repeat the :is() above so they match its specificity and win on
+     source order. As bare :first-child they lost to it, and every group was
+     square at both ends. */
+  [data-ulex-group="button"] > :is(button, a[data-ulex-button]):first-child {
     border-start-start-radius: var(--ulex-radius-md);
     border-end-start-radius: var(--ulex-radius-md);
   }
-  [data-ulex-group="button"] > :last-child {
+  [data-ulex-group="button"] > :is(button, a[data-ulex-button]):last-child {
     border-start-end-radius: var(--ulex-radius-md);
     border-end-end-radius: var(--ulex-radius-md);
   }
