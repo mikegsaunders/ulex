@@ -348,7 +348,8 @@
       },
       "slots": [
         "data-ulex-admonition-title"
-      ]
+      ],
+      "module": "docs"
     },
     "toast": {
       "match": [
@@ -540,7 +541,8 @@
             "sc": "1.3.1"
           }
         ]
-      }
+      },
+      "module": "docs"
     },
     "navTree": {
       "match": [
@@ -567,7 +569,8 @@
             "sc": "4.1.2"
           }
         ]
-      }
+      },
+      "module": "docs"
     },
     "breadcrumb": {
       "match": [
@@ -649,7 +652,8 @@
             "sc": "1.3.1"
           }
         ]
-      }
+      },
+      "module": "docs"
     },
     "dialog": {
       "match": [
@@ -681,35 +685,17 @@
     },
     "dropdown": {
       "match": [
-        "[data-ulex-dropdown]"
+        "[popover][role=\"menu\"]"
       ],
-      "slots": [
-        "data-ulex-dropdown-menu"
-      ],
-      "_note": "Built on the popover API, so the platform supplies the top layer, light dismiss and Escape. The script adds only what the platform does not: arrow-key movement between items, aria-expanded on the trigger, and placement that stays inside the viewport. With no script the menu still opens — popovertarget is markup, not JavaScript.",
+      "_note": "A popover with role=\"menu\", opened by a button carrying popovertarget. The platform supplies the top layer, light dismiss and Escape; the script adds arrow-key movement between items, aria-expanded on the trigger, and placement inside the viewport. With no script the menu still opens, because popovertarget is markup.",
       "a11y": {
         "rules": [
-          {
-            "id": "requires-slot",
-            "slot": "data-ulex-dropdown-menu",
-            "severity": "error"
-          },
           {
             "id": "menu-keyboard",
             "require": "arrow keys move between items; Escape closes and returns focus",
             "severity": "error",
             "sc": "2.1.1"
-          }
-        ]
-      }
-    },
-    "dropdownMenu": {
-      "match": [
-        "[data-ulex-dropdown-menu]"
-      ],
-      "_note": "Carries role=\"menu\" and its own name. The trigger's label names the trigger; a menu that borrows it is unnamed as far as the menu goes.",
-      "a11y": {
-        "rules": [
+          },
           {
             "id": "requires-name",
             "nameFrom": [
@@ -844,7 +830,8 @@
           "attr",
           "comment"
         ]
-      }
+      },
+      "module": "docs"
     },
     "kbd": {
       "match": [
@@ -1098,7 +1085,7 @@
     },
     "tabs": {
       "match": [
-        "[data-ulex-tabs]"
+        "[role=\"tablist\"]"
       ],
       "axes": [
         "size"
@@ -1107,7 +1094,7 @@
         "data-ulex-tabs-sync",
         "data-ulex-tab-key"
       ],
-      "_note": "Progressive: with no script every panel stays visible under its tab, so nothing is hidden behind a control that does not work. data-ulex-tabs-sync groups tab sets that switch together (choose Python in one code block and every block follows); tabs are matched across a group by visible label, or by data-ulex-tab-key where the labels differ.",
+      "_note": "Styled from the ARIA roles: role=\"tablist\", role=\"tab\" and role=\"tabpanel\" already say what this is. The tablist carries size and, to switch several groups together, data-ulex-tabs-sync; each tab names its panel with aria-controls. With no script every panel stays visible, so nothing is hidden behind a control that does not work. Tabs in synced groups are matched by visible label, or by data-ulex-tab-key where the labels differ.",
       "a11y": {
         "rules": [
           {

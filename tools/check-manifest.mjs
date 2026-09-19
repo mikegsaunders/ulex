@@ -19,8 +19,8 @@ import { join, relative } from 'node:path';
 import { load } from './vocabulary.mjs';
 
 const { ROOT, M, P, known } = load();
-const cssDirs = ['src/css', 'themes'];
-const jsDirs = ['src/js'];
+const cssDirs = ['src/css', 'src/css/docs', 'themes'];
+const jsDirs = ['src/js', 'src/js/docs'];
 
 const files = cssDirs.flatMap(d => {
   try { return readdirSync(join(ROOT, d)).filter(f => f.endsWith('.css')).map(f => join(d, f)); }

@@ -11,8 +11,8 @@ created: '2026-09-19'
 updated: '2026-09-19'
 ---
 
-An agent learns ulex today only by reading AGENTS.md: 6,200 words, every
-component at equal weight. A skill is the better delivery — loaded when an agent
+An agent learns ulex today only by reading AGENTS.md: about 1,300 words, every
+component in one table. A skill is the better delivery — loaded when an agent
 is writing UI, and structured for how an agent actually uses it.
 
 Generate it from the manifest like everything else (`make gen`), so it cannot

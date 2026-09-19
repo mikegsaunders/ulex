@@ -298,8 +298,8 @@
     </p>
 
     <div data-ulex-stack>
-    <div data-ulex-tabs data-ulex-tabs-sync="lang" data-ulex-size="sm">
-      <div role="tablist" aria-label="Install">
+    <div>
+      <div role="tablist" data-ulex-tabs-sync="lang" data-ulex-size="sm" aria-label="Install">
         <button role="tab" id="i-py" aria-controls="ip-py" aria-selected="true">Python</button>
         <button role="tab" id="i-rs" aria-controls="ip-rs" aria-selected="false">Rust</button>
         <button role="tab" id="i-js" aria-controls="ip-js" aria-selected="false">Node</button>
@@ -309,8 +309,8 @@
       <div role="tabpanel" id="ip-js" aria-labelledby="i-js"><pre>npm i ulex</pre></div>
     </div>
 
-    <div data-ulex-tabs data-ulex-tabs-sync="lang" data-ulex-size="sm">
-      <div role="tablist" aria-label="Usage">
+    <div>
+      <div role="tablist" data-ulex-tabs-sync="lang" data-ulex-size="sm" aria-label="Usage">
         <button role="tab" id="u-py" aria-controls="up-py" aria-selected="true">Python</button>
         <button role="tab" id="u-rs" aria-controls="up-rs" aria-selected="false">Rust</button>
         <button role="tab" id="u-js" aria-controls="up-js" aria-selected="false">Node</button>
@@ -424,10 +424,9 @@
     </p>
 
     <div data-ulex-row>
-      <span data-ulex-dropdown>
-        <button popovertarget="actions-menu" data-ulex-fill="outline"
+      <button popovertarget="actions-menu" data-ulex-fill="outline"
                 aria-expanded="false">Actions</button>
-        <div data-ulex-dropdown-menu popover id="actions-menu"
+        <div popover id="actions-menu"
              role="menu" aria-label="Actions for Maps">
           <button role="menuitem" type="button">Open in viewer</button>
           <button role="menuitem" type="button">Export MARC</button>
@@ -435,7 +434,6 @@
           <hr>
           <button role="menuitem" type="button" data-ulex-tone="danger">Withdraw</button>
         </div>
-      </span>
 
       <button type="button" id="toast-ok"
               onclick="ulex.toast('Export queued', { tone: 'success' })">

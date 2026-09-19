@@ -17,6 +17,8 @@
   if (!('popover' in HTMLElement.prototype)) return;   /* nothing to enhance */
 
   var GAP = 4;
+  /* A menu is a popover with role="menu": no attribute of ulex's own. */
+  var MENU = '[popover][role="menu"]';
 
   function itemsIn(menu) {
     return Array.prototype.filter.call(
@@ -60,7 +62,7 @@
 
   document.addEventListener('toggle', function (e) {
     var menu = e.target;
-    if (!menu.hasAttribute('data-ulex-dropdown-menu')) return;
+    if (!menu.matches || !menu.matches(MENU)) return;
     var trigger = triggerFor(menu);
     var open = e.newState === 'open';
 
@@ -73,7 +75,7 @@
   }, true);
 
   document.addEventListener('keydown', function (e) {
-    var menu = e.target.closest && e.target.closest('[data-ulex-dropdown-menu]');
+    var menu = e.target.closest && e.target.closest(MENU);
     if (!menu) return;
 
     if (e.key === 'ArrowDown')      { e.preventDefault(); move(menu, e.target, 1); }
@@ -90,11 +92,11 @@
   document.addEventListener('click', function (e) {
     var item = e.target.closest && e.target.closest('[role="menuitem"]');
     if (!item) return;
-    var menu = item.closest('[data-ulex-dropdown-menu]');
+    var menu = item.closest(MENU);
     if (menu && menu.matches(':popover-open')) menu.hidePopover();
   });
 
   addEventListener('resize', function () {
-    document.querySelectorAll('[data-ulex-dropdown-menu]:popover-open').forEach(place);
+    document.querySelectorAll(MENU + ':popover-open').forEach(place);
   });
 })();

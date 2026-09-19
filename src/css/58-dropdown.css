@@ -1,9 +1,9 @@
 /* Dropdown -- a menu hung off a trigger.
  *
  * Built on the popover API, which supplies the top layer, light dismiss and
- * Escape without a line of script. The wrapper is a plain attribute rather
- * than a custom element, because an element would buy nothing the platform is
- * not already giving.
+ * Escape without a line of script. It is styled from what it already is -- a
+ * popover with role="menu" -- so the markup needs no attribute of ulex's own,
+ * and no wrapper: the trigger reaches it through popovertarget.
  *
  * The script adds only what the platform does not: arrow-key movement between
  * items, aria-expanded on the trigger, and placement that stays inside the
@@ -13,9 +13,7 @@
 
 @layer ulex.components {
 
-  :where([data-ulex-dropdown]) { display: inline-block; position: relative; }
-
-  :where([data-ulex-dropdown-menu]) {
+  :where([popover][role="menu"]) {
     /* Positioned by the script, which is why these start at zero rather than
        at a guess: an unplaced menu in the top layer would otherwise flash in
        the middle of the viewport before the first measurement. */
@@ -35,9 +33,9 @@
     box-shadow: var(--ulex-shadow-lg);
   }
 
-  [data-ulex-dropdown-menu]::backdrop { background: transparent; }
+  [popover][role="menu"]::backdrop { background: transparent; }
 
-  [data-ulex-dropdown-menu] > :is(button, a) {
+  [popover][role="menu"] > :is(button, a) {
     display: flex;
     align-items: center;
     gap: var(--ulex-space-2);
@@ -58,15 +56,15 @@
     cursor: pointer;
   }
 
-  [data-ulex-dropdown-menu] > :is(button, a):hover,
-  [data-ulex-dropdown-menu] > :is(button, a):focus-visible {
+  [popover][role="menu"] > :is(button, a):hover,
+  [popover][role="menu"] > :is(button, a):focus-visible {
     background: var(--ulex-surface);
     color: var(--ulex-text);
   }
 
-  [data-ulex-dropdown-menu] > :is(button, a)[data-ulex-tone] { color: var(--_ink); }
+  [popover][role="menu"] > :is(button, a)[data-ulex-tone] { color: var(--_ink); }
 
-  [data-ulex-dropdown-menu] > hr {
+  [popover][role="menu"] > hr {
     margin: var(--ulex-space-1) 0;
     border: 0;
     border-block-start: 1px solid var(--ulex-edge-subtle);

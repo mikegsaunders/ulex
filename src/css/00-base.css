@@ -77,6 +77,22 @@
     border-radius: var(--ulex-radius-sm);
     overflow-wrap: anywhere;   /* 1.4.10 -- a long identifier wraps, never scrolls the page */
   }
+  /* A key, from the element: <kbd> already means this. */
+
+  :where(kbd) {
+    display: inline-block;
+    padding: 0.1em 0.4em;
+    font-family: var(--ulex-font-mono);
+    font-size: 0.85em;
+    line-height: 1.4;
+    color: var(--ulex-text);
+    background: var(--ulex-surface-hi);
+    border: 1px solid var(--ulex-edge-control);
+    border-block-end-width: 2px;
+    border-radius: var(--ulex-radius-sm);
+    white-space: nowrap;
+  }
+
   /* A bare <pre> is a block of code or output, and looks like one with no
      attribute. It scrolls itself rather than the page (1.4.10). */
   :where(pre) {

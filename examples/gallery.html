@@ -12,7 +12,6 @@
   <link rel="stylesheet" href="../src/css/03-layout.css">
   <link rel="stylesheet" href="../src/css/10-shell.css">
   <link rel="stylesheet" href="../src/css/12-breadcrumb.css">
-  <link rel="stylesheet" href="../src/css/14-docsnav.css">
   <link rel="stylesheet" href="../src/css/15-card.css">
   <link rel="stylesheet" href="../src/css/18-avatar.css">
   <link rel="stylesheet" href="../src/css/20-button.css">
@@ -22,8 +21,6 @@
   <link rel="stylesheet" href="../src/css/30-field.css">
   <link rel="stylesheet" href="../src/css/35-accordion.css">
   <link rel="stylesheet" href="../src/css/40-alert.css">
-  <link rel="stylesheet" href="../src/css/42-admonition.css">
-  <link rel="stylesheet" href="../src/css/44-code.css">
   <link rel="stylesheet" href="../src/css/45-progress.css">
   <link rel="stylesheet" href="../src/css/48-skeleton.css">
   <link rel="stylesheet" href="../src/css/50-badge.css">
@@ -36,6 +33,9 @@
   <link rel="stylesheet" href="../src/css/70-table.css">
   <link rel="stylesheet" href="../src/css/80-bar.css">
   <link rel="stylesheet" href="../src/css/90-stat.css">
+  <link rel="stylesheet" href="../src/css/docs/10-docsnav.css">
+  <link rel="stylesheet" href="../src/css/docs/20-admonition.css">
+  <link rel="stylesheet" href="../src/css/docs/30-code.css">
   <script>
 (function () {
   'use strict';
@@ -235,7 +235,7 @@
    <div data-ulex-stack data-ulex-size="lg">
     <h1>Every component</h1>
     <p data-ulex-prose>
-      40 components, generated from the manifest,
+      39 components, generated from the manifest,
       in whichever theme, mode and contrast level the switcher is set to.
       Every combination is contrast-checked; switch to <code>aaa</code> and watch
       the text hierarchy move from colour into weight.
@@ -307,19 +307,17 @@
 
           <a href="../docs/dropdown.html">Reference</a>
         </div>
-        <p data-ulex-prose data-ulex-size="sm" data-ulex-emphasis="quiet">Built on the popover API, so the platform supplies the top layer, light dismiss and Escape. The script adds only what the platform does not: arrow-key movement between items, aria-expanded on the trigger, and placement that stays inside the viewport. With no script the menu still opens — popovertarget is markup, not JavaScript.</p>
-        <p data-ulex-prose data-ulex-size="sm" data-ulex-emphasis="quiet">Also shows <code>dropdownMenu</code>.</p>
+        <p data-ulex-prose data-ulex-size="sm" data-ulex-emphasis="quiet">A popover with role="menu", opened by a button carrying popovertarget. The platform supplies the top layer, light dismiss and Escape; the script adds arrow-key movement between items, aria-expanded on the trigger, and placement inside the viewport. With no script the menu still opens, because popovertarget is markup.</p>
+        
         <div data-ulex-card>
-<span data-ulex-dropdown>
-    <button popovertarget="g-menu" data-ulex-fill="outline" aria-expanded="false">Actions</button>
-    <div data-ulex-dropdown-menu popover id="g-menu" role="menu" aria-label="Actions for Maps">
+<button popovertarget="g-menu" data-ulex-fill="outline" aria-expanded="false">Actions</button>
+    <div popover id="g-menu" role="menu" aria-label="Actions for Maps">
       <button role="menuitem" type="button">Open in viewer</button>
       <button role="menuitem" type="button">Export MARC</button>
       <a role="menuitem" href="#c-dropdown">Permalink</a>
       <hr>
       <button role="menuitem" type="button" data-ulex-tone="danger">Withdraw</button>
     </div>
-  </span>
         </div>
       </section>
     </section>
@@ -711,11 +709,11 @@
           <span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">size</span>
           <a href="../docs/tabs.html">Reference</a>
         </div>
-        <p data-ulex-prose data-ulex-size="sm" data-ulex-emphasis="quiet">Progressive: with no script every panel stays visible under its tab, so nothing is hidden behind a control that does not work. data-ulex-tabs-sync groups tab sets that switch together (choose Python in one code block and every block follows); tabs are matched across a group by visible label, or by data-ulex-tab-key where the labels differ.</p>
+        <p data-ulex-prose data-ulex-size="sm" data-ulex-emphasis="quiet">Styled from the ARIA roles: role="tablist", role="tab" and role="tabpanel" already say what this is. The tablist carries size and, to switch several groups together, data-ulex-tabs-sync; each tab names its panel with aria-controls. With no script every panel stays visible, so nothing is hidden behind a control that does not work. Tabs in synced groups are matched by visible label, or by data-ulex-tab-key where the labels differ.</p>
         
         <div data-ulex-card>
-<div data-ulex-tabs data-ulex-tabs-sync="g-lang" data-ulex-size="sm">
-    <div role="tablist" aria-label="Install">
+<div>
+    <div role="tablist" data-ulex-tabs-sync="g-lang" data-ulex-size="sm" aria-label="Install">
       <button role="tab" id="g-t-py" aria-controls="g-tp-py" aria-selected="true">Python</button>
       <button role="tab" id="g-t-rs" aria-controls="g-tp-rs" aria-selected="false">Rust</button>
       <button role="tab" id="g-t-js" aria-controls="g-tp-js" aria-selected="false">Node</button>
@@ -1005,8 +1003,8 @@
         
         <div data-ulex-card>
 <div data-ulex-stack>
-    <div data-ulex-tabs data-ulex-tabs-sync="g-code" data-ulex-size="sm">
-      <div role="tablist" aria-label="Fetch a record">
+    <div>
+      <div role="tablist" data-ulex-tabs-sync="g-code" data-ulex-size="sm" aria-label="Fetch a record">
         <button role="tab" id="g-c-py" aria-controls="g-cp-py" aria-selected="true">Python</button>
         <button role="tab" id="g-c-js" aria-controls="g-cp-js" aria-selected="false">JavaScript</button>
         <button role="tab" id="g-c-sh" aria-controls="g-cp-sh" aria-selected="false">Shell</button>
@@ -1129,7 +1127,7 @@ curl -s "https://example.org/records/$ID" | jq -r '.shelfmark'</code></pre>
 <script src="../src/js/10-tooltip.js"></script>
 <script src="../src/js/20-dropdown.js"></script>
 <script src="../src/js/30-toast.js"></script>
-<script src="../src/js/40-docs.js"></script>
-<script src="../src/js/45-highlight.js"></script>
+<script src="../src/js/docs/10-docs.js"></script>
+<script src="../src/js/docs/20-highlight.js"></script>
 </body>
 </html>

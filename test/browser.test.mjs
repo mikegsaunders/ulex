@@ -44,12 +44,13 @@ const withGallery = (fn, opts) => browser.page(GALLERY, fn, opts);
 suite('tabs: one panel per group, and one tab stop', async () => {
   await withPage(async page => {
     assert.ok(await page.evaluate(() =>
-      [...document.querySelectorAll('[data-ulex-tabs]')].every(g =>
-        [...g.querySelectorAll('[role=tabpanel]')].filter(x => !x.hidden).length === 1)),
+      [...document.querySelectorAll('[role=tablist]')].every(l =>
+        [...l.querySelectorAll('[role=tab]')].map(t => document.getElementById(t.getAttribute('aria-controls')))
+          .filter(x => !x.hidden).length === 1)),
       'exactly one panel visible per group');
     assert.ok(await page.evaluate(() =>
-      [...document.querySelectorAll('[data-ulex-tabs]')].every(g =>
-        [...g.querySelectorAll('[role=tab]')].filter(t => t.tabIndex === 0).length === 1)),
+      [...document.querySelectorAll('[role=tablist]')].every(l =>
+        [...l.querySelectorAll('[role=tab]')].filter(t => t.tabIndex === 0).length === 1)),
       'roving tabindex leaves one tab stop');
   });
 });
@@ -112,8 +113,8 @@ suite('tooltip satisfies 1.4.13 and stays in the viewport', async () => {
 suite('with no script, no content is hidden', async () => {
   await withPage(async page => {
     const r = await page.evaluate(() => {
-      const g = document.querySelector('[data-ulex-tabs]');
-      const panels = [...g.querySelectorAll('[role=tabpanel]')];
+      const l = document.querySelector('[role=tablist]');
+      const panels = [...l.querySelectorAll('[role=tab]')].map(t => document.getElementById(t.getAttribute('aria-controls')));
       return { total: panels.length, visible: panels.filter(x => !x.hidden).length };
     });
     assert.equal(r.visible, r.total,

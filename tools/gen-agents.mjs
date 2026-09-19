@@ -139,7 +139,17 @@ Bare semantic markup is always valid: \`<button>\`, \`<table>\`, \`<dialog>\`,
 
 | component | matches | axes | must have |
 |---|---|---|---|
-${components.map(componentRow).join('\n')}
+${components.filter(([, c]) => !c.module).map(componentRow).join('\n')}
+
+### Documentation module
+
+For documentation pages only, and loaded separately — \`ulex-docs.css\` and
+\`ulex-docs.js\` — so other pages carry none of it. It adds docs navigation,
+admonitions and code blocks with copy, line numbers and syntax highlighting.
+
+| component | matches | axes | must have |
+|---|---|---|---|
+${components.filter(([, c]) => c.module === 'docs').map(componentRow).join('\n')}
 
 ### Root attributes
 

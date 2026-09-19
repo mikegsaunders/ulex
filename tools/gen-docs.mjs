@@ -31,7 +31,10 @@ const axes = Object.entries(M.axes);
 
 /* Every stylesheet, in the order the Makefile concatenates them. A docs page
    that loaded a subset would document a library the reader cannot reproduce. */
-const sheets = readdirSync(join(ROOT, 'src/css')).filter(f => f.endsWith('.css')).sort();
+const sheets = [
+  ...readdirSync(join(ROOT, 'src/css')).filter(f => f.endsWith('.css')).sort(),
+  ...readdirSync(join(ROOT, 'src/css/docs')).filter(f => f.endsWith('.css')).sort().map(f => `docs/${f}`),
+];
 
 const page = (title, nav, body) => `<!doctype html>
 <html lang="en" data-${P}-theme="quiet">
@@ -291,5 +294,11 @@ ${rules.map(r => `        <tr>
 `));
 }
 
-const written = readdirSync(OUT).filter(f => f.endsWith('.html'));
-console.log(`docs/: ${written.length} pages from the manifest`);
+/* A page for a component that no longer exists would document it anyway, so
+   anything this run did not write is removed. */
+const expected = new Set(['index.html', 'axes.html', 'accessibility.html', 'tokens.html',
+  ...components.map(([n]) => `${slug(n)}.html`)]);
+for (const f of readdirSync(OUT).filter(f => f.endsWith('.html') && !expected.has(f))) {
+  rmSync(join(OUT, f));
+}
+console.log(`docs/: ${expected.size} pages from the manifest`);

@@ -114,24 +114,18 @@ Bare semantic markup is always valid: `<button>`, `<table>`, `<dialog>`,
 | **badge** | `[data-ulex-badge]` | tone, fill, size, shape | tone-second-channel |
 | **tag** | `[data-ulex-tag]` | tone, fill, size, shape | tone-second-channel |
 | **alert** | `[data-ulex-alert]` | tone, fill | live-role-by-tone, tone-second-channel |
-| **admonition** | `[data-ulex-admonition]` | tone | requires-slot, tone-second-channel |
 | **toast** | `[data-ulex-toast]` | tone | live-role-by-tone, tone-second-channel, dismissible |
 | **field** | `[data-ulex-field]` | size, tone | label-association, error-message-linked, control-edge-contrast, no-placeholder-as-label |
 | **switch** | `input[type="checkbox"][role="switch"]` | size | requires-name, target-size |
 | **shell** | `[data-ulex-shell]` | — | nav-name-when-multiple, current-page, focus-not-obscured, reflow, skip-link |
-| **toc** | `nav[data-ulex-toc]` | — | requires-name |
-| **navTree** | `nav[data-ulex-nav-tree]` | — | requires-name, requires-current |
 | **breadcrumb** | `nav[data-ulex-breadcrumb]` | — | requires-name, requires-current, requires-element |
 | **pagination** | `nav[data-ulex-pagination]` | size | requires-name, requires-current |
-| **pager** | `nav[data-ulex-pager]` | — | requires-name |
 | **dialog** | `dialog` | size | dialog-name, escape-closes, focus-returns |
-| **dropdown** | `[data-ulex-dropdown]` | — | requires-slot, menu-keyboard |
-| **dropdownMenu** | `[data-ulex-dropdown-menu]` | — | requires-name |
+| **dropdown** | `[popover][role="menu"]` | — | menu-keyboard, requires-name |
 | **table** | `table` | size | — |
 | **stack** | `[data-ulex-stack]` | size, align | — |
 | **row** | `[data-ulex-row]` | size, align | — |
 | **card** | `[data-ulex-card]`, `a[data-ulex-card]` | tone, fill, size | tone-second-channel |
-| **code** | `[data-ulex-code]` | — | requires-element, scrollable-region |
 | **kbd** | `kbd` | — | — |
 | **avatar** | `[data-ulex-avatar]` | size, shape | requires-name |
 | **avatarGroup** | `[data-ulex-group="avatar"]` | size | requires-name |
@@ -144,11 +138,25 @@ Bare semantic markup is always valid: `<button>`, `<table>`, `<dialog>`,
 | **bar** | `[data-ulex-bar]` | size | graphic-alt, requires-slot |
 | **barSegment** | `[data-ulex-bar-segment]` | tone | — |
 | **stat** | `[data-ulex-stat]` | tone, size, emphasis | requires-slot |
-| **tabs** | `[data-ulex-tabs]` | size | aria-pattern, roving-tabindex |
+| **tabs** | `[role="tablist"]` | size | aria-pattern, roving-tabindex |
 | **prose** | `[data-ulex-prose]` | size, emphasis | measure, never-justified |
 | **visuallyHidden** | `[data-ulex-visually-hidden]` | — | — |
 | **skipLink** | `[data-ulex-skip-link]` | — | targets-main, visible-on-focus |
 | **tooltip** | `[data-ulex-tooltip]` | — | dismissible, hoverable, no-global-title |
+
+### Documentation module
+
+For documentation pages only, and loaded separately — `ulex-docs.css` and
+`ulex-docs.js` — so other pages carry none of it. It adds docs navigation,
+admonitions and code blocks with copy, line numbers and syntax highlighting.
+
+| component | matches | axes | must have |
+|---|---|---|---|
+| **admonition** | `[data-ulex-admonition]` | tone | requires-slot, tone-second-channel |
+| **toc** | `nav[data-ulex-toc]` | — | requires-name |
+| **navTree** | `nav[data-ulex-nav-tree]` | — | requires-name, requires-current |
+| **pager** | `nav[data-ulex-pager]` | — | requires-name |
+| **code** | `[data-ulex-code]` | — | requires-element, scrollable-region |
 
 ### Root attributes
 

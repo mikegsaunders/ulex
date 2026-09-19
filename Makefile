@@ -6,7 +6,6 @@ CSS_FILES = src/css/01-contract.css \
             src/css/03-layout.css \
             src/css/10-shell.css \
             src/css/12-breadcrumb.css \
-            src/css/14-docsnav.css \
             src/css/15-card.css \
             src/css/18-avatar.css \
             src/css/20-button.css \
@@ -16,8 +15,6 @@ CSS_FILES = src/css/01-contract.css \
             src/css/30-field.css \
             src/css/35-accordion.css \
             src/css/40-alert.css \
-            src/css/42-admonition.css \
-            src/css/44-code.css \
             src/css/45-progress.css \
             src/css/48-skeleton.css \
             src/css/50-badge.css \
@@ -31,12 +28,15 @@ CSS_FILES = src/css/01-contract.css \
             src/css/80-bar.css \
             src/css/90-stat.css
 
+## The documentation module: docs navigation, admonitions and code blocks,
+## with copy, scroll-spy and highlighting. Opt-in, built to its own files.
+DOCS_CSS_FILES = $(sort $(wildcard src/css/docs/*.css))
+DOCS_JS_FILES  = $(sort $(wildcard src/js/docs/*.js))
+
 JS_FILES = src/js/00-tabs.js \
            src/js/10-tooltip.js \
            src/js/20-dropdown.js \
-           src/js/30-toast.js \
-           src/js/40-docs.js \
-           src/js/45-highlight.js
+           src/js/30-toast.js
 
 .PHONY: serve bundle check extensions lint contrast manifest test browser css js size gen tasks clean
 
@@ -75,19 +75,22 @@ browser:
 css:
 	@mkdir -p dist
 	@cat $(CSS_FILES) > dist/ulex.css
+	@cat $(DOCS_CSS_FILES) > dist/ulex-docs.css
 	@cat themes/plain.css > dist/ulex-plain.css
 	@cat themes/quiet.css > dist/ulex-quiet.css
-	@echo "dist/ulex.css: $$(wc -c < dist/ulex.css | tr -d ' ') bytes"
+	@echo "dist/ulex.css: $$(wc -c < dist/ulex.css | tr -d ' ') bytes, ulex-docs.css: $$(wc -c < dist/ulex-docs.css | tr -d ' ')"
 
 js:
 	@mkdir -p dist
-	@for f in $(JS_FILES); do node --check $$f || exit 1; done
+	@for f in $(JS_FILES) $(DOCS_JS_FILES); do node --check $$f || exit 1; done
 	@cat $(JS_FILES) > dist/ulex.js
+	@cat $(DOCS_JS_FILES) > dist/ulex-docs.js
 	@echo "dist/ulex.js: $$(wc -c < dist/ulex.js | tr -d ' ') bytes"
 
 size: css js
-	@gzip -9 -kf dist/ulex.css dist/ulex.js
-	@echo "gzip: css $$(wc -c < dist/ulex.css.gz | tr -d ' ')  js $$(wc -c < dist/ulex.js.gz | tr -d ' ') bytes"
+	@gzip -9 -kf dist/ulex.css dist/ulex.js dist/ulex-docs.css dist/ulex-docs.js
+	@echo "gzip, core: css $$(wc -c < dist/ulex.css.gz | tr -d ' ')  js $$(wc -c < dist/ulex.js.gz | tr -d ' ') bytes"
+	@echo "gzip, docs: css $$(wc -c < dist/ulex-docs.css.gz | tr -d ' ')  js $$(wc -c < dist/ulex-docs.js.gz | tr -d ' ') bytes"
 
 ## The backlog, if helical is installed.
 tasks:

@@ -12,12 +12,13 @@
 
   var SYNC_PREFIX = 'ulex:tabs:';
 
-  function tabsIn(root) {
-    var list = root.querySelector('[role="tablist"]');
-    if (!list) return null;
+  /* A group is one tablist: its tabs, and the panels they name through
+     aria-controls. The list carries data-ulex-tabs-sync when it has one. */
+  function tabsIn(list) {
+    var root = list;
     var tabs = Array.prototype.filter.call(
       list.querySelectorAll('[role="tab"]'),
-      function (t) { return t.closest('[data-ulex-tabs]') === root; });
+      function (t) { return t.closest('[role="tablist"]') === list; });
     if (!tabs.length) return null;
     return { root: root, list: list, tabs: tabs };
   }
@@ -99,7 +100,7 @@
     });
   }
 
-  function boot() { document.querySelectorAll('[data-ulex-tabs]').forEach(init); }
+  function boot() { document.querySelectorAll('[role="tablist"]').forEach(init); }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', boot);
   } else { boot(); }

@@ -16,7 +16,9 @@
     "./ulex.js": "./dist/ulex.js",
     "./themes/plain.css": "./themes/plain.css",
     "./themes/quiet.css": "./themes/quiet.css",
-    "./vocabulary.json": "./spec/vocabulary.json"
+    "./vocabulary.json": "./spec/vocabulary.json",
+    "./ulex-docs.css": "./dist/ulex-docs.css",
+    "./ulex-docs.js": "./dist/ulex-docs.js"
   },
   "scripts": {
     "check": "make check",

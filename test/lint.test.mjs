@@ -48,7 +48,7 @@ test('every rule fires on the broken fixture, and errors exit non-zero', () => {
     'graphic-alt', 'requires-slot', 'requires-element', 'requires-name',
     'requires-current', 'requires-attribute', 'inline-style', 'class-attribute',
     'style-element', 'title-as-tooltip', 'nav-name-when-multiple', 'nav-current',
-    'skip-link', 'table-headers', 'caption-or-name',
+    'skip-link', 'table-headers', 'caption-or-name', 'aria-pattern',
   ]) assert.ok(rules.has(rule), `expected ${rule} to fire`);
   assert.equal(lint(BAD).code, 1);
 });

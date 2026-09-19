@@ -11,7 +11,6 @@
   <link rel="stylesheet" href="../src/css/03-layout.css">
   <link rel="stylesheet" href="../src/css/10-shell.css">
   <link rel="stylesheet" href="../src/css/12-breadcrumb.css">
-  <link rel="stylesheet" href="../src/css/14-docsnav.css">
   <link rel="stylesheet" href="../src/css/15-card.css">
   <link rel="stylesheet" href="../src/css/18-avatar.css">
   <link rel="stylesheet" href="../src/css/20-button.css">
@@ -21,8 +20,6 @@
   <link rel="stylesheet" href="../src/css/30-field.css">
   <link rel="stylesheet" href="../src/css/35-accordion.css">
   <link rel="stylesheet" href="../src/css/40-alert.css">
-  <link rel="stylesheet" href="../src/css/42-admonition.css">
-  <link rel="stylesheet" href="../src/css/44-code.css">
   <link rel="stylesheet" href="../src/css/45-progress.css">
   <link rel="stylesheet" href="../src/css/48-skeleton.css">
   <link rel="stylesheet" href="../src/css/50-badge.css">
@@ -35,6 +32,9 @@
   <link rel="stylesheet" href="../src/css/70-table.css">
   <link rel="stylesheet" href="../src/css/80-bar.css">
   <link rel="stylesheet" href="../src/css/90-stat.css">
+  <link rel="stylesheet" href="../src/css/docs/10-docsnav.css">
+  <link rel="stylesheet" href="../src/css/docs/20-admonition.css">
+  <link rel="stylesheet" href="../src/css/docs/30-code.css">
 </head>
 <body>
 <div data-ulex-shell>
@@ -65,7 +65,6 @@
     <a href="./pager.html">pager</a>
     <a href="./dialog.html">dialog</a>
     <a href="./dropdown.html">dropdown</a>
-    <a href="./dropdown-menu.html">dropdownMenu</a>
     <a href="./table.html">table</a>
     <a href="./stack.html">stack</a>
     <a href="./row.html">row</a>
@@ -96,7 +95,7 @@
       WCAG 2.2 AA is a build gate here, not an aspiration: every rule below is
       checked by <code>tools/lint.mjs</code> and every colour pair by
       <code>tools/contrast.mjs</code>, and <code>make check</code> fails on
-      either. 64 rules across 40 components,
+      either. 63 rules across 39 components,
       grouped by the success criterion they serve.
     </p>
 
@@ -577,7 +576,7 @@
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
-          <th scope="row"><a href="./dropdown-menu.html">dropdownMenu</a></th>
+          <th scope="row"><a href="./dropdown.html">dropdown</a></th>
           <td><code>requires-name</code></td>
           <td>aria-label on the menu itself</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
@@ -614,7 +613,7 @@
     </table>
     <h2>no SC</h2>
     <table data-ulex-size="sm">
-      <caption>12 rules</caption>
+      <caption>11 rules</caption>
       <thead><tr>
         <th scope="col">Component</th><th scope="col">Rule</th>
         <th scope="col">Requires</th><th scope="col">Severity</th>
@@ -654,12 +653,6 @@
           <th scope="row"><a href="./dialog.html">dialog</a></th>
           <td><code>dialog-name</code></td>
           <td>aria-label or aria-labelledby</td>
-          <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
-        </tr>
-        <tr>
-          <th scope="row"><a href="./dropdown.html">dropdown</a></th>
-          <td><code>requires-slot</code></td>
-          <td>—</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>

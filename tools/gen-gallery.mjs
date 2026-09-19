@@ -202,9 +202,11 @@ ${groups.map(g => `      <li><a href="#g-${slug(g.replace(/\s+/g, '-'))}">${esc(
 
 const cssFiles = ['src/css/01-contract.css', 'themes/plain.css', 'themes/quiet.css',
   ...readdirSync(join(ROOT, 'src/css')).filter(f => f.endsWith('.css') && f !== '01-contract.css')
-    .sort().map(f => `src/css/${f}`)];
-const jsFiles = readdirSync(join(ROOT, 'src/js')).filter(f => f.endsWith('.js')).sort()
-  .map(f => `src/js/${f}`);
+    .sort().map(f => `src/css/${f}`),
+  ...readdirSync(join(ROOT, 'src/css/docs')).filter(f => f.endsWith('.css')).sort().map(f => `src/css/docs/${f}`)];
+const jsFiles = [
+  ...readdirSync(join(ROOT, 'src/js')).filter(f => f.endsWith('.js')).sort().map(f => `src/js/${f}`),
+  ...readdirSync(join(ROOT, 'src/js/docs')).filter(f => f.endsWith('.js')).sort().map(f => `src/js/docs/${f}`)];
 
 const title = `${M.name} gallery`;
 

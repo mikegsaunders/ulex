@@ -11,16 +11,18 @@
 
 @layer ulex.components {
 
-  :where([data-ulex-tabs]) { display: block; }
-
-  [data-ulex-tabs] [role="tablist"] {
+  /* Styled from the ARIA roles themselves: role="tablist" already says what
+     this is, so a second attribute saying it again would be a way to get it
+     wrong. The tablist carries size and sync; its tabs reach their panels
+     through aria-controls. */
+  [role="tablist"] {
     display: flex;
     flex-wrap: wrap;              /* 1.4.10 -- tabs wrap, they never scroll the page */
     gap: var(--ulex-space-1);
     border-block-end: 1px solid var(--ulex-edge-subtle);
   }
 
-  [data-ulex-tabs] [role="tab"] {
+  [role="tablist"] [role="tab"] {
     --_ink: var(--ulex-accent);
 
     min-block-size: max(2rem, var(--ulex-target-min));
@@ -37,25 +39,25 @@
     cursor: pointer;
     white-space: nowrap;
   }
-  [data-ulex-tabs] [role="tab"]:hover { color: var(--ulex-text); background: var(--ulex-surface-hi); }
+  [role="tablist"] [role="tab"]:hover { color: var(--ulex-text); background: var(--ulex-surface-hi); }
 
   /* Selected is marked twice over: colour, and a rule beneath. Colour alone
      would fail 1.4.1 for the same reason it does everywhere else. */
-  [data-ulex-tabs] [role="tab"][aria-selected="true"] {
+  [role="tablist"] [role="tab"][aria-selected="true"] {
     color: var(--ulex-text);
     border-block-end-color: var(--_ink);
     font-weight: var(--ulex-weight-semibold);
   }
 
-  [data-ulex-tabs] [role="tabpanel"] { padding-block-start: var(--ulex-space-4); }
-  [data-ulex-tabs] [role="tabpanel"]:focus { outline: none; }
+  [role="tabpanel"] { padding-block-start: var(--ulex-space-4); }
+  [role="tabpanel"]:focus { outline: none; }
 
-  [data-ulex-tabs][data-ulex-size="sm"] [role="tab"] {
+  [role="tablist"][data-ulex-size="sm"] [role="tab"] {
     min-block-size: max(1.75rem, var(--ulex-target-min));
     padding: var(--ulex-space-1) var(--ulex-space-2);
     font-size: var(--ulex-text-8);
   }
-  [data-ulex-tabs][data-ulex-size="lg"] [role="tab"] {
+  [role="tablist"][data-ulex-size="lg"] [role="tab"] {
     min-block-size: max(2.5rem, var(--ulex-target-min));
     padding: var(--ulex-space-3) var(--ulex-space-4);
     font-size: var(--ulex-text-5);

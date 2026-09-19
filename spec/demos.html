@@ -55,17 +55,15 @@
   </div>
 </template>
 
-<template data-demo="dropdown" data-group="Actions" data-also="dropdownMenu">
-  <span data-ulex-dropdown>
-    <button popovertarget="g-menu" data-ulex-fill="outline" aria-expanded="false">Actions</button>
-    <div data-ulex-dropdown-menu popover id="g-menu" role="menu" aria-label="Actions for Maps">
+<template data-demo="dropdown" data-group="Actions">
+  <button popovertarget="g-menu" data-ulex-fill="outline" aria-expanded="false">Actions</button>
+    <div popover id="g-menu" role="menu" aria-label="Actions for Maps">
       <button role="menuitem" type="button">Open in viewer</button>
       <button role="menuitem" type="button">Export MARC</button>
       <a role="menuitem" href="#c-dropdown">Permalink</a>
       <hr>
       <button role="menuitem" type="button" data-ulex-tone="danger">Withdraw</button>
     </div>
-  </span>
 </template>
 
 <!-- ======================= Status and feedback ======================= -->
@@ -290,8 +288,8 @@
 </template>
 
 <template data-demo="tabs" data-group="Navigation">
-  <div data-ulex-tabs data-ulex-tabs-sync="g-lang" data-ulex-size="sm">
-    <div role="tablist" aria-label="Install">
+  <div>
+    <div role="tablist" data-ulex-tabs-sync="g-lang" data-ulex-size="sm" aria-label="Install">
       <button role="tab" id="g-t-py" aria-controls="g-tp-py" aria-selected="true">Python</button>
       <button role="tab" id="g-t-rs" aria-controls="g-tp-rs" aria-selected="false">Rust</button>
       <button role="tab" id="g-t-js" aria-controls="g-tp-js" aria-selected="false">Node</button>
@@ -467,8 +465,8 @@
 
 <template data-demo="code" data-group="Text">
   <div data-ulex-stack>
-    <div data-ulex-tabs data-ulex-tabs-sync="g-code" data-ulex-size="sm">
-      <div role="tablist" aria-label="Fetch a record">
+    <div>
+      <div role="tablist" data-ulex-tabs-sync="g-code" data-ulex-size="sm" aria-label="Fetch a record">
         <button role="tab" id="g-c-py" aria-controls="g-cp-py" aria-selected="true">Python</button>
         <button role="tab" id="g-c-js" aria-controls="g-cp-js" aria-selected="false">JavaScript</button>
         <button role="tab" id="g-c-sh" aria-controls="g-cp-sh" aria-selected="false">Shell</button>
