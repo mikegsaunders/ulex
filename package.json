@@ -9,7 +9,12 @@
     "src",
     "themes",
     "spec",
-    "AGENTS.md"
+    "skill",
+    "AGENTS.md",
+    "tools/lint.mjs",
+    "tools/check-extensions.mjs",
+    "tools/vocabulary.mjs",
+    "tools/html.mjs"
   ],
   "exports": {
     "./ulex.css": "./dist/ulex.css",
@@ -24,5 +29,9 @@
     "check": "make check",
     "browser": "make browser"
   },
-  "//": "No dependencies at all, runtime or dev. The browser tests drive a Chrome the machine already has over CDP; they skip when there is none. SPEC.md is design rationale for developing ulex and is not shipped."
+  "//": "No dependencies at all, runtime or dev. The browser tests drive a Chrome the machine already has over CDP; they skip when there is none. SPEC.md is design rationale for developing ulex and is not shipped.",
+  "bin": {
+    "ulex-lint": "tools/lint.mjs",
+    "ulex-check-extensions": "tools/check-extensions.mjs"
+  }
 }

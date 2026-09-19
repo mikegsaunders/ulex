@@ -49,6 +49,7 @@ gen:
 	@node tools/gen-agents.mjs
 	@node tools/gen-docs.mjs
 	@node tools/gen-gallery.mjs
+	@node tools/gen-skill.mjs
 
 manifest:
 	@node tools/check-manifest.mjs
