@@ -13,6 +13,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseTheme } from './themes.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -40,32 +41,6 @@ const toHex = v => '#' + v.map(c =>
    interpolation in gamma-encoded sRGB. Lets the checker verify tinted fills
    that the CSS computes at runtime, instead of leaving them unchecked. */
 const mix = (a, b, p) => toHex(toRGB(a).map((c, i) => c * p + toRGB(b)[i] * (1 - p)));
-
-/* ---------- parse token values out of a theme stylesheet ---------- */
-/* Blocks are delimited by `/* @mode <name> *\/` and `/* @profile <name> *\/`
-   comments so a mode's tokens can be resolved without a CSS engine. */
-function parseTheme(css) {
-  const modes = {};
-  const parts = css.split(/\/\*\s*@(mode|profile)\s+([a-z]+)\s*\*\//i);
-  let current = null;
-  for (let i = 1; i < parts.length; i += 3) {
-    const kind = parts[i], name = parts[i + 1], body = parts[i + 2] ?? '';
-    const key = kind.toLowerCase() === 'mode' ? name : `@${name}`;
-    const tokens = {};
-    for (const m of body.matchAll(/(--ulex-[a-z0-9-]+)\s*:\s*(#[0-9a-fA-F]{3,8})\s*;/g)) {
-      tokens[m[1]] = m[2].toLowerCase();
-    }
-    /* The soft-fill tint is a percentage, not a colour, but the checker needs
-       it to reconstruct the mix. */
-    for (const m of body.matchAll(/(--ulex-fill-soft-mix)\s*:\s*([\d.]+)%\s*;/g)) {
-      tokens[m[1]] = `${m[2]}%`;
-    }
-    // a profile block overlays the most recent mode
-    if (key.startsWith('@') && current) modes[`${current} (${name})`] = { ...modes[current], ...tokens };
-    else { modes[key] = tokens; current = key; }
-  }
-  return modes;
-}
 
 const manifest = JSON.parse(readFileSync(join(ROOT, 'spec/vocabulary.json'), 'utf8'));
 const profile = manifest.conformance.profiles[level];

@@ -4,7 +4,15 @@
    hand without re-running it. */
 
 /* @mode dark */
-:root,
+/* Scoping. A theme's unnamed defaults apply only where no theme is named --
+   `:where(:root:not([data-ulex-theme]))`, at zero specificity -- so a page
+   that loads both themes gets the one its attribute asks for rather than
+   whichever file happened to load last. Every AAA block is also held to its
+   own mode, so dark's AAA never reaches light or the reverse. The contrast
+   checker reads these blocks by their @mode/@profile comments and cannot see
+   selectors; test/browser.test.mjs checks the cascade delivers what it
+   verified, for every theme, mode and level. */
+:where(:root:not([data-ulex-theme])),
 [data-ulex-theme="quiet"] {
   color-scheme: dark;
 
@@ -81,7 +89,8 @@
 /* @profile aaa */
 /* AAA (1.4.6, 7:1). --ulex-text-dim and --ulex-text-subtle converge at this level;
    hierarchy below --ulex-text comes from weight and size, not colour. */
-[data-ulex-level="aaa"] {
+:where(:root:not([data-ulex-theme]))[data-ulex-level="aaa"]:not([data-ulex-mode="light"]),
+[data-ulex-theme="quiet"][data-ulex-level="aaa"]:not([data-ulex-mode="light"]) {
   --ulex-text-dim:     #d0d4da;
   --ulex-text-subtle:  #b5b9be;
   --ulex-accent:       #8fbaff;

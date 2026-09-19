@@ -14,10 +14,13 @@ import assert from 'node:assert/strict';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { findChrome, withPage as openPage } from './cdp.mjs';
+import { readFileSync } from 'node:fs';
+import { parseTheme } from '../tools/themes.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PAGE = pathToFileURL(join(ROOT, 'examples/shell.html')).href;
 const DOCS = pathToFileURL(join(ROOT, 'examples/docs-profile.html')).href;
+const GALLERY = pathToFileURL(join(ROOT, 'examples/gallery.html')).href;
 const EXE = findChrome();
 
 const suite = EXE ? test : test.skip;
@@ -28,6 +31,7 @@ if (!EXE) {
 
 const withPage = (fn, opts) => openPage(EXE, PAGE, fn, opts);
 const withDocs = (fn, opts) => openPage(EXE, DOCS, fn, opts);
+const withGallery = (fn, opts) => openPage(EXE, GALLERY, fn, opts);
 
 suite('tabs: one panel per group, and one tab stop', async () => {
   await withPage(async page => {
@@ -244,4 +248,77 @@ suite('the scroll-spy always marks exactly one section', async () => {
       'at the foot of the page the last section is current, ' +
       'even though it can never reach the top');
   }, { viewport: { width: 1400, height: 500 } });
+});
+
+suite('the gallery shows every component in the manifest', async () => {
+  const M = JSON.parse(readFileSync(join(ROOT, 'spec/vocabulary.json'), 'utf8'));
+  const comps = Object.entries(M.components).map(([n, c]) => [n, c.match]);
+  await withGallery(async (page, errors) => {
+    /* A toast only exists once something is announced. */
+    await page.click('#g-toast-ok');
+    await page.wait(150);
+    const missing = await page.evaluate(new Function(
+      `return ${JSON.stringify(comps)}.filter(([n, sels]) =>
+         !sels.some(s => { try { return document.querySelector(s); } catch (e) { return false; } }))
+       .map(([n]) => n);`));
+    assert.deepEqual(missing, [],
+      'every component needs a demo in spec/demos.html; missing: ' + missing.join(', '));
+    assert.deepEqual(errors, [], 'no page errors');
+  });
+});
+
+/* The contrast checker verifies each mode's tokens as its own theme file
+   declares them. It cannot see selectors, so it cannot see one theme file's
+   rule winning over another's on a page that loads both -- which is exactly
+   what the gallery does. This checks the browser delivers what was verified,
+   for every theme, mode and level. */
+suite('every theme, mode and level computes the values the contrast checker verified', async () => {
+  const cases = [];
+  for (const theme of ['plain', 'quiet']) {
+    const modes = parseTheme(readFileSync(join(ROOT, `themes/${theme}.css`), 'utf8'));
+    for (const [key, tokens] of Object.entries(modes)) {
+      const [, mode, level] = /^(\w+)(?: \((\w+)\))?$/.exec(key);
+      cases.push({ theme, mode, level: level ?? 'aa', tokens });
+    }
+  }
+  assert.equal(cases.length, 8, 'two themes, two modes, two levels');
+
+  await withGallery(async page => {
+    const wrong = [];
+    for (const c of cases) {
+      const got = await page.evaluate(new Function(`
+        var r = document.documentElement;
+        r.setAttribute('data-ulex-theme', ${JSON.stringify(c.theme)});
+        r.setAttribute('data-ulex-mode', ${JSON.stringify(c.mode)});
+        r.setAttribute('data-ulex-level', ${JSON.stringify(c.level)});
+        var cs = getComputedStyle(r), out = {};
+        ${JSON.stringify(Object.keys(c.tokens))}.forEach(function (t) {
+          out[t] = cs.getPropertyValue(t).trim().toLowerCase();
+        });
+        return out;`));
+      for (const [t, want] of Object.entries(c.tokens)) {
+        if (got[t] !== want) wrong.push(`${c.theme}/${c.mode}/${c.level} ${t}: verified ${want}, browser ${got[t]}`);
+      }
+    }
+    assert.deepEqual(wrong, [], 'the cascade delivers something other than what was verified');
+  });
+});
+
+suite('the switcher applies a choice and remembers it', async () => {
+  await withGallery(async page => {
+    await page.evaluate(() => {
+      const el = document.getElementById('g-sw-theme');
+      el.value = 'plain';
+      el.dispatchEvent(new Event('change'));
+    });
+    assert.equal(await page.evaluate(() =>
+      document.documentElement.getAttribute('data-ulex-theme')), 'plain');
+
+    await page.evaluate(() => location.reload());
+    await page.wait(600);
+    assert.equal(await page.evaluate(() =>
+      document.documentElement.getAttribute('data-ulex-theme')), 'plain', 'survives a reload');
+    assert.equal(await page.evaluate(() =>
+      document.getElementById('g-sw-theme').value), 'plain', 'and the control shows it');
+  });
 });

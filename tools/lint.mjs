@@ -172,7 +172,11 @@ function lintFile(file) {
     const decorative = attrValue(el, 'aria-hidden') === 'true'
       || ancestors(el).some(a => attrValue(a, 'aria-hidden') === 'true');
     if (toneAttr && M.axes.tone.requiresSecondChannel
-        && !insideNamedGraphic && !decorative && !hasNonColourChannel(el)) {
+        && !insideNamedGraphic && !decorative && !hasNonColourChannel(el)
+        /* A <label for> gives the same accessible name aria-label would, so it
+           is the same second channel: a danger-toned progress labelled
+           "Failed imports" says what it is in words. */
+        && !hasAssociatedLabel(el)) {
       add(el, toneAttr, 'error', 'tone-second-channel',
         `carries a tone but no text, aria-label or other non-colour channel.`, '1.4.1');
     }

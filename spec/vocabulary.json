@@ -149,14 +149,6 @@
     "data-ulex-density": [
       "comfortable",
       "compact"
-    ],
-    "data-ulex-toast-placement": [
-      "top-start",
-      "top-center",
-      "top-end",
-      "bottom-start",
-      "bottom-center",
-      "bottom-end"
     ]
   },
   "components": {
@@ -399,6 +391,16 @@
             "severity": "error",
             "sc": "2.2.1"
           }
+        ]
+      },
+      "attributes": {
+        "data-ulex-toast-placement": [
+          "top-start",
+          "top-center",
+          "top-end",
+          "bottom-start",
+          "bottom-center",
+          "bottom-end"
         ]
       }
     },

@@ -2,7 +2,15 @@
    Token values are WCAG 2.2 AA-verified by tools/contrast.mjs. */
 
 /* @mode light */
-:root,
+/* Scoping. A theme's unnamed defaults apply only where no theme is named --
+   `:where(:root:not([data-ulex-theme]))`, at zero specificity -- so a page
+   that loads both themes gets the one its attribute asks for rather than
+   whichever file happened to load last. Every AAA block is also held to its
+   own mode, so dark's AAA never reaches light or the reverse. The contrast
+   checker reads these blocks by their @mode/@profile comments and cannot see
+   selectors; test/browser.test.mjs checks the cascade delivers what it
+   verified, for every theme, mode and level. */
+:where(:root:not([data-ulex-theme])),
 [data-ulex-theme="plain"] {
   color-scheme: light;
 
@@ -53,8 +61,8 @@
 /* AAA (1.4.6, 7:1). Note: --ulex-text-dim and --ulex-text-subtle converge here —
    at 7:1 against white there is not enough range left for three distinct
    greys, so the text hierarchy must come from weight and size, not colour. */
-:root[data-ulex-level="aaa"],
-[data-ulex-theme="plain"][data-ulex-level="aaa"] {
+:where(:root:not([data-ulex-theme]))[data-ulex-level="aaa"]:not([data-ulex-mode="dark"]),
+[data-ulex-theme="plain"][data-ulex-level="aaa"]:not([data-ulex-mode="dark"]) {
   --ulex-text-dim:     #3f3f45;
   --ulex-text-subtle:  #525259;
   --ulex-tone-danger:  #a02020;

@@ -37,7 +37,7 @@ JS_FILES = src/js/00-tabs.js \
            src/js/30-toast.js \
            src/js/40-docs.js
 
-.PHONY: check lint contrast manifest test browser css js size gen tasks clean
+.PHONY: bundle check lint contrast manifest test browser css js size gen tasks clean
 
 ## Everything CI runs.
 check: gen manifest contrast lint test
@@ -47,6 +47,7 @@ gen:
 	@node tools/gen-matrix.mjs
 	@node tools/gen-agents.mjs
 	@node tools/gen-docs.mjs
+	@node tools/gen-gallery.mjs
 
 manifest:
 	@node tools/check-manifest.mjs
@@ -88,6 +89,11 @@ tasks:
 	@helical ls 2>/dev/null || \
 	 (echo "helical not installed — tasks are markdown in .helical/tasks/:"; \
 	  grep -h "^title:" .helical/tasks/*.md | sed "s/^title: /  · /")
+
+## One self-contained page: every component, every stylesheet and script
+## inlined, no <html>/<head>/<body>. Opens from disk; publishable as is.
+bundle:
+	@node tools/gen-gallery.mjs --bundle
 
 clean:
 	@rm -rf dist

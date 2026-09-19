@@ -93,7 +93,6 @@ Bare semantic markup is always valid: `<button>`, `<table>`, `<dialog>`,
 - `data-ulex-mode`: `light` · `dark`
 - `data-ulex-level`: `aa` · `aaa`
 - `data-ulex-density`: `comfortable` · `compact`
-- `data-ulex-toast-placement`: `top-start` · `top-center` · `top-end` · `bottom-start` · `bottom-center` · `bottom-end`
 
 ### Accessibility
 

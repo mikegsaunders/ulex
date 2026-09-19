@@ -40,6 +40,9 @@ export function load() {
       if (NS.test(a.name) && !known.has(a.name)) known.set(a.name, a.value ? [a.value] : null);
     }
     for (const slot of spec.slots ?? []) if (!known.has(slot)) known.set(slot, null);
+    /* Attributes that belong to one component and take a closed set of
+       values, declared on that component rather than at the root. */
+    for (const [a, values] of Object.entries(spec.attributes ?? {})) known.set(a, values);
     for (const [a, values] of Object.entries(spec.cellModifiers ?? {})) {
       if (!a.startsWith('_')) known.set(a, values);
     }
