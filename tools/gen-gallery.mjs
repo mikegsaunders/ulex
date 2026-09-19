@@ -141,7 +141,7 @@ ${BUNDLE ? '' : `          <a href="../docs/${slug(d.name)}.html">Reference</a>`
 ${c._note ? `        <p data-${P}-prose data-${P}-size="sm" data-${P}-emphasis="quiet">${esc(c._note)}</p>` : ''}
         ${covers}
         <div data-${P}-card>
-${d.html.trim().split('\n').map(l => '          ' + l.trim()).join('\n')}
+${/* Verbatim: re-indenting would rewrite the inside of every <pre>. */ d.html.trim()}
         </div>
       </section>`;
 };
@@ -174,6 +174,7 @@ ${demos.filter(d => d.group === g).map(d =>
   </nav>
 
   <main id="main" data-${P}-main>
+   <div data-${P}-stack data-${P}-size="lg">
     <h1>Every component</h1>
     <p data-${P}-prose>
       ${Object.keys(M.components).length} components, generated from the manifest,
@@ -182,8 +183,11 @@ ${demos.filter(d => d.group === g).map(d =>
       the text hierarchy move from colour into weight.
     </p>
 ${groups.map(g => `
-    <h2 id="g-${slug(g.replace(/\s+/g, '-'))}">${esc(g)}</h2>
-${demos.filter(d => d.group === g).map(sectionFor).join('\n')}`).join('\n')}
+    <section data-${P}-stack data-${P}-size="lg" aria-labelledby="g-${slug(g.replace(/\s+/g, '-'))}">
+      <h2 id="g-${slug(g.replace(/\s+/g, '-'))}">${esc(g)}</h2>
+${demos.filter(d => d.group === g).map(sectionFor).join('\n')}
+    </section>`).join('\n')}
+   </div>
   </main>
 
   <nav data-${P}-toc aria-label="On this page">

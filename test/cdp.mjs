@@ -51,6 +51,7 @@ class Session {
     this.sessionId = sessionId;
     this.send = send;
     this.errors = [];
+    this.console = [];
   }
 
   /**
@@ -117,6 +118,22 @@ class Session {
     const base = { key, code: k.code, windowsVirtualKeyCode: k.vk, nativeVirtualKeyCode: k.vk };
     await this.send('Input.dispatchKeyEvent', { ...base, type: 'rawKeyDown' }, this.sessionId);
     await this.send('Input.dispatchKeyEvent', { ...base, type: 'keyUp' }, this.sessionId);
+  }
+
+  /** A PNG of the viewport, or of one element's box. */
+  async screenshot(path, selector) {
+    let clip;
+    if (selector) {
+      const r = await this.evaluate(new Function(
+        `const el = document.querySelector(${JSON.stringify(selector)});
+         el.scrollIntoView({ block: 'start', behavior: 'instant' });
+         const b = el.getBoundingClientRect();
+         return { x: b.left + scrollX, y: b.top + scrollY, width: b.width, height: b.height };`));
+      clip = { ...r, scale: 1 };
+    }
+    const { data } = await this.send('Page.captureScreenshot',
+      { format: 'png', ...(clip ? { clip, captureBeyondViewport: true } : {}) }, this.sessionId);
+    (await import('node:fs')).writeFileSync(path, Buffer.from(data, 'base64'));
   }
 
   wait(ms) {
@@ -200,6 +217,13 @@ export async function withPage(exe, url, fn, { viewport = { width: 1200, height:
     const page = new Session(ws, sessionId, send);
 
     listeners.push(msg => {
+      if (msg.sessionId === sessionId && msg.method === 'Runtime.consoleAPICalled'
+          && ['error', 'warning'].includes(msg.params.type)) {
+        page.console.push(msg.params.type + ': ' + msg.params.args.map(a => a.value ?? a.description).join(' '));
+      }
+      if (msg.sessionId === sessionId && msg.method === 'Log.entryAdded') {
+        page.console.push(msg.params.entry.level + ' [' + msg.params.entry.source + ']: ' + msg.params.entry.text);
+      }
       if (msg.sessionId === sessionId && msg.method === 'Runtime.exceptionThrown') {
         const d = msg.params.exceptionDetails;
         page.errors.push(d.exception?.description ?? d.text);
@@ -208,6 +232,7 @@ export async function withPage(exe, url, fn, { viewport = { width: 1200, height:
 
     await send('Page.enable', {}, sessionId);
     await send('Runtime.enable', {}, sessionId);
+    await send('Log.enable', {}, sessionId);
     await send('Emulation.setDeviceMetricsOverride',
       { ...viewport, deviceScaleFactor: 1, mobile: false }, sessionId);
     if (!scripts) await send('Emulation.setScriptExecutionDisabled', { value: true }, sessionId);

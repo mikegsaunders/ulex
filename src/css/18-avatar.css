@@ -22,7 +22,9 @@
     margin: 0;
     overflow: hidden;
 
-    background: var(--ulex-neutral-fill);
+    /* surface-hi with text-dim is a pair contrast.mjs verifies; the solid
+       neutral fill is black in plain and would put dim text on it. */
+    background: var(--ulex-surface-hi);
     color: var(--ulex-text-dim);
     border: 1px solid var(--ulex-edge-subtle);
     border-radius: var(--ulex-radius-full);

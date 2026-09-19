@@ -819,7 +819,7 @@
       "slots": [
         "data-ulex-code-copy"
       ],
-      "_note": "Wraps <pre><code>. Line numbers are a CSS counter on the wrapper, never markup, so copying gives the code and not the numbers — the single most common defect in a documentation code block.",
+      "_note": "Wraps <pre><code>. Line numbers are a CSS counter on the wrapper, never markup, so copying gives the code and not the numbers — the single most common defect in a documentation code block. Highlighting reads the language from class=\"language-x\" on the <code> -- the HTML specification's convention and what Markdown renderers emit -- for Python, JavaScript/TypeScript, HTML, CSS, JSON and shell. Token colours are tone tokens, already contrast-verified.",
       "a11y": {
         "rules": [
           {
@@ -833,6 +833,17 @@
             "severity": "error",
             "sc": "2.1.1"
           }
+        ]
+      },
+      "attributes": {
+        "data-ulex-token": [
+          "keyword",
+          "string",
+          "number",
+          "function",
+          "tag",
+          "attr",
+          "comment"
         ]
       }
     },

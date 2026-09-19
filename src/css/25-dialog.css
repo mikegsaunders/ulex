@@ -27,7 +27,9 @@
     backdrop-filter: blur(2px);
   }
 
-  dialog > :is(header, form > header) {
+  /* Both shapes: children of the dialog, and children of the
+     <form method="dialog"> that is the usual thing inside it. */
+  dialog > header, dialog > form > header {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
@@ -39,13 +41,13 @@
 
   /* The body scrolls, the header and footer stay put, so a long dialog never
      pushes its actions off-screen. */
-  dialog > :is(section, p, div):not(header):not(footer) {
+  dialog > :is(section, p, div), dialog > form > :is(section, p, div) {
     padding: var(--ulex-space-4);
     overflow-y: auto;
     overscroll-behavior: contain;
   }
 
-  dialog > :is(footer, form > footer) {
+  dialog > footer, dialog > form > footer {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;

@@ -322,3 +322,91 @@ suite('the switcher applies a choice and remembers it', async () => {
       document.getElementById('g-sw-theme').value), 'plain', 'and the control shows it');
   });
 });
+
+/* WCAG relative-luminance contrast of two computed rgb() colours. */
+const CONTRAST = `function (a, b) {
+  function lum(c) {
+    var v = c.match(/[\\d.]+/g).slice(0, 3).map(function (x) {
+      x = x / 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); });
+    return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+  }
+  var l1 = lum(a), l2 = lum(b);
+  return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+}`;
+
+suite('highlighting marks tokens and leaves the copied text alone', async () => {
+  await withGallery(async page => {
+    const r = await page.evaluate(() => {
+      const code = document.querySelector('code.language-python');
+      const kinds = t => [...code.querySelectorAll(`[data-ulex-token="${t}"]`)].map(s => s.textContent);
+      return { keyword: kinds('keyword'), string: kinds('string'), comment: kinds('comment'),
+               fn: kinds('function'), text: code.textContent };
+    });
+    for (const k of ['def', 'import', 'return', 'None', 'if']) assert.ok(r.keyword.includes(k), `${k} is a keyword`);
+    assert.ok(r.string.some(s => s.startsWith('f"https')), 'an f-string is one string');
+    assert.ok(r.comment[0].startsWith('# Fetch'), 'the comment is a comment');
+    assert.ok(r.fn.includes('shelfmark') && r.fn.includes('print'), 'calls are marked');
+    assert.ok(!r.keyword.includes('shelfmark'), 'an identifier is not a keyword');
+    assert.ok(r.text.startsWith('# Fetch one record') && r.text.includes('print(shelfmark(1400))'),
+      'the text a copy would take is unchanged by highlighting');
+
+    assert.equal(await page.evaluate(() =>
+      document.querySelector('[data-ulex-code="numbered"] code').children.length), 4,
+      'a numbered block keeps one span per line, so its counter still works');
+  });
+});
+
+suite('plain and quiet both keep raised elements readable', async () => {
+  await withGallery(async page => {
+    const bad = [];
+    for (const theme of ['plain', 'quiet']) for (const mode of ['light', 'dark']) {
+      await page.evaluate(new Function(`
+        var root = document.documentElement;
+        root.setAttribute('data-ulex-theme', '${theme}');
+        root.setAttribute('data-ulex-mode', '${mode}');`));
+      /* The switch transitions its background, so reading it the moment the
+         mode changes measures the fade from the previous theme. */
+      await page.wait(350);
+      const r = await page.evaluate(new Function(`
+        var contrast = ${CONTRAST};
+        var av = getComputedStyle(document.querySelector('[data-ulex-avatar]'));
+        var sk = getComputedStyle(document.querySelector('[data-ulex-skeleton]'));
+        var sw = getComputedStyle(document.querySelector('input[role=switch]:not(:checked)'));
+        var bg = getComputedStyle(document.body).backgroundColor;
+        return {
+          avatar: contrast(av.color, av.backgroundColor),
+          /* A placeholder should read as a faint shape, never a slab: it sits
+             within a small step of the page, not at the far end of the scale. */
+          skeleton: contrast(sk.backgroundColor, bg),
+          switchOff: contrast(sw.backgroundColor, bg),
+        };`));
+      if (r.avatar < 4.5) bad.push(`${theme}/${mode} avatar initials ${r.avatar.toFixed(2)}:1`);
+      if (r.skeleton > 1.5) bad.push(`${theme}/${mode} skeleton ${r.skeleton.toFixed(2)}:1 against the page`);
+      if (r.switchOff > 1.5) bad.push(`${theme}/${mode} an off switch is ${r.switchOff.toFixed(2)}:1 against the page, so it reads as on`);
+    }
+    assert.deepEqual(bad, []);
+  });
+});
+
+suite('a dialog wrapped in a form is padded', async () => {
+  await withGallery(async page => {
+    await page.click('#g-dialog-open');
+    await page.wait(150);
+    const pad = await page.evaluate(() =>
+      ['header', 'p', 'footer'].map(t =>
+        parseFloat(getComputedStyle(document.querySelector('#g-dialog form > ' + t)).paddingInlineStart)));
+    assert.ok(pad.every(p => p > 0), `header, body and footer are all padded: ${pad.join(', ')}`);
+  });
+});
+
+suite('a sticky table header never covers the first row', async () => {
+  await withGallery(async page => {
+    const r = await page.evaluate(() => {
+      const t = document.querySelector('table[data-ulex-sticky-head]');
+      t.scrollIntoView({ block: 'center' });
+      return { head: t.querySelector('thead').getBoundingClientRect().bottom,
+               row: t.querySelector('tbody tr').getBoundingClientRect().top };
+    });
+    assert.ok(r.row >= r.head - 1, `first row starts at ${r.row}, below the header at ${r.head}`);
+  });
+});

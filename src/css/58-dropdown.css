@@ -60,7 +60,7 @@
 
   [data-ulex-dropdown-menu] > :is(button, a):hover,
   [data-ulex-dropdown-menu] > :is(button, a):focus-visible {
-    background: var(--ulex-neutral-fill);
+    background: var(--ulex-surface);
     color: var(--ulex-text);
   }
 

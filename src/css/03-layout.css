@@ -25,6 +25,12 @@
     gap: var(--ulex-space-2);
   }
 
+  /* The gap is the spacing. A child's own block margins -- a heading's, a
+     code block's -- would add to it and double the rhythm, so inside a stack
+     or row they are zeroed. :where keeps this at zero specificity, so any
+     component that genuinely needs a margin inside a stack still wins. */
+  :where([data-ulex-stack], [data-ulex-row]) > * { margin-block: 0; }
+
   :is([data-ulex-stack], [data-ulex-row])[data-ulex-size="sm"] { gap: var(--ulex-space-1); }
   :is([data-ulex-stack], [data-ulex-row])[data-ulex-size="lg"] { gap: var(--ulex-space-6); }
 

@@ -99,14 +99,21 @@
   }
   table[data-ulex-size="lg"] :is(th, td) { padding: var(--ulex-space-3) var(--ulex-space-4); }
 
-  /* A sticky header needs to clear the sticky nav, which is exactly what
-     --ulex-nav-h is published for. Only where the nav is sticky. */
-  @media (min-width: 48rem) {
-    table[data-ulex-sticky-head] thead th {
-      position: sticky;
-      inset-block-start: var(--ulex-nav-h);
-      z-index: 1;
-      background: var(--ulex-surface);
-    }
+  /* A sticky header sticks inside the table's own box, not to the page.
+     Every table in main is its own horizontal scroll container, for reflow
+     (1.4.10), and a sticky cell inside a scroll container sticks to that
+     container -- so offsetting it by --ulex-nav-h pushed the header 48px down
+     inside the table, over the first row. Instead the table scrolls on both
+     axes within a bounded height and the header sticks to its top. */
+  table[data-ulex-sticky-head] {
+    display: block;
+    max-block-size: min(70dvh, 40rem);
+    overflow: auto;
+  }
+  table[data-ulex-sticky-head] thead th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    background: var(--ulex-surface);
   }
 }

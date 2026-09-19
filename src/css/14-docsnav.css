@@ -34,6 +34,14 @@
     border-radius: var(--ulex-radius-sm);
   }
   nav[data-ulex-nav-tree] summary { cursor: pointer; font-weight: var(--ulex-weight-medium); }
+  /* A tree's branches are <details>, which the accordion also claims. In a
+     tree they are structure, not panels, so the accordion's box comes off. */
+  nav[data-ulex-nav-tree] details {
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+  nav[data-ulex-nav-tree] details > summary { border: 0; padding-block: 0; }
   nav[data-ulex-nav-tree] :is(a, summary):hover {
     background: var(--ulex-surface-hi);
     color: var(--ulex-text);

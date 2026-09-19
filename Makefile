@@ -35,7 +35,8 @@ JS_FILES = src/js/00-tabs.js \
            src/js/10-tooltip.js \
            src/js/20-dropdown.js \
            src/js/30-toast.js \
-           src/js/40-docs.js
+           src/js/40-docs.js \
+           src/js/45-highlight.js
 
 .PHONY: bundle check lint contrast manifest test browser css js size gen tasks clean
 
