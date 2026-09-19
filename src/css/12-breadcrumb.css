@@ -1,8 +1,8 @@
 /* Breadcrumb -- where you are, as a trail.
  *
  * A <nav> holding an <ol>, because the order is the meaning. The separator is
- * a pseudo-element: oat puts "/" in an aria-hidden <li>, which is markup doing
- * a stylesheet's job and one more list item for a screen reader to skip past.
+ * a pseudo-element, not a "/" in an aria-hidden <li>, which would be markup
+ * doing a stylesheet's job and one more list item to skip past.
  *
  * The last crumb is aria-current="page" and the linter requires it. Styling
  * the current position without marking it is a 4.1.2 failure -- the highlight

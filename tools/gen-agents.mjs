@@ -69,6 +69,22 @@ ${M.state.allowed.map(s => `\`${s}\``).join(' · ')}
 There is no \`data-${P}-active\`, no \`data-${P}-open\`, no \`.is-selected\`.
 The thing that makes it look selected must be the thing that announces it.
 
+### No inline style
+
+\`style\` is not part of the vocabulary. It may set only a component's declared
+**inputs** — a per-element value that cannot be an axis — and nothing else:
+
+${Object.entries(M.components).filter(([, c]) => c.inputs)
+  .flatMap(([n, c]) => Object.entries(c.inputs).map(([i, what]) => `- **${n}** \`${i}\` — ${what}`)).join('\n')}
+
+\`\`\`html
+<span data-${P}-bar-segment data-${P}-tone="info" style="--ulex-bar-part: 148"></span>  <!-- an input: fine -->
+<p style="color: red">…</p>                                                           <!-- lint error -->
+\`\`\`
+
+If a design needs something the axes and components cannot say, that is a gap
+in the library to raise, not something to patch in the markup.
+
 ### Components
 
 Bare semantic markup is always valid: \`<button>\`, \`<table>\`, \`<dialog>\`,

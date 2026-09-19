@@ -18,7 +18,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { load } from './vocabulary.mjs';
 
-const { ROOT, P, known } = load();
+const { ROOT, M, P, known } = load();
 const cssDirs = ['src/css', 'themes'];
 const jsDirs = ['src/js'];
 
@@ -39,6 +39,9 @@ for (const d of jsDirs) {
 }
 
 const defined = new Set();
+/* A component input is set by the markup, per element, so it is defined
+   there rather than in a stylesheet. */
+for (const c of Object.values(M.components)) for (const i of Object.keys(c.inputs ?? {})) defined.add(i);
 const usedTokens = new Map();     // token -> first "file:line"
 const usedAttrs = new Map();
 

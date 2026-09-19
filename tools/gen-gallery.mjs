@@ -5,7 +5,7 @@
  *
  * The page is derived. Its sections come from spec/demos.html, each section's
  * notes and axes from the manifest, and the switcher from the manifest's
- * rootAttributes -- so a new theme, mode, level or density appears in the
+ * rootAttributes -- so a new theme, mode or level appears in the
  * switcher without anyone touching this file, and a new component without a
  * demo fails the browser test that checks the gallery for every selector.
  *
@@ -79,7 +79,7 @@ const pageScript = `
   var state = read();
   var chosen = {};
   for (var k in state) chosen[k] = true;
-  var DEFAULTS = { theme: 'quiet', level: 'aa', density: 'comfortable' };
+  var DEFAULTS = { theme: 'quiet', level: 'aa' };
 
   function apply() {
     SWITCHES.forEach(function (s) {
@@ -178,7 +178,7 @@ ${demos.filter(d => d.group === g).map(d =>
     <h1>Every component</h1>
     <p data-${P}-prose>
       ${Object.keys(M.components).length} components, generated from the manifest,
-      in whichever theme, mode, contrast level and density the switcher is set to.
+      in whichever theme, mode and contrast level the switcher is set to.
       Every combination is contrast-checked; switch to <code>aaa</code> and watch
       the text hierarchy move from colour into weight.
     </p>

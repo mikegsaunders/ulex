@@ -1,9 +1,9 @@
 /* Dropdown -- a menu hung off a trigger.
  *
  * Built on the popover API, which supplies the top layer, light dismiss and
- * Escape without a line of script. oat wraps the same idea in a custom element
- * (<ot-dropdown>); the wrapper here is a plain attribute, because the element
- * bought nothing the platform was not already giving.
+ * Escape without a line of script. The wrapper is a plain attribute rather
+ * than a custom element, because an element would buy nothing the platform is
+ * not already giving.
  *
  * The script adds only what the platform does not: arrow-key movement between
  * items, aria-expanded on the trigger, and placement that stays inside the

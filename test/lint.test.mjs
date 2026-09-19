@@ -198,3 +198,17 @@ test('the docs cover every component and are regenerated, not written', () => {
   assert.equal(pages.length, names.length + 4,
     'one page per component, plus overview, axes, accessibility and tokens');
 });
+
+test('inline style may set only a component\'s declared inputs', () => {
+  const { out } = run(['test/fixtures/bad.html']);
+  const hits = out.findings.filter(f => f.rule === 'inline-style');
+  assert.ok(hits.some(f => /`color`/.test(f.message)), 'a raw declaration is an error');
+  assert.ok(hits.some(f => /--ulex-bar-part/.test(f.message) && /badge/.test(f.message)),
+    'an input is only legal on the component that declares it');
+  assert.ok(hits.some(f => /`margin`/.test(f.message) && !/`--ulex-bar-part`,/.test(f.message)),
+    'a real input does not license a raw declaration beside it');
+
+  const { out: ok } = run(['examples']);
+  assert.equal(ok.findings.filter(f => f.rule === 'inline-style').length, 0,
+    'the examples set nothing but declared inputs');
+});

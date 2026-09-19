@@ -330,7 +330,7 @@
     </div>
     </div>
 
-    <h2>Tooltip and density</h2>
+    <h2>Tooltip, and a denser table</h2>
 
     <div data-ulex-row>
       <button data-ulex-fill="outline"
@@ -341,8 +341,8 @@
             data-ulex-tooltip="Never derived from [title].">opt-in only</span>
     </div>
 
-    <table data-ulex-size="sm" data-ulex-density="compact">
-      <caption>The same table at compact density — tighter rows, same 24px targets</caption>
+    <table data-ulex-size="sm">
+      <caption>The same table at size sm — tighter rows, same 24px targets</caption>
       <thead>
         <tr><th scope="col">Collection</th><th scope="col" data-ulex-cell="numeric">Open</th></tr>
       </thead>
@@ -416,13 +416,10 @@
 
     <article data-ulex-card aria-busy="true" aria-describedby="loading-note">
       <p id="loading-note" data-ulex-visually-hidden>Loading the next collection</p>
-      <div data-ulex-row>
-        <span data-ulex-skeleton="block" aria-hidden="true"
-              style="inline-size: 3rem; min-block-size: 3rem;"></span>
-        <span data-ulex-stack style="flex: 1;">
-          <span data-ulex-skeleton="line" aria-hidden="true"></span>
-          <span data-ulex-skeleton="line" aria-hidden="true" style="inline-size: 60%;"></span>
-        </span>
+      <div data-ulex-stack data-ulex-size="sm">
+        <span data-ulex-skeleton="block" aria-hidden="true" style="--ulex-skeleton-w: 3rem"></span>
+        <span data-ulex-skeleton="line" aria-hidden="true"></span>
+        <span data-ulex-skeleton="line" aria-hidden="true" style="--ulex-skeleton-w: 60%"></span>
       </div>
     </article>
 

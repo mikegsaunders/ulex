@@ -229,11 +229,10 @@ cartesian product. See §6 for what it found in the existing palettes.
 | 2.3.3 Animation from Interactions | AAA | all transitions behind `prefers-reduced-motion` |
 | 1.4.8 Visual Presentation | AAA | `--ulex-measure` ≤ 80ch, line-height ≥ 1.5, paragraph spacing ≥ 2×, never justified |
 
-**Density stops at the WCAG floor.** This is the one place the helical-style
-theme is not free to be as tight as it likes: `data-ulex-density="compact"` may
-shrink padding and row height, but the computed interactive target never goes
-below 24×24. If a design wants a 20px row, the row is not the target — a
-padded child inside it is.
+**Tightness stops at the WCAG floor.** A dense theme or `size="sm"` may shrink
+padding and row height, but the computed interactive target never goes below
+24×24. If a design wants a 20px row, the row is not the target — a padded
+child inside it is.
 
 `--ulex-nav-h` being a real token rather than a JS measurement is not a
 convenience. It is what makes 2.4.11 satisfiable, and its absence is why
@@ -305,7 +304,7 @@ directly out of comparing them:
 
 Otherwise the contract follows oat's shape, which is good: a `--ulex-space-*`
 scale, `--ulex-radius-*`, `--ulex-text-*` with `clamp()`, weights, transitions,
-z-index. Plus `--ulex-nav-h`, `--ulex-row-h`, `--ulex-measure`, `--ulex-density`.
+z-index. Plus `--ulex-nav-h`, `--ulex-row-h`, `--ulex-measure`.
 
 Layers stay as oat has them — `@layer ulex.theme, ulex.base, ulex.components,
 ulex.utilities` — namespaced, so app CSS beats library CSS without `!important`.
@@ -590,9 +589,12 @@ rather than leaving two records to disagree.
   one thing is the property the grammar exists to have. Declared on `cell`,
   `stat` and `prose`, which are the three places a need was actually
   demonstrated; it is not declared anywhere it is not consumed. See §3.3.
-- **Density.** One `compact` switch, not a scalar. The scalar was elegant and
-  much harder to hold at the 24px target floor, and density stopping at that
-  floor is the point.
+- **Density.** Removed. It was one `compact` switch, and it never earned its
+  place: `quiet` is already dense by its own type scale, so compact-quiet
+  barely differed from quiet, and the only real use — a denser table — was
+  already said by `size="sm"`. The one example that used it set both on the
+  same table, which is two ways to say one thing, the drift the grammar
+  exists to prevent. Regional density is `size` on table, stack and row.
 - **Soft fills.** The tint ceiling is a measured property of each palette, not a
   design preference, so it is a token the contrast checker verifies. At AAA it
   is `0%` and `soft` reads as `outline`.

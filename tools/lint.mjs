@@ -63,7 +63,8 @@ const suffix = a => a.replace(NS, '');
  * Suggest a replacement for an unrecognised attribute. Compares the part
  * AFTER the namespace -- otherwise the shared `data-ulex-` prefix dominates
  * the edit distance and every guess looks equally close. Falls back to the
- * oat migration table, which is where most wrong spellings actually come from.
+ * migration table of other libraries' spellings, which is where most wrong
+ * spellings actually come from.
  */
 function suggestAttribute(name) {
   const want = suffix(name);
@@ -72,7 +73,7 @@ function suggestAttribute(name) {
   const migKey = nearest(want, Object.keys(MIG.attributes));
   if (migKey) {
     const to = MIG.attributes[migKey];
-    return `Oat's \`${migKey}\` maps to \`${to.startsWith('data-') ? to : `data-${P}-${to}`}\`.`;
+    return `\`${migKey}\` maps to \`${to.startsWith('data-') ? to : `data-${P}-${to}`}\`.`;
   }
   return `Valid axes: ${[...axisByAttr.keys()].join(', ')}.`;
 }
@@ -371,7 +372,7 @@ function lintFile(file) {
       }
     }
 
-    /* R10 -- utility classes from another library (oat migration aid) */
+    /* R10 -- utility classes from another library (a migration aid) */
     const cls = (attrValue(el, 'class') ?? '').split(/\s+/).filter(Boolean);
     const foreign = cls.filter(c => c in MIG.classes);
     if (foreign.length) {
@@ -386,11 +387,25 @@ function lintFile(file) {
         `Use data-${P}-tooltip.`, '1.4.13');
     }
 
-    /* AAA -- prose must not be justified (1.4.8) */
-    if (level === 'aaa' && hasAttr(el, `data-${P}-prose`)
-        && /text-align\s*:\s*justify/i.test(attrValue(el, 'style') ?? '')) {
-      add(el, attr(el, 'style'), 'error', 'prose-justified',
-        `justified text is not permitted at AAA.`, '1.4.8');
+    /* R13 -- inline style may set only a component's declared inputs.
+       Everything that looks different comes from an axis or a component; a
+       per-element value that cannot be an axis (a bar segment's share) is
+       declared in the manifest as an input, which is what makes it explicit.
+       This also covers what the old prose-justified rule caught, and more. */
+    const style = attr(el, 'style');
+    if (style) {
+      const inputs = new Set(mine.flatMap(c => Object.keys(c.spec.inputs ?? {})));
+      const decls = (style.value ?? '').split(';').map(d => d.trim()).filter(Boolean);
+      const bad = decls.map(d => d.split(':')[0].trim()).filter(prop => !inputs.has(prop));
+      if (bad.length) {
+        add(el, style, 'error', 'inline-style',
+          `\`style\` sets ${bad.map(b => `\`${b}\``).join(', ')}, which ` +
+          (inputs.size
+            ? `${mine.map(c => c.name).join('/')} does not take. Its inputs: ${[...inputs].join(', ')}.`
+            : mine.length
+              ? `${mine.map(c => c.name).join('/')} takes no inputs. Use its axes instead.`
+              : `is not a component input. Use an axis or a component; style may set only declared inputs.`));
+      }
     }
   });
 

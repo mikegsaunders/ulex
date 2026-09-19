@@ -177,12 +177,10 @@
 <template data-demo="skeleton" data-group="Status and feedback">
   <article data-ulex-card aria-busy="true" aria-describedby="g-loading">
     <p id="g-loading" data-ulex-visually-hidden>Loading the next collection</p>
-    <div data-ulex-row>
-      <span data-ulex-skeleton="block" aria-hidden="true" style="inline-size: 3rem; min-block-size: 3rem;"></span>
-      <span data-ulex-stack style="flex: 1;">
-        <span data-ulex-skeleton="line" aria-hidden="true"></span>
-        <span data-ulex-skeleton="line" aria-hidden="true" style="inline-size: 60%;"></span>
-      </span>
+    <div data-ulex-stack data-ulex-size="sm">
+      <span data-ulex-skeleton="block" aria-hidden="true" style="--ulex-skeleton-w: 3rem"></span>
+      <span data-ulex-skeleton="line" aria-hidden="true"></span>
+      <span data-ulex-skeleton="line" aria-hidden="true" style="--ulex-skeleton-w: 60%"></span>
     </div>
   </article>
 </template>

@@ -112,8 +112,11 @@
       "^data-ulex-(active|open|selected|current|expanded|invalid|busy|disabled)$"
     ]
   },
+  "inlineStyle": {
+    "_note": "The style attribute is not part of the vocabulary. It may set only the custom properties a component declares as its `inputs` -- values that genuinely differ per element and so cannot be an axis, like a bar segment's proportion. Anything else in style is a lint error: appearance comes from axes and components, and a need they do not meet is a gap to fix in the library, not a patch in the markup."
+  },
   "migrations": {
-    "_comment": "Oat spellings and their ulex equivalents. The linter uses these to give migration help instead of a poor spelling guess, and to explain foreign utility classes.",
+    "_comment": "Common spellings from other libraries, and their ulex equivalents. The linter uses these to give migration help instead of a poor spelling guess, and to explain foreign utility classes.",
     "attributes": {
       "variant": "tone",
       "data-variant": "data-ulex-tone",
@@ -145,10 +148,6 @@
     "data-ulex-level": [
       "aa",
       "aaa"
-    ],
-    "data-ulex-density": [
-      "comfortable",
-      "compact"
     ]
   },
   "components": {
@@ -223,7 +222,7 @@
           },
           {
             "id": "no-li-wrapper",
-            "_note": "unlike oat's menu.buttons, children are the controls themselves",
+            "_note": "children are the controls themselves, with no <li> wrapper",
             "severity": "error"
           }
         ]
@@ -574,7 +573,7 @@
       "match": [
         "nav[data-ulex-breadcrumb]"
       ],
-      "_note": "A <nav> holding an <ol>: the order is the meaning, so it is an ordered list. Separators are CSS, never text — oat puts \"/\" in an aria-hidden <li>, which is markup doing a stylesheet's job.",
+      "_note": "A <nav> holding an <ol>: the order is the meaning, so it is an ordered list. Separators are CSS, never text, never an aria-hidden \"/\" list item, which would be markup doing a stylesheet's job.",
       "a11y": {
         "rules": [
           {
@@ -938,7 +937,7 @@
         "line",
         "block"
       ],
-      "_note": "Decorative by contract. oat marks every skeleton role=\"status\", which announces nothing (the element is empty) and creates one live region per placeholder. Here the placeholder is aria-hidden and the region it sits in carries aria-busy, so the page says \"loading\" once.",
+      "_note": "Decorative by contract. Marking each skeleton role=\"status\" instead would announce nothing (the element is empty) and create one live region per placeholder. Here the placeholder is aria-hidden and the region it sits in carries aria-busy, so the page says \"loading\" once.",
       "a11y": {
         "rules": [
           {
@@ -950,6 +949,9 @@
             "sc": "1.3.1"
           }
         ]
+      },
+      "inputs": {
+        "--ulex-skeleton-w": "the placeholder's width, as any CSS length or percentage; defaults to the full width"
       }
     },
     "spinner": {
@@ -1059,6 +1061,9 @@
             "sc": "1.4.1"
           }
         ]
+      },
+      "inputs": {
+        "--ulex-bar-part": "this segment's share of the bar, as a plain number; the bar sums them"
       }
     },
     "stat": {
@@ -1182,7 +1187,7 @@
       "slots": [
         "data-ulex-tooltip-bubble"
       ],
-      "_note": "NEVER derived from [title]. Oat's global [title] transform is both a 1.4.10 reflow bug and a 1.4.13 failure.",
+      "_note": "NEVER derived from [title]: a global [title] transform is both a 1.4.10 reflow bug and a 1.4.13 failure.",
       "a11y": {
         "rules": [
           {
@@ -1292,7 +1297,7 @@
         "light",
         "dark"
       ],
-      "basis": "shadcn / oat",
+      "basis": "open, soft elevation, neutral greys, light-first",
       "elevation": true
     },
     "quiet": {
@@ -1300,7 +1305,7 @@
         "light",
         "dark"
       ],
-      "basis": "zed / delta / helical",
+      "basis": "dense, hairline, blue-cast greys, mono metadata, dark-first",
       "elevation": false
     }
   },

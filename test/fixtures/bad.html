@@ -105,5 +105,13 @@
     <div data-ulex-skeleton="line"></div>
     <span data-ulex-spinner></span>
 
+    <!-- style is not vocabulary: a raw declaration, an input on the wrong
+         component, and a real input smuggling a raw declaration in beside it -->
+    <p style="color: red">Loud</p>
+    <span data-ulex-badge style="--ulex-bar-part: 3">3</span>
+    <div data-ulex-bar role="img" aria-label="3 of 4">
+      <span data-ulex-bar-segment data-ulex-tone="info" style="--ulex-bar-part: 3; margin: 0 2px"></span>
+    </div>
+
   </main>
 </div>

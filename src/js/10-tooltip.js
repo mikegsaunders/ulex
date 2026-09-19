@@ -5,9 +5,9 @@
  * (the pointer can travel onto the tooltip without it closing), and persistent
  * until dismissed rather than on a timer.
  *
- * Opt-in only. The library never transforms [title]: oat does, and the hidden
- * ::after it leaves behind still counts toward scrollWidth, which is a 1.4.10
- * reflow failure as well as a 1.4.13 one.
+ * Opt-in only. The library never transforms [title]: a hidden ::after left
+ * behind still counts toward scrollWidth, which is a 1.4.10 reflow failure as
+ * well as a 1.4.13 one.
  */
 (function () {
   'use strict';
@@ -31,7 +31,7 @@
   }
 
   /* Positioned by script so it can be clamped inside the viewport. A CSS-only
-     tooltip near the right edge is exactly how oat ends up with a permanent
+     tooltip near the right edge is how a page ends up with a permanent
      horizontal scrollbar. */
   function place(anchor) {
     var a = anchor.getBoundingClientRect();

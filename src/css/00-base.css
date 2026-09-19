@@ -24,7 +24,7 @@
   /* Only suppress the default ring where :focus-visible is honoured. */
   :focus:not(:focus-visible) { outline: none; }
 
-  /* 2.5.8 -- every interactive target clears the floor, at any density.
+  /* 2.5.8 -- every interactive target clears the floor, at every size.
      min-block-size rather than height so 1.4.12 Text Spacing still holds. */
   :is(a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])) {
     min-block-size: var(--ulex-target-min);

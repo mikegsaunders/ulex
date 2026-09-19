@@ -1,9 +1,9 @@
 /* Skeleton -- the shape of content that has not arrived.
  *
  * Decorative by contract, and the linter enforces it: every skeleton is
- * aria-hidden="true". oat marks each one role="status", which announces
+ * aria-hidden="true". Marking each one role="status" instead announces
  * nothing at all (the element is empty) and creates one live region per
- * placeholder, so a loading card can register five.
+ * placeholder, so a loading card could register five.
  *
  * The announcement belongs to the region that is loading, once:
  *
@@ -17,6 +17,9 @@
 
   :where([data-ulex-skeleton]) {
     display: block;
+    /* The one per-element value a placeholder needs, declared as an input so
+       it is the only thing style may set here. */
+    inline-size: var(--ulex-skeleton-w, 100%);
     /* A raised surface, not --ulex-neutral-fill: that is the solid neutral
        fill, which in plain is near-black. */
     background: var(--ulex-surface-hi);

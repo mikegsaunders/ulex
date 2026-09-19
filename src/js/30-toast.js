@@ -13,9 +13,9 @@
  *   - the timer pauses while the pointer is over the toast or focus is inside
  *   - duration 0 means it stays until dismissed
  *
- * The API is deliberately small. oat ships toast.el(), toast.clear(placement)
- * and six placements; the escape hatch here is that ulex.toast returns the
- * element, so anything else can be done to it directly.
+ * The API is deliberately small: one function. The escape hatch is that
+ * ulex.toast returns the element, so anything else can be done to it
+ * directly rather than through more options.
  */
 (function () {
   'use strict';

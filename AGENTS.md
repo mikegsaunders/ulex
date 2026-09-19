@@ -39,6 +39,22 @@ State comes from the platform. These are the only hooks:
 There is no `data-ulex-active`, no `data-ulex-open`, no `.is-selected`.
 The thing that makes it look selected must be the thing that announces it.
 
+### No inline style
+
+`style` is not part of the vocabulary. It may set only a component's declared
+**inputs** — a per-element value that cannot be an axis — and nothing else:
+
+- **skeleton** `--ulex-skeleton-w` — the placeholder's width, as any CSS length or percentage; defaults to the full width
+- **barSegment** `--ulex-bar-part` — this segment's share of the bar, as a plain number; the bar sums them
+
+```html
+<span data-ulex-bar-segment data-ulex-tone="info" style="--ulex-bar-part: 148"></span>  <!-- an input: fine -->
+<p style="color: red">…</p>                                                           <!-- lint error -->
+```
+
+If a design needs something the axes and components cannot say, that is a gap
+in the library to raise, not something to patch in the markup.
+
 ### Components
 
 Bare semantic markup is always valid: `<button>`, `<table>`, `<dialog>`,
@@ -92,7 +108,6 @@ Bare semantic markup is always valid: `<button>`, `<table>`, `<dialog>`,
 - `data-ulex-theme`: `plain` · `quiet`
 - `data-ulex-mode`: `light` · `dark`
 - `data-ulex-level`: `aa` · `aaa`
-- `data-ulex-density`: `comfortable` · `compact`
 
 ### Accessibility
 

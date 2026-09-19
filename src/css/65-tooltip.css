@@ -1,9 +1,9 @@
 /* Tooltip -- opt-in, never derived from [title].
  *
- * oat transforms every [title] into a tooltip. That is two failures at once:
- * the hidden ::after still counts toward scrollWidth, giving a permanent
- * horizontal scrollbar (1.4.10), and a CSS-only tooltip cannot be dismissed
- * with Escape (1.4.13). paratext carries a nine-line comment about the first.
+ * Turning every [title] into a tooltip is two failures at once: a hidden
+ * ::after still counts toward scrollWidth, giving a permanent horizontal
+ * scrollbar (1.4.10), and a CSS-only tooltip cannot be dismissed with Escape
+ * (1.4.13).
  *
  * So this is opt-in, and it is JavaScript, because 1.4.13 asks for three
  * behaviours CSS cannot provide: dismissible without moving focus, hoverable,

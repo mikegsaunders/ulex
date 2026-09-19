@@ -2,8 +2,8 @@
  *
  * Justified by evidence rather than preference: both example pages
  * independently hand-rolled the same two things in page CSS, a vertical stack
- * and a wrapping cluster. That is the gap. oat's .mt-2/.mb-6/.p-4 sprawl is
- * not, so it is not here.
+ * and a wrapping cluster. That is the gap. A spacing-utility scale
+ * (.mt-2, .mb-6, .p-4) is not, so it is not here.
  *
  * Neither invents an axis. Gap comes from `size` and horizontal placement from
  * `align`, both meaning what they already mean elsewhere -- which is also the

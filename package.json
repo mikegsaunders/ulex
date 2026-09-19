@@ -4,7 +4,13 @@
   "description": "A lightweight, opinionated HTML + CSS UI library with a closed, lintable vocabulary and WCAG 2.2 AA as a build gate",
   "license": "MIT",
   "type": "module",
-  "files": ["dist", "src", "themes", "spec", "SPEC.md", "AGENTS.md"],
+  "files": [
+    "dist",
+    "src",
+    "themes",
+    "spec",
+    "AGENTS.md"
+  ],
   "exports": {
     "./ulex.css": "./dist/ulex.css",
     "./ulex.js": "./dist/ulex.js",
@@ -16,5 +22,5 @@
     "check": "make check",
     "browser": "make browser"
   },
-  "//": "No dependencies at all, runtime or dev. The browser tests drive a Chrome the machine already has over CDP; they skip when there is none."
+  "//": "No dependencies at all, runtime or dev. The browser tests drive a Chrome the machine already has over CDP; they skip when there is none. SPEC.md is design rationale for developing ulex and is not shipped."
 }

@@ -32,7 +32,7 @@
     gap: var(--ulex-space-2);
 
     /* min-, never fixed: 1.4.12 Text Spacing. Never below the target floor,
-       at any size or density: 2.5.8. */
+       at any size: 2.5.8. */
     min-block-size: max(2.25rem, var(--ulex-target-min));
     min-inline-size: var(--ulex-target-min);
     padding-block: var(--ulex-space-2);
@@ -139,8 +139,8 @@
 
   /* ---------- group ------------------------------------------------------ */
 
-  /* Children are the controls themselves -- no <li> wrapper, unlike oat's
-     menu.buttons, which requires one. */
+  /* Children are the controls themselves -- no <li> wrapper, which would
+     add a list level for a screen reader to announce and skip past. */
   [data-ulex-group="button"] {
     display: inline-flex;
     flex-wrap: wrap;

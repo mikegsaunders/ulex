@@ -1,9 +1,9 @@
 /* Shell -- nav, sidebar and main as ONE coordinated primitive.
  *
- * Three components that each assume they are alone is how you get paratext's
- * bug: oat styles its topnav and sidebar separately and publishes neither's
- * height, so the app measured the nav in JavaScript into a --nav-h it set
- * itself. A measured height is a missing token, and here it is a conformance
+ * Three components that each assume they are alone is the classic bug: a
+ * topnav and a sidebar styled separately, publishing neither's height, so
+ * the app has to measure the nav in JavaScript into a --nav-h of its own.
+ * A measured height is a missing token, and here it is a conformance
  * problem too -- 2.4.11 Focus Not Obscured needs the sticky offset to be
  * known in CSS.
  *

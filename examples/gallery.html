@@ -41,7 +41,7 @@
   'use strict';
   var KEY = 'ulex:gallery';
   var root = document.documentElement;
-  var SWITCHES = [{"attr":"data-ulex-theme","key":"theme","values":["plain","quiet"]},{"attr":"data-ulex-mode","key":"mode","values":["light","dark"]},{"attr":"data-ulex-level","key":"level","values":["aa","aaa"]},{"attr":"data-ulex-density","key":"density","values":["comfortable","compact"]}];
+  var SWITCHES = [{"attr":"data-ulex-theme","key":"theme","values":["plain","quiet"]},{"attr":"data-ulex-mode","key":"mode","values":["light","dark"]},{"attr":"data-ulex-level","key":"level","values":["aa","aaa"]}];
 
   function read() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { /* private mode */ } }
@@ -57,7 +57,7 @@
   var state = read();
   var chosen = {};
   for (var k in state) chosen[k] = true;
-  var DEFAULTS = { theme: 'quiet', level: 'aa', density: 'comfortable' };
+  var DEFAULTS = { theme: 'quiet', level: 'aa' };
 
   function apply() {
     SWITCHES.forEach(function (s) {
@@ -130,13 +130,6 @@
         <select id="g-sw-level">
           <option value="aa">aa</option>
           <option value="aaa">aaa</option>
-        </select>
-      </div>
-      <div data-ulex-field data-ulex-size="sm">
-        <label for="g-sw-density">Density</label>
-        <select id="g-sw-density">
-          <option value="comfortable">comfortable</option>
-          <option value="compact">compact</option>
         </select>
       </div>
     </div>
@@ -243,7 +236,7 @@
     <h1>Every component</h1>
     <p data-ulex-prose>
       40 components, generated from the manifest,
-      in whichever theme, mode, contrast level and density the switcher is set to.
+      in whichever theme, mode and contrast level the switcher is set to.
       Every combination is contrast-checked; switch to <code>aaa</code> and watch
       the text hierarchy move from colour into weight.
     </p>
@@ -526,17 +519,15 @@
 
           <a href="../docs/skeleton.html">Reference</a>
         </div>
-        <p data-ulex-prose data-ulex-size="sm" data-ulex-emphasis="quiet">Decorative by contract. oat marks every skeleton role="status", which announces nothing (the element is empty) and creates one live region per placeholder. Here the placeholder is aria-hidden and the region it sits in carries aria-busy, so the page says "loading" once.</p>
+        <p data-ulex-prose data-ulex-size="sm" data-ulex-emphasis="quiet">Decorative by contract. Marking each skeleton role="status" instead would announce nothing (the element is empty) and create one live region per placeholder. Here the placeholder is aria-hidden and the region it sits in carries aria-busy, so the page says "loading" once.</p>
         
         <div data-ulex-card>
 <article data-ulex-card aria-busy="true" aria-describedby="g-loading">
     <p id="g-loading" data-ulex-visually-hidden>Loading the next collection</p>
-    <div data-ulex-row>
-      <span data-ulex-skeleton="block" aria-hidden="true" style="inline-size: 3rem; min-block-size: 3rem;"></span>
-      <span data-ulex-stack style="flex: 1;">
-        <span data-ulex-skeleton="line" aria-hidden="true"></span>
-        <span data-ulex-skeleton="line" aria-hidden="true" style="inline-size: 60%;"></span>
-      </span>
+    <div data-ulex-stack data-ulex-size="sm">
+      <span data-ulex-skeleton="block" aria-hidden="true" style="--ulex-skeleton-w: 3rem"></span>
+      <span data-ulex-skeleton="line" aria-hidden="true"></span>
+      <span data-ulex-skeleton="line" aria-hidden="true" style="--ulex-skeleton-w: 60%"></span>
     </div>
   </article>
         </div>
@@ -614,7 +605,7 @@
 
           <a href="../docs/breadcrumb.html">Reference</a>
         </div>
-        <p data-ulex-prose data-ulex-size="sm" data-ulex-emphasis="quiet">A &lt;nav&gt; holding an &lt;ol&gt;: the order is the meaning, so it is an ordered list. Separators are CSS, never text — oat puts "/" in an aria-hidden &lt;li&gt;, which is markup doing a stylesheet's job.</p>
+        <p data-ulex-prose data-ulex-size="sm" data-ulex-emphasis="quiet">A &lt;nav&gt; holding an &lt;ol&gt;: the order is the meaning, so it is an ordered list. Separators are CSS, never text, never an aria-hidden "/" list item, which would be markup doing a stylesheet's job.</p>
         
         <div data-ulex-card>
 <nav data-ulex-breadcrumb aria-label="Breadcrumb">
@@ -1089,7 +1080,7 @@ curl -s "https://example.org/records/$ID" | jq -r '.shelfmark'</code></pre>
 
           <a href="../docs/tooltip.html">Reference</a>
         </div>
-        <p data-ulex-prose data-ulex-size="sm" data-ulex-emphasis="quiet">NEVER derived from [title]. Oat's global [title] transform is both a 1.4.10 reflow bug and a 1.4.13 failure.</p>
+        <p data-ulex-prose data-ulex-size="sm" data-ulex-emphasis="quiet">NEVER derived from [title]: a global [title] transform is both a 1.4.10 reflow bug and a 1.4.13 failure.</p>
         
         <div data-ulex-card>
 <div data-ulex-row>

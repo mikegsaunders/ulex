@@ -6,7 +6,7 @@
  * read is :checked, and there is no data attribute for it.
  *
  * The track is the target. It is held at --ulex-target-min on both axes so
- * compact density cannot shrink it below the 2.5.8 floor.
+ * no size can take it below the 2.5.8 floor.
  */
 
 @layer ulex.components {

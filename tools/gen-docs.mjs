@@ -252,6 +252,17 @@ ${c.axes.map(a => `        <tr>
       </tbody>
     </table>` : `<p data-${P}-prose data-${P}-emphasis="quiet">This component reads no axes.</p>`}
 
+    ${c.inputs ? `
+    <h2>Inputs</h2>
+    <p data-${P}-prose>The only properties <code>style</code> may set on this component.</p>
+    <table data-${P}-size="sm">
+      <caption>Per-element values this component reads</caption>
+      <thead><tr><th scope="col">Property</th><th scope="col">What it is</th></tr></thead>
+      <tbody>
+${Object.entries(c.inputs).map(([i, what]) => `        <tr><th scope="row"><code>${esc(i)}</code></th><td>${esc(what)}</td></tr>`).join('\n')}
+      </tbody>
+    </table>` : ''}
+
     ${(c.slots ?? []).length ? `
     <h2>Slots</h2>
     <div data-${P}-row>

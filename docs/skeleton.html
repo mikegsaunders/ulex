@@ -92,7 +92,7 @@
   <main id="main" data-ulex-main>
 
     <h1>skeleton</h1>
-    <p data-ulex-prose>Decorative by contract. oat marks every skeleton role="status", which announces nothing (the element is empty) and creates one live region per placeholder. Here the placeholder is aria-hidden and the region it sits in carries aria-busy, so the page says "loading" once.</p>
+    <p data-ulex-prose>Decorative by contract. Marking each skeleton role="status" instead would announce nothing (the element is empty) and create one live region per placeholder. Here the placeholder is aria-hidden and the region it sits in carries aria-busy, so the page says "loading" once.</p>
 
     <h2>Matches</h2>
     <p data-ulex-prose>
@@ -102,6 +102,17 @@
 
     <h2>Axes</h2>
     <p data-ulex-prose data-ulex-emphasis="quiet">This component reads no axes.</p>
+
+    
+    <h2>Inputs</h2>
+    <p data-ulex-prose>The only properties <code>style</code> may set on this component.</p>
+    <table data-ulex-size="sm">
+      <caption>Per-element values this component reads</caption>
+      <thead><tr><th scope="col">Property</th><th scope="col">What it is</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><code>--ulex-skeleton-w</code></th><td>the placeholder's width, as any CSS length or percentage; defaults to the full width</td></tr>
+      </tbody>
+    </table>
 
     
 
