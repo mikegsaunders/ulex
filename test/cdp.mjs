@@ -149,14 +149,12 @@ class Session {
  * assertions can still be evaluated. Scripts that never ran are not run
  * retroactively, which is exactly the state under test.
  */
-export async function withPage(exe, url, fn, { viewport = { width: 1200, height: 900 },
-                                               scripts = true } = {}) {
+export async function launch(exe) {
   const profile = mkdtempSync(join(tmpdir(), 'ulex-chrome-'));
   const child = spawn(exe, [
     '--headless=new',
     '--remote-debugging-port=0',
     `--user-data-dir=${profile}`,
-    `--window-size=${viewport.width},${viewport.height}`,
     '--no-sandbox',
     '--disable-gpu',
     '--disable-dev-shm-usage',
@@ -169,6 +167,17 @@ export async function withPage(exe, url, fn, { viewport = { width: 1200, height:
   ], { stdio: ['ignore', 'ignore', 'pipe'], detached: true });
 
   let ws = null;
+  const close = async () => {
+    try { ws?.close(); } catch { /* already gone */ }
+    try { process.kill(-child.pid, 'SIGKILL'); } catch { child.kill('SIGKILL'); }
+    await new Promise(r => child.on('exit', r).on('error', r));
+    // Best effort: a temp profile left behind is not worth failing a test over,
+    // and the retries cover the children still flushing as they die.
+    try {
+      rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
+    } catch { /* the OS will reap it from tmp */ }
+  };
+
   try {
     const endpoint = await new Promise((resolve, reject) => {
       let buf = '';
@@ -189,78 +198,92 @@ export async function withPage(exe, url, fn, { viewport = { width: 1200, height:
       ws.addEventListener('open', resolve, { once: true });
       ws.addEventListener('error', () => reject(new Error('CDP socket failed')), { once: true });
     });
+  } catch (e) { await close(); throw e; }
 
-    let nextId = 0;
-    const pending = new Map();
-    const listeners = [];
-    ws.addEventListener('message', ev => {
-      const msg = JSON.parse(ev.data);
-      if (msg.id !== undefined) {
-        const p = pending.get(msg.id);
-        if (!p) return;
-        pending.delete(msg.id);
-        msg.error ? p.reject(new Error(`${p.method}: ${msg.error.message}`))
-                  : p.resolve(msg.result ?? {});
-      } else {
-        for (const l of listeners) l(msg);
-      }
-    });
+  let nextId = 0;
+  const pending = new Map();
+  const listeners = [];
+  ws.addEventListener('message', ev => {
+    const msg = JSON.parse(ev.data);
+    if (msg.id !== undefined) {
+      const p = pending.get(msg.id);
+      if (!p) return;
+      pending.delete(msg.id);
+      msg.error ? p.reject(new Error(`${p.method}: ${msg.error.message}`))
+                : p.resolve(msg.result ?? {});
+    } else {
+      for (const l of [...listeners]) l(msg);
+    }
+  });
 
-    const send = (method, params = {}, sessionId) => new Promise((resolve, reject) => {
-      const id = ++nextId;
-      pending.set(id, { resolve, reject, method });
-      ws.send(JSON.stringify({ id, method, params, ...(sessionId ? { sessionId } : {}) }));
-    });
+  const send = (method, params = {}, sessionId) => new Promise((resolve, reject) => {
+    const id = ++nextId;
+    pending.set(id, { resolve, reject, method });
+    ws.send(JSON.stringify({ id, method, params, ...(sessionId ? { sessionId } : {}) }));
+  });
 
-    const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
+  /**
+   * Open `url` in a fresh browser context -- its own storage, cookies and
+   * cache, so nothing one test does can leak into the next -- hand the page
+   * to `fn`, and close the context afterwards.
+   */
+  async function page(url, fn, { viewport = { width: 1200, height: 900 }, scripts = true } = {}) {
+    const { browserContextId } = await send('Target.createBrowserContext', {});
+    const { targetId } = await send('Target.createTarget', { url: 'about:blank', browserContextId });
     const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
     const page = new Session(ws, sessionId, send);
 
-    listeners.push(msg => {
-      if (msg.sessionId === sessionId && msg.method === 'Runtime.consoleAPICalled'
-          && ['error', 'warning'].includes(msg.params.type)) {
+    const listen = msg => {
+      if (msg.sessionId !== sessionId) return;
+      if (msg.method === 'Runtime.consoleAPICalled' && ['error', 'warning'].includes(msg.params.type)) {
         page.console.push(msg.params.type + ': ' + msg.params.args.map(a => a.value ?? a.description).join(' '));
       }
-      if (msg.sessionId === sessionId && msg.method === 'Log.entryAdded') {
+      if (msg.method === 'Log.entryAdded') {
         page.console.push(msg.params.entry.level + ' [' + msg.params.entry.source + ']: ' + msg.params.entry.text);
       }
-      if (msg.sessionId === sessionId && msg.method === 'Runtime.exceptionThrown') {
+      if (msg.method === 'Runtime.exceptionThrown') {
         const d = msg.params.exceptionDetails;
         page.errors.push(d.exception?.description ?? d.text);
       }
-    });
+    };
+    listeners.push(listen);
 
-    await send('Page.enable', {}, sessionId);
-    await send('Runtime.enable', {}, sessionId);
-    await send('Log.enable', {}, sessionId);
-    await send('Emulation.setDeviceMetricsOverride',
-      { ...viewport, deviceScaleFactor: 1, mobile: false }, sessionId);
-    if (!scripts) await send('Emulation.setScriptExecutionDisabled', { value: true }, sessionId);
-
-    const loaded = new Promise(resolve => {
-      const off = msg => {
-        if (msg.sessionId === sessionId && msg.method === 'Page.loadEventFired') {
-          listeners.splice(listeners.indexOf(off), 1);
-          resolve();
-        }
-      };
-      listeners.push(off);
-    });
-    await send('Page.navigate', { url }, sessionId);
-    await loaded;
-    await page.wait(250);
-    // Re-enabled only now: the page's own scripts have already been skipped.
-    if (!scripts) await send('Emulation.setScriptExecutionDisabled', { value: false }, sessionId);
-
-    await fn(page, page.errors);
-  } finally {
-    try { ws?.close(); } catch { /* already gone */ }
-    try { process.kill(-child.pid, 'SIGKILL'); } catch { child.kill('SIGKILL'); }
-    await new Promise(r => child.on('exit', r).on('error', r));
-    // Best effort: a temp profile left behind is not worth failing a test over,
-    // and the retries cover the children still flushing as they die.
     try {
-      rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
-    } catch { /* the OS will reap it from tmp */ }
+      await send('Page.enable', {}, sessionId);
+      await send('Runtime.enable', {}, sessionId);
+      await send('Log.enable', {}, sessionId);
+      await send('Emulation.setDeviceMetricsOverride',
+        { ...viewport, deviceScaleFactor: 1, mobile: false }, sessionId);
+      if (!scripts) await send('Emulation.setScriptExecutionDisabled', { value: true }, sessionId);
+
+      const loaded = new Promise(resolve => {
+        const off = msg => {
+          if (msg.sessionId === sessionId && msg.method === 'Page.loadEventFired') {
+            listeners.splice(listeners.indexOf(off), 1);
+            resolve();
+          }
+        };
+        listeners.push(off);
+      });
+      await send('Page.navigate', { url }, sessionId);
+      await loaded;
+      await page.wait(250);
+      // Re-enabled only now: the page's own scripts have already been skipped.
+      if (!scripts) await send('Emulation.setScriptExecutionDisabled', { value: false }, sessionId);
+
+      return await fn(page, page.errors);
+    } finally {
+      listeners.splice(listeners.indexOf(listen), 1);
+      await send('Target.closeTarget', { targetId }).catch(() => {});
+      await send('Target.disposeBrowserContext', { browserContextId }).catch(() => {});
+    }
   }
+
+  return { page, close };
+}
+
+/** One page in a browser of its own: launch, use, tear down. */
+export async function withPage(exe, url, fn, opts) {
+  const browser = await launch(exe);
+  try { return await browser.page(url, fn, opts); } finally { await browser.close(); }
 }

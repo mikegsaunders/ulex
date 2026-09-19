@@ -10,10 +10,13 @@
  * Every rule below is derived from the manifest. Nothing about the vocabulary
  * is hardcoded here, so the two cannot drift.
  *
+ * Each page is checked against the core vocabulary plus the nearest
+ * ulex.extend.json above it, found the way most linters find their config.
+ *
  * Usage: node tools/lint.mjs [--level=aa|aaa] [--json] [paths...]
  */
-import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
+import { join, relative, dirname, resolve } from 'node:path';
 import { load } from './vocabulary.mjs';
 import { parse, walk, attr, attrValue, hasAttr, textOf, hasNonColourChannel, isGlyphOnly,
          ancestors } from './html.mjs';
@@ -23,7 +26,12 @@ const level = (argv.find(a => a.startsWith('--level=')) ?? '--level=aa').split('
 const asJson = argv.includes('--json');
 const paths = argv.filter(a => !a.startsWith('--'));
 
-const { ROOT, M, P, NS, axisByAttr, known, components, migrations: MIG } = load();
+/* Rebound per extension, so every rule below reads the vocabulary that applies
+   to the page being checked: the core, plus that page's extension if any. */
+let { ROOT, M, P, NS, axisByAttr, known, components, extensions, migrations: MIG } = load();
+function use(extensionFiles) {
+  ({ ROOT, M, P, NS, axisByAttr, known, components, extensions, migrations: MIG } = load(extensionFiles));
+}
 
 const stateForbidden = (M.state.forbiddenPatterns ?? []).map(p => new RegExp(p));
 const stateAllowed = M.state.allowed ?? [];
@@ -126,10 +134,13 @@ function lintFile(file) {
         continue;
       }
 
-      /* R1 -- unknown attribute in the namespace */
+      /* R1 -- unknown attribute in a declared namespace */
       if (!known.has(a.name)) {
-        add(el, a, 'error', 'unknown-attribute',
-          `\`${a.name}\` is not in the vocabulary. ` + suggestAttribute(a.name));
+        const ext = extensions.find(x => a.name.startsWith(`data-${x.prefix}-`));
+        add(el, a, 'error', 'unknown-attribute', ext
+          ? `\`${a.name}\` is not declared in ${relative(process.cwd(), ext.file)}. ` +
+            `Declare it there as a component or slot.`
+          : `\`${a.name}\` is not in the vocabulary. ` + suggestAttribute(a.name));
         continue;
       }
 
@@ -372,12 +383,28 @@ function lintFile(file) {
       }
     }
 
-    /* R10 -- utility classes from another library (a migration aid) */
+    /* R10 -- classes. ulex styles no class, so a class in the markup is either
+       inert or relying on CSS the vocabulary cannot see. The one exception is
+       language-* on <code>, the HTML specification's convention for naming a
+       code block's language. Something the vocabulary lacks is added as an
+       extension component, with attributes in the extension's own prefix. */
     const cls = (attrValue(el, 'class') ?? '').split(/\s+/).filter(Boolean);
-    const foreign = cls.filter(c => c in MIG.classes);
-    if (foreign.length) {
-      add(el, attr(el, 'class'), 'warn', 'foreign-utility-class',
-        foreign.map(c => `class "${c}" -> ${MIG.classes[c]}`).join('; '));
+    const stray = el.tag === 'code' ? cls.filter(c => !/^lang(uage)?-/.test(c)) : cls;
+    if (stray.length) {
+      const hints = stray.filter(c => c in MIG.classes).map(c => `"${c}" -> ${MIG.classes[c]}`);
+      add(el, attr(el, 'class'), 'error', 'class-attribute',
+        `ulex markup uses no classes (${stray.map(c => `"${c}"`).join(', ')}). ` +
+        (hints.length ? `Use ${hints.join('; ')}. ` : '') +
+        `For something the vocabulary lacks, declare an extension component in ulex.extend.json.`);
+    }
+
+    /* R14 -- <style> in a page. Page CSS would restyle the library where no
+       check can see it; extension CSS lives in the files an extension
+       declares, where the build holds it to tokens and its own attributes. */
+    if (el.tag === 'style') {
+      add(el, null, 'error', 'style-element',
+        `a <style> block in the page bypasses the build's checks. ` +
+        `Move it to a stylesheet declared by an extension in ulex.extend.json.`);
     }
 
     /* R11 -- [title] pressed into service as a tooltip (1.4.13) */
@@ -486,7 +513,22 @@ const targets = (paths.length ? paths : ['examples'])
   .filter(p => { try { statSync(p); return true; } catch { return false; } })
   .flatMap(collect);
 
-const findings = targets.flatMap(lintFile);
+/* The nearest ulex.extend.json at or above a file, if any. */
+const extensionFor = file => {
+  let dir = dirname(resolve(file));
+  for (;;) {
+    const f = join(dir, 'ulex.extend.json');
+    if (existsSync(f)) return f;
+    const up = dirname(dir);
+    if (up === dir) return null;
+    dir = up;
+  }
+};
+const findings = targets.flatMap(file => {
+  const ext = extensionFor(file);
+  use(ext ? [ext] : []);
+  return lintFile(file);
+});
 const errors = findings.filter(f => f.severity === 'error').length;
 const warns = findings.length - errors;
 

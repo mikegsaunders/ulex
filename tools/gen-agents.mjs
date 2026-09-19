@@ -94,6 +94,44 @@ If a design needs something the axes and components cannot express, raise it as
 a gap in the library; a patch in the markup would bypass the contrast checks
 that every axis value has passed.
 
+### Extending
+
+When a page needs something the vocabulary does not have, declare it as an
+extension component rather than writing page CSS. An extension is declared the
+way ulex declares its own components, so the linter and this guide can read it:
+
+\`\`\`json
+// ulex.extend.json, beside or above the pages that use it
+{
+  "prefix": "app",
+  "css": ["ext/app.css"],
+  "components": {
+    "lanes": { "match": ["[data-app-lanes]"], "axes": ["size"] }
+  }
+}
+\`\`\`
+
+\`\`\`css
+/* ext/app.css */
+@layer ulex.extensions {
+  [data-app-lanes] { display: grid; gap: var(--ulex-space-4); color: var(--ulex-text); }
+}
+\`\`\`
+
+The build holds extension CSS to four things, each for a reason:
+
+- it sits in \`@layer ulex.extensions\`, so it layers predictably above the library
+- every selector targets the extension's own \`data-<prefix>-*\` attributes, so it
+  cannot restyle core components or bare elements
+- every colour is a \`--ulex-*\` token, so every colour it uses has already passed
+  the contrast checks
+- it reads only core tokens, the axis properties, and its own \`--<prefix>-*\` inputs
+
+Markup uses attributes rather than classes throughout — the linter reports a
+class anywhere except \`language-*\` on \`<code>\` — and page \`<style>\` blocks
+are reported too, since the build cannot check them. The extension's namespace
+is closed in the same way as \`data-${P}-*\`.
+
 ### Components
 
 Bare semantic markup is always valid: \`<button>\`, \`<table>\`, \`<dialog>\`,

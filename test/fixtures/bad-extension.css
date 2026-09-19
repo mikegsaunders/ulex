@@ -1,0 +1,6 @@
+.loose { color: red; }
+@layer ulex.extensions {
+  [data-bad-thing] { color: #ff0000; background: white; border: 1px solid var(--brand); }
+  button { padding: 0; }
+  [data-ulex-card] { margin: 0; }
+}

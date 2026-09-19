@@ -1,0 +1,8 @@
+@layer ulex.extensions {
+  [data-demo-panel] {
+    inline-size: var(--demo-panel-w, 100%);
+    padding: var(--ulex-space-3);
+    color: var(--_ink, var(--ulex-text));
+    border: 1px solid var(--ulex-edge-subtle);
+  }
+}

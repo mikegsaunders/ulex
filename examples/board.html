@@ -20,21 +20,7 @@
   <link rel="stylesheet" href="../src/css/70-table.css">
   <link rel="stylesheet" href="../src/css/80-bar.css">
   <link rel="stylesheet" href="../src/css/90-stat.css">
-  <style>
-    /* ---------------------------------------------------------------------
-       This is the whole of the custom CSS, and it is the point of the page.
-       helical's board carries 629 lines of stylesheet. Everything below is
-       what did not come from the library: seven declarations, all of them
-       page-level layout — one grid, its narrow-screen collapse, and one lane
-       height. Not one is a component, a colour, a font or a border. If this
-       block ever grows one of those, the library has a gap, and
-       test/lint.test.mjs fails to make sure the gap is noticed.
-       --------------------------------------------------------------------- */
-    .lanes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-             gap: var(--ulex-space-4); align-items: start; }
-    @media (max-width: 60rem) { .lanes { grid-template-columns: 1fr; } }
-    .lane-rows { max-block-size: 26rem; overflow-y: auto; }
-  </style>
+  <link rel="stylesheet" href="ext/examples.css">
 </head>
 <body>
 
@@ -201,13 +187,13 @@
 
     <h2>Board</h2>
 
-    <div class="lanes">
+    <div data-ex-lanes>
       <section data-ulex-card>
         <h3>
           Todo
           <span data-ulex-badge data-ulex-shape="square" data-ulex-tone="neutral">5</span>
         </h3>
-        <div class="lane-rows" data-ulex-stack>
+        <div data-ex-lane-rows data-ulex-stack>
           <article data-ulex-card data-ulex-size="sm">
             <a href="#main"><strong>Rebuild paratext&rsquo;s review UI</strong></a>
             <div data-ulex-row>
@@ -260,7 +246,7 @@
           Done
           <span data-ulex-badge data-ulex-shape="square" data-ulex-tone="success">9</span>
         </h3>
-        <div class="lane-rows" data-ulex-stack>
+        <div data-ex-lane-rows data-ulex-stack>
           <article data-ulex-card data-ulex-size="sm">
             <a href="#main"><strong>Build the remaining components</strong></a>
             <div data-ulex-row>

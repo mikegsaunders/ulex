@@ -73,9 +73,9 @@ function render(name, comp) {
 
   return { name, count: combos.length, axes,
     html: `
-    <h2 id="${name}">${name} <span class="count">${combos.length}</span></h2>
-    <p class="axes">${axes.map(a => `${a.name} ${a.values.length}`).join(' &times; ')}</p>
-${chunks.map(c => `    <div class="row">\n${c.join('\n')}\n    </div>`).join('\n')}` };
+    <h2 id="${name}">${name} <span data-ex-count>${combos.length}</span></h2>
+    <p data-ex-axes>${axes.map(a => `${a.name} ${a.values.length}`).join(' &times; ')}</p>
+${chunks.map(c => `    <div data-${P}-row data-${P}-size="sm">\n${c.join('\n')}\n    </div>`).join('\n')}` };
 }
 
 const rendered = named.map(([n, c]) => render(n, c));
@@ -102,18 +102,7 @@ const html = `<!doctype html>
   <link rel="stylesheet" href="../src/css/70-table.css">
   <link rel="stylesheet" href="../src/css/80-bar.css">
   <link rel="stylesheet" href="../src/css/90-stat.css">
-  <style>
-    /* Page furniture only -- no component styling lives here. */
-    .row  { display: flex; flex-wrap: wrap; gap: .375rem; margin-block-end: .375rem;
-            align-items: center; }
-    /* Page furniture is plain markup: the page must not dress itself in the
-       components it exists to test, or the counts stop being trustworthy. */
-    .count { font-family: var(--${P}-font-meta); font-weight: 400;
-             color: var(--${P}-text-subtle); }
-    .axes { color: var(--${P}-text-subtle); font-size: .6875rem;
-            text-transform: uppercase; letter-spacing: .08em; margin-block: 0 .75rem; }
-    h2    { margin-block-start: 2rem; }
-  </style>
+  <link rel="stylesheet" href="ext/examples.css">
 </head>
 <body>
 <div data-${P}-shell>

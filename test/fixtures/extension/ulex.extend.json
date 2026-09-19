@@ -1,0 +1,12 @@
+{
+  "prefix": "demo",
+  "css": ["demo.css"],
+  "components": {
+    "panel": {
+      "match": ["[data-demo-panel]"],
+      "axes": ["tone"],
+      "inputs": { "--demo-panel-w": "the panel's width" },
+      "_note": "A fixture extension: one component, taking a core axis and one input."
+    }
+  }
+}

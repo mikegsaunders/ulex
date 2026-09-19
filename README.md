@@ -71,6 +71,18 @@ $ node tools/lint.mjs page.html
          `style` sets `color`, which is not a component input. Use an axis or a component.
 ```
 
+## Extending
+
+A page that needs something the vocabulary lacks declares it as an extension:
+authored components in a `ulex.extend.json`, under a prefix of the project's
+choosing, with CSS in the files it names. The linter treats that namespace as
+closed, exactly like `data-ulex-*`, and `make check` holds the extension's CSS
+to its own layer, its own attributes and `--ulex-*` colour tokens — so an
+extension cannot restyle core components or break a contrast guarantee.
+
+Classes and page `<style>` blocks are lint errors; an extension is the way to
+add styling. `examples/ulex.extend.json` is a working one.
+
 ## Themes
 
 Two themes, each with a light and a dark mode, and an opt-in AAA level:
@@ -115,7 +127,7 @@ tools/                     linter, contrast checker, drift check, generators
 test/                      lint and browser tests
 examples/                  gallery, matrix, and real pages built with ulex
 docs/                      generated reference
-SPEC.md                    design rationale and open questions
+SPEC.md                    design rationale
 ```
 
 ## Backlog

@@ -9,11 +9,11 @@
  * a Chrome or Chromium on the machine. Skipped, with the reason printed, when
  * there is none; `make browser` says what to do about it.
  */
-import { test } from 'node:test';
+import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { findChrome, withPage as openPage } from './cdp.mjs';
+import { findChrome, launch } from './cdp.mjs';
 import { readFileSync } from 'node:fs';
 import { parseTheme } from '../tools/themes.mjs';
 
@@ -29,9 +29,17 @@ if (!EXE) {
               '(set ULEX_CHROME to one)');
 }
 
-const withPage = (fn, opts) => openPage(EXE, PAGE, fn, opts);
-const withDocs = (fn, opts) => openPage(EXE, DOCS, fn, opts);
-const withGallery = (fn, opts) => openPage(EXE, GALLERY, fn, opts);
+/* One Chrome for the whole file. Each test still gets a fresh browser context,
+   so storage cannot leak between tests; what is shared is only the start-up
+   cost, which was most of this file's running time. */
+let browser;
+if (EXE) {
+  before(async () => { browser = await launch(EXE); });
+  after(async () => { await browser?.close(); });
+}
+const withPage = (fn, opts) => browser.page(PAGE, fn, opts);
+const withDocs = (fn, opts) => browser.page(DOCS, fn, opts);
+const withGallery = (fn, opts) => browser.page(GALLERY, fn, opts);
 
 suite('tabs: one panel per group, and one tab stop', async () => {
   await withPage(async page => {

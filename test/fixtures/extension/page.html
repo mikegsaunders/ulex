@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>extension fixture</title></head>
+<body>
+  <main>
+    <!-- declared: fine, including a core axis and the extension's input -->
+    <div data-demo-panel data-ulex-tone="info" style="--demo-panel-w: 20rem">Declared</div>
+
+    <!-- the extension's namespace is closed like the core one -->
+    <div data-demo-pannel>Misspelt</div>
+
+    <!-- classes and page CSS stay errors, extension or not -->
+    <div class="panel">Classy</div>
+    <style>[data-demo-panel] { color: red; }</style>
+  </main>
+</body>
+</html>

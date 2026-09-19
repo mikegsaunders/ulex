@@ -38,10 +38,10 @@ JS_FILES = src/js/00-tabs.js \
            src/js/40-docs.js \
            src/js/45-highlight.js
 
-.PHONY: serve bundle check lint contrast manifest test browser css js size gen tasks clean
+.PHONY: serve bundle check extensions lint contrast manifest test browser css js size gen tasks clean
 
 ## Everything CI runs.
-check: gen manifest contrast lint test
+check: gen manifest extensions contrast lint test
 
 ## Regenerate everything derived from the manifest.
 gen:
@@ -52,6 +52,10 @@ gen:
 
 manifest:
 	@node tools/check-manifest.mjs
+
+## Every extension's CSS: its own layer, its own attributes, token colours.
+extensions:
+	@node tools/check-extensions.mjs
 
 contrast:
 	@node tools/contrast.mjs --level=aa

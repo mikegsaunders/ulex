@@ -77,7 +77,21 @@
     border-radius: var(--ulex-radius-sm);
     overflow-wrap: anywhere;   /* 1.4.10 -- a long identifier wraps, never scrolls the page */
   }
-  :where(pre) { font-family: var(--ulex-font-mono); }
+  /* A bare <pre> is a block of code or output, and looks like one with no
+     attribute. It scrolls itself rather than the page (1.4.10). */
+  :where(pre) {
+    margin: 0;
+    padding: var(--ulex-space-3);
+    overflow-x: auto;
+    font-family: var(--ulex-font-mono);
+    font-size: var(--ulex-text-8);
+    line-height: 1.5;
+    background: var(--ulex-surface);
+    border: 1px solid var(--ulex-edge-subtle);
+    border-radius: var(--ulex-radius-md);
+  }
+  /* Inside a code block the block draws the frame. */
+  :where([data-ulex-code]) > pre { border: 0; border-radius: 0; background: none; }
 
   img, svg, video { max-inline-size: 100%; height: auto; }
 

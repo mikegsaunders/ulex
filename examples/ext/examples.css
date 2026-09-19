@@ -1,0 +1,39 @@
+/* The example pages' extension -- see ../ulex.extend.json.
+ *
+ * Everything here is page layout the core vocabulary deliberately lacks. It is
+ * held to the extension rules by tools/check-extensions.mjs: it lives in the
+ * extensions layer, selects only data-ex-* attributes, and takes every colour
+ * from a --ulex-* token, so it cannot break a contrast guarantee. */
+
+@layer ulex.extensions {
+
+  [data-ex-cards] {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: var(--ulex-space-3);
+  }
+
+  [data-ex-lanes] {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--ulex-space-4);
+    align-items: start;
+  }
+  @media (max-width: 60rem) {
+    [data-ex-lanes] { grid-template-columns: 1fr; }
+  }
+  [data-ex-lane-rows] { max-block-size: 26rem; overflow-y: auto; }
+
+  [data-ex-count] {
+    font-family: var(--ulex-font-meta);
+    font-weight: var(--ulex-weight-normal);
+    color: var(--ulex-text-subtle);
+  }
+  [data-ex-axes] {
+    margin-block: 0 var(--ulex-space-3);
+    font-size: var(--ulex-text-8);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ulex-text-subtle);
+  }
+}

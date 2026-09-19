@@ -19,18 +19,7 @@
   <link rel="stylesheet" href="../src/css/70-table.css">
   <link rel="stylesheet" href="../src/css/80-bar.css">
   <link rel="stylesheet" href="../src/css/90-stat.css">
-  <style>
-    /* Page furniture only -- no component styling lives here. */
-    .row  { display: flex; flex-wrap: wrap; gap: .375rem; margin-block-end: .375rem;
-            align-items: center; }
-    /* Page furniture is plain markup: the page must not dress itself in the
-       components it exists to test, or the counts stop being trustworthy. */
-    .count { font-family: var(--ulex-font-meta); font-weight: 400;
-             color: var(--ulex-text-subtle); }
-    .axes { color: var(--ulex-text-subtle); font-size: .6875rem;
-            text-transform: uppercase; letter-spacing: .08em; margin-block: 0 .75rem; }
-    h2    { margin-block-start: 2rem; }
-  </style>
+  <link rel="stylesheet" href="ext/examples.css">
 </head>
 <body>
 <div data-ulex-shell>
@@ -48,9 +37,9 @@
       of the vocabulary is valid is checked rather than asserted.
     </p>
 
-    <h2 id="button">button <span class="count">216</span></h2>
-    <p class="axes">tone 6 &times; fill 4 &times; size 3 &times; shape 3</p>
-    <div class="row">
+    <h2 id="button">button <span data-ex-count>216</span></h2>
+    <p data-ex-axes>tone 6 &times; fill 4 &times; size 3 &times; shape 3</p>
+    <div data-ulex-row data-ulex-size="sm">
       <button data-ulex-tone="neutral" data-ulex-fill="solid" data-ulex-size="sm" data-ulex-shape="box">neutral solid</button>
       <button data-ulex-tone="neutral" data-ulex-fill="solid" data-ulex-size="sm" data-ulex-shape="pill">neutral solid</button>
       <button data-ulex-tone="neutral" data-ulex-fill="solid" data-ulex-size="sm" data-ulex-shape="square" aria-label="neutral solid">&#9679;</button>
@@ -76,7 +65,7 @@
       <button data-ulex-tone="neutral" data-ulex-fill="outline" data-ulex-size="md" data-ulex-shape="pill">neutral outline</button>
       <button data-ulex-tone="neutral" data-ulex-fill="outline" data-ulex-size="md" data-ulex-shape="square" aria-label="neutral outline">&#9679;</button>
     </div>
-    <div class="row">
+    <div data-ulex-row data-ulex-size="sm">
       <button data-ulex-tone="neutral" data-ulex-fill="outline" data-ulex-size="lg" data-ulex-shape="box">neutral outline</button>
       <button data-ulex-tone="neutral" data-ulex-fill="outline" data-ulex-size="lg" data-ulex-shape="pill">neutral outline</button>
       <button data-ulex-tone="neutral" data-ulex-fill="outline" data-ulex-size="lg" data-ulex-shape="square" aria-label="neutral outline">&#9679;</button>
@@ -102,7 +91,7 @@
       <button data-ulex-tone="accent" data-ulex-fill="soft" data-ulex-size="sm" data-ulex-shape="pill">accent soft</button>
       <button data-ulex-tone="accent" data-ulex-fill="soft" data-ulex-size="sm" data-ulex-shape="square" aria-label="accent soft">&#9679;</button>
     </div>
-    <div class="row">
+    <div data-ulex-row data-ulex-size="sm">
       <button data-ulex-tone="accent" data-ulex-fill="soft" data-ulex-size="md" data-ulex-shape="box">accent soft</button>
       <button data-ulex-tone="accent" data-ulex-fill="soft" data-ulex-size="md" data-ulex-shape="pill">accent soft</button>
       <button data-ulex-tone="accent" data-ulex-fill="soft" data-ulex-size="md" data-ulex-shape="square" aria-label="accent soft">&#9679;</button>
@@ -128,7 +117,7 @@
       <button data-ulex-tone="accent" data-ulex-fill="ghost" data-ulex-size="lg" data-ulex-shape="pill">accent ghost</button>
       <button data-ulex-tone="accent" data-ulex-fill="ghost" data-ulex-size="lg" data-ulex-shape="square" aria-label="accent ghost">&#9679;</button>
     </div>
-    <div class="row">
+    <div data-ulex-row data-ulex-size="sm">
       <button data-ulex-tone="danger" data-ulex-fill="solid" data-ulex-size="sm" data-ulex-shape="box">danger solid</button>
       <button data-ulex-tone="danger" data-ulex-fill="solid" data-ulex-size="sm" data-ulex-shape="pill">danger solid</button>
       <button data-ulex-tone="danger" data-ulex-fill="solid" data-ulex-size="sm" data-ulex-shape="square" aria-label="danger solid">&#9679;</button>
@@ -154,7 +143,7 @@
       <button data-ulex-tone="danger" data-ulex-fill="outline" data-ulex-size="md" data-ulex-shape="pill">danger outline</button>
       <button data-ulex-tone="danger" data-ulex-fill="outline" data-ulex-size="md" data-ulex-shape="square" aria-label="danger outline">&#9679;</button>
     </div>
-    <div class="row">
+    <div data-ulex-row data-ulex-size="sm">
       <button data-ulex-tone="danger" data-ulex-fill="outline" data-ulex-size="lg" data-ulex-shape="box">danger outline</button>
       <button data-ulex-tone="danger" data-ulex-fill="outline" data-ulex-size="lg" data-ulex-shape="pill">danger outline</button>
       <button data-ulex-tone="danger" data-ulex-fill="outline" data-ulex-size="lg" data-ulex-shape="square" aria-label="danger outline">&#9679;</button>
@@ -180,7 +169,7 @@
       <button data-ulex-tone="success" data-ulex-fill="soft" data-ulex-size="sm" data-ulex-shape="pill">success soft</button>
       <button data-ulex-tone="success" data-ulex-fill="soft" data-ulex-size="sm" data-ulex-shape="square" aria-label="success soft">&#9679;</button>
     </div>
-    <div class="row">
+    <div data-ulex-row data-ulex-size="sm">
       <button data-ulex-tone="success" data-ulex-fill="soft" data-ulex-size="md" data-ulex-shape="box">success soft</button>
       <button data-ulex-tone="success" data-ulex-fill="soft" data-ulex-size="md" data-ulex-shape="pill">success soft</button>
       <button data-ulex-tone="success" data-ulex-fill="soft" data-ulex-size="md" data-ulex-shape="square" aria-label="success soft">&#9679;</button>
@@ -206,7 +195,7 @@
       <button data-ulex-tone="success" data-ulex-fill="ghost" data-ulex-size="lg" data-ulex-shape="pill">success ghost</button>
       <button data-ulex-tone="success" data-ulex-fill="ghost" data-ulex-size="lg" data-ulex-shape="square" aria-label="success ghost">&#9679;</button>
     </div>
-    <div class="row">
+    <div data-ulex-row data-ulex-size="sm">
       <button data-ulex-tone="warning" data-ulex-fill="solid" data-ulex-size="sm" data-ulex-shape="box">warning solid</button>
       <button data-ulex-tone="warning" data-ulex-fill="solid" data-ulex-size="sm" data-ulex-shape="pill">warning solid</button>
       <button data-ulex-tone="warning" data-ulex-fill="solid" data-ulex-size="sm" data-ulex-shape="square" aria-label="warning solid">&#9679;</button>
@@ -232,7 +221,7 @@
       <button data-ulex-tone="warning" data-ulex-fill="outline" data-ulex-size="md" data-ulex-shape="pill">warning outline</button>
       <button data-ulex-tone="warning" data-ulex-fill="outline" data-ulex-size="md" data-ulex-shape="square" aria-label="warning outline">&#9679;</button>
     </div>
-    <div class="row">
+    <div data-ulex-row data-ulex-size="sm">
       <button data-ulex-tone="warning" data-ulex-fill="outline" data-ulex-size="lg" data-ulex-shape="box">warning outline</button>
       <button data-ulex-tone="warning" data-ulex-fill="outline" data-ulex-size="lg" data-ulex-shape="pill">warning outline</button>
       <button data-ulex-tone="warning" data-ulex-fill="outline" data-ulex-size="lg" data-ulex-shape="square" aria-label="warning outline">&#9679;</button>
@@ -258,7 +247,7 @@
       <button data-ulex-tone="info" data-ulex-fill="soft" data-ulex-size="sm" data-ulex-shape="pill">info soft</button>
       <button data-ulex-tone="info" data-ulex-fill="soft" data-ulex-size="sm" data-ulex-shape="square" aria-label="info soft">&#9679;</button>
     </div>
-    <div class="row">
+    <div data-ulex-row data-ulex-size="sm">
       <button data-ulex-tone="info" data-ulex-fill="soft" data-ulex-size="md" data-ulex-shape="box">info soft</button>
       <button data-ulex-tone="info" data-ulex-fill="soft" data-ulex-size="md" data-ulex-shape="pill">info soft</button>
       <button data-ulex-tone="info" data-ulex-fill="soft" data-ulex-size="md" data-ulex-shape="square" aria-label="info soft">&#9679;</button>
@@ -285,9 +274,9 @@
       <button data-ulex-tone="info" data-ulex-fill="ghost" data-ulex-size="lg" data-ulex-shape="square" aria-label="info ghost">&#9679;</button>
     </div>
 
-    <h2 id="badge">badge <span class="count">216</span></h2>
-    <p class="axes">tone 6 &times; fill 4 &times; size 3 &times; shape 3</p>
-    <div class="row">
+    <h2 id="badge">badge <span data-ex-count>216</span></h2>
+    <p data-ex-axes>tone 6 &times; fill 4 &times; size 3 &times; shape 3</p>
+    <div data-ulex-row data-ulex-size="sm">
       <span data-ulex-badge data-ulex-tone="neutral" data-ulex-fill="solid" data-ulex-size="sm" data-ulex-shape="box">neutral solid</span>
       <span data-ulex-badge data-ulex-tone="neutral" data-ulex-fill="solid" data-ulex-size="sm" data-ulex-shape="pill">neutral solid</span>
       <span data-ulex-badge data-ulex-tone="neutral" data-ulex-fill="solid" data-ulex-size="sm" data-ulex-shape="square" aria-label="neutral solid">&#9679;</span>
@@ -313,7 +302,7 @@
       <span data-ulex-badge data-ulex-tone="neutral" data-ulex-fill="outline" data-ulex-size="md" data-ulex-shape="pill">neutral outline</span>
       <span data-ulex-badge data-ulex-tone="neutral" data-ulex-fill="outline" data-ulex-size="md" data-ulex-shape="square" aria-label="neutral outline">&#9679;</span>
     </div>
-    <div class="row">
+    <div data-ulex-row data-ulex-size="sm">
       <span data-ulex-badge data-ulex-tone="neutral" data-ulex-fill="outline" data-ulex-size="lg" data-ulex-shape="box">neutral outline</span>
       <span data-ulex-badge data-ulex-tone="neutral" data-ulex-fill="outline" data-ulex-size="lg" data-ulex-shape="pill">neutral outline</span>
       <span data-ulex-badge data-ulex-tone="neutral" data-ulex-fill="outline" data-ulex-size="lg" data-ulex-shape="square" aria-label="neutral outline">&#9679;</span>
@@ -339,7 +328,7 @@
       <span data-ulex-badge data-ulex-tone="accent" data-ulex-fill="soft" data-ulex-size="sm" data-ulex-shape="pill">accent soft</span>
       <span data-ulex-badge data-ulex-tone="accent" data-ulex-fill="soft" data-ulex-size="sm" data-ulex-shape="square" aria-label="accent soft">&#9679;</span>
     </div>
-    <div class="row">
+    <div data-ulex-row data-ulex-size="sm">
       <span data-ulex-badge data-ulex-tone="accent" data-ulex-fill="soft" data-ulex-size="md" data-ulex-shape="box">accent soft</span>
       <span data-ulex-badge data-ulex-tone="accent" data-ulex-fill="soft" data-ulex-size="md" data-ulex-shape="pill">accent soft</span>
       <span data-ulex-badge data-ulex-tone="accent" data-ulex-fill="soft" data-ulex-size="md" data-ulex-shape="square" aria-label="accent soft">&#9679;</span>
@@ -365,7 +354,7 @@
       <span data-ulex-badge data-ulex-tone="accent" data-ulex-fill="ghost" data-ulex-size="lg" data-ulex-shape="pill">accent ghost</span>
       <span data-ulex-badge data-ulex-tone="accent" data-ulex-fill="ghost" data-ulex-size="lg" data-ulex-shape="square" aria-label="accent ghost">&#9679;</span>
     </div>
-    <div class="row">
+    <div data-ulex-row data-ulex-size="sm">
       <span data-ulex-badge data-ulex-tone="danger" data-ulex-fill="solid" data-ulex-size="sm" data-ulex-shape="box">danger solid</span>
       <span data-ulex-badge data-ulex-tone="danger" data-ulex-fill="solid" data-ulex-size="sm" data-ulex-shape="pill">danger solid</span>
       <span data-ulex-badge data-ulex-tone="danger" data-ulex-fill="solid" data-ulex-size="sm" data-ulex-shape="square" aria-label="danger solid">&#9679;</span>
@@ -391,7 +380,7 @@
       <span data-ulex-badge data-ulex-tone="danger" data-ulex-fill="outline" data-ulex-size="md" data-ulex-shape="pill">danger outline</span>
       <span data-ulex-badge data-ulex-tone="danger" data-ulex-fill="outline" data-ulex-size="md" data-ulex-shape="square" aria-label="danger outline">&#9679;</span>
     </div>
-    <div class="row">
+    <div data-ulex-row data-ulex-size="sm">
       <span data-ulex-badge data-ulex-tone="danger" data-ulex-fill="outline" data-ulex-size="lg" data-ulex-shape="box">danger outline</span>
       <span data-ulex-badge data-ulex-tone="danger" data-ulex-fill="outline" data-ulex-size="lg" data-ulex-shape="pill">danger outline</span>
       <span data-ulex-badge data-ulex-tone="danger" data-ulex-fill="outline" data-ulex-size="lg" data-ulex-shape="square" aria-label="danger outline">&#9679;</span>
@@ -417,7 +406,7 @@
       <span data-ulex-badge data-ulex-tone="success" data-ulex-fill="soft" data-ulex-size="sm" data-ulex-shape="pill">success soft</span>
       <span data-ulex-badge data-ulex-tone="success" data-ulex-fill="soft" data-ulex-size="sm" data-ulex-shape="square" aria-label="success soft">&#9679;</span>
     </div>
-    <div class="row">
+    <div data-ulex-row data-ulex-size="sm">
       <span data-ulex-badge data-ulex-tone="success" data-ulex-fill="soft" data-ulex-size="md" data-ulex-shape="box">success soft</span>
       <span data-ulex-badge data-ulex-tone="success" data-ulex-fill="soft" data-ulex-size="md" data-ulex-shape="pill">success soft</span>
       <span data-ulex-badge data-ulex-tone="success" data-ulex-fill="soft" data-ulex-size="md" data-ulex-shape="square" aria-label="success soft">&#9679;</span>
@@ -443,7 +432,7 @@
       <span data-ulex-badge data-ulex-tone="success" data-ulex-fill="ghost" data-ulex-size="lg" data-ulex-shape="pill">success ghost</span>
       <span data-ulex-badge data-ulex-tone="success" data-ulex-fill="ghost" data-ulex-size="lg" data-ulex-shape="square" aria-label="success ghost">&#9679;</span>
     </div>
-    <div class="row">
+    <div data-ulex-row data-ulex-size="sm">
       <span data-ulex-badge data-ulex-tone="warning" data-ulex-fill="solid" data-ulex-size="sm" data-ulex-shape="box">warning solid</span>
       <span data-ulex-badge data-ulex-tone="warning" data-ulex-fill="solid" data-ulex-size="sm" data-ulex-shape="pill">warning solid</span>
       <span data-ulex-badge data-ulex-tone="warning" data-ulex-fill="solid" data-ulex-size="sm" data-ulex-shape="square" aria-label="warning solid">&#9679;</span>
@@ -469,7 +458,7 @@
       <span data-ulex-badge data-ulex-tone="warning" data-ulex-fill="outline" data-ulex-size="md" data-ulex-shape="pill">warning outline</span>
       <span data-ulex-badge data-ulex-tone="warning" data-ulex-fill="outline" data-ulex-size="md" data-ulex-shape="square" aria-label="warning outline">&#9679;</span>
     </div>
-    <div class="row">
+    <div data-ulex-row data-ulex-size="sm">
       <span data-ulex-badge data-ulex-tone="warning" data-ulex-fill="outline" data-ulex-size="lg" data-ulex-shape="box">warning outline</span>
       <span data-ulex-badge data-ulex-tone="warning" data-ulex-fill="outline" data-ulex-size="lg" data-ulex-shape="pill">warning outline</span>
       <span data-ulex-badge data-ulex-tone="warning" data-ulex-fill="outline" data-ulex-size="lg" data-ulex-shape="square" aria-label="warning outline">&#9679;</span>
@@ -495,7 +484,7 @@
       <span data-ulex-badge data-ulex-tone="info" data-ulex-fill="soft" data-ulex-size="sm" data-ulex-shape="pill">info soft</span>
       <span data-ulex-badge data-ulex-tone="info" data-ulex-fill="soft" data-ulex-size="sm" data-ulex-shape="square" aria-label="info soft">&#9679;</span>
     </div>
-    <div class="row">
+    <div data-ulex-row data-ulex-size="sm">
       <span data-ulex-badge data-ulex-tone="info" data-ulex-fill="soft" data-ulex-size="md" data-ulex-shape="box">info soft</span>
       <span data-ulex-badge data-ulex-tone="info" data-ulex-fill="soft" data-ulex-size="md" data-ulex-shape="pill">info soft</span>
       <span data-ulex-badge data-ulex-tone="info" data-ulex-fill="soft" data-ulex-size="md" data-ulex-shape="square" aria-label="info soft">&#9679;</span>
@@ -522,9 +511,9 @@
       <span data-ulex-badge data-ulex-tone="info" data-ulex-fill="ghost" data-ulex-size="lg" data-ulex-shape="square" aria-label="info ghost">&#9679;</span>
     </div>
 
-    <h2 id="tag">tag <span class="count">216</span></h2>
-    <p class="axes">tone 6 &times; fill 4 &times; size 3 &times; shape 3</p>
-    <div class="row">
+    <h2 id="tag">tag <span data-ex-count>216</span></h2>
+    <p data-ex-axes>tone 6 &times; fill 4 &times; size 3 &times; shape 3</p>
+    <div data-ulex-row data-ulex-size="sm">
       <span data-ulex-tag data-ulex-tone="neutral" data-ulex-fill="solid" data-ulex-size="sm" data-ulex-shape="box">neutral solid</span>
       <span data-ulex-tag data-ulex-tone="neutral" data-ulex-fill="solid" data-ulex-size="sm" data-ulex-shape="pill">neutral solid</span>
       <span data-ulex-tag data-ulex-tone="neutral" data-ulex-fill="solid" data-ulex-size="sm" data-ulex-shape="square" aria-label="neutral solid">&#9679;</span>
@@ -550,7 +539,7 @@
       <span data-ulex-tag data-ulex-tone="neutral" data-ulex-fill="outline" data-ulex-size="md" data-ulex-shape="pill">neutral outline</span>
       <span data-ulex-tag data-ulex-tone="neutral" data-ulex-fill="outline" data-ulex-size="md" data-ulex-shape="square" aria-label="neutral outline">&#9679;</span>
     </div>
-    <div class="row">
+    <div data-ulex-row data-ulex-size="sm">
       <span data-ulex-tag data-ulex-tone="neutral" data-ulex-fill="outline" data-ulex-size="lg" data-ulex-shape="box">neutral outline</span>
       <span data-ulex-tag data-ulex-tone="neutral" data-ulex-fill="outline" data-ulex-size="lg" data-ulex-shape="pill">neutral outline</span>
       <span data-ulex-tag data-ulex-tone="neutral" data-ulex-fill="outline" data-ulex-size="lg" data-ulex-shape="square" aria-label="neutral outline">&#9679;</span>
@@ -576,7 +565,7 @@
       <span data-ulex-tag data-ulex-tone="accent" data-ulex-fill="soft" data-ulex-size="sm" data-ulex-shape="pill">accent soft</span>
       <span data-ulex-tag data-ulex-tone="accent" data-ulex-fill="soft" data-ulex-size="sm" data-ulex-shape="square" aria-label="accent soft">&#9679;</span>
     </div>
-    <div class="row">
+    <div data-ulex-row data-ulex-size="sm">
       <span data-ulex-tag data-ulex-tone="accent" data-ulex-fill="soft" data-ulex-size="md" data-ulex-shape="box">accent soft</span>
       <span data-ulex-tag data-ulex-tone="accent" data-ulex-fill="soft" data-ulex-size="md" data-ulex-shape="pill">accent soft</span>
       <span data-ulex-tag data-ulex-tone="accent" data-ulex-fill="soft" data-ulex-size="md" data-ulex-shape="square" aria-label="accent soft">&#9679;</span>
@@ -602,7 +591,7 @@
       <span data-ulex-tag data-ulex-tone="accent" data-ulex-fill="ghost" data-ulex-size="lg" data-ulex-shape="pill">accent ghost</span>
       <span data-ulex-tag data-ulex-tone="accent" data-ulex-fill="ghost" data-ulex-size="lg" data-ulex-shape="square" aria-label="accent ghost">&#9679;</span>
     </div>
-    <div class="row">
+    <div data-ulex-row data-ulex-size="sm">
       <span data-ulex-tag data-ulex-tone="danger" data-ulex-fill="solid" data-ulex-size="sm" data-ulex-shape="box">danger solid</span>
       <span data-ulex-tag data-ulex-tone="danger" data-ulex-fill="solid" data-ulex-size="sm" data-ulex-shape="pill">danger solid</span>
       <span data-ulex-tag data-ulex-tone="danger" data-ulex-fill="solid" data-ulex-size="sm" data-ulex-shape="square" aria-label="danger solid">&#9679;</span>
@@ -628,7 +617,7 @@
       <span data-ulex-tag data-ulex-tone="danger" data-ulex-fill="outline" data-ulex-size="md" data-ulex-shape="pill">danger outline</span>
       <span data-ulex-tag data-ulex-tone="danger" data-ulex-fill="outline" data-ulex-size="md" data-ulex-shape="square" aria-label="danger outline">&#9679;</span>
     </div>
-    <div class="row">
+    <div data-ulex-row data-ulex-size="sm">
       <span data-ulex-tag data-ulex-tone="danger" data-ulex-fill="outline" data-ulex-size="lg" data-ulex-shape="box">danger outline</span>
       <span data-ulex-tag data-ulex-tone="danger" data-ulex-fill="outline" data-ulex-size="lg" data-ulex-shape="pill">danger outline</span>
       <span data-ulex-tag data-ulex-tone="danger" data-ulex-fill="outline" data-ulex-size="lg" data-ulex-shape="square" aria-label="danger outline">&#9679;</span>
@@ -654,7 +643,7 @@
       <span data-ulex-tag data-ulex-tone="success" data-ulex-fill="soft" data-ulex-size="sm" data-ulex-shape="pill">success soft</span>
       <span data-ulex-tag data-ulex-tone="success" data-ulex-fill="soft" data-ulex-size="sm" data-ulex-shape="square" aria-label="success soft">&#9679;</span>
     </div>
-    <div class="row">
+    <div data-ulex-row data-ulex-size="sm">
       <span data-ulex-tag data-ulex-tone="success" data-ulex-fill="soft" data-ulex-size="md" data-ulex-shape="box">success soft</span>
       <span data-ulex-tag data-ulex-tone="success" data-ulex-fill="soft" data-ulex-size="md" data-ulex-shape="pill">success soft</span>
       <span data-ulex-tag data-ulex-tone="success" data-ulex-fill="soft" data-ulex-size="md" data-ulex-shape="square" aria-label="success soft">&#9679;</span>
@@ -680,7 +669,7 @@
       <span data-ulex-tag data-ulex-tone="success" data-ulex-fill="ghost" data-ulex-size="lg" data-ulex-shape="pill">success ghost</span>
       <span data-ulex-tag data-ulex-tone="success" data-ulex-fill="ghost" data-ulex-size="lg" data-ulex-shape="square" aria-label="success ghost">&#9679;</span>
     </div>
-    <div class="row">
+    <div data-ulex-row data-ulex-size="sm">
       <span data-ulex-tag data-ulex-tone="warning" data-ulex-fill="solid" data-ulex-size="sm" data-ulex-shape="box">warning solid</span>
       <span data-ulex-tag data-ulex-tone="warning" data-ulex-fill="solid" data-ulex-size="sm" data-ulex-shape="pill">warning solid</span>
       <span data-ulex-tag data-ulex-tone="warning" data-ulex-fill="solid" data-ulex-size="sm" data-ulex-shape="square" aria-label="warning solid">&#9679;</span>
@@ -706,7 +695,7 @@
       <span data-ulex-tag data-ulex-tone="warning" data-ulex-fill="outline" data-ulex-size="md" data-ulex-shape="pill">warning outline</span>
       <span data-ulex-tag data-ulex-tone="warning" data-ulex-fill="outline" data-ulex-size="md" data-ulex-shape="square" aria-label="warning outline">&#9679;</span>
     </div>
-    <div class="row">
+    <div data-ulex-row data-ulex-size="sm">
       <span data-ulex-tag data-ulex-tone="warning" data-ulex-fill="outline" data-ulex-size="lg" data-ulex-shape="box">warning outline</span>
       <span data-ulex-tag data-ulex-tone="warning" data-ulex-fill="outline" data-ulex-size="lg" data-ulex-shape="pill">warning outline</span>
       <span data-ulex-tag data-ulex-tone="warning" data-ulex-fill="outline" data-ulex-size="lg" data-ulex-shape="square" aria-label="warning outline">&#9679;</span>
@@ -732,7 +721,7 @@
       <span data-ulex-tag data-ulex-tone="info" data-ulex-fill="soft" data-ulex-size="sm" data-ulex-shape="pill">info soft</span>
       <span data-ulex-tag data-ulex-tone="info" data-ulex-fill="soft" data-ulex-size="sm" data-ulex-shape="square" aria-label="info soft">&#9679;</span>
     </div>
-    <div class="row">
+    <div data-ulex-row data-ulex-size="sm">
       <span data-ulex-tag data-ulex-tone="info" data-ulex-fill="soft" data-ulex-size="md" data-ulex-shape="box">info soft</span>
       <span data-ulex-tag data-ulex-tone="info" data-ulex-fill="soft" data-ulex-size="md" data-ulex-shape="pill">info soft</span>
       <span data-ulex-tag data-ulex-tone="info" data-ulex-fill="soft" data-ulex-size="md" data-ulex-shape="square" aria-label="info soft">&#9679;</span>
@@ -759,9 +748,9 @@
       <span data-ulex-tag data-ulex-tone="info" data-ulex-fill="ghost" data-ulex-size="lg" data-ulex-shape="square" aria-label="info ghost">&#9679;</span>
     </div>
 
-    <h2 id="alert">alert <span class="count">24</span></h2>
-    <p class="axes">tone 6 &times; fill 4</p>
-    <div class="row">
+    <h2 id="alert">alert <span data-ex-count>24</span></h2>
+    <p data-ex-axes>tone 6 &times; fill 4</p>
+    <div data-ulex-row data-ulex-size="sm">
       <div data-ulex-alert data-ulex-tone="neutral" data-ulex-fill="solid" role="status">neutral solid — the message carries the meaning.</div>
       <div data-ulex-alert data-ulex-tone="neutral" data-ulex-fill="soft" role="status">neutral soft — the message carries the meaning.</div>
       <div data-ulex-alert data-ulex-tone="neutral" data-ulex-fill="outline" role="status">neutral outline — the message carries the meaning.</div>
@@ -788,9 +777,9 @@
       <div data-ulex-alert data-ulex-tone="info" data-ulex-fill="ghost" role="status">info ghost — the message carries the meaning.</div>
     </div>
 
-    <h2 id="card">card <span class="count">72</span></h2>
-    <p class="axes">tone 6 &times; fill 4 &times; size 3</p>
-    <div class="row">
+    <h2 id="card">card <span data-ex-count>72</span></h2>
+    <p data-ex-axes>tone 6 &times; fill 4 &times; size 3</p>
+    <div data-ulex-row data-ulex-size="sm">
       <div data-ulex-card data-ulex-tone="neutral" data-ulex-fill="solid" data-ulex-size="sm">neutral solid</div>
       <div data-ulex-card data-ulex-tone="neutral" data-ulex-fill="solid" data-ulex-size="md">neutral solid</div>
       <div data-ulex-card data-ulex-tone="neutral" data-ulex-fill="solid" data-ulex-size="lg">neutral solid</div>
@@ -800,7 +789,7 @@
       <div data-ulex-card data-ulex-tone="neutral" data-ulex-fill="outline" data-ulex-size="sm">neutral outline</div>
       <div data-ulex-card data-ulex-tone="neutral" data-ulex-fill="outline" data-ulex-size="md">neutral outline</div>
     </div>
-    <div class="row">
+    <div data-ulex-row data-ulex-size="sm">
       <div data-ulex-card data-ulex-tone="neutral" data-ulex-fill="outline" data-ulex-size="lg">neutral outline</div>
       <div data-ulex-card data-ulex-tone="neutral" data-ulex-fill="ghost" data-ulex-size="sm">neutral ghost</div>
       <div data-ulex-card data-ulex-tone="neutral" data-ulex-fill="ghost" data-ulex-size="md">neutral ghost</div>
@@ -810,7 +799,7 @@
       <div data-ulex-card data-ulex-tone="accent" data-ulex-fill="solid" data-ulex-size="lg">accent solid</div>
       <div data-ulex-card data-ulex-tone="accent" data-ulex-fill="soft" data-ulex-size="sm">accent soft</div>
     </div>
-    <div class="row">
+    <div data-ulex-row data-ulex-size="sm">
       <div data-ulex-card data-ulex-tone="accent" data-ulex-fill="soft" data-ulex-size="md">accent soft</div>
       <div data-ulex-card data-ulex-tone="accent" data-ulex-fill="soft" data-ulex-size="lg">accent soft</div>
       <div data-ulex-card data-ulex-tone="accent" data-ulex-fill="outline" data-ulex-size="sm">accent outline</div>
@@ -820,7 +809,7 @@
       <div data-ulex-card data-ulex-tone="accent" data-ulex-fill="ghost" data-ulex-size="md">accent ghost</div>
       <div data-ulex-card data-ulex-tone="accent" data-ulex-fill="ghost" data-ulex-size="lg">accent ghost</div>
     </div>
-    <div class="row">
+    <div data-ulex-row data-ulex-size="sm">
       <div data-ulex-card data-ulex-tone="danger" data-ulex-fill="solid" data-ulex-size="sm">danger solid</div>
       <div data-ulex-card data-ulex-tone="danger" data-ulex-fill="solid" data-ulex-size="md">danger solid</div>
       <div data-ulex-card data-ulex-tone="danger" data-ulex-fill="solid" data-ulex-size="lg">danger solid</div>
@@ -830,7 +819,7 @@
       <div data-ulex-card data-ulex-tone="danger" data-ulex-fill="outline" data-ulex-size="sm">danger outline</div>
       <div data-ulex-card data-ulex-tone="danger" data-ulex-fill="outline" data-ulex-size="md">danger outline</div>
     </div>
-    <div class="row">
+    <div data-ulex-row data-ulex-size="sm">
       <div data-ulex-card data-ulex-tone="danger" data-ulex-fill="outline" data-ulex-size="lg">danger outline</div>
       <div data-ulex-card data-ulex-tone="danger" data-ulex-fill="ghost" data-ulex-size="sm">danger ghost</div>
       <div data-ulex-card data-ulex-tone="danger" data-ulex-fill="ghost" data-ulex-size="md">danger ghost</div>
@@ -840,7 +829,7 @@
       <div data-ulex-card data-ulex-tone="success" data-ulex-fill="solid" data-ulex-size="lg">success solid</div>
       <div data-ulex-card data-ulex-tone="success" data-ulex-fill="soft" data-ulex-size="sm">success soft</div>
     </div>
-    <div class="row">
+    <div data-ulex-row data-ulex-size="sm">
       <div data-ulex-card data-ulex-tone="success" data-ulex-fill="soft" data-ulex-size="md">success soft</div>
       <div data-ulex-card data-ulex-tone="success" data-ulex-fill="soft" data-ulex-size="lg">success soft</div>
       <div data-ulex-card data-ulex-tone="success" data-ulex-fill="outline" data-ulex-size="sm">success outline</div>
@@ -850,7 +839,7 @@
       <div data-ulex-card data-ulex-tone="success" data-ulex-fill="ghost" data-ulex-size="md">success ghost</div>
       <div data-ulex-card data-ulex-tone="success" data-ulex-fill="ghost" data-ulex-size="lg">success ghost</div>
     </div>
-    <div class="row">
+    <div data-ulex-row data-ulex-size="sm">
       <div data-ulex-card data-ulex-tone="warning" data-ulex-fill="solid" data-ulex-size="sm">warning solid</div>
       <div data-ulex-card data-ulex-tone="warning" data-ulex-fill="solid" data-ulex-size="md">warning solid</div>
       <div data-ulex-card data-ulex-tone="warning" data-ulex-fill="solid" data-ulex-size="lg">warning solid</div>
@@ -860,7 +849,7 @@
       <div data-ulex-card data-ulex-tone="warning" data-ulex-fill="outline" data-ulex-size="sm">warning outline</div>
       <div data-ulex-card data-ulex-tone="warning" data-ulex-fill="outline" data-ulex-size="md">warning outline</div>
     </div>
-    <div class="row">
+    <div data-ulex-row data-ulex-size="sm">
       <div data-ulex-card data-ulex-tone="warning" data-ulex-fill="outline" data-ulex-size="lg">warning outline</div>
       <div data-ulex-card data-ulex-tone="warning" data-ulex-fill="ghost" data-ulex-size="sm">warning ghost</div>
       <div data-ulex-card data-ulex-tone="warning" data-ulex-fill="ghost" data-ulex-size="md">warning ghost</div>
@@ -870,7 +859,7 @@
       <div data-ulex-card data-ulex-tone="info" data-ulex-fill="solid" data-ulex-size="lg">info solid</div>
       <div data-ulex-card data-ulex-tone="info" data-ulex-fill="soft" data-ulex-size="sm">info soft</div>
     </div>
-    <div class="row">
+    <div data-ulex-row data-ulex-size="sm">
       <div data-ulex-card data-ulex-tone="info" data-ulex-fill="soft" data-ulex-size="md">info soft</div>
       <div data-ulex-card data-ulex-tone="info" data-ulex-fill="soft" data-ulex-size="lg">info soft</div>
       <div data-ulex-card data-ulex-tone="info" data-ulex-fill="outline" data-ulex-size="sm">info outline</div>
@@ -881,21 +870,21 @@
       <div data-ulex-card data-ulex-tone="info" data-ulex-fill="ghost" data-ulex-size="lg">info ghost</div>
     </div>
 
-    <h2 id="bar">bar <span class="count">3</span></h2>
-    <p class="axes">size 3</p>
-    <div class="row">
+    <h2 id="bar">bar <span data-ex-count>3</span></h2>
+    <p data-ex-axes>size 3</p>
+    <div data-ulex-row data-ulex-size="sm">
       <div data-ulex-bar data-ulex-size="sm" role="img" aria-label="3 done, 1 blocked"><span data-ulex-bar-segment data-ulex-tone="success" style="--ulex-bar-part: 3"></span><span data-ulex-bar-segment data-ulex-tone="warning" style="--ulex-bar-part: 1"></span></div>
     </div>
-    <div class="row">
+    <div data-ulex-row data-ulex-size="sm">
       <div data-ulex-bar data-ulex-size="md" role="img" aria-label="3 done, 1 blocked"><span data-ulex-bar-segment data-ulex-tone="success" style="--ulex-bar-part: 3"></span><span data-ulex-bar-segment data-ulex-tone="warning" style="--ulex-bar-part: 1"></span></div>
     </div>
-    <div class="row">
+    <div data-ulex-row data-ulex-size="sm">
       <div data-ulex-bar data-ulex-size="lg" role="img" aria-label="3 done, 1 blocked"><span data-ulex-bar-segment data-ulex-tone="success" style="--ulex-bar-part: 3"></span><span data-ulex-bar-segment data-ulex-tone="warning" style="--ulex-bar-part: 1"></span></div>
     </div>
 
-    <h2 id="stat">stat <span class="count">54</span></h2>
-    <p class="axes">tone 6 &times; size 3 &times; emphasis 3</p>
-    <div class="row">
+    <h2 id="stat">stat <span data-ex-count>54</span></h2>
+    <p data-ex-axes>tone 6 &times; size 3 &times; emphasis 3</p>
+    <div data-ulex-row data-ulex-size="sm">
       <div data-ulex-stat data-ulex-tone="neutral" data-ulex-size="sm" data-ulex-emphasis="strong"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>neutral sm</span></div>
       <div data-ulex-stat data-ulex-tone="neutral" data-ulex-size="sm" data-ulex-emphasis="normal"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>neutral sm</span></div>
       <div data-ulex-stat data-ulex-tone="neutral" data-ulex-size="sm" data-ulex-emphasis="quiet"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>neutral sm</span></div>
@@ -903,7 +892,7 @@
       <div data-ulex-stat data-ulex-tone="neutral" data-ulex-size="md" data-ulex-emphasis="normal"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>neutral md</span></div>
       <div data-ulex-stat data-ulex-tone="neutral" data-ulex-size="md" data-ulex-emphasis="quiet"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>neutral md</span></div>
     </div>
-    <div class="row">
+    <div data-ulex-row data-ulex-size="sm">
       <div data-ulex-stat data-ulex-tone="neutral" data-ulex-size="lg" data-ulex-emphasis="strong"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>neutral lg</span></div>
       <div data-ulex-stat data-ulex-tone="neutral" data-ulex-size="lg" data-ulex-emphasis="normal"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>neutral lg</span></div>
       <div data-ulex-stat data-ulex-tone="neutral" data-ulex-size="lg" data-ulex-emphasis="quiet"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>neutral lg</span></div>
@@ -911,7 +900,7 @@
       <div data-ulex-stat data-ulex-tone="accent" data-ulex-size="sm" data-ulex-emphasis="normal"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>accent sm</span></div>
       <div data-ulex-stat data-ulex-tone="accent" data-ulex-size="sm" data-ulex-emphasis="quiet"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>accent sm</span></div>
     </div>
-    <div class="row">
+    <div data-ulex-row data-ulex-size="sm">
       <div data-ulex-stat data-ulex-tone="accent" data-ulex-size="md" data-ulex-emphasis="strong"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>accent md</span></div>
       <div data-ulex-stat data-ulex-tone="accent" data-ulex-size="md" data-ulex-emphasis="normal"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>accent md</span></div>
       <div data-ulex-stat data-ulex-tone="accent" data-ulex-size="md" data-ulex-emphasis="quiet"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>accent md</span></div>
@@ -919,7 +908,7 @@
       <div data-ulex-stat data-ulex-tone="accent" data-ulex-size="lg" data-ulex-emphasis="normal"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>accent lg</span></div>
       <div data-ulex-stat data-ulex-tone="accent" data-ulex-size="lg" data-ulex-emphasis="quiet"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>accent lg</span></div>
     </div>
-    <div class="row">
+    <div data-ulex-row data-ulex-size="sm">
       <div data-ulex-stat data-ulex-tone="danger" data-ulex-size="sm" data-ulex-emphasis="strong"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>danger sm</span></div>
       <div data-ulex-stat data-ulex-tone="danger" data-ulex-size="sm" data-ulex-emphasis="normal"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>danger sm</span></div>
       <div data-ulex-stat data-ulex-tone="danger" data-ulex-size="sm" data-ulex-emphasis="quiet"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>danger sm</span></div>
@@ -927,7 +916,7 @@
       <div data-ulex-stat data-ulex-tone="danger" data-ulex-size="md" data-ulex-emphasis="normal"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>danger md</span></div>
       <div data-ulex-stat data-ulex-tone="danger" data-ulex-size="md" data-ulex-emphasis="quiet"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>danger md</span></div>
     </div>
-    <div class="row">
+    <div data-ulex-row data-ulex-size="sm">
       <div data-ulex-stat data-ulex-tone="danger" data-ulex-size="lg" data-ulex-emphasis="strong"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>danger lg</span></div>
       <div data-ulex-stat data-ulex-tone="danger" data-ulex-size="lg" data-ulex-emphasis="normal"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>danger lg</span></div>
       <div data-ulex-stat data-ulex-tone="danger" data-ulex-size="lg" data-ulex-emphasis="quiet"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>danger lg</span></div>
@@ -935,7 +924,7 @@
       <div data-ulex-stat data-ulex-tone="success" data-ulex-size="sm" data-ulex-emphasis="normal"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>success sm</span></div>
       <div data-ulex-stat data-ulex-tone="success" data-ulex-size="sm" data-ulex-emphasis="quiet"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>success sm</span></div>
     </div>
-    <div class="row">
+    <div data-ulex-row data-ulex-size="sm">
       <div data-ulex-stat data-ulex-tone="success" data-ulex-size="md" data-ulex-emphasis="strong"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>success md</span></div>
       <div data-ulex-stat data-ulex-tone="success" data-ulex-size="md" data-ulex-emphasis="normal"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>success md</span></div>
       <div data-ulex-stat data-ulex-tone="success" data-ulex-size="md" data-ulex-emphasis="quiet"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>success md</span></div>
@@ -943,7 +932,7 @@
       <div data-ulex-stat data-ulex-tone="success" data-ulex-size="lg" data-ulex-emphasis="normal"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>success lg</span></div>
       <div data-ulex-stat data-ulex-tone="success" data-ulex-size="lg" data-ulex-emphasis="quiet"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>success lg</span></div>
     </div>
-    <div class="row">
+    <div data-ulex-row data-ulex-size="sm">
       <div data-ulex-stat data-ulex-tone="warning" data-ulex-size="sm" data-ulex-emphasis="strong"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>warning sm</span></div>
       <div data-ulex-stat data-ulex-tone="warning" data-ulex-size="sm" data-ulex-emphasis="normal"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>warning sm</span></div>
       <div data-ulex-stat data-ulex-tone="warning" data-ulex-size="sm" data-ulex-emphasis="quiet"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>warning sm</span></div>
@@ -951,7 +940,7 @@
       <div data-ulex-stat data-ulex-tone="warning" data-ulex-size="md" data-ulex-emphasis="normal"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>warning md</span></div>
       <div data-ulex-stat data-ulex-tone="warning" data-ulex-size="md" data-ulex-emphasis="quiet"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>warning md</span></div>
     </div>
-    <div class="row">
+    <div data-ulex-row data-ulex-size="sm">
       <div data-ulex-stat data-ulex-tone="warning" data-ulex-size="lg" data-ulex-emphasis="strong"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>warning lg</span></div>
       <div data-ulex-stat data-ulex-tone="warning" data-ulex-size="lg" data-ulex-emphasis="normal"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>warning lg</span></div>
       <div data-ulex-stat data-ulex-tone="warning" data-ulex-size="lg" data-ulex-emphasis="quiet"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>warning lg</span></div>
@@ -959,7 +948,7 @@
       <div data-ulex-stat data-ulex-tone="info" data-ulex-size="sm" data-ulex-emphasis="normal"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>info sm</span></div>
       <div data-ulex-stat data-ulex-tone="info" data-ulex-size="sm" data-ulex-emphasis="quiet"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>info sm</span></div>
     </div>
-    <div class="row">
+    <div data-ulex-row data-ulex-size="sm">
       <div data-ulex-stat data-ulex-tone="info" data-ulex-size="md" data-ulex-emphasis="strong"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>info md</span></div>
       <div data-ulex-stat data-ulex-tone="info" data-ulex-size="md" data-ulex-emphasis="normal"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>info md</span></div>
       <div data-ulex-stat data-ulex-tone="info" data-ulex-size="md" data-ulex-emphasis="quiet"><span data-ulex-stat-value>42</span><span data-ulex-stat-label>info md</span></div>

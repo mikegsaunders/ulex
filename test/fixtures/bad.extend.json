@@ -1,0 +1,1 @@
+{ "prefix": "bad", "css": ["bad-extension.css"], "components": { "thing": { "match": ["[data-bad-thing]"] } } }

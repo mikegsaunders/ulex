@@ -32,16 +32,7 @@
   <link rel="stylesheet" href="../src/css/70-table.css">
   <link rel="stylesheet" href="../src/css/80-bar.css">
   <link rel="stylesheet" href="../src/css/90-stat.css">
-  <style>
-    /* Page furniture only. The stack and row this page used to hand-roll are
-       now data-ulex-stack and data-ulex-row — that duplication across two
-       example pages is exactly what justified adding them. */
-    pre    { margin: 0; padding: .75rem; overflow-x: auto; background: var(--ulex-bg);
-             border: 1px solid var(--ulex-edge-subtle); border-radius: var(--ulex-radius-md);
-             font-family: var(--ulex-font-mono); font-size: .75rem; }
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-             gap: .75rem; }
-  </style>
+  <link rel="stylesheet" href="ext/examples.css">
 </head>
 <body>
 
@@ -239,7 +230,7 @@
 
     <h2>Cards, disclosure and progress</h2>
 
-    <div class="cards">
+    <div data-ex-cards>
       <article data-ulex-card>
         <header><h3>Manuscripts</h3>
           <span data-ulex-badge data-ulex-tone="success" data-ulex-fill="soft">Indexed</span></header>

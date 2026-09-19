@@ -1,0 +1,27 @@
+{
+  "_comment": "The example pages' own layout, declared as an extension: the page furniture the core vocabulary deliberately does not have. It doubles as the reference for how a project extends ulex.",
+  "prefix": "ex",
+  "css": ["ext/examples.css"],
+  "components": {
+    "cards": {
+      "match": ["[data-ex-cards]"],
+      "_note": "A responsive grid of cards: as many columns as fit at 15rem each."
+    },
+    "lanes": {
+      "match": ["[data-ex-lanes]"],
+      "_note": "The three-lane board layout, collapsing to one column on narrow screens."
+    },
+    "laneRows": {
+      "match": ["[data-ex-lane-rows]"],
+      "_note": "A lane's list of tasks, scrolling within a fixed height."
+    },
+    "matrixCount": {
+      "match": ["[data-ex-count]"],
+      "_note": "The combination count beside a matrix heading. Plain text rather than a badge, because the matrix must not dress itself in the components it tests."
+    },
+    "matrixAxes": {
+      "match": ["[data-ex-axes]"],
+      "_note": "The axis product under a matrix heading, as a small caption."
+    }
+  }
+}

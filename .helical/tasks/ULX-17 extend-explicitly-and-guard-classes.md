@@ -1,7 +1,7 @@
 ---
 id: ULX-17
 title: Extend explicitly, and guard classes
-status: todo
+status: done
 horizon: now
 flow: clear
 priority: high
@@ -10,6 +10,7 @@ labels:
   - components
 created: '2026-09-19'
 updated: '2026-09-19'
+outcome: Extensions are authored components in ulex.extend.json under a project-declared prefix; classes and page <style> are lint errors; tools/check-extensions.mjs holds extension CSS to its layer, its own attributes and token colours.
 ---
 
 Some interfaces will always need something the vocabulary does not have. Today
@@ -46,3 +47,35 @@ extension, and the matrix's page furniture moves out of the vocabulary's way.
 
 Open question: whether extensions may add values to core axes (a new `tone`).
 Probably not — that is a theme change, and themes are where colour is verified.
+
+## Done
+
+Mike's calls: a **project-declared prefix**, classes **always an error**, and
+extension CSS in **declared files only**.
+
+- `tools/vocabulary.mjs` merges extension manifests; `readExtension` rejects a
+  selector without the extension's own attribute, a core component name, an
+  axis that is not a core axis, and an input not named `--<prefix>-*`.
+- The linter finds the nearest `ulex.extend.json` above each page (the way
+  ESLint finds its config) and closes that namespace exactly like the core one.
+- `class-attribute` (error) replaces the old foreign-class warning, allowing
+  only `language-*` on `<code>`; `style-element` makes page `<style>` an error.
+- `tools/check-extensions.mjs`, in `make check`: every rule inside
+  `@layer ulex.extensions`, every selector on the extension's own attributes,
+  no class selectors, no literal colours (hex, functional or named), and only
+  core tokens, axis properties or the extension's own variables read.
+- The layer order is now declared once in `01-contract.css`, with
+  `ulex.extensions` last.
+
+Migrating the examples exposed one library gap, fixed in the library rather
+than wrapped: a bare `<pre>` had no style, which is why `shell.html` styled it
+by hand. What remained — the card grid, the board's lanes, the matrix's labels
+— is `examples/ulex.extend.json`, the working reference.
+
+Not covered: a `<link rel="stylesheet">` to an undeclared file. Resolving
+which stylesheets are ulex's own is path-dependent in a consuming project, so
+it is left for when ulex is consumed from npm.
+
+The answer to the open question: an extension may use core axes but cannot add
+values to them — `readExtension` rejects an unknown axis, and a new tone would
+be a theme change, where colour is verified.

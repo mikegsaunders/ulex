@@ -1,6 +1,11 @@
 /* Structural half of the token contract: everything that is not colour.
    Themes override what differs; these are the defaults both build on. */
 
+/* The layer order, stated once so it never depends on which file loads first.
+   Extensions sit above components: they build on the library, and a project
+   that declares one gets the last word inside its own attributes. */
+@layer ulex.theme, ulex.base, ulex.components, ulex.extensions;
+
 @layer ulex.theme {
   :root {
     --ulex-space-1: 0.25rem;  --ulex-space-2: 0.5rem;   --ulex-space-3: 0.75rem;
