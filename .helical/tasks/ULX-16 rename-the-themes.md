@@ -1,10 +1,10 @@
 ---
 id: ULX-16
 title: Rename the themes
-status: todo
+status: done
 horizon: next
-flow: undecided
-blocker: Mike's call. Now leaning towards compact / relaxed, or similar.
+flow: clear
+outcome: quiet is compact and plain is relaxed. The linter names the new value for either old one, from a values table in the manifest's migrations.
 labels:
   - themes
 created: '2026-09-19'
@@ -58,3 +58,14 @@ the first of these and is silent on the rest, which is fine if density is the
 character people choose by, and misleading if someone picks `relaxed`
 expecting only more space. Other pairs in the same spirit: **dense / open**,
 **tight / airy**.
+
+## Done, 2026-10-02
+
+Mike chose **compact / relaxed**. Renamed across the manifest, both theme files
+and their selectors, `package.json` exports, the dist names, every example,
+the generators, the tests, SPEC.md and README.md. The old names go into a new
+`migrations.values` table, so `data-ulex-theme="quiet"` is reported as
+renamed with the replacement named, and the gallery drops a stored theme the
+manifest no longer lists rather than applying it.
+
+lentil.party stays on its own copy of ulex for now.

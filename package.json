@@ -20,8 +20,8 @@
   "exports": {
     "./ulex.css": "./dist/ulex.css",
     "./ulex.js": "./dist/ulex.js",
-    "./themes/plain.css": "./themes/plain.css",
-    "./themes/quiet.css": "./themes/quiet.css",
+    "./themes/relaxed.css": "./themes/relaxed.css",
+    "./themes/compact.css": "./themes/compact.css",
     "./vocabulary.json": "./spec/vocabulary.json",
     "./ulex-docs.css": "./dist/ulex-docs.css",
     "./ulex-docs.js": "./dist/ulex-docs.js"

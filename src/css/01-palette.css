@@ -4,7 +4,7 @@
  * meta face -- and agree in colour, so this file is the only place a colour
  * token is set, and the contrast audit covers one palette rather than one per
  * theme. A theme may still override a colour where the difference is
- * structural (plain's solid neutral inverts; quiet's raises a surface).
+ * structural (relaxed's solid neutral inverts; compact's raises a surface).
  *
  * The source is the Spacedust terminal scheme. Dark is close to it as it
  * stands. Light is designed against the same contract, not inverted: the

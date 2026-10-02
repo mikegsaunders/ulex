@@ -1,4 +1,4 @@
-/* quiet — Zed / delta / helical lineage.
+/* compact — Zed / delta / helical lineage.
    Dense, hairline, no elevation theatre, mono for metadata, dark-first.
    Structure only: colour is the shared palette in src/css/01-palette.css. */
 
@@ -7,7 +7,7 @@
    that loads both themes gets the one its attribute asks for rather than
    whichever file happened to load last. */
 :where(:root:not([data-ulex-theme])),
-[data-ulex-theme="quiet"] {
+[data-ulex-theme="compact"] {
   /* type — meta is a semantic role, mapped to mono in this theme */
   --ulex-font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --ulex-font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
@@ -40,6 +40,6 @@
 /* Dark-first: the scheme this theme starts in. data-ulex-mode, when it is
    set, decides instead. */
 :where(:root:not([data-ulex-theme])):not([data-ulex-mode]),
-[data-ulex-theme="quiet"]:not([data-ulex-mode]) {
+[data-ulex-theme="compact"]:not([data-ulex-mode]) {
   color-scheme: dark;
 }

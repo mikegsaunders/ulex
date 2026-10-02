@@ -1,4 +1,4 @@
-/* plain — open, soft elevation, sans throughout, light-first.
+/* relaxed — open, soft elevation, sans throughout, light-first.
    Structure only: colour is the shared palette in src/css/01-palette.css. */
 
 /* Scoping. A theme's unnamed defaults apply only where no theme is named --
@@ -6,8 +6,8 @@
    that loads both themes gets the one its attribute asks for rather than
    whichever file happened to load last. */
 :where(:root:not([data-ulex-theme])),
-[data-ulex-theme="plain"] {
-  /* Solid neutral inverts in this theme -- ink as the fill -- where quiet
+[data-ulex-theme="relaxed"] {
+  /* Solid neutral inverts in this theme -- ink as the fill -- where compact
      raises a surface. Structure, so it is the theme's; the colours are the
      palette's. Verified by tools/contrast.mjs with the palette. */
   --ulex-neutral-fill: light-dark(#0a1e24, #ecf0c1);
@@ -32,6 +32,6 @@
 /* Light-first: the scheme this theme starts in. data-ulex-mode, when it is
    set, decides instead. */
 :where(:root:not([data-ulex-theme])):not([data-ulex-mode]),
-[data-ulex-theme="plain"]:not([data-ulex-mode]) {
+[data-ulex-theme="relaxed"]:not([data-ulex-mode]) {
   color-scheme: light;
 }

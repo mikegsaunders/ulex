@@ -53,6 +53,12 @@ test('every rule fires on the broken fixture, and errors exit non-zero', () => {
   assert.equal(lint(BAD).code, 1);
 });
 
+test('a renamed value names its replacement', () => {
+  const f = findings(BAD, 'unknown-value').find(f => f.message.includes('quiet'));
+  assert.ok(f, 'the old theme name is reported');
+  assert.match(f.message, /renamed\. Use data-ulex-theme="compact"/);
+});
+
 test('findings are ordered by position', () => {
   const lines = lint(BAD).out.findings.map(f => f.line);
   assert.deepEqual(lines, [...lines].sort((a, b) => a - b));

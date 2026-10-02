@@ -37,13 +37,13 @@ const sheets = [
 ];
 
 const page = (title, nav, body) => `<!doctype html>
-<html lang="en" data-${P}-theme="quiet">
+<html lang="en" data-${P}-theme="compact">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)} — ${M.name}</title>
   <link rel="stylesheet" href="../src/css/01-contract.css">
-  <link rel="stylesheet" href="../themes/quiet.css">
+  <link rel="stylesheet" href="../themes/compact.css">
 ${sheets.filter(f => f !== '01-contract.css')
         .map(f => `  <link rel="stylesheet" href="../src/css/${f}">`).join('\n')}
 </head>

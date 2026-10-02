@@ -316,9 +316,9 @@ That is why paratext's overrides work at all, and it is worth keeping.
 
 Two themes, differing in structure; one palette, shared by both.
 
-- **`plain`** — open, soft elevation, sans throughout, moderate radius, 16px
+- **`relaxed`** — open, soft elevation, sans throughout, moderate radius, 16px
   base. Light-first.
-- **`quiet`** — Zed/delta-inspired, from helical. Dense, hairline borders, no
+- **`compact`** — Zed/delta-inspired, from helical. Dense, hairline borders, no
   elevation, mono for metadata, uppercase tracked micro-labels. Dark-first.
 
 Colour is not part of what distinguishes them. Two palettes meant two audits,
@@ -342,7 +342,7 @@ a mode of its own inside a page in the other. Nothing in a component knows
 which mode it is in.
 
 **A theme may override a colour where the difference is structural.** The one
-case is solid neutral: `plain` inverts it (ink as the fill), `quiet` raises a
+case is solid neutral: `relaxed` inverts it (ink as the fill), `compact` raises a
 surface. The values are still the palette's; the checker verifies each theme as
 the palette with its overrides on top.
 
@@ -506,7 +506,7 @@ Not a component gallery. Two real rebuilds:
 1. **paratext's review UI**, whose ~60 lines of workaround CSS are the actual
    test. Target: near-zero custom CSS, and specifically zero JS measuring
    layout.
-2. **helical's board**, in the `quiet` theme. Target: the dense data primitives
+2. **helical's board**, in the `compact` theme. Target: the dense data primitives
    (numeric mono cells, stacked bars, meters, stat figures, tone-driven tags)
    come from the library, not the app.
 

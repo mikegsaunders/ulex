@@ -128,9 +128,9 @@ WCAG WCAG 2.2 AA is enforced. In practice:
 
 ## Setting up a page
 
-Load `ulex.css`, one theme (`themes/plain.css` or `themes/quiet.css`) and,
+Load `ulex.css`, one theme (`themes/relaxed.css` or `themes/compact.css`) and,
 if the page uses tabs, tooltips, menus or toasts, `ulex.js`. Page-wide
-choices go on `<html>`: `data-ulex-theme` (`plain` · `quiet`), `data-ulex-mode` (`light` · `dark`), `data-ulex-level` (`aa` · `aaa`).
+choices go on `<html>`: `data-ulex-theme` (`compact` · `relaxed`), `data-ulex-mode` (`light` · `dark`), `data-ulex-level` (`aa` · `aaa`).
 
 For documentation pages there is an opt-in module with admonitions, code
 blocks, a table of contents, a nav tree and a pager — see

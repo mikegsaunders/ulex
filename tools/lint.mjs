@@ -149,6 +149,12 @@ function lintFile(file) {
       /* R2 -- unknown value for a known attribute */
       const allowed = known.get(a.name);
       if (allowed && a.value != null && !allowed.includes(a.value)) {
+        const renamed = MIG.values?.[a.name]?.[a.value];
+        if (renamed) {
+          add(el, a, 'error', 'unknown-value',
+            `\`${a.value}\` was renamed. Use ${a.name}="${renamed}".`);
+          continue;
+        }
         const guess = nearest(a.value, allowed);
         add(el, a, 'error', 'unknown-value',
           `\`${a.value}\` is not a valid ${a.name}. Allowed: ${allowed.join(', ')}.` +

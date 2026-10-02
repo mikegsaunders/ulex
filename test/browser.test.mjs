@@ -334,7 +334,7 @@ suite('mode comes from the theme, the attribute, or the nearest container', asyn
         r.removeAttribute('data-ulex-level');
         return getComputedStyle(document.body).backgroundColor;
       };
-      const out = { quiet: at('quiet'), plain: at('plain'), plainDark: at('plain', 'dark') };
+      const out = { compact: at('compact'), relaxed: at('relaxed'), relaxedDark: at('relaxed', 'dark') };
       const box = document.createElement('div');
       box.setAttribute('data-ulex-mode', 'light');
       box.style.background = 'var(--ulex-bg)';
@@ -344,9 +344,9 @@ suite('mode comes from the theme, the attribute, or the nearest container', asyn
       return out;
     });
     const DARK = 'rgb(10, 30, 36)', LIGHT = 'rgb(243, 241, 220)';
-    assert.equal(bg.quiet, DARK, 'quiet starts dark');
-    assert.equal(bg.plain, LIGHT, 'plain starts light');
-    assert.equal(bg.plainDark, DARK, 'the attribute overrides the theme');
+    assert.equal(bg.compact, DARK, 'compact starts dark');
+    assert.equal(bg.relaxed, LIGHT, 'relaxed starts light');
+    assert.equal(bg.relaxedDark, DARK, 'the attribute overrides the theme');
     assert.equal(bg.nested, LIGHT, 'a light container inside a dark page is light');
   });
 });
@@ -355,18 +355,18 @@ suite('the switcher applies a choice and remembers it', async () => {
   await withGallery(async page => {
     await page.evaluate(() => {
       const el = document.getElementById('g-sw-theme');
-      el.value = 'plain';
+      el.value = 'relaxed';
       el.dispatchEvent(new Event('change'));
     });
     assert.equal(await page.evaluate(() =>
-      document.documentElement.getAttribute('data-ulex-theme')), 'plain');
+      document.documentElement.getAttribute('data-ulex-theme')), 'relaxed');
 
     await page.evaluate(() => location.reload());
     await page.wait(600);
     assert.equal(await page.evaluate(() =>
-      document.documentElement.getAttribute('data-ulex-theme')), 'plain', 'survives a reload');
+      document.documentElement.getAttribute('data-ulex-theme')), 'relaxed', 'survives a reload');
     assert.equal(await page.evaluate(() =>
-      document.getElementById('g-sw-theme').value), 'plain', 'and the control shows it');
+      document.getElementById('g-sw-theme').value), 'relaxed', 'and the control shows it');
   });
 });
 
@@ -403,10 +403,10 @@ suite('highlighting marks tokens and leaves the copied text alone', async () => 
   });
 });
 
-suite('plain and quiet both keep raised elements readable', async () => {
+suite('compact and relaxed both keep raised elements readable', async () => {
   await withGallery(async page => {
     const bad = [];
-    for (const theme of ['plain', 'quiet']) for (const mode of ['light', 'dark']) {
+    for (const theme of ['compact', 'relaxed']) for (const mode of ['light', 'dark']) {
       await page.evaluate(new Function(`
         var root = document.documentElement;
         root.setAttribute('data-ulex-theme', '${theme}');

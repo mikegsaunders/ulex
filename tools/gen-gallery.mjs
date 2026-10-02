@@ -79,11 +79,14 @@ const pageScript = `
   var state = read();
   var chosen = {};
   for (var k in state) chosen[k] = true;
-  var DEFAULTS = { theme: 'quiet', level: 'aa' };
+  var DEFAULTS = { theme: 'compact', level: 'aa' };
 
   function apply() {
     SWITCHES.forEach(function (s) {
-      var v = state[s.key] || (s.key === 'mode' ? hostMode() : DEFAULTS[s.key] || s.values[0]);
+      /* A stored value the manifest no longer lists -- a renamed theme --
+         falls back to the default rather than naming nothing. */
+      var stored = s.values.indexOf(state[s.key]) >= 0 ? state[s.key] : null;
+      var v = stored || (s.key === 'mode' ? hostMode() : DEFAULTS[s.key] || s.values[0]);
       root.setAttribute(s.attr, v);
       var el = document.getElementById('g-sw-' + s.key);
       if (el) el.value = v;
@@ -200,7 +203,7 @@ ${groups.map(g => `      <li><a href="#g-${slug(g.replace(/\s+/g, '-'))}">${esc(
 
 /* ---------- assets ---------- */
 
-const cssFiles = ['src/css/01-contract.css', 'themes/plain.css', 'themes/quiet.css',
+const cssFiles = ['src/css/01-contract.css', 'themes/relaxed.css', 'themes/compact.css',
   ...readdirSync(join(ROOT, 'src/css')).filter(f => f.endsWith('.css') && f !== '01-contract.css')
     .sort().map(f => `src/css/${f}`),
   ...readdirSync(join(ROOT, 'src/css/docs')).filter(f => f.endsWith('.css')).sort().map(f => `src/css/docs/${f}`)];
@@ -239,7 +242,7 @@ ${js}
   console.log(`dist/gallery.html: ${demos.length} demos, ${(out.length / 1024).toFixed(0)} KB, self-contained`);
 } else {
   writeFileSync(join(ROOT, 'examples/gallery.html'), `<!doctype html>
-<html lang="en" data-${P}-theme="quiet">
+<html lang="en" data-${P}-theme="compact">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">

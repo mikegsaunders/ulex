@@ -100,12 +100,14 @@ add styling. `examples/ulex.extend.json` is a working one.
 
 ## Themes
 
-Two themes, each with a light and a dark mode, and an opt-in AAA level:
+One palette, two themes, each with a light and a dark mode, and an opt-in AAA
+level:
 
-- **plain** — open, soft elevation, neutral greys, light-first
-- **quiet** — dense, hairline, blue-cast greys, monospaced metadata, dark-first
+- **compact** — dense, hairline, monospaced metadata, dark-first
+- **relaxed** — open, soft elevation, light-first
 
-A theme is a file of token values; components read tokens and nothing else.
+The themes share their colours and differ in structure. A theme is a file of
+token values; components read tokens and nothing else.
 
 ## Using it
 

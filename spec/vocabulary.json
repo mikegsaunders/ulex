@@ -133,13 +133,20 @@
       "danger": "data-ulex-tone=\"danger\"",
       "secondary": "data-ulex-fill=\"soft\"",
       "primary": "the default -- no attribute needed"
+    },
+    "values": {
+      "_comment": "Values ulex itself renamed. The linter names the new one rather than guessing.",
+      "data-ulex-theme": {
+        "plain": "relaxed",
+        "quiet": "compact"
+      }
     }
   },
   "rootAttributes": {
     "_comment": "Attributes valid on <html> or any container to switch theme/profile. Declared here so the linter does not hardcode them.",
     "data-ulex-theme": [
-      "plain",
-      "quiet"
+      "compact",
+      "relaxed"
     ],
     "data-ulex-mode": [
       "light",
@@ -1251,7 +1258,7 @@
         "--ulex-font-mono",
         "--ulex-font-meta"
       ],
-      "_note": "--ulex-font-meta is a semantic role (counts, ids, timestamps), not decoration. The quiet theme maps it to mono.",
+      "_note": "--ulex-font-meta is a semantic role (counts, ids, timestamps), not decoration. The compact theme maps it to mono.",
       "scale": "--ulex-text-1 … --ulex-text-8, all rem-based (1.4.4)"
     },
     "elevation": {
@@ -1279,21 +1286,21 @@
     }
   },
   "themes": {
-    "plain": {
-      "modes": [
-        "light",
-        "dark"
-      ],
-      "basis": "open, soft elevation, sans metadata, light-first",
-      "elevation": true
-    },
-    "quiet": {
+    "compact": {
       "modes": [
         "light",
         "dark"
       ],
       "basis": "dense, hairline, mono metadata, dark-first",
       "elevation": false
+    },
+    "relaxed": {
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "basis": "open, soft elevation, sans metadata, light-first",
+      "elevation": true
     }
   },
   "layers": [

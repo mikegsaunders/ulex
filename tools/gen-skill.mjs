@@ -151,7 +151,7 @@ WCAG ${M.conformance.standard} ${M.conformance.enforced} is enforced. In practic
 
 ## Setting up a page
 
-Load \`${M.name}.css\`, one theme (\`themes/plain.css\` or \`themes/quiet.css\`) and,
+Load \`${M.name}.css\`, one theme (\`themes/relaxed.css\` or \`themes/compact.css\`) and,
 if the page uses tabs, tooltips, menus or toasts, \`${M.name}.js\`. Page-wide
 choices go on \`<html>\`: ${roots}.
 

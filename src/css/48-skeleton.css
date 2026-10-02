@@ -21,7 +21,7 @@
        it is the only thing style may set here. */
     inline-size: var(--ulex-skeleton-w, 100%);
     /* A raised surface, not --ulex-neutral-fill: that is the solid neutral
-       fill, which in plain is near-black. */
+       fill, which in relaxed is the ink. */
     background: var(--ulex-surface-hi);
     border-radius: var(--ulex-radius-sm);
     /* Never a target and never selectable: there is nothing there yet. */

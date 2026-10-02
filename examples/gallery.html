@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en" data-ulex-theme="quiet">
+<html lang="en" data-ulex-theme="compact">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ulex gallery</title>
   <link rel="stylesheet" href="../src/css/01-contract.css">
-  <link rel="stylesheet" href="../themes/plain.css">
-  <link rel="stylesheet" href="../themes/quiet.css">
+  <link rel="stylesheet" href="../themes/relaxed.css">
+  <link rel="stylesheet" href="../themes/compact.css">
   <link rel="stylesheet" href="../src/css/00-base.css">
   <link rel="stylesheet" href="../src/css/01-palette.css">
   <link rel="stylesheet" href="../src/css/02-axes.css">
@@ -42,7 +42,7 @@
   'use strict';
   var KEY = 'ulex:gallery';
   var root = document.documentElement;
-  var SWITCHES = [{"attr":"data-ulex-theme","key":"theme","values":["plain","quiet"]},{"attr":"data-ulex-mode","key":"mode","values":["light","dark"]},{"attr":"data-ulex-level","key":"level","values":["aa","aaa"]}];
+  var SWITCHES = [{"attr":"data-ulex-theme","key":"theme","values":["compact","relaxed"]},{"attr":"data-ulex-mode","key":"mode","values":["light","dark"]},{"attr":"data-ulex-level","key":"level","values":["aa","aaa"]}];
 
   function read() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { /* private mode */ } }
@@ -58,11 +58,14 @@
   var state = read();
   var chosen = {};
   for (var k in state) chosen[k] = true;
-  var DEFAULTS = { theme: 'quiet', level: 'aa' };
+  var DEFAULTS = { theme: 'compact', level: 'aa' };
 
   function apply() {
     SWITCHES.forEach(function (s) {
-      var v = state[s.key] || (s.key === 'mode' ? hostMode() : DEFAULTS[s.key] || s.values[0]);
+      /* A stored value the manifest no longer lists -- a renamed theme --
+         falls back to the default rather than naming nothing. */
+      var stored = s.values.indexOf(state[s.key]) >= 0 ? state[s.key] : null;
+      var v = stored || (s.key === 'mode' ? hostMode() : DEFAULTS[s.key] || s.values[0]);
       root.setAttribute(s.attr, v);
       var el = document.getElementById('g-sw-' + s.key);
       if (el) el.value = v;
@@ -115,8 +118,8 @@
       <div data-ulex-field data-ulex-size="sm">
         <label for="g-sw-theme">Theme</label>
         <select id="g-sw-theme">
-          <option value="plain">plain</option>
-          <option value="quiet">quiet</option>
+          <option value="compact">compact</option>
+          <option value="relaxed">relaxed</option>
         </select>
       </div>
       <div data-ulex-field data-ulex-size="sm">
