@@ -95,13 +95,14 @@
   }
 
   /* The current item is marked by aria-current -- the same hook that
-     announces it. 1.4.1: colour is not the only channel, so it also carries
-     a weight change and a rule beneath it. */
+     announces it -- as a chip: a filled step from the bar, and semibold, so
+     colour is not the only channel (1.4.1). Quieter than a pressed button on
+     purpose: where you are is always on screen, and should not read as a
+     control you just switched on. */
   [data-ulex-nav] a[aria-current] {
-    background: var(--ulex-surface-hi);
+    background: var(--ulex-current-fill);
     color: var(--ulex-text);
     font-weight: var(--ulex-weight-semibold);
-    box-shadow: inset 0 -2px 0 0 var(--ulex-accent);
   }
 
   [data-ulex-nav] [data-ulex-nav-spacer] { margin-inline-start: auto; }
@@ -127,10 +128,9 @@
   }
   [data-ulex-sidebar] a:hover { background: var(--ulex-surface-hi); color: var(--ulex-text); }
   [data-ulex-sidebar] a[aria-current] {
-    background: var(--ulex-surface-hi);
+    background: var(--ulex-current-fill);
     color: var(--ulex-text);
     font-weight: var(--ulex-weight-semibold);
-    box-shadow: inset 2px 0 0 0 var(--ulex-accent);
   }
 
   /* ---------- main ---------- */

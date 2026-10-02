@@ -46,10 +46,11 @@
     background: var(--ulex-surface-hi);
     color: var(--ulex-text);
   }
+  /* The current page is the same chip as the shell's nav and sidebar. */
   nav[data-ulex-nav-tree] a[aria-current="page"] {
-    color: var(--ulex-accent);
-    background: var(--ulex-surface-hi);
-    font-weight: var(--ulex-weight-medium);
+    color: var(--ulex-text);
+    background: var(--ulex-current-fill);
+    font-weight: var(--ulex-weight-semibold);
   }
 
   /* ---------- contents, with scroll-spy ---------- */

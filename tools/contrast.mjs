@@ -96,6 +96,18 @@ for (const [themeName, modes] of Object.entries(resolveThemes(ROOT))) {
           ratio: +r.toFixed(2), need: profile.textContrast, sc: '1.4.3 fill=solid', ok });
       }
     }
+    /* The current item's chip: text sits on it, so it is held to text
+       contrast like any surface. */
+    if (tok['--ulex-current-fill']) {
+      checks++;
+      const r = ratio(tok['--ulex-text'], tok['--ulex-current-fill']);
+      const ok = r >= profile.textContrast;
+      if (!ok) failures++;
+      results.push({ theme: themeName, mode: modeName, token: '--ulex-text',
+        value: tok['--ulex-text'], surface: '--ulex-current-fill (current item)',
+        surfaceValue: tok['--ulex-current-fill'], ratio: +r.toFixed(2),
+        need: profile.textContrast, sc: '1.4.3 current item', ok });
+    }
     if (tok['--ulex-neutral-on'] && tok['--ulex-neutral-fill']) {
       checks++;
       const r = ratio(tok['--ulex-neutral-on'], tok['--ulex-neutral-fill']);

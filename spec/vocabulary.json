@@ -1261,6 +1261,9 @@
       "_note": "--ulex-font-meta is a semantic role (counts, ids, timestamps), not decoration. The compact theme maps it to mono.",
       "scale": "--ulex-text-1 … --ulex-text-8, all rem-based (1.4.4)"
     },
+    "current": {
+      "--ulex-current-fill": "the chip behind the current item in a nav, sidebar or nav tree; --ulex-text meets textContrast on it"
+    },
     "elevation": {
       "members": [
         "--ulex-shadow-sm",

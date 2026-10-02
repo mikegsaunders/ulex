@@ -26,9 +26,9 @@
   /* @profile aa */
   :root {
     /* surfaces */
-    --ulex-bg:          light-dark(#f2e5ca, #0a1e24);
-    --ulex-surface:     light-dark(#f7ecd5, #0e2a33);
-    --ulex-surface-hi:  light-dark(#fbf2df, #133540);
+    --ulex-bg:          light-dark(#f5e0c0, #0a1e24);
+    --ulex-surface:     light-dark(#fae7cc, #0e2a33);
+    --ulex-surface-hi:  light-dark(#fdeed8, #133540);
 
     /* text -- dark is the scheme's foreground, its 82% and its bright cyan;
        light inks with the scheme's background */
@@ -38,8 +38,8 @@
     --ulex-accent:      light-dark(#00697a, #06afc7);
 
     /* edges, split by accessibility duty (see SPEC §5) */
-    --ulex-edge-subtle:  light-dark(#ddd0b4, #1b4250);  /* decoration only -- no contrast duty */
-    --ulex-edge-control: light-dark(#778682, #708284);  /* input / outline-button boundary -- 3:1 */
+    --ulex-edge-subtle:  light-dark(#dfcbab, #1b4250);  /* decoration only -- no contrast duty */
+    --ulex-edge-control: light-dark(#74837f, #708284);  /* input / outline-button boundary -- 3:1 */
     --ulex-edge-strong:  light-dark(#5c6e6e, #83a7b4);  /* emphasis -- 3:1 */
     --ulex-ring:         light-dark(#00697a, #06afc7);  /* focus indicator */
 
@@ -47,8 +47,8 @@
        warning's yellow; success and info are lifted a step in dark so the
        soft fill holds 4.5:1. */
     --ulex-tone-accent:  light-dark(#00697a, #06afc7);
-    --ulex-tone-danger:  light-dark(#a83e08, #ff8a3a);
-    --ulex-tone-success: light-dark(#2a6c5b, #66b6a0);
+    --ulex-tone-danger:  light-dark(#a73d07, #ff8a3a);
+    --ulex-tone-success: light-dark(#286a59, #66b6a0);
     --ulex-tone-warning: light-dark(#7a5a12, #e3cd7b);
     --ulex-tone-info:    light-dark(#0f548b, #74aad6);
 
@@ -56,11 +56,15 @@
        clear 4.5:1 on every surface, and a solid fill. By default the fill is a
        raised surface; a theme may invert it instead. */
     --ulex-tone-neutral: light-dark(#0a1e24, #ecf0c1);
-    --ulex-neutral-fill: light-dark(#e5d8bc, #133540);
+    --ulex-neutral-fill: light-dark(#e8d3b3, #133540);
     --ulex-neutral-on:   light-dark(#0a1e24, #ecf0c1);
 
+    /* Behind the current item in a nav or sidebar: a chip one clear step from
+       the bar it sits in. --ulex-text is verified on it. */
+    --ulex-current-fill: light-dark(#dfcbab, #1b4250);
+
     /* Label on a solid semantic-tone fill: the page colour of the other mode. */
-    --ulex-on-tone: light-dark(#fbf2df, #0a1e24);
+    --ulex-on-tone: light-dark(#fdeed8, #0a1e24);
 
     /* fill="soft" tints the surface with the tone. Tinting moves the background
        toward the text, so the ceiling is low -- bound by accent in dark. */
@@ -72,13 +76,13 @@
      Soft carries no tint: at 7:1 the tones sit on the threshold, so any tint
      drops them below it, and soft reads as outline. */
   [data-ulex-level="aaa"] {
-    --ulex-text-subtle:  light-dark(#384e54, #9fc4d1);
-    --ulex-accent:       light-dark(#005263, #45cfe7);
-    --ulex-tone-accent:  light-dark(#005263, #45cfe7);
-    --ulex-tone-danger:  light-dark(#8d2400, #ffac5f);
-    --ulex-tone-success: light-dark(#0a5444, #7dcdb6);
-    --ulex-tone-warning: light-dark(#634400, #e3cd7b);
-    --ulex-tone-info:    light-dark(#014c82, #8dc4f1);
+    --ulex-text-subtle:  light-dark(#364c52, #9fc4d1);
+    --ulex-accent:       light-dark(#004f60, #45cfe7);
+    --ulex-tone-accent:  light-dark(#004f60, #45cfe7);
+    --ulex-tone-danger:  light-dark(#8a2100, #ffac5f);
+    --ulex-tone-success: light-dark(#075242, #7dcdb6);
+    --ulex-tone-warning: light-dark(#614200, #e3cd7b);
+    --ulex-tone-info:    light-dark(#004a80, #8dc4f1);
     --ulex-fill-soft-mix: 0%;
   }
 }

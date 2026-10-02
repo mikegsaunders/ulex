@@ -343,7 +343,7 @@ suite('mode comes from the theme, the attribute, or the nearest container', asyn
       box.remove();
       return out;
     });
-    const DARK = 'rgb(10, 30, 36)', LIGHT = 'rgb(242, 229, 202)';
+    const DARK = 'rgb(10, 30, 36)', LIGHT = 'rgb(245, 224, 192)';
     assert.equal(bg.compact, DARK, 'compact starts dark');
     assert.equal(bg.relaxed, LIGHT, 'relaxed starts light');
     assert.equal(bg.relaxedDark, DARK, 'the attribute overrides the theme');
@@ -386,6 +386,26 @@ suite('a button in a group holds still while held down', async () => {
     };
     assert.equal(await held('[data-ulex-group="button"] > button:last-child'), 'none', 'grouped');
     assert.notEqual(await held('#c-button button'), 'none', 'a button alone still nudges');
+  });
+});
+
+suite('the current page is a chip, not an underline', async () => {
+  await withPage(async page => {
+    const r = await page.evaluate(() => {
+      const a = document.querySelector('[data-ulex-nav] a[aria-current]');
+      if (!a) return null;
+      const probe = document.createElement('i');
+      probe.style.color = 'var(--ulex-current-fill)';
+      document.body.append(probe);
+      const want = getComputedStyle(probe).color;
+      probe.remove();
+      const cs = getComputedStyle(a);
+      return { bg: cs.backgroundColor, want, shadow: cs.boxShadow, weight: cs.fontWeight };
+    });
+    assert.ok(r, 'the shell example has a nav with a current item');
+    assert.equal(r.bg, r.want, 'filled with --ulex-current-fill');
+    assert.equal(r.shadow, 'none', 'no rule beneath it');
+    assert.ok(+r.weight >= 600, 'and semibold, so colour is not the only channel');
   });
 });
 

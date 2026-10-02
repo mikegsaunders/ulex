@@ -101,3 +101,11 @@ cream (hue 85, L 0.925 / 0.945 / 0.962): `#f2e5ca`, `#f7ecd5`, `#fbf2df`.
 Most light values still passed against them; success, edge-control and the
 AAA tones moved a step darker, each keeping its hue. Both levels still verify
 240/240.
+
+## Warmer again, 2026-10-02
+
+Mike asked for warmer still. Surfaces moved to hue 78 with more chroma
+(OKLCH L 0.915 / 0.937 / 0.956, C 0.048 / 0.041 / 0.033): `#f5e0c0`,
+`#fae7cc`, `#fdeed8`. Hue 72 was tried and read as peach rather than cream.
+Danger, success, edge-control and the AAA tones each moved a step darker,
+holding their hue.
