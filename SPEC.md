@@ -3,9 +3,9 @@
 > **ulex** — Latin for gorse, which in Scotland is whin: everywhere, beautiful,
 > spiky, and flammable. Attribute prefix `ulex`.
 
-A lightweight, opinionated HTML + CSS UI library with two themes, built so that
-an agent can write correct markup **without having seen an example**, and a
-linter can prove it did.
+A lightweight, opinionated HTML + CSS UI library with one palette and two
+themes, built so that an agent can write correct markup **without having seen
+an example**, and a linter can prove it did.
 
 ---
 
@@ -312,20 +312,45 @@ That is why paratext's overrides work at all, and it is worth keeping.
 
 ---
 
-## 6. Themes
+## 6. Themes and the palette
 
-Two, differing only in token values.
+Two themes, differing in structure; one palette, shared by both.
 
-- **`plain`** — shadcn-inspired. Light and dark via `light-dark()`. 16px base,
-  moderate radius, real elevation, sans throughout.
-- **`quiet`** — Zed/delta-inspired, from helical. Dense, hairline borders, one
-  accent, no elevation, mono for metadata, uppercase tracked micro-labels.
+- **`plain`** — open, soft elevation, sans throughout, moderate radius, 16px
+  base. Light-first.
+- **`quiet`** — Zed/delta-inspired, from helical. Dense, hairline borders, no
+  elevation, mono for metadata, uppercase tracked micro-labels. Dark-first.
 
-**Caveat, stated up front:** helical is dark-only and its palette is tuned for
-dark. A light `quiet` is real design work, not a mechanical inversion, and is
-scoped as such.
+Colour is not part of what distinguishes them. Two palettes meant two audits,
+two sets of AAA values and two answers to "what is our blue", and neither
+palette was one anyone had chosen; a theme is a choice of density and
+furniture, and a reader should not have to learn a second set of colours to
+switch it.
+
+The palette is `src/css/01-palette.css`, the colour half of the token contract
+(`01-contract.css` is the structural half). Its source is the Spacedust
+terminal scheme. Dark is close to the scheme as it stands; light is designed
+against the same contract rather than inverted — the scheme's bright white is
+the page, its background is the ink, and each tone keeps its hue and is
+darkened onto the threshold.
+
+**Mode is the platform's `color-scheme`.** Every colour token is
+`light-dark(<light>, <dark>)`, which resolves where it is used, against the
+element's own scheme. A theme sets the scheme it starts in; `data-ulex-mode`
+sets it explicitly, and because `color-scheme` inherits, a container can carry
+a mode of its own inside a page in the other. Nothing in a component knows
+which mode it is in.
+
+**A theme may override a colour where the difference is structural.** The one
+case is solid neutral: `plain` inverts it (ink as the fill), `quiet` raises a
+surface. The values are still the palette's; the checker verifies each theme as
+the palette with its overrides on top.
 
 ### 6.1 Audit of the source palettes
+
+The palettes ulex started from, before it had one of its own. The audit is
+kept because it is the evidence for splitting the edge token (§5).
+
 
 Both palettes were run through `tools/contrast.mjs`. Both fail AA today:
 
@@ -346,72 +371,26 @@ are oat's semantic colours. The failures are concentrated in exactly the two
 places §5 predicts: the undifferentiated border token, and a "faint" text token
 doing live-content work it is not contrast-legal for.
 
-### 6.2 Corrected values
-
-Solved for the nearest value that holds hue and saturation and clears the
-threshold against **every** surface in the theme simultaneously, verified after
-8-bit quantisation:
-
-**`quiet` (dark)** — surfaces `#1b1d22` `#212429` `#292d34`
-
-| Token | Was | Now | Ratio |
-|---|---|---|---|
-| `--ulex-edge-control` | `#33383f` (1.17) | `#6c7685` | 3.01 |
-| `--ulex-edge-strong` | `#454b54` (1.57) | `#6c7684` | 3.00 |
-| `--ulex-accent-edge` | `#33507c` (1.70) | `#4c76b5` | 3.01 |
-| `--ulex-text-subtle` | `#7b818c` (3.53) | `#8e949d` | 4.52 |
-| `--ulex-text-dim` | `#9aa0ab` | unchanged | 5.26 |
-| `--ulex-accent` | `#7fb0ff` | unchanged | 6.29 |
-
-`--ulex-edge-subtle` keeps `#33383f` — as decoration it has no contrast duty, so
-the hairline look survives intact where it is only a hairline.
-
-AAA profile: `--ulex-text-dim` → `#b4b9c1` (7.01), `--ulex-text-subtle` → `#b5b9bf`
-(7.01).
-
-**`plain` (light)** — surfaces `#ffffff` `#fafafa` `#f4f4f5`
-
-| Token | Was | Now | Ratio |
-|---|---|---|---|
-| `--ulex-edge-control` | `#d4d4d8` (1.42) | `#8c8c97` | 3.03 |
-| `--ulex-text-subtle` | `#a1a1aa` (2.33) | `#6f6f7b` | 4.51 |
-| `--ulex-text-dim` | `#71717a` (4.40) | `#6f6f78` | 4.53 |
-
-AAA profile: `--ulex-text-dim` → `#3f3f45`, `--ulex-text-subtle` → `#525259`, and
-all four semantic tones darken (`danger` `#a02020`, `success` `#006026`,
-`warning` `#7e4400`, `info` `#1d5780`).
-
-**`plain` (dark)** — surfaces `#09090b` `#18181b` `#1e1e21`
-
-| Token | Was | Now | Ratio |
-|---|---|---|---|
-| `--ulex-edge-control` | `#52525b` (2.15) | `#686873` | 3.02 |
-| `--ulex-text-subtle` | `#71717a` (3.44) | `#85858e` | 4.55 |
-
-AAA profile: `--ulex-text-dim` → `#c4c4cb`, `--ulex-text-subtle` → `#a8a8ae`,
-`--ulex-tone-danger` → `#f58a85`.
-
-### 6.3 What AAA actually costs
+### 6.2 What AAA actually costs
 
 Running the AAA profile produced two findings worth recording, because they
 constrain the design rather than the palette:
 
-1. **The three-level text hierarchy collapses.** Solved independently at 7:1,
-   `--ulex-text-dim` and `--ulex-text-subtle` land within a hair of each other in
-   both themes (`quiet`: `#b4b9c1` vs `#b5b9be`; `plain` dark: `#a8a8b0` vs
-   `#a8a8ae`). There is simply not enough range left between the surface and
-   pure white/black for three distinguishable greys. **At AAA, hierarchy below
-   the primary text colour has to come from weight and size, not colour** — the
-   shipped profiles pull `dim` further toward the text colour to keep two
-   levels legible and accept that the third is gone.
-2. **Saturated tones desaturate hard.** `plain` light's danger red goes
-   `#c62828` → `#a02020` and success green `#00702c` → `#006026`; at 7:1 the
-   tones converge in lightness and read as "dark" before they read as
-   "red/green". This is the concrete reason AAA is a profile and not the
-   default, and the reason 1.4.1 (never colour alone) is enforced at AA too.
+1. **The three-level text hierarchy collapses.** Solved at 7:1,
+   `--ulex-text-dim` and `--ulex-text-subtle` land close together: in light,
+   `#30474e` and `#3e545a`. There is not enough range left between the
+   surface and the ink for three distinguishable levels. **At AAA, hierarchy
+   below the primary text colour has to come from weight and size, not
+   colour.** Dark keeps two levels apart by hue rather than lightness: dim is
+   the scheme's warm foreground, subtle its cool cyan.
+2. **Saturated tones converge.** Light's danger goes `#a83e08` → `#952b00` and
+   success `#2c6e5d` → `#155b4b`; at 7:1 the tones meet in lightness and read
+   as "dark" before they read as "orange/green". This is the concrete reason
+   AAA is a profile and not the default, and the reason 1.4.1 (never colour
+   alone) is enforced at AA too.
 
 Both profiles pass: `tools/contrast.mjs --level=aa` and `--level=aaa` each
-verify 108/108 token/surface pairs.
+verify 240/240 token/surface pairs, across both themes and both modes.
 
 ---
 
@@ -511,7 +490,7 @@ Steal oat's build, which is genuinely good: `cat` the source CSS in a declared
 order, `esbuild --minify`, report gzip size, no dependencies. Add:
 
 - `vocabulary.json` validation against the built CSS
-- contrast check over both themes, both profiles
+- contrast check over the palette, both themes, both modes, both profiles
 - docs + `AGENTS.md` generation
 - a size budget that fails the build if exceeded
 

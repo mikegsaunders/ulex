@@ -15,7 +15,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { findChrome, launch } from './cdp.mjs';
 import { readFileSync } from 'node:fs';
-import { parseTheme } from '../tools/themes.mjs';
+import { resolveThemes } from '../tools/themes.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PAGE = pathToFileURL(join(ROOT, 'examples/shell.html')).href;
@@ -276,15 +276,15 @@ suite('the gallery shows every component in the manifest', async () => {
   });
 });
 
-/* The contrast checker verifies each mode's tokens as its own theme file
-   declares them. It cannot see selectors, so it cannot see one theme file's
-   rule winning over another's on a page that loads both -- which is exactly
-   what the gallery does. This checks the browser delivers what was verified,
-   for every theme, mode and level. */
+/* The contrast checker verifies the palette and each theme's overrides as the
+   files declare them. It cannot see selectors or color-scheme, so it cannot
+   see a rule from elsewhere winning, or light-dark() resolving to the other
+   half. This checks the browser delivers what was verified, for every theme,
+   mode and level. A token's specified value is the light-dark() call itself,
+   so each is resolved by using it as a probe's colour. */
 suite('every theme, mode and level computes the values the contrast checker verified', async () => {
   const cases = [];
-  for (const theme of ['plain', 'quiet']) {
-    const modes = parseTheme(readFileSync(join(ROOT, `themes/${theme}.css`), 'utf8'));
+  for (const [theme, modes] of Object.entries(resolveThemes(ROOT))) {
     for (const [key, tokens] of Object.entries(modes)) {
       const [, mode, level] = /^(\w+)(?: \((\w+)\))?$/.exec(key);
       cases.push({ theme, mode, level: level ?? 'aa', tokens });
@@ -300,16 +300,54 @@ suite('every theme, mode and level computes the values the contrast checker veri
         r.setAttribute('data-ulex-theme', ${JSON.stringify(c.theme)});
         r.setAttribute('data-ulex-mode', ${JSON.stringify(c.mode)});
         r.setAttribute('data-ulex-level', ${JSON.stringify(c.level)});
-        var cs = getComputedStyle(r), out = {};
-        ${JSON.stringify(Object.keys(c.tokens))}.forEach(function (t) {
-          out[t] = cs.getPropertyValue(t).trim().toLowerCase();
+        var probe = document.createElement('i'), out = {};
+        probe.style.transition = 'none';
+        document.body.append(probe);
+        ${JSON.stringify(Object.entries(c.tokens))}.forEach(function (e) {
+          if (!e[1].startsWith('#')) {
+            out[e[0]] = getComputedStyle(r).getPropertyValue(e[0]).trim();
+            return;
+          }
+          probe.style.color = 'var(' + e[0] + ')';
+          var v = getComputedStyle(probe).color.match(/[\\d.]+/g).slice(0, 3);
+          out[e[0]] = '#' + v.map(function (x) { return (+x).toString(16).padStart(2, '0'); }).join('');
         });
+        probe.remove();
         return out;`));
       for (const [t, want] of Object.entries(c.tokens)) {
         if (got[t] !== want) wrong.push(`${c.theme}/${c.mode}/${c.level} ${t}: verified ${want}, browser ${got[t]}`);
       }
     }
     assert.deepEqual(wrong, [], 'the cascade delivers something other than what was verified');
+  });
+});
+
+/* Colour follows color-scheme: each theme starts in its own, data-ulex-mode
+   overrides it, and a container can carry a mode of its own. */
+suite('mode comes from the theme, the attribute, or the nearest container', async () => {
+  await withGallery(async page => {
+    const bg = await page.evaluate(() => {
+      const r = document.documentElement;
+      const at = (theme, mode) => {
+        r.setAttribute('data-ulex-theme', theme);
+        if (mode) r.setAttribute('data-ulex-mode', mode); else r.removeAttribute('data-ulex-mode');
+        r.removeAttribute('data-ulex-level');
+        return getComputedStyle(document.body).backgroundColor;
+      };
+      const out = { quiet: at('quiet'), plain: at('plain'), plainDark: at('plain', 'dark') };
+      const box = document.createElement('div');
+      box.setAttribute('data-ulex-mode', 'light');
+      box.style.background = 'var(--ulex-bg)';
+      document.body.append(box);
+      out.nested = getComputedStyle(box).backgroundColor;
+      box.remove();
+      return out;
+    });
+    const DARK = 'rgb(10, 30, 36)', LIGHT = 'rgb(243, 241, 220)';
+    assert.equal(bg.quiet, DARK, 'quiet starts dark');
+    assert.equal(bg.plain, LIGHT, 'plain starts light');
+    assert.equal(bg.plainDark, DARK, 'the attribute overrides the theme');
+    assert.equal(bg.nested, LIGHT, 'a light container inside a dark page is light');
   });
 });
 

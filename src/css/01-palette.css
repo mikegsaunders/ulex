@@ -1,0 +1,83 @@
+/* Colour half of the token contract: one palette, shared by every theme.
+ *
+ * Themes differ in structure -- type scale, spacing, radius, elevation, the
+ * meta face -- and agree in colour, so this file is the only place a colour
+ * token is set, and the contrast audit covers one palette rather than one per
+ * theme. A theme may still override a colour where the difference is
+ * structural (plain's solid neutral inverts; quiet's raises a surface).
+ *
+ * The source is the Spacedust terminal scheme. Dark is close to it as it
+ * stands. Light is designed against the same contract, not inverted: the
+ * scheme's bright white is the page and its background is the ink, and each
+ * tone keeps its hue and is darkened onto the threshold.
+ *
+ * Every token is light-dark(<light>, <dark>), resolved where it is used
+ * against the element's color-scheme. A theme sets the default scheme and
+ * data-ulex-mode overrides it, on <html> or on any container. The contrast
+ * checker reads both halves of each pair; test/browser.test.mjs checks the
+ * cascade delivers them. Token values are WCAG 2.2 AA-verified by
+ * tools/contrast.mjs; do not edit by hand without re-running it. */
+
+@layer ulex.theme {
+  [data-ulex-mode="light"] { color-scheme: light; }
+  [data-ulex-mode="dark"]  { color-scheme: dark; }
+
+  /* @profile aa */
+  :root {
+    /* surfaces */
+    --ulex-bg:          light-dark(#f3f1dc, #0a1e24);
+    --ulex-surface:     light-dark(#f8f7e8, #0e2a33);
+    --ulex-surface-hi:  light-dark(#fefff1, #133540);
+
+    /* text -- dark is the scheme's foreground, its 82% and its bright cyan;
+       light inks with the scheme's background */
+    --ulex-text:        light-dark(#0a1e24, #ecf0c1);
+    --ulex-text-dim:    light-dark(#30474e, #c3caa5);
+    --ulex-text-subtle: light-dark(#4f666c, #83a7b4);
+    --ulex-accent:      light-dark(#00697a, #06afc7);
+
+    /* edges, split by accessibility duty (see SPEC §5) */
+    --ulex-edge-subtle:  light-dark(#dcdac0, #1b4250);  /* decoration only -- no contrast duty */
+    --ulex-edge-control: light-dark(#7b8a86, #708284);  /* input / outline-button boundary -- 3:1 */
+    --ulex-edge-strong:  light-dark(#5c6e6e, #83a7b4);  /* emphasis -- 3:1 */
+    --ulex-ring:         light-dark(#00697a, #06afc7);  /* focus indicator */
+
+    /* tones. Spacedust's red is orange, which keeps danger apart from
+       warning's yellow; success and info are lifted a step in dark so the
+       soft fill holds 4.5:1. */
+    --ulex-tone-accent:  light-dark(#00697a, #06afc7);
+    --ulex-tone-danger:  light-dark(#a83e08, #ff8a3a);
+    --ulex-tone-success: light-dark(#2c6e5d, #66b6a0);
+    --ulex-tone-warning: light-dark(#7a5a12, #e3cd7b);
+    --ulex-tone-info:    light-dark(#0f548b, #74aad6);
+
+    /* Neutral needs two values: an ink (outline border, ghost label) that must
+       clear 4.5:1 on every surface, and a solid fill. By default the fill is a
+       raised surface; a theme may invert it instead. */
+    --ulex-tone-neutral: light-dark(#0a1e24, #ecf0c1);
+    --ulex-neutral-fill: light-dark(#e6e4cb, #133540);
+    --ulex-neutral-on:   light-dark(#0a1e24, #ecf0c1);
+
+    /* Label on a solid semantic-tone fill: the page colour of the other mode. */
+    --ulex-on-tone: light-dark(#fefff1, #0a1e24);
+
+    /* fill="soft" tints the surface with the tone. Tinting moves the background
+       toward the text, so the ceiling is low -- bound by accent in dark. */
+    --ulex-fill-soft-mix: 5%;
+  }
+
+  /* @profile aaa */
+  /* AAA (1.4.6, 7:1). Each value keeps its hue and moves in lightness only.
+     Soft carries no tint: at 7:1 the tones sit on the threshold, so any tint
+     drops them below it, and soft reads as outline. */
+  [data-ulex-level="aaa"] {
+    --ulex-text-subtle:  light-dark(#3e545a, #9fc4d1);
+    --ulex-accent:       light-dark(#005869, #45cfe7);
+    --ulex-tone-accent:  light-dark(#005869, #45cfe7);
+    --ulex-tone-danger:  light-dark(#952b00, #ffac5f);
+    --ulex-tone-success: light-dark(#155b4b, #7dcdb6);
+    --ulex-tone-warning: light-dark(#6b4b00, #e3cd7b);
+    --ulex-tone-info:    light-dark(#0e538a, #8dc4f1);
+    --ulex-fill-soft-mix: 0%;
+  }
+}

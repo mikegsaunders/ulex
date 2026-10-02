@@ -1,45 +1,17 @@
-/* plain — open, soft elevation, neutral greys, light-first. Light and dark.
-   Token values are WCAG 2.2 AA-verified by tools/contrast.mjs. */
+/* plain — open, soft elevation, sans throughout, light-first.
+   Structure only: colour is the shared palette in src/css/01-palette.css. */
 
-/* @mode light */
 /* Scoping. A theme's unnamed defaults apply only where no theme is named --
    `:where(:root:not([data-ulex-theme]))`, at zero specificity -- so a page
    that loads both themes gets the one its attribute asks for rather than
-   whichever file happened to load last. Every AAA block is also held to its
-   own mode, so dark's AAA never reaches light or the reverse. The contrast
-   checker reads these blocks by their @mode/@profile comments and cannot see
-   selectors; test/browser.test.mjs checks the cascade delivers what it
-   verified, for every theme, mode and level. */
+   whichever file happened to load last. */
 :where(:root:not([data-ulex-theme])),
 [data-ulex-theme="plain"] {
-  color-scheme: light;
-
-  --ulex-bg:          #ffffff;
-  --ulex-surface:     #fafafa;
-  --ulex-surface-hi:  #f4f4f5;
-
-  --ulex-text:        #09090b;
-  --ulex-text-dim:    #525259;
-  --ulex-text-subtle: #6f6f78;
-  --ulex-accent:      #574747;
-
-  --ulex-edge-subtle:  #e4e4e7;
-  --ulex-edge-control: #8c8c97;
-  --ulex-edge-strong:  #71717a;
-  --ulex-ring:         #574747;
-
-  --ulex-tone-accent:  #574747;
-  --ulex-tone-danger:  #c62828;
-  --ulex-tone-success: #00702c;
-  --ulex-tone-warning: #8f4e00;
-  --ulex-tone-info:    #1f5f8b;
-
-  --ulex-tone-neutral: #09090b;
-  --ulex-neutral-fill: #09090b;
-  --ulex-neutral-on:   #ffffff;
-
-  --ulex-on-tone: #ffffff;
-  --ulex-fill-soft-mix: 7%;
+  /* Solid neutral inverts in this theme -- ink as the fill -- where quiet
+     raises a surface. Structure, so it is the theme's; the colours are the
+     palette's. Verified by tools/contrast.mjs with the palette. */
+  --ulex-neutral-fill: light-dark(#0a1e24, #ecf0c1);
+  --ulex-neutral-on:   light-dark(#fefff1, #0a1e24);
 
   --ulex-font-sans: system-ui, sans-serif;
   --ulex-font-mono: ui-monospace, Consolas, monospace;
@@ -57,57 +29,9 @@
   --ulex-measure: 70ch;
 }
 
-/* @profile aaa */
-/* AAA (1.4.6, 7:1). Note: --ulex-text-dim and --ulex-text-subtle converge here —
-   at 7:1 against white there is not enough range left for three distinct
-   greys, so the text hierarchy must come from weight and size, not colour. */
-:where(:root:not([data-ulex-theme]))[data-ulex-level="aaa"]:not([data-ulex-mode="dark"]),
-[data-ulex-theme="plain"][data-ulex-level="aaa"]:not([data-ulex-mode="dark"]) {
-  --ulex-text-dim:     #3f3f45;
-  --ulex-text-subtle:  #525259;
-  --ulex-tone-danger:  #a02020;
-  --ulex-tone-success: #006026;
-  --ulex-tone-warning: #7e4400;
-  --ulex-tone-info:    #1d5780;
-  --ulex-fill-soft-mix: 0%;
-}
-
-/* @mode dark */
-[data-ulex-theme="plain"][data-ulex-mode="dark"] {
-  color-scheme: dark;
-
-  --ulex-bg:          #09090b;
-  --ulex-surface:     #18181b;
-  --ulex-surface-hi:  #1e1e21;
-
-  --ulex-text:        #fafafa;
-  --ulex-text-dim:    #a1a1aa;
-  --ulex-text-subtle: #85858e;
-  --ulex-accent:      #fafafa;
-
-  --ulex-edge-subtle:  #27272a;
-  --ulex-edge-control: #686873;
-  --ulex-edge-strong:  #8b8b95;
-  --ulex-ring:         #d4d4d8;
-
-  --ulex-tone-accent:  #fafafa;
-  --ulex-tone-danger:  #f4807b;
-  --ulex-tone-success: #6cc070;
-  --ulex-tone-warning: #f0a030;
-  --ulex-tone-info:    #7fb0ff;
-
-  --ulex-tone-neutral: #fafafa;
-  --ulex-neutral-fill: #fafafa;
-  --ulex-neutral-on:   #09090b;
-
-  --ulex-on-tone: #09090b;
-  --ulex-fill-soft-mix: 16%;
-}
-
-/* @profile aaa */
-[data-ulex-theme="plain"][data-ulex-mode="dark"][data-ulex-level="aaa"] {
-  --ulex-text-dim:    #c4c4cb;
-  --ulex-text-subtle: #a8a8ae;
-  --ulex-tone-danger: #f58a85;
-  --ulex-fill-soft-mix: 0%;
+/* Light-first: the scheme this theme starts in. data-ulex-mode, when it is
+   set, decides instead. */
+:where(:root:not([data-ulex-theme])):not([data-ulex-mode]),
+[data-ulex-theme="plain"]:not([data-ulex-mode]) {
+  color-scheme: light;
 }

@@ -1,7 +1,7 @@
 ---
 id: ULX-22
 title: One palette for both themes, from Spacedust
-status: todo
+status: done
 horizon: next
 flow: clear
 labels:
@@ -9,6 +9,7 @@ labels:
   - a11y
 created: '2026-10-02'
 updated: '2026-10-02'
+outcome: One palette in src/css/01-palette.css, every token light-dark(light, dark); themes are structure only and set the scheme they start in. AA and AAA both pass 240/240 across both themes and modes.
 ---
 
 The two themes should share their colours and differ only in structure.
@@ -64,3 +65,30 @@ To do:
   values.
 
 Naming the themes once colour is shared is ULX-16.
+
+## Done, 2026-10-02
+
+Decisions made along the way:
+
+- **Mode is `color-scheme`.** Every colour token is `light-dark()`, resolved
+  where it is used. A theme sets the scheme it starts in (`quiet` dark,
+  `plain` light) only where `data-ulex-mode` is absent; the attribute sets it
+  otherwise. Because `color-scheme` inherits, a container can now carry a mode
+  of its own inside a page in the other, which the per-mode blocks could not
+  do. The alternative, selectors per mode, cannot know a theme's default
+  without the theme writing colour again.
+- **The palette is core**, the colour half of the contract beside
+  `01-contract.css`, so `ulex.css` alone is coloured and there is no third
+  file to load.
+- **Soft fill is one value, 5%,** in both modes; light had room for 6%, but a
+  percentage cannot be `light-dark()` and 5% passes in both.
+- **AAA**: each value keeps its hue and moves in lightness only. Light's dim
+  and subtle converge (`#30474e`, `#3e545a`), as SPEC §6.2 predicts; dark
+  keeps them apart by hue.
+- **Neutral bar segments** now take `--ulex-edge-strong`, not the ink. The
+  ink read as the loudest segment in light; the strong edge already carries
+  the 3:1 a graphic needs.
+- `tools/themes.mjs` resolves palette plus theme overrides; the contrast
+  checker and the browser cascade test both read it. The cascade test
+  resolves each `light-dark()` through a probe element, and a new test checks
+  the theme default, the attribute override and a nested container.

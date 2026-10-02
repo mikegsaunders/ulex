@@ -1,6 +1,7 @@
 # ulex
 
 CSS_FILES = src/css/01-contract.css \
+            src/css/01-palette.css \
             src/css/00-base.css \
             src/css/02-axes.css \
             src/css/03-layout.css \

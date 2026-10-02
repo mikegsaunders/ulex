@@ -34,6 +34,11 @@
     background: var(--_ink, var(--ulex-edge-strong));
   }
 
+  /* Neutral's ink is the text colour, which in a bar reads as the loudest
+     segment rather than the quiet one. The strong edge is the neutral that
+     already carries the 3:1 a graphic needs (1.4.11). */
+  [data-ulex-bar-segment][data-ulex-tone="neutral"] { --_ink: var(--ulex-edge-strong); }
+
   [data-ulex-bar][data-ulex-size="sm"] { block-size: 0.25rem; }
   [data-ulex-bar][data-ulex-size="lg"] { block-size: 0.75rem; }
 

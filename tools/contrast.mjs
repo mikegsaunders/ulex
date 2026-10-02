@@ -2,18 +2,19 @@
 /**
  * Token contrast checker.
  *
- * Reads the accessibility contract from spec/vocabulary.json and the token
- * values from themes/*.css, then verifies every foreground token against
+ * Reads the accessibility contract from spec/vocabulary.json and the colour
+ * tokens from the shared palette (src/css/01-palette.css) with each theme's
+ * overrides from themes/*.css, then verifies every foreground token against
  * every surface it is allowed to appear on -- the cartesian product, not a
  * spot check. Exits non-zero on failure so CI blocks a palette regression.
  *
  * Usage: node tools/contrast.mjs [--level=aa|aaa] [--json]
  * No dependencies.
  */
-import { readFileSync, readdirSync } from 'node:fs';
-import { join, dirname, basename } from 'node:path';
+import { readFileSync } from 'node:fs';
+import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseTheme } from './themes.mjs';
+import { resolveThemes } from './themes.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -55,25 +56,10 @@ const results = [];
 const softMix = {};
 let failures = 0, checks = 0;
 
-for (const file of readdirSync(join(ROOT, 'themes')).filter(f => f.endsWith('.css'))) {
-  const themeName = basename(file, '.css');
-  const modes = parseTheme(readFileSync(join(ROOT, 'themes', file), 'utf8'));
-
-  /* At AAA, only the profile-resolved variants are in scope: the base blocks
-     hold the AA palette by design, and a mode with no AAA overlay is itself
-     the error. */
-  const entries = Object.entries(modes);
-  const aaaVariants = entries.filter(([n]) => n.includes('(aaa)'));
-  const inScope = level === 'aaa' ? aaaVariants : entries.filter(([n]) => !n.includes('(aaa)'));
-
-  if (level === 'aaa') {
-    for (const [n] of entries.filter(([n]) => !n.includes('(aaa)'))) {
-      if (!aaaVariants.some(([v]) => v.startsWith(n + ' '))) {
-        console.error(`missing AAA profile for ${themeName} / ${n}`);
-        failures++;
-      }
-    }
-  }
+for (const [themeName, modes] of Object.entries(resolveThemes(ROOT))) {
+  /* The base blocks hold the AA palette and the (aaa) variants the AAA one;
+     each level checks its own. */
+  const inScope = Object.entries(modes).filter(([n]) => n.includes('(aaa)') === (level === 'aaa'));
 
   for (const [modeName, tok] of inScope) {
     const surfaces = surfaceKeys.filter(k => tok[k]).map(k => [k, tok[k]]);
