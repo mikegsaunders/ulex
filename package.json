@@ -5,11 +5,16 @@
   "license": "MIT",
   "type": "module",
   "files": [
-    "dist",
+    "dist/ulex.css",
+    "dist/ulex.js",
+    "dist/ulex-compact.css",
+    "dist/ulex-relaxed.css",
+    "dist/ulex-docs.css",
+    "dist/ulex-docs.js",
     "src",
     "themes",
     "spec",
-    "skill",
+    "skill/ulex",
     "AGENTS.md",
     "tools/lint.mjs",
     "tools/check-extensions.mjs",
@@ -28,6 +33,7 @@
   },
   "scripts": {
     "check": "make check",
+    "prepack": "make css js",
     "browser": "make browser"
   },
   "//": "No dependencies at all, runtime or dev. The browser tests drive a Chrome the machine already has over CDP; they skip when there is none. SPEC.md is design rationale for developing ulex and is not shipped.",

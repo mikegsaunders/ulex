@@ -3,13 +3,12 @@ id: ULX-8
 title: Rebuild paratext's review UI
 status: todo
 horizon: next
-flow: blocked
+flow: clear
 priority: high
 labels:
   - components
 created: '2026-09-05'
-updated: '2026-09-06'
-blocker: The review UI's source is not on this machine and there is no paratext repo under Mike's GitHub account. Mike to point at it.
+updated: '2026-10-02'
 ---
 
 The real acceptance test, not a component gallery. paratext's review UI carries roughly sixty lines of workaround CSS whose comments are a defect list for oat.
@@ -41,3 +40,11 @@ written:
 - `--ulex-nav-h` is published by the shell and now carries a third column
   (ULX-13) without changing, so the sticky-offset story the task is really
   about has more evidence behind it than it did.
+
+## Unblocked, 2026-10-02
+
+The source is `nls-lst/paratext` on GitHub, not under Mike's account: the
+review UI is `src/paratext/review/static/` (`index.html`, `app.js`, on oat).
+Mike's direction: build it in ulex without touching the paratext repo yet.
+A first review screen was mocked during ULX-22; the results view, the eval
+editor and the export dialog are the parts not yet tried.
