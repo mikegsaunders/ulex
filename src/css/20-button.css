@@ -85,6 +85,21 @@
     border-color: transparent;
   }
 
+  /* ---------- pressed ---------------------------------------------------- */
+
+  /* A toggle's on state comes from aria-pressed, the hook that announces it.
+     Whatever its fill, a pressed button inverts to its tone's ink, with the
+     page colour as its label -- the pair the checker already verifies for a
+     solid tone. The change between states is one of lightness, at least 3:1
+     against every surface, so it is never carried by hue alone (1.4.1), and
+     it holds in a group, where every member starts outlined. After the fills,
+     at their specificity, so it wins on source order. */
+  :is(button, a[data-ulex-button])[aria-pressed="true"] {
+    background: var(--_ink);
+    color: var(--ulex-on-tone);
+    border-color: var(--_ink);
+  }
+
   /* ---------- size ------------------------------------------------------- */
 
   :is(button, a[data-ulex-button])[data-ulex-size="sm"] {
@@ -125,6 +140,12 @@
   :is(button, a[data-ulex-button])[data-ulex-fill="solid"]:hover:not(:disabled) {
     background: color-mix(in srgb, var(--_fill) 88%, var(--_on));
     color: var(--_on);
+  }
+
+  /* Hovering a pressed button keeps it pressed, darkening as a solid fill does. */
+  :is(button, a[data-ulex-button])[aria-pressed="true"]:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--_ink) 88%, var(--ulex-on-tone));
+    color: var(--ulex-on-tone);
   }
 
   :is(button, a[data-ulex-button]):active:not(:disabled) { translate: 0 1px; }

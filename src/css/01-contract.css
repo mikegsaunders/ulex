@@ -23,6 +23,13 @@
     --ulex-text-7: 0.875rem;
     --ulex-text-8: 0.8125rem;
 
+    /* Faces. A theme sets its own; these are what a page gets when no theme
+       file loads, or when data-ulex-theme names one that does not exist --
+       a sans page, never the browser's default serif. */
+    --ulex-font-sans: system-ui, sans-serif;
+    --ulex-font-mono: ui-monospace, Consolas, monospace;
+    --ulex-font-meta: var(--ulex-font-sans);
+
     --ulex-leading: 1.5;              /* 1.4.8 floor */
     --ulex-leading-prose: 1.6;
     --ulex-weight-normal: 400;

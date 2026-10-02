@@ -343,11 +343,43 @@ suite('mode comes from the theme, the attribute, or the nearest container', asyn
       box.remove();
       return out;
     });
-    const DARK = 'rgb(10, 30, 36)', LIGHT = 'rgb(243, 241, 220)';
+    const DARK = 'rgb(10, 30, 36)', LIGHT = 'rgb(242, 229, 202)';
     assert.equal(bg.compact, DARK, 'compact starts dark');
     assert.equal(bg.relaxed, LIGHT, 'relaxed starts light');
     assert.equal(bg.relaxedDark, DARK, 'the attribute overrides the theme');
     assert.equal(bg.nested, LIGHT, 'a light container inside a dark page is light');
+  });
+});
+
+/* ULX-23: a pressed button inverts to its tone's ink, whatever its fill. */
+suite('a pressed button reads as pressed, and an unpressed one does not', async () => {
+  await withGallery(async page => {
+    const r = await page.evaluate(() => {
+      const [on, off] = document.querySelectorAll('[data-ulex-group="button"] > [aria-pressed]');
+      const a = getComputedStyle(on), b = getComputedStyle(off);
+      return { onBg: a.backgroundColor, onColor: a.color, offBg: b.backgroundColor, offColor: b.color };
+    });
+    assert.equal(r.onBg, r.offColor, 'pressed fills with the ink the unpressed label uses');
+    assert.notEqual(r.onColor, r.offColor, 'and its label changes to read on it');
+    assert.equal(r.offBg, 'rgba(0, 0, 0, 0)', 'an unpressed outline button stays unfilled');
+  });
+});
+
+suite('menu items read down their left edge', async () => {
+  await withGallery(async page => {
+    const j = await page.evaluate(() =>
+      getComputedStyle(document.querySelector('[popover][role="menu"] > button')).justifyContent);
+    assert.ok(['flex-start', 'start', 'normal'].includes(j), `menu items are ${j}, not centred`);
+  });
+});
+
+suite('a page with no theme, or an unknown one, is still sans', async () => {
+  await withGallery(async page => {
+    const f = await page.evaluate(() => {
+      document.documentElement.setAttribute('data-ulex-theme', 'no-such-theme');
+      return getComputedStyle(document.body).fontFamily;
+    });
+    assert.match(f, /sans-serif/, `body font is ${f}`);
   });
 });
 

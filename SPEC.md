@@ -332,9 +332,9 @@ switch it.
 The palette is `src/css/01-palette.css`, the colour half of the token contract
 (`01-contract.css` is the structural half). Its source is the Spacedust
 terminal scheme. Dark is close to the scheme as it stands; light is designed
-against the same contract rather than inverted — the scheme's bright white is
-the page, its background is the ink, and each tone keeps its hue and is
-darkened onto the threshold.
+against the same contract rather than inverted — a warm cream page, deeper and
+more orange than the scheme's own greenish white, with the scheme's background
+as the ink; each tone keeps its hue and is darkened onto the threshold.
 
 **Mode is the platform's `color-scheme`.** Every colour token is
 `light-dark(<light>, <dark>)`, which resolves where it is used, against the
@@ -380,13 +380,13 @@ constrain the design rather than the palette:
 
 1. **The three-level text hierarchy collapses.** Solved at 7:1,
    `--ulex-text-dim` and `--ulex-text-subtle` land close together: in light,
-   `#30474e` and `#3e545a`. There is not enough range left between the
+   `#30474e` and `#384e54`. There is not enough range left between the
    surface and the ink for three distinguishable levels. **At AAA, hierarchy
    below the primary text colour has to come from weight and size, not
    colour.** Dark keeps two levels apart by hue rather than lightness: dim is
    the scheme's warm foreground, subtle its cool cyan.
-2. **Saturated tones converge.** Light's danger goes `#a83e08` → `#952b00` and
-   success `#2c6e5d` → `#155b4b`; at 7:1 the tones meet in lightness and read
+2. **Saturated tones converge.** Light's danger goes `#a83e08` → `#8d2400` and
+   success `#2a6c5b` → `#0a5444`; at 7:1 the tones meet in lightness and read
    as "dark" before they read as "orange/green". This is the concrete reason
    AAA is a profile and not the default, and the reason 1.4.1 (never colour
    alone) is enforced at AA too.

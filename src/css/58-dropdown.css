@@ -38,6 +38,9 @@
   [popover][role="menu"] > :is(button, a) {
     display: flex;
     align-items: center;
+    /* A menu item is a <button>, which centres its label; a menu reads down
+       its left edge. */
+    justify-content: flex-start;
     gap: var(--ulex-space-2);
     inline-size: 100%;
     /* 2.5.8 -- a menu item is a target like any other. */

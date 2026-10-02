@@ -92,3 +92,12 @@ Decisions made along the way:
   checker and the browser cascade test both read it. The cascade test
   resolves each `light-dark()` through a probe element, and a new test checks
   the theme default, the attribute override and a nested container.
+
+## Warmer light, 2026-10-02
+
+Mike asked for a light mode less light and warmer. The surfaces moved from the
+scheme's greenish white (OKLCH hue ~103, L 0.95-0.99) to a deeper, warmer
+cream (hue 85, L 0.925 / 0.945 / 0.962): `#f2e5ca`, `#f7ecd5`, `#fbf2df`.
+Most light values still passed against them; success, edge-control and the
+AAA tones moved a step darker, each keeping its hue. Both levels still verify
+240/240.
