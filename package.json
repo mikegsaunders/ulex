@@ -1,5 +1,5 @@
 {
-  "name": "ulex",
+  "name": "@ulex/core",
   "version": "0.0.0",
   "description": "A lightweight, opinionated HTML + CSS UI library with a closed, lintable vocabulary and WCAG 2.2 AA as a build gate",
   "license": "MIT",

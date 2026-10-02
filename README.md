@@ -78,6 +78,7 @@ else: the workflow, the vocabulary, a worked example per component, and the
 linter as the check. Install it where agents look for skills:
 
 ```bash
+npm install -D @ulex/core         # the package; its command is `ulex`
 npx ulex skill install            # ~/.agents/skills (Codex, pi, …) and ~/.claude/skills
 npx ulex skill install --project  # ./.agents/skills and ./.claude/skills, committed with the repo
 npx ulex lint <files>             # the check the skill tells agents to run

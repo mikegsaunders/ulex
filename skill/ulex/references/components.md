@@ -641,7 +641,7 @@ Styled from the ARIA roles: role="tablist", role="tab" and role="tabpanel" alrea
   </div>
   <div role="tabpanel" id="g-tp-py" aria-labelledby="g-t-py"><pre>uv add ulex</pre></div>
   <div role="tabpanel" id="g-tp-rs" aria-labelledby="g-t-rs"><pre>cargo add ulex</pre></div>
-  <div role="tabpanel" id="g-tp-js" aria-labelledby="g-t-js"><pre>npm install ulex</pre></div>
+  <div role="tabpanel" id="g-tp-js" aria-labelledby="g-t-js"><pre>npm install @ulex/core</pre></div>
 </div>
 ```
 
