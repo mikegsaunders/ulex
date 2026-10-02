@@ -185,7 +185,7 @@ make size      # built CSS, raw and gzipped
 - `spec/vocabulary.json` — the single source of truth. Change it before the
   CSS; `make check` fails while the two disagree
 - `src/css/` — the palette and components; `themes/` — structure (density, radius, elevation, type)
-- `.helical/tasks/` — the backlog, as markdown
+- `hc ls` — the backlog, kept in the helical workspace rather than here
 
 To add a component, declare it in the manifest and then write its CSS. The
 drift check fails on either one alone, because a component the manifest does
