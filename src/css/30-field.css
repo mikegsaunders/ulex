@@ -132,6 +132,16 @@
     border-color: var(--ulex-tone-danger);
   }
 
+  /* tone marks a field as carrying a state worth noticing -- corrected,
+     changed, needs checking -- without it being an error. The control's edge
+     and the hint take the tone's ink; the hint's words are what say why, so
+     the colour is never the only channel (1.4.1). An error stays
+     aria-invalid, which wins on the border. */
+  [data-ulex-field][data-ulex-tone] :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea):not([aria-invalid="true"]) {
+    border-color: var(--_ink);
+  }
+  [data-ulex-field][data-ulex-tone] [data-ulex-hint] { color: var(--_ink); }
+
   /* ---------- size ---------- */
 
   [data-ulex-field][data-ulex-size="sm"] :is(input:not([type="checkbox"]):not([type="radio"]),

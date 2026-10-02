@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en" data-ulex-theme="compact">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>paratext eval set — ulex</title>
+  <link rel="stylesheet" href="../src/css/01-contract.css">
+  <link rel="stylesheet" href="../src/css/01-palette.css">
+  <link rel="stylesheet" href="../themes/compact.css">
+  <link rel="stylesheet" href="../src/css/00-base.css">
+  <link rel="stylesheet" href="../src/css/02-axes.css">
+  <link rel="stylesheet" href="../src/css/03-layout.css">
+  <link rel="stylesheet" href="../src/css/10-shell.css">
+  <link rel="stylesheet" href="../src/css/15-card.css">
+  <link rel="stylesheet" href="../src/css/20-button.css">
+  <link rel="stylesheet" href="../src/css/22-switch.css">
+  <link rel="stylesheet" href="../src/css/25-dialog.css">
+  <link rel="stylesheet" href="../src/css/28-pagination.css">
+  <link rel="stylesheet" href="../src/css/30-field.css">
+  <link rel="stylesheet" href="../src/css/35-accordion.css">
+  <link rel="stylesheet" href="../src/css/40-alert.css">
+  <link rel="stylesheet" href="../src/css/50-badge.css">
+  <link rel="stylesheet" href="../src/css/55-tabs.css">
+  <link rel="stylesheet" href="../src/css/60-tag.css">
+  <link rel="stylesheet" href="../src/css/70-table.css">
+  <link rel="stylesheet" href="../src/css/90-stat.css">
+  <link rel="stylesheet" href="ext/examples.css">
+  <script src="../src/js/00-tabs.js" defer></script>
+</head>
+<body>
+
+<div data-ulex-shell>
+  <a href="#main" data-ulex-skip-link>Skip to content</a>
+
+  <header data-ulex-nav>
+    <strong>paratext</strong>
+    <a href="review.html">Review</a>
+    <a href="review-results.html">Results</a>
+    <a href="review-eval.html" aria-current="page">Build eval set</a>
+    <span data-ulex-nav-spacer></span>
+    <span>Correcting 8 / 14 &middot; 9910148203804341</span>
+  </header>
+
+  <main id="main" data-ulex-main>
+    <div data-ulex-stack>
+      <div data-ulex-stack data-ulex-size="sm">
+        <h1>Build eval set</h1>
+        <div data-ulex-row data-ulex-size="sm">
+          <span data-ulex-tag data-ulex-size="sm">7 / 14 corrected</span>
+          <span data-ulex-tag data-ulex-size="sm">23 good enough, already gold</span>
+          <span data-ulex-tag data-ulex-tone="success" data-ulex-fill="soft" data-ulex-size="sm">Eval set so far: 30 of 41</span>
+        </div>
+      </div>
+
+      <div data-ex-split>
+        <div data-ex-split-media>
+          <div data-ulex-stack>
+            <div data-ulex-alert data-ulex-tone="warning" role="alert">
+              <span><strong>Reviewer note.</strong> The bracketed date is a guess the title
+              page does not support; the extent looks right.</span>
+            </div>
+            <img src="review-scan.svg" width="600" height="840"
+                 alt="Title page: The History of Buchaven in Fife-shire, in three parts. Glasgow: printed for the booksellers, 1823.">
+          </div>
+        </div>
+
+        <div data-ulex-stack>
+          <form>
+            <div data-ulex-stack>
+              <div data-ulex-field>
+                <label for="f-title">Title</label>
+                <textarea id="f-title" rows="2" aria-describedby="f-title-hint">The history of Buchaven in Fife-shire</textarea>
+                <span data-ulex-hint id="f-title-hint">The model read the same.</span>
+              </div>
+              <div data-ulex-field>
+                <label for="f-parts">Parts</label>
+                <input type="text" id="f-parts" value="In three parts" aria-describedby="f-parts-hint">
+                <span data-ulex-hint id="f-parts-hint">The model read the same.</span>
+              </div>
+              <div data-ulex-field>
+                <label for="f-place">Place</label>
+                <input type="text" id="f-place" value="Glasgow" aria-describedby="f-place-hint">
+                <span data-ulex-hint id="f-place-hint">The model read the same.</span>
+              </div>
+              <div data-ulex-field data-ulex-tone="warning">
+                <label for="f-publisher">Publisher</label>
+                <input type="text" id="f-publisher" value="Printed for the booksellers" aria-describedby="f-publisher-hint">
+                <span data-ulex-hint id="f-publisher-hint">Corrected. The model read &ldquo;Printed for the Booksellers&rdquo;.</span>
+              </div>
+              <div data-ulex-field data-ulex-tone="warning">
+                <label for="f-date">Date</label>
+                <input type="text" id="f-date" value="1823" aria-describedby="f-date-hint">
+                <span data-ulex-hint id="f-date-hint">Corrected. The model read &ldquo;[1823?]&rdquo;.</span>
+              </div>
+              <div data-ulex-field>
+                <label for="f-extent">Extent</label>
+                <input type="text" id="f-extent" value="24 p." aria-describedby="f-extent-hint">
+                <span data-ulex-hint id="f-extent-hint">The model read the same.</span>
+              </div>
+              <div data-ulex-field>
+                <label for="f-form">Form</label>
+                <select id="f-form" aria-describedby="f-form-hint">
+                  <option>&mdash;</option>
+                  <option selected>chapbook</option>
+                  <option>broadside</option>
+                  <option>pamphlet</option>
+                </select>
+                <span data-ulex-hint id="f-form-hint">The model read the same.</span>
+              </div>
+              <fieldset>
+                <legend>Contents</legend>
+                <div data-ulex-stack data-ulex-size="sm">
+                  <table data-ulex-size="sm">
+                    <caption>One row for each part named on the title page</caption>
+                    <thead><tr><th scope="col">Part</th><th scope="col">Title</th><th scope="col">Pages</th><th scope="col"><span data-ulex-visually-hidden>Remove</span></th></tr></thead>
+                    <tbody>
+                      <tr><td><input type="text" value="I" aria-label="Part, row 1"></td><td><input type="text" value="Of the town and its people" aria-label="Title, row 1"></td><td><input type="text" value="2&ndash;9" aria-label="Pages, row 1"></td><td><button type="button" data-ulex-fill="ghost" data-ulex-size="sm" data-ulex-shape="square" aria-label="Remove row 1">&times;</button></td></tr>
+                      <tr><td><input type="text" value="II" aria-label="Part, row 2"></td><td><input type="text" value="Of the fishers&rsquo; wedding" aria-label="Title, row 2"></td><td><input type="text" value="10&ndash;17" aria-label="Pages, row 2"></td><td><button type="button" data-ulex-fill="ghost" data-ulex-size="sm" data-ulex-shape="square" aria-label="Remove row 2">&times;</button></td></tr>
+                      <tr><td><input type="text" value="III" aria-label="Part, row 3"></td><td><input type="text" value="Of the minister&rsquo;s visit" aria-label="Title, row 3"></td><td><input type="text" value="18&ndash;24" aria-label="Pages, row 3"></td><td><button type="button" data-ulex-fill="ghost" data-ulex-size="sm" data-ulex-shape="square" aria-label="Remove row 3">&times;</button></td></tr>
+                    </tbody>
+                  </table>
+                  <div data-ulex-row>
+                    <button type="button" data-ulex-fill="outline" data-ulex-size="sm">+ Add a part</button>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+          </form>
+
+          <div data-ulex-row>
+            <button data-ulex-fill="outline">&larr; Previous</button>
+            <button data-ulex-fill="outline" data-ulex-tone="danger">Clear correction</button>
+            <button data-ulex-tone="accent">Save and next &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>

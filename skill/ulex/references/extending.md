@@ -37,27 +37,51 @@ CSS to four things, each for a reason:
 {
   "_comment": "The example pages' own layout, declared as an extension: the page furniture the core vocabulary deliberately does not have. It doubles as the reference for how a project extends ulex.",
   "prefix": "ex",
-  "css": ["ext/examples.css"],
+  "css": [
+    "ext/examples.css"
+  ],
   "components": {
     "cards": {
-      "match": ["[data-ex-cards]"],
+      "match": [
+        "[data-ex-cards]"
+      ],
       "_note": "A responsive grid of cards: as many columns as fit at 15rem each."
     },
     "lanes": {
-      "match": ["[data-ex-lanes]"],
+      "match": [
+        "[data-ex-lanes]"
+      ],
       "_note": "The three-lane board layout, collapsing to one column on narrow screens."
     },
     "laneRows": {
-      "match": ["[data-ex-lane-rows]"],
+      "match": [
+        "[data-ex-lane-rows]"
+      ],
       "_note": "A lane's list of tasks, scrolling within a fixed height."
     },
     "matrixCount": {
-      "match": ["[data-ex-count]"],
+      "match": [
+        "[data-ex-count]"
+      ],
       "_note": "The combination count beside a matrix heading. Plain text rather than a badge, because the matrix must not dress itself in the components it tests."
     },
     "matrixAxes": {
-      "match": ["[data-ex-axes]"],
+      "match": [
+        "[data-ex-axes]"
+      ],
       "_note": "The axis product under a matrix heading, as a small caption."
+    },
+    "split": {
+      "match": [
+        "[data-ex-split]"
+      ],
+      "_note": "A scan beside the fields that describe it, as in paratext's review screens; one column below the shell's breakpoint."
+    },
+    "splitMedia": {
+      "match": [
+        "[data-ex-split-media]"
+      ],
+      "_note": "The scan's column, sticky under the nav by --ulex-nav-h."
     }
   }
 }
@@ -101,6 +125,33 @@ CSS to four things, each for a reason:
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--ulex-text-subtle);
+  }
+
+  /* paratext's review screens: the scan beside the fields, held under the
+     shell's nav by its published height -- the offset paratext measures in
+     JavaScript today -- and stacked below the shell's breakpoint, where the
+     nav stops being sticky. */
+  [data-ex-split] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: var(--ulex-space-6);
+    align-items: start;
+  }
+  @media (min-width: 48rem) {
+    [data-ex-split-media] {
+      position: sticky;
+      inset-block-start: calc(var(--ulex-nav-h) + var(--ulex-space-3));
+    }
+  }
+  @media (max-width: 47.999rem) {
+    [data-ex-split] { grid-template-columns: minmax(0, 1fr); }
+  }
+  [data-ex-split-media] img {
+    display: block;
+    inline-size: 100%;
+    max-block-size: calc(90dvh - var(--ulex-nav-h));
+    object-fit: contain;
+    border: 1px solid var(--ulex-edge-subtle);
   }
 }
 ```

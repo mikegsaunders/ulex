@@ -77,6 +77,40 @@
     border-radius: var(--ulex-radius-sm);
     overflow-wrap: anywhere;   /* 1.4.10 -- a long identifier wraps, never scrolls the page */
   }
+  /* A group of controls, from the element. min-inline-size: 0 undoes the
+     browser's min-content default, which let a fieldset holding a table or
+     a long input push the page sideways (1.4.10). Inside a field it is
+     unboxed again: see 30-field.css. */
+  :where(fieldset) {
+    min-inline-size: 0;
+    margin: 0;
+    padding: var(--ulex-space-3) var(--ulex-space-4) var(--ulex-space-4);
+    border: 1px solid var(--ulex-edge-subtle);
+    border-radius: var(--ulex-radius-md);
+  }
+  :where(legend) {
+    padding-inline: var(--ulex-space-1);
+    font-size: var(--ulex-text-7);
+    font-weight: var(--ulex-weight-medium);
+  }
+
+  /* An edit, from the elements: <ins> and <del> already mean added and
+     removed, so a diff needs no attribute. The browser's underline and
+     strike-through stay as the channel that is not colour (1.4.1); the tone
+     and tint are the ones fill="soft" verifies. */
+  :where(ins, del) {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+  }
+  :where(ins) {
+    color: var(--ulex-tone-success);
+    background: color-mix(in srgb, var(--ulex-tone-success) var(--ulex-fill-soft-mix), transparent);
+  }
+  :where(del) {
+    color: var(--ulex-tone-danger);
+    background: color-mix(in srgb, var(--ulex-tone-danger) var(--ulex-fill-soft-mix), transparent);
+  }
+
   /* A key, from the element: <kbd> already means this. */
 
   :where(kbd) {

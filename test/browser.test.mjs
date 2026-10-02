@@ -131,6 +131,73 @@ suite('the page reflows and raises no errors', async () => {
   });
 });
 
+/* ULX-8: paratext's review screens, rebuilt. They are the real acceptance
+   test, so they are held to the same reflow bar at the narrowest width WCAG
+   names (1.4.10, 320 CSS px), in both themes. */
+suite('the paratext review screens reflow at 320px in both themes', async () => {
+  const bad = [];
+  for (const file of ['review.html', 'review-results.html', 'review-eval.html']) {
+    const url = pathToFileURL(join(ROOT, 'examples', file)).href;
+    await browser.page(url, async (page, errors) => {
+      for (const theme of ['compact', 'relaxed']) {
+        const r = await page.evaluate(new Function(`
+          if (!document.querySelector('link[href$="relaxed.css"]')) {
+            var l = document.createElement('link');
+            l.rel = 'stylesheet'; l.href = '../themes/relaxed.css';
+            document.head.append(l);
+          }
+          document.documentElement.setAttribute('data-ulex-theme', '${theme}');
+          return new Promise(function (done) { setTimeout(function () {
+            done([document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+          }, 300); });`));
+        if (r[0] > r[1]) bad.push(`${file} in ${theme}: ${r[0]}px of content in ${r[1]}px`);
+      }
+      if (errors.length) bad.push(`${file}: ${errors.join('; ')}`);
+    }, { viewport: { width: 320, height: 800 } });
+  }
+  assert.deepEqual(bad, []);
+});
+
+/* Gaps the review rebuild found in the library, each now closed. */
+suite('the review rebuild: diffs, toned fields and badges in buttons', async () => {
+  const at = file => pathToFileURL(join(ROOT, 'examples', file)).href;
+  const token = name => `(function () { var p = document.createElement('i');
+    p.style.color = 'var(${name})'; document.body.append(p);
+    var c = getComputedStyle(p).color; p.remove(); return c; })()`;
+
+  await browser.page(at('review-results.html'), async page => {
+    const r = await page.evaluate(new Function(`
+      var ins = getComputedStyle(document.querySelector('ins'));
+      var del = getComputedStyle(document.querySelector('del'));
+      var pressed = document.querySelector('#export [aria-pressed="true"]');
+      var badge = getComputedStyle(pressed.querySelector('[data-ulex-badge]'));
+      return { ins: ins.color, insLine: ins.textDecorationLine,
+               del: del.color, delLine: del.textDecorationLine,
+               success: ${token('--ulex-tone-success')}, danger: ${token('--ulex-tone-danger')},
+               badgeColour: badge.color, badgeBg: badge.backgroundColor,
+               buttonColour: getComputedStyle(pressed).color };`));
+    assert.equal(r.ins, r.success, '<ins> is success');
+    assert.equal(r.del, r.danger, '<del> is danger');
+    assert.match(r.insLine, /underline/, 'and keeps its underline');
+    assert.match(r.delLine, /line-through/, 'and its strike-through');
+    assert.equal(r.badgeColour, r.buttonColour, 'a badge in a pressed button takes its label colour');
+    assert.equal(r.badgeBg, 'rgba(0, 0, 0, 0)', 'rather than the fill it would vanish into');
+  });
+
+  await browser.page(at('review-eval.html'), async page => {
+    const r = await page.evaluate(new Function(`
+      var f = document.querySelector('[data-ulex-field][data-ulex-tone="warning"]');
+      var plain = document.querySelector('[data-ulex-field]:not([data-ulex-tone])');
+      return { hint: getComputedStyle(f.querySelector('[data-ulex-hint]')).color,
+               edge: getComputedStyle(f.querySelector('input')).borderTopColor,
+               plainEdge: getComputedStyle(plain.querySelector('input, textarea')).borderTopColor,
+               warning: ${token('--ulex-tone-warning')} };`));
+    assert.equal(r.hint, r.warning, 'a toned field colours its hint');
+    assert.equal(r.edge, r.warning, 'and its control edge');
+    assert.notEqual(r.plainEdge, r.warning, 'an untoned field does not');
+  });
+});
+
 suite('dropdown: the platform opens it, the script makes it a menu', async () => {
   await withPage(async page => {
     const focused = () => page.evaluate(() =>

@@ -59,4 +59,14 @@
     aspect-ratio: 1;
     justify-content: center;
   }
+
+  /* Inside a button, an untoned badge is drawn in the button's own label
+     colour. Its usual fill is the neutral fill, which is the button's own fill
+     whenever the button is solid neutral or pressed, and the badge vanished
+     into it. currentColor follows the label through every fill and state. */
+  :is(button, a[data-ulex-button]) [data-ulex-badge]:not([data-ulex-tone]) {
+    background: transparent;
+    color: inherit;
+    border: 1px solid currentColor;
+  }
 }

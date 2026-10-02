@@ -36,4 +36,31 @@
     text-transform: uppercase;
     color: var(--ulex-text-subtle);
   }
+
+  /* paratext's review screens: the scan beside the fields, held under the
+     shell's nav by its published height -- the offset paratext measures in
+     JavaScript today -- and stacked below the shell's breakpoint, where the
+     nav stops being sticky. */
+  [data-ex-split] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: var(--ulex-space-6);
+    align-items: start;
+  }
+  @media (min-width: 48rem) {
+    [data-ex-split-media] {
+      position: sticky;
+      inset-block-start: calc(var(--ulex-nav-h) + var(--ulex-space-3));
+    }
+  }
+  @media (max-width: 47.999rem) {
+    [data-ex-split] { grid-template-columns: minmax(0, 1fr); }
+  }
+  [data-ex-split-media] img {
+    display: block;
+    inline-size: 100%;
+    max-block-size: calc(90dvh - var(--ulex-nav-h));
+    object-fit: contain;
+    border: 1px solid var(--ulex-edge-subtle);
+  }
 }

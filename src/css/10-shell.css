@@ -141,9 +141,14 @@
   }
   [data-ulex-main]:focus { outline: none; }   /* skip-link target, not a control */
 
-  /* Wide content scrolls inside itself rather than scrolling the page. */
+  /* Wide content scrolls inside itself rather than scrolling the page.
+     position: relative makes it the containing block for anything absolutely
+     positioned inside it -- visually hidden text, such as a header for a
+     column of icon buttons -- which otherwise escapes the scroller's clip
+     and widens the page after all (1.4.10). */
   [data-ulex-main] :is(table, pre) {
     display: block;
+    position: relative;
     max-inline-size: 100%;
     overflow-x: auto;
   }

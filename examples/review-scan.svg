@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" width="600" height="840">
+  <rect width="300" height="420" fill="#ece0bf"/>
+  <rect x="22" y="22" width="256" height="376" fill="none" stroke="#5b4528" stroke-width="1.5"/>
+  <rect x="27" y="27" width="246" height="366" fill="none" stroke="#5b4528" stroke-width="0.6"/>
+  <g fill="#3a2c18" font-family="Georgia, 'Times New Roman', serif" text-anchor="middle">
+    <text x="150" y="78" font-size="13" letter-spacing="3">THE</text>
+    <text x="150" y="108" font-size="24" font-weight="bold" letter-spacing="1">HISTORY</text>
+    <text x="150" y="132" font-size="12" font-style="italic">of</text>
+    <text x="150" y="160" font-size="22" letter-spacing="2">BUCHAVEN</text>
+    <text x="150" y="184" font-size="12" font-style="italic">in Fife-shire.</text>
+    <text x="150" y="214" font-size="10">IN THREE PARTS.</text>
+    <path d="M110 232 h80" stroke="#3a2c18" stroke-width="0.8"/>
+    <circle cx="150" cy="272" r="22" fill="none" stroke="#3a2c18" stroke-width="1"/>
+    <path d="M136 280 q14 -26 28 0 M142 266 h16" stroke="#3a2c18" stroke-width="1" fill="none"/>
+    <path d="M110 314 h80" stroke="#3a2c18" stroke-width="0.8"/>
+    <text x="150" y="342" font-size="12" letter-spacing="2">GLASGOW:</text>
+    <text x="150" y="360" font-size="9.5" font-style="italic">Printed for the Booksellers.</text>
+    <text x="150" y="380" font-size="11" letter-spacing="2">1823.</text>
+  </g>
+</svg>

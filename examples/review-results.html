@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en" data-ulex-theme="compact">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>paratext results — ulex</title>
+  <link rel="stylesheet" href="../src/css/01-contract.css">
+  <link rel="stylesheet" href="../src/css/01-palette.css">
+  <link rel="stylesheet" href="../themes/compact.css">
+  <link rel="stylesheet" href="../src/css/00-base.css">
+  <link rel="stylesheet" href="../src/css/02-axes.css">
+  <link rel="stylesheet" href="../src/css/03-layout.css">
+  <link rel="stylesheet" href="../src/css/10-shell.css">
+  <link rel="stylesheet" href="../src/css/15-card.css">
+  <link rel="stylesheet" href="../src/css/20-button.css">
+  <link rel="stylesheet" href="../src/css/22-switch.css">
+  <link rel="stylesheet" href="../src/css/25-dialog.css">
+  <link rel="stylesheet" href="../src/css/28-pagination.css">
+  <link rel="stylesheet" href="../src/css/30-field.css">
+  <link rel="stylesheet" href="../src/css/35-accordion.css">
+  <link rel="stylesheet" href="../src/css/40-alert.css">
+  <link rel="stylesheet" href="../src/css/50-badge.css">
+  <link rel="stylesheet" href="../src/css/55-tabs.css">
+  <link rel="stylesheet" href="../src/css/60-tag.css">
+  <link rel="stylesheet" href="../src/css/70-table.css">
+  <link rel="stylesheet" href="../src/css/90-stat.css">
+  <link rel="stylesheet" href="ext/examples.css">
+  <script src="../src/js/00-tabs.js" defer></script>
+</head>
+<body>
+
+<div data-ulex-shell>
+  <a href="#main" data-ulex-skip-link>Skip to content</a>
+
+  <header data-ulex-nav>
+    <strong>paratext</strong>
+    <a href="review.html">Review</a>
+    <a href="review-results.html" aria-current="page">Results</a>
+    <a href="review-eval.html">Build eval set</a>
+    <span data-ulex-nav-spacer></span>
+    <span>chapbooks &middot; round 3</span>
+  </header>
+
+  <main id="main" data-ulex-main>
+    <div data-ulex-stack>
+      <div data-ulex-stack data-ulex-size="sm">
+        <h1>Results &mdash; chapbooks, round 3</h1>
+        <p data-ulex-prose data-ulex-emphasis="quiet">Schema <code>chapbook</code> &middot; 41 of 60 reviewed</p>
+      </div>
+
+      <div data-ulex-row>
+        <a href="review-eval.html" data-ulex-button data-ulex-tone="accent">Build eval set <span data-ulex-badge data-ulex-shape="square">30</span></a>
+        <button data-ulex-fill="outline" command="show-modal" commandfor="export">Export&hellip;</button>
+        <span data-ulex-emphasis="quiet" data-ulex-cell="meta">23 good enough + 7 corrected by hand</span>
+      </div>
+
+      <nav data-ulex-pagination aria-label="Rounds">
+        <ul>
+          <li><a href="review-results.html">Round 1 &middot; archived</a></li>
+          <li><a href="review-results.html">Round 2 &middot; archived</a></li>
+          <li><span aria-current="page">Round 3</span></li>
+        </ul>
+      </nav>
+
+      <div data-ulex-row>
+        <div data-ulex-stat>
+          <b data-ulex-stat-value>78.3%</b><span data-ulex-stat-label>Accuracy</span>
+        </div>
+        <div data-ulex-stat data-ulex-tone="success">
+          <b data-ulex-stat-value>23</b><span data-ulex-stat-label>Good enough</span>
+        </div>
+        <div data-ulex-stat data-ulex-tone="warning">
+          <b data-ulex-stat-value>14</b><span data-ulex-stat-label>Needs tweaks</span>
+        </div>
+        <div data-ulex-stat data-ulex-tone="danger">
+          <b data-ulex-stat-value>4</b><span data-ulex-stat-label>Not accurate</span>
+        </div>
+        <div data-ulex-stat data-ulex-emphasis="quiet">
+          <b data-ulex-stat-value>2</b><span data-ulex-stat-label>Flagged</span>
+        </div>
+      </div>
+      <p data-ulex-prose data-ulex-size="sm" data-ulex-emphasis="quiet">Accuracy scores good enough as 1, needs tweaks as 0.5 and not accurate as 0, over the 41 reviewed.</p>
+
+      <div data-ulex-alert data-ulex-tone="warning" role="alert">
+        <span><strong>The prompt differs from round 3.</strong> The installed project has
+        changed since this round ran, so a new run will not reproduce it.</span>
+      </div>
+
+      <details>
+        <summary>Prompt history &mdash; 3 versions</summary>
+        <div data-ulex-stack>
+          <p data-ulex-prose data-ulex-size="sm">Round 3 against round 2, the latest change:</p>
+          <pre><code>  Extract the bibliographic record from the title page.
+<del>- Give the date exactly as printed.</del>
+<ins>+ Give the date as printed. If it is inferred, put it in square brackets.</ins>
+  Leave a field empty rather than guess.
+<ins>+ Count the pages if a last page number is printed.</ins></code></pre>
+        </div>
+      </details>
+
+      <details>
+        <summary>Fields &mdash; 7 fields, 2 changes this round</summary>
+        <div data-ulex-stack>
+          <p data-ulex-prose data-ulex-size="sm">One row for each piece of metadata the model is asked
+          to produce for every record. Together they are the schema: change them in
+          <code>schema.py</code>, and describe them in <code>prompt.md</code>.</p>
+          <table data-ulex-size="sm">
+            <caption>The schema this round, and what changed since the last</caption>
+            <thead>
+              <tr><th scope="col">Field</th><th scope="col">Shown as</th><th scope="col">Holds</th><th scope="col">Since</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row"><code>title</code></th><td>Title</td><td>text</td><td data-ulex-cell="meta" data-ulex-emphasis="quiet">round 1</td></tr>
+              <tr><th scope="row"><code>parts</code></th><td>Parts</td><td>text</td><td data-ulex-cell="meta" data-ulex-emphasis="quiet">round 1</td></tr>
+              <tr><th scope="row"><code>place</code></th><td>Place</td><td>text</td><td data-ulex-cell="meta" data-ulex-emphasis="quiet">round 1</td></tr>
+              <tr><th scope="row"><code>publisher</code></th><td>Publisher</td><td>text</td><td data-ulex-cell="meta" data-ulex-emphasis="quiet">round 1</td></tr>
+              <tr><th scope="row"><code>date</code></th><td>Date</td><td>text</td><td><span data-ulex-tag data-ulex-tone="warning" data-ulex-fill="soft" data-ulex-size="sm">was a number</span></td></tr>
+              <tr><th scope="row"><code>extent</code></th><td>Extent</td><td>text</td><td><span data-ulex-tag data-ulex-tone="success" data-ulex-fill="soft" data-ulex-size="sm">new this round</span></td></tr>
+              <tr><th scope="row"><code>language</code></th><td>Language</td><td>list</td><td data-ulex-cell="meta" data-ulex-emphasis="quiet">round 2</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <table data-ulex-size="sm">
+        <caption>Every reviewed record. Open one to review it again.</caption>
+        <thead>
+          <tr>
+            <th scope="col">MMSID</th>
+            <th scope="col">Title</th>
+            <th scope="col">Model score</th>
+            <th scope="col">Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-ulex-cell="meta">9910148203804341</td>
+            <th scope="row"><a href="review.html">The history of Buchaven in Fife-shire</a></th>
+            <td><span data-ulex-tag data-ulex-tone="warning" data-ulex-fill="soft" data-ulex-size="sm">Needs tweaks</span></td>
+            <td data-ulex-emphasis="quiet" data-ulex-cell="meta">The bracketed date is a guess the title page does not support.</td>
+          </tr>
+          <tr>
+            <td data-ulex-cell="meta">9910148203904341</td>
+            <th scope="row"><a href="review.html">The comical sayings of Paddy from Cork</a></th>
+            <td><span data-ulex-tag data-ulex-tone="success" data-ulex-fill="soft" data-ulex-size="sm">Good enough</span></td>
+            <td data-ulex-emphasis="quiet" data-ulex-cell="meta">&mdash;</td>
+          </tr>
+          <tr>
+            <td data-ulex-cell="meta">9910148204004341</td>
+            <th scope="row"><a href="review.html">A new song, called The bonny lass of Fyvie</a></th>
+            <td><span data-ulex-tag data-ulex-tone="success" data-ulex-fill="soft" data-ulex-size="sm">Good enough</span></td>
+            <td data-ulex-emphasis="quiet" data-ulex-cell="meta">&mdash;</td>
+          </tr>
+          <tr>
+            <td data-ulex-cell="meta">9910148204104341</td>
+            <th scope="row"><a href="review.html">The life and transactions of Mansie Wauch</a></th>
+            <td><span data-ulex-tag data-ulex-tone="danger" data-ulex-fill="soft" data-ulex-size="sm">Not accurate</span></td>
+            <td data-ulex-emphasis="quiet" data-ulex-cell="meta">Publisher read from the advertisement on the back cover.</td>
+          </tr>
+          <tr>
+            <td data-ulex-cell="meta">9910148204204341</td>
+            <th scope="row"><a href="review.html">The wonderful works of God</a></th>
+            <td><span data-ulex-tag data-ulex-tone="success" data-ulex-fill="soft" data-ulex-size="sm">Good enough</span></td>
+            <td data-ulex-emphasis="quiet" data-ulex-cell="meta">&mdash;</td>
+          </tr>
+          <tr>
+            <td data-ulex-cell="meta">9910148204304341</td>
+            <th scope="row"><a href="review.html">The history of John Cheap the chapman</a></th>
+            <td><span data-ulex-tag data-ulex-tone="warning" data-ulex-fill="soft" data-ulex-size="sm">Needs tweaks</span></td>
+            <td data-ulex-emphasis="quiet" data-ulex-cell="meta">Extent missing; the last leaf is cropped.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <dialog id="export" aria-labelledby="export-title" data-ulex-size="lg">
+      <form method="dialog">
+        <header>
+          <h2 id="export-title">Export</h2>
+          <p data-ulex-prose data-ulex-size="sm" data-ulex-emphasis="quiet">chapbooks, round 3</p>
+        </header>
+        <div data-ulex-stack>
+          <div data-ulex-stack data-ulex-size="sm">
+            <span id="scope-label">Records to export</span>
+            <div data-ulex-group="button" data-ulex-size="sm" role="group" aria-labelledby="scope-label">
+              <button type="button" data-ulex-fill="outline" aria-pressed="false">Good enough <span data-ulex-badge data-ulex-shape="square">23</span></button>
+              <button type="button" data-ulex-fill="outline" aria-pressed="false">With needs tweaks <span data-ulex-badge data-ulex-shape="square">37</span></button>
+              <button type="button" data-ulex-fill="outline" aria-pressed="true">Everything <span data-ulex-badge data-ulex-shape="square">41</span></button>
+            </div>
+          </div>
+
+          <div>
+            <div role="tablist" data-ulex-size="sm" aria-label="Format">
+              <button type="button" role="tab" id="t-marc" aria-controls="p-marc" aria-selected="true">MARC</button>
+              <button type="button" role="tab" id="t-dc" aria-controls="p-dc" aria-selected="false">Dublin Core</button>
+              <button type="button" role="tab" id="t-hf" aria-controls="p-hf" aria-selected="false">Hugging Face</button>
+            </div>
+            <div role="tabpanel" id="p-marc" aria-labelledby="t-marc">
+              <div data-ulex-stack>
+                <table data-ulex-size="sm">
+                  <caption>Where each field goes in the MARC record</caption>
+                  <thead><tr><th scope="col">Field</th><th scope="col">Tag and subfield</th><th scope="col">Skip</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row"><code>title</code></th><td><input type="text" value="245$a" aria-label="MARC tag for title"></td><td><input type="checkbox" role="switch" aria-label="Skip title"></td></tr>
+                    <tr><th scope="row"><code>place</code></th><td><input type="text" value="264$a" aria-label="MARC tag for place"></td><td><input type="checkbox" role="switch" aria-label="Skip place"></td></tr>
+                    <tr><th scope="row"><code>publisher</code></th><td><input type="text" value="264$b" aria-label="MARC tag for publisher"></td><td><input type="checkbox" role="switch" aria-label="Skip publisher"></td></tr>
+                    <tr><th scope="row"><code>date</code></th><td><input type="text" value="264$c" aria-label="MARC tag for date"></td><td><input type="checkbox" role="switch" aria-label="Skip date"></td></tr>
+                    <tr><th scope="row"><code>extent</code></th><td><input type="text" value="300$a" aria-label="MARC tag for extent" disabled></td><td><input type="checkbox" role="switch" aria-label="Skip extent" checked></td></tr>
+                  </tbody>
+                </table>
+                <label data-ulex-row><input type="checkbox" checked> Add an AI-assistance note (MARC 588, first indicator 0)</label>
+                <div data-ulex-field>
+                  <label for="ai-note">Note text</label>
+                  <input type="text" id="ai-note" value="Description generated with the help of a vision model and reviewed by library staff.">
+                </div>
+              </div>
+            </div>
+            <div role="tabpanel" id="p-dc" aria-labelledby="t-dc" hidden>
+              <p data-ulex-prose>Each field maps to a Dublin Core element instead of a MARC tag.</p>
+            </div>
+            <div role="tabpanel" id="p-hf" aria-labelledby="t-hf" hidden>
+              <p data-ulex-prose>Publishes the 30 gold records as a dataset on the Hugging Face Hub.</p>
+            </div>
+          </div>
+        </div>
+        <footer>
+          <a href="#main" data-ulex-button data-ulex-fill="ghost" data-ulex-size="sm" download>JSONL and review &darr;</a>
+          <span data-ulex-cell="meta" data-ulex-emphasis="quiet">41 records &rarr; chapbooks-r3-marc.xml</span>
+          <button value="close" data-ulex-fill="outline">Close</button>
+          <button value="download" data-ulex-tone="accent">Download MARCXML</button>
+        </footer>
+      </form>
+    </dialog>
+  </main>
+</div>
+
+</body>
+</html>

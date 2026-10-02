@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" data-ulex-theme="compact">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>paratext review — ulex</title>
+  <link rel="stylesheet" href="../src/css/01-contract.css">
+  <link rel="stylesheet" href="../src/css/01-palette.css">
+  <link rel="stylesheet" href="../themes/compact.css">
+  <link rel="stylesheet" href="../src/css/00-base.css">
+  <link rel="stylesheet" href="../src/css/02-axes.css">
+  <link rel="stylesheet" href="../src/css/03-layout.css">
+  <link rel="stylesheet" href="../src/css/10-shell.css">
+  <link rel="stylesheet" href="../src/css/15-card.css">
+  <link rel="stylesheet" href="../src/css/20-button.css">
+  <link rel="stylesheet" href="../src/css/22-switch.css">
+  <link rel="stylesheet" href="../src/css/25-dialog.css">
+  <link rel="stylesheet" href="../src/css/28-pagination.css">
+  <link rel="stylesheet" href="../src/css/30-field.css">
+  <link rel="stylesheet" href="../src/css/35-accordion.css">
+  <link rel="stylesheet" href="../src/css/40-alert.css">
+  <link rel="stylesheet" href="../src/css/50-badge.css">
+  <link rel="stylesheet" href="../src/css/55-tabs.css">
+  <link rel="stylesheet" href="../src/css/60-tag.css">
+  <link rel="stylesheet" href="../src/css/70-table.css">
+  <link rel="stylesheet" href="../src/css/90-stat.css">
+  <link rel="stylesheet" href="ext/examples.css">
+  <script src="../src/js/00-tabs.js" defer></script>
+</head>
+<body>
+
+<div data-ulex-shell>
+  <a href="#main" data-ulex-skip-link>Skip to content</a>
+
+  <header data-ulex-nav>
+    <strong>paratext</strong>
+    <a href="review.html" aria-current="page">Review</a>
+    <a href="review-results.html">Results</a>
+    <a href="review-eval.html">Build eval set</a>
+    <span data-ulex-nav-spacer></span>
+    <span>Sample 14 / 60 &middot; 9910148203804341</span>
+    <button data-ulex-fill="outline" data-ulex-size="sm">Next unchecked (46)</button>
+  </header>
+
+  <main id="main" data-ulex-main>
+    <div data-ulex-stack>
+      <h1>Document 9910148203804341</h1>
+
+      <div data-ex-split>
+        <div data-ex-split-media>
+          <img src="review-scan.svg" width="600" height="840"
+               alt="Title page: The History of Buchaven in Fife-shire, in three parts. Glasgow: printed for the booksellers, 1823.">
+        </div>
+
+        <div data-ulex-stack>
+          <div data-ulex-alert data-ulex-tone="warning" data-ulex-fill="soft" role="alert">
+            <span><strong>Two fields differ from the catalogue.</strong>
+            The catalogue dates this 1823 without brackets, and records no extent.</span>
+          </div>
+
+          <div data-ulex-row>
+            <div data-ulex-stat data-ulex-size="sm">
+              <b data-ulex-stat-value>71%</b><span data-ulex-stat-label>Deterministic score</span>
+            </div>
+            <div data-ulex-stat data-ulex-size="sm" data-ulex-emphasis="quiet">
+              <b data-ulex-stat-value>5 / 7</b><span data-ulex-stat-label>Fields agree</span>
+            </div>
+          </div>
+
+          <table data-ulex-size="sm">
+            <caption>Catalogue record and model output, field by field</caption>
+            <thead>
+              <tr>
+                <th scope="col">Field</th>
+                <th scope="col">Catalogue</th>
+                <th scope="col">Model output</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Title</th><td>The history of Buchaven in Fife-shire</td><td>The history of Buchaven in Fife-shire</td></tr>
+              <tr><th scope="row">Parts</th><td>In three parts</td><td>In three parts</td></tr>
+              <tr><th scope="row">Place</th><td>Glasgow</td><td>Glasgow</td></tr>
+              <tr><th scope="row">Publisher</th><td>Printed for the booksellers</td><td>Printed for the Booksellers</td></tr>
+              <tr><th scope="row">Date</th><td>1823</td><td>[1823?] <span data-ulex-tag data-ulex-tone="warning" data-ulex-fill="soft" data-ulex-size="sm">differs</span></td></tr>
+              <tr><th scope="row">Extent</th><td data-ulex-cell="meta" data-ulex-emphasis="quiet">&mdash;</td><td>24 p. <span data-ulex-tag data-ulex-tone="warning" data-ulex-fill="soft" data-ulex-size="sm">added</span></td></tr>
+              <tr><th scope="row">Language</th><td>eng / sco</td><td>eng / sco</td></tr>
+            </tbody>
+          </table>
+
+          <div data-ulex-row>
+            <div data-ulex-group="button" role="group" aria-label="Verdict on the model output">
+              <button data-ulex-tone="success" data-ulex-fill="outline" aria-pressed="false">Good enough <kbd>1</kbd></button>
+              <button data-ulex-tone="warning" data-ulex-fill="outline" aria-pressed="true">Needs tweaks <kbd>2</kbd></button>
+              <button data-ulex-tone="danger" data-ulex-fill="outline" aria-pressed="false">Not accurate <kbd>3</kbd></button>
+            </div>
+            <button data-ulex-fill="ghost" data-ulex-size="sm">Flag the catalogue record <kbd>f</kbd></button>
+          </div>
+
+          <div data-ulex-field>
+            <label for="notes">Notes</label>
+            <textarea id="notes" rows="3" aria-describedby="notes-hint">The bracketed date is a guess the title page does not support; the extent looks right.</textarea>
+            <span data-ulex-hint id="notes-hint">Shown because &ldquo;Needs tweaks&rdquo; asks for a reason. Saved as you type.</span>
+          </div>
+
+          <div data-ulex-row>
+            <button data-ulex-fill="outline">&larr; Previous</button>
+            <button data-ulex-tone="accent">Next &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>

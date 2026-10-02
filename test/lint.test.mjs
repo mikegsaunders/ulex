@@ -69,6 +69,23 @@ test('touching blocks in main are a warning that names the fix', () => {
     'a heading or paragraph between blocks spaces them');
 });
 
+/* ULX-8: paratext's review UI carried about sixty lines of workaround CSS
+   over oat. Rebuilt on ulex, its only page CSS is the split layout in the
+   examples' extension, and this holds it there. */
+test('the paratext review screens need no more than twelve declarations of their own', () => {
+  const css = readFileSync(join(ROOT, 'examples/ext/examples.css'), 'utf8');
+  let count = 0;
+  for (const m of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    if (!m[1].includes('data-ex-split')) continue;
+    count += m[2].split(';').filter(d => d.trim() && d.includes(':')).length;
+  }
+  assert.ok(count > 0, 'the split rules are found');
+  assert.ok(count <= 12, `${count} declarations`);
+  for (const f of ['review.html', 'review-results.html', 'review-eval.html']) {
+    assert.equal(lint(`examples/${f}`).out.findings.length, 0, `${f} lints clean`);
+  }
+});
+
 test('findings are ordered by position', () => {
   const lines = lint(BAD).out.findings.map(f => f.line);
   assert.deepEqual(lines, [...lines].sort((a, b) => a - b));
