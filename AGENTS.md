@@ -184,7 +184,7 @@ make size      # built CSS, raw and gzipped
 - `SPEC.md` — the reasoning behind all of the above
 - `spec/vocabulary.json` — the single source of truth. Change it before the
   CSS; `make check` fails while the two disagree
-- `src/css/` — the palette and components; `themes/` — structure (density, radius, type)
+- `src/css/` — the palette and components; `themes/` — structure (density, radius, elevation, type)
 - `.helical/tasks/` — the backlog, as markdown
 
 To add a component, declare it in the manifest and then write its CSS. The

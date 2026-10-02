@@ -1,6 +1,6 @@
 ---
 id: ULX-24
-title: Remove shadows
+title: Decide on shadows
 status: done
 horizon: now
 flow: clear
@@ -8,7 +8,7 @@ labels:
   - themes
 created: '2026-10-02'
 updated: '2026-10-02'
-outcome: No theme sets a shadow. --ulex-shadow-* default to none in the contract and stay there, so a project can add depth without patching a component.
+outcome: relaxed keeps shadows, redone with light-dark() so they show in dark; compact has none. --ulex-shadow-* default to none in the contract.
 ---
 
 With colour shared (ULX-22), elevation was one of the few things still
@@ -26,10 +26,13 @@ Compared in both modes, shadows off / as they were / a proposed set:
   card, dialog, menu, toast, tooltip) already draws a border, so every layer
   keeps its edge.
 
-Mike's call, 2026-10-02: remove shadows from all themes. The themes now differ
-in density, radius and type.
+Mike first chose to remove shadows from all themes, then reversed it the same
+day after opening the Actions menu in the comparison: on a floating menu the
+proposed shadow is what separates it from the content beneath. So `relaxed`
+takes the proposed set and `compact` stays flat, with the contract defaulting
+to none.
 
-The proposed values, in case depth comes back:
+The values `relaxed` now sets:
 
 ```css
 --ulex-shadow-sm: 0 1px 3px light-dark(rgb(10 30 36 / 0.08), rgb(0 0 0 / 0.55));

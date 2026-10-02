@@ -104,7 +104,7 @@ One palette, two themes, each with a light and a dark mode, and an opt-in AAA
 level:
 
 - **compact** — dense, hairline, monospaced metadata, dark-first
-- **relaxed** — open, larger radii, light-first
+- **relaxed** — open, soft elevation, light-first
 
 The themes share their colours and differ in structure. A theme is a file of
 token values; components read tokens and nothing else.

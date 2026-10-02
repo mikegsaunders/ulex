@@ -52,9 +52,9 @@
        criterion is defined in CSS px, not in the user's font size. */
     --ulex-target-min: 24px;
 
-    /* No elevation: every raised element has an edge, so layers separate
-       without shadows. The tokens stay so a project can add depth without
-       patching a component. */
+    /* No elevation unless a theme sets it: every raised element has an
+       edge, so layers separate without shadows. compact leaves these;
+       relaxed sets them. */
     --ulex-shadow-sm: none;
     --ulex-shadow-md: none;
     --ulex-shadow-lg: none;

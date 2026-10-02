@@ -1,5 +1,5 @@
 /* compact — Zed / delta / helical lineage.
-   Dense, hairline, small radii, mono for metadata, dark-first.
+   Dense, hairline, no elevation, mono for metadata, dark-first.
    Structure only: colour is the shared palette in src/css/01-palette.css. */
 
 /* Scoping. A theme's unnamed defaults apply only where no theme is named --

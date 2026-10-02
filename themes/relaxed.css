@@ -1,4 +1,4 @@
-/* relaxed — open, larger radii, sans throughout, light-first.
+/* relaxed — open, soft elevation, sans throughout, light-first.
    Structure only: colour is the shared palette in src/css/01-palette.css. */
 
 /* Scoping. A theme's unnamed defaults apply only where no theme is named --
@@ -16,6 +16,15 @@
   --ulex-font-sans: system-ui, sans-serif;
   --ulex-font-mono: ui-monospace, Consolas, monospace;
   --ulex-font-meta: var(--ulex-font-sans);
+
+  /* Elevation. A black shadow cannot be seen on a near-black page, so dark
+     needs far more of it than light: light tints with the palette's ink at
+     8-22%, dark is black at 55-85%. Every raised element also keeps its edge,
+     so a shadow adds depth and is never the only separation. */
+  --ulex-shadow-sm: 0 1px 3px light-dark(rgb(10 30 36 / 0.08), rgb(0 0 0 / 0.55));
+  --ulex-shadow-md: 0 2px 8px light-dark(rgb(10 30 36 / 0.12), rgb(0 0 0 / 0.6));
+  --ulex-shadow-lg: 0 16px 40px -6px light-dark(rgb(10 30 36 / 0.22), rgb(0 0 0 / 0.85)),
+                    0 2px 8px light-dark(rgb(10 30 36 / 0.10), rgb(0 0 0 / 0.6));
 
   --ulex-radius-sm: 0.125rem;
   --ulex-radius-md: 0.375rem;
