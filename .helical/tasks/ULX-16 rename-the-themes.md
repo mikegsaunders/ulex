@@ -4,11 +4,11 @@ title: Rename the themes
 status: todo
 horizon: next
 flow: undecided
-blocker: Mike's call. Leaning towards paper / slate, still thinking.
+blocker: Mike's call. Now leaning towards compact / relaxed, or similar.
 labels:
   - themes
 created: '2026-09-19'
-updated: '2026-09-19'
+updated: '2026-10-02'
 ---
 
 `plain` and `quiet` describe too little. What the two actually are:
@@ -37,3 +37,24 @@ exports, every example, the docs and gallery generators, the tests, SPEC.md,
 and AGENTS.md via `make gen`. Nothing is published yet, so it is not a
 breaking change for anyone; add the old names to the manifest's migration
 table so the linter suggests the new one.
+
+## Update, 2026-10-02
+
+ULX-22 gives both themes one palette, so the difference is no longer colour.
+Mike's view: what is left is really density, so name them for it —
+**compact / relaxed**, or similar.
+
+Two earlier constraints change with that:
+
+- "Nothing that sounds like a density" was written while `data-ulex-density`
+  existed. ULX-6 removed it, so a density word no longer collides with an
+  axis. `size` is the nearest thing, and it is regional, not page-wide.
+- The worry about `slate` + `light` goes away with colour-free names.
+
+One thing to weigh: the themes still differ in more than density. `quiet` has
+hairlines and no elevation, smaller radii, mono metadata and uppercase micro
+labels; `plain` has soft shadows and sans metadata. A density name describes
+the first of these and is silent on the rest, which is fine if density is the
+character people choose by, and misleading if someone picks `relaxed`
+expecting only more space. Other pairs in the same spirit: **dense / open**,
+**tight / airy**.
