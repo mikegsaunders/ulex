@@ -1,6 +1,6 @@
 /* Colour half of the token contract: one palette, shared by every theme.
  *
- * Themes differ in structure -- type scale, spacing, radius, elevation, the
+ * Themes differ in structure -- type scale, spacing, radius, the
  * meta face -- and agree in colour, so this file is the only place a colour
  * token is set, and the contrast audit covers one palette rather than one per
  * theme. A theme may still override a colour where the difference is

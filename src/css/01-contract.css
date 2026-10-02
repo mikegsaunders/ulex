@@ -52,6 +52,13 @@
        criterion is defined in CSS px, not in the user's font size. */
     --ulex-target-min: 24px;
 
+    /* No elevation: every raised element has an edge, so layers separate
+       without shadows. The tokens stay so a project can add depth without
+       patching a component. */
+    --ulex-shadow-sm: none;
+    --ulex-shadow-md: none;
+    --ulex-shadow-lg: none;
+
     --ulex-ring-width: 2px;           /* 2.4.13 floor */
     --ulex-ring-offset: 2px;
   }

@@ -1267,7 +1267,7 @@
         "--ulex-shadow-md",
         "--ulex-shadow-lg"
       ],
-      "_note": "must be settable to `none` by a theme without patching components"
+      "_note": "none by default; every raised element has an edge. Kept so a project can add depth without patching components"
     },
     "layout": [
       "--ulex-space-1 … --ulex-space-16",
@@ -1291,16 +1291,14 @@
         "light",
         "dark"
       ],
-      "basis": "dense, hairline, mono metadata, dark-first",
-      "elevation": false
+      "basis": "dense, hairline, mono metadata, dark-first"
     },
     "relaxed": {
       "modes": [
         "light",
         "dark"
       ],
-      "basis": "open, soft elevation, sans metadata, light-first",
-      "elevation": true
+      "basis": "open, larger radii, sans metadata, light-first"
     }
   },
   "layers": [

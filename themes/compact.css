@@ -1,5 +1,5 @@
 /* compact — Zed / delta / helical lineage.
-   Dense, hairline, no elevation theatre, mono for metadata, dark-first.
+   Dense, hairline, small radii, mono for metadata, dark-first.
    Structure only: colour is the shared palette in src/css/01-palette.css. */
 
 /* Scoping. A theme's unnamed defaults apply only where no theme is named --
@@ -12,11 +12,6 @@
   --ulex-font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --ulex-font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
   --ulex-font-meta: var(--ulex-font-mono);
-
-  /* no elevation in this theme */
-  --ulex-shadow-sm: none;
-  --ulex-shadow-md: none;
-  --ulex-shadow-lg: none;
 
   --ulex-radius-sm: 2px;
   --ulex-radius-md: 4px;

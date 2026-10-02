@@ -281,8 +281,10 @@ components. Three roles that the existing libraries lack, and which fall
 directly out of comparing them:
 
 1. **Elevation as a zeroable token.** helical's stylesheet says *"no elevation
-   theatre"* and uses no shadows at all; oat uses three. A theme must be able to
-   set `--ulex-shadow-*: none` without touching a component.
+   theatre"* and uses no shadows at all. ulex ships with none: every raised
+   element has an edge, so layers separate without them. `--ulex-shadow-*`
+   default to `none` and stay in the contract, so a project can add depth
+   without touching a component.
 2. **A metadata type role.** helical uses mono for counts, IDs and timestamps as
    a semantic choice, not decoration. `--ulex-font-meta` is a first-class role
    alongside `--ulex-font-sans` and `--ulex-font-mono`.
@@ -316,10 +318,10 @@ That is why paratext's overrides work at all, and it is worth keeping.
 
 Two themes, differing in structure; one palette, shared by both.
 
-- **`relaxed`** — open, soft elevation, sans throughout, moderate radius, 16px
+- **`relaxed`** — open, sans throughout, moderate radius, 16px
   base. Light-first.
-- **`compact`** — Zed/delta-inspired, from helical. Dense, hairline borders, no
-  elevation, mono for metadata, uppercase tracked micro-labels. Dark-first.
+- **`compact`** — Zed/delta-inspired, from helical. Dense, hairline borders, small
+  radii, mono for metadata, uppercase tracked micro-labels. Dark-first.
 
 Colour is not part of what distinguishes them. Two palettes meant two audits,
 two sets of AAA values and two answers to "what is our blue", and neither
