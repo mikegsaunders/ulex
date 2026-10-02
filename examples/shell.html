@@ -152,141 +152,145 @@
 
     <h2>Dense data</h2>
 
-    <div data-ulex-row>
-      <div data-ulex-stat>
-        <span data-ulex-stat-value>1,284</span>
-        <span data-ulex-stat-label>Records</span>
+    <div data-ulex-stack>
+      <div data-ulex-row>
+        <div data-ulex-stat>
+          <span data-ulex-stat-value>1,284</span>
+          <span data-ulex-stat-label>Records</span>
+        </div>
+        <div data-ulex-stat data-ulex-tone="warning">
+          <span data-ulex-stat-value>12</span>
+          <span data-ulex-stat-label>Blocked</span>
+        </div>
+        <div data-ulex-stat data-ulex-tone="danger">
+          <span data-ulex-stat-value>3</span>
+          <span data-ulex-stat-label>Undecided</span>
+        </div>
+        <div data-ulex-stat data-ulex-tone="success">
+          <span data-ulex-stat-value>97%</span>
+          <span data-ulex-stat-label>Indexed</span>
+        </div>
       </div>
-      <div data-ulex-stat data-ulex-tone="warning">
-        <span data-ulex-stat-value>12</span>
-        <span data-ulex-stat-label>Blocked</span>
-      </div>
-      <div data-ulex-stat data-ulex-tone="danger">
-        <span data-ulex-stat-value>3</span>
-        <span data-ulex-stat-label>Undecided</span>
-      </div>
-      <div data-ulex-stat data-ulex-tone="success">
-        <span data-ulex-stat-value>97%</span>
-        <span data-ulex-stat-label>Indexed</span>
-      </div>
-    </div>
 
-    <table data-ulex-size="sm">
-      <caption>Collections by indexing status</caption>
-      <thead>
-        <tr>
-          <th scope="col">Collection</th>
-          <th scope="col">Shelfmark</th>
-          <th scope="col" data-ulex-cell="numeric">Open</th>
-          <th scope="col" data-ulex-cell="numeric">Blocked</th>
-          <th scope="col" data-ulex-cell="numeric">Done</th>
-          <th scope="col" data-ulex-cell="bar">Progress</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <th scope="row">Manuscripts</th>
-          <td data-ulex-cell="meta">MS.1400–1899</td>
-          <td data-ulex-cell="numeric">148</td>
-          <td data-ulex-cell="numeric" data-ulex-tone="warning">6</td>
-          <td data-ulex-cell="numeric">902</td>
-          <td data-ulex-cell="bar">
-            <div data-ulex-bar role="img" aria-label="902 done, 148 open, 6 blocked">
-              <span data-ulex-bar-segment data-ulex-tone="success" style="--ulex-bar-part: 902"></span>
-              <span data-ulex-bar-segment data-ulex-tone="info" style="--ulex-bar-part: 148"></span>
-              <span data-ulex-bar-segment data-ulex-tone="warning" style="--ulex-bar-part: 6"></span>
-            </div>
-          </td>
-        </tr>
-        <tr>
-          <th scope="row">Maps</th>
-          <td data-ulex-cell="meta">EMS.b.1–412</td>
-          <td data-ulex-cell="numeric">61</td>
-          <td data-ulex-cell="numeric" data-ulex-tone="danger">3</td>
-          <td data-ulex-cell="numeric">348</td>
-          <td data-ulex-cell="bar">
-            <div data-ulex-bar role="img" aria-label="348 done, 61 open, 3 blocked">
-              <span data-ulex-bar-segment data-ulex-tone="success" style="--ulex-bar-part: 348"></span>
-              <span data-ulex-bar-segment data-ulex-tone="info" style="--ulex-bar-part: 61"></span>
-              <span data-ulex-bar-segment data-ulex-tone="danger" style="--ulex-bar-part: 3"></span>
-            </div>
-          </td>
-        </tr>
-        <tr>
-          <th scope="row">Printed books</th>
-          <td data-ulex-cell="meta">Bdg.s.—</td>
-          <td data-ulex-cell="numeric">204</td>
-          <td data-ulex-cell="numeric" data-ulex-emphasis="quiet">0</td>
-          <td data-ulex-cell="numeric">1,106</td>
-          <td data-ulex-cell="bar">
-            <div data-ulex-bar role="img" aria-label="1,106 done, 204 open, none blocked">
-              <span data-ulex-bar-segment data-ulex-tone="success" style="--ulex-bar-part: 1106"></span>
-              <span data-ulex-bar-segment data-ulex-tone="info" style="--ulex-bar-part: 204"></span>
-            </div>
-          </td>
-        </tr>
-      </tbody>
-    </table>
+      <table data-ulex-size="sm">
+        <caption>Collections by indexing status</caption>
+        <thead>
+          <tr>
+            <th scope="col">Collection</th>
+            <th scope="col">Shelfmark</th>
+            <th scope="col" data-ulex-cell="numeric">Open</th>
+            <th scope="col" data-ulex-cell="numeric">Blocked</th>
+            <th scope="col" data-ulex-cell="numeric">Done</th>
+            <th scope="col" data-ulex-cell="bar">Progress</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Manuscripts</th>
+            <td data-ulex-cell="meta">MS.1400–1899</td>
+            <td data-ulex-cell="numeric">148</td>
+            <td data-ulex-cell="numeric" data-ulex-tone="warning">6</td>
+            <td data-ulex-cell="numeric">902</td>
+            <td data-ulex-cell="bar">
+              <div data-ulex-bar role="img" aria-label="902 done, 148 open, 6 blocked">
+                <span data-ulex-bar-segment data-ulex-tone="success" style="--ulex-bar-part: 902"></span>
+                <span data-ulex-bar-segment data-ulex-tone="info" style="--ulex-bar-part: 148"></span>
+                <span data-ulex-bar-segment data-ulex-tone="warning" style="--ulex-bar-part: 6"></span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Maps</th>
+            <td data-ulex-cell="meta">EMS.b.1–412</td>
+            <td data-ulex-cell="numeric">61</td>
+            <td data-ulex-cell="numeric" data-ulex-tone="danger">3</td>
+            <td data-ulex-cell="numeric">348</td>
+            <td data-ulex-cell="bar">
+              <div data-ulex-bar role="img" aria-label="348 done, 61 open, 3 blocked">
+                <span data-ulex-bar-segment data-ulex-tone="success" style="--ulex-bar-part: 348"></span>
+                <span data-ulex-bar-segment data-ulex-tone="info" style="--ulex-bar-part: 61"></span>
+                <span data-ulex-bar-segment data-ulex-tone="danger" style="--ulex-bar-part: 3"></span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Printed books</th>
+            <td data-ulex-cell="meta">Bdg.s.—</td>
+            <td data-ulex-cell="numeric">204</td>
+            <td data-ulex-cell="numeric" data-ulex-emphasis="quiet">0</td>
+            <td data-ulex-cell="numeric">1,106</td>
+            <td data-ulex-cell="bar">
+              <div data-ulex-bar role="img" aria-label="1,106 done, 204 open, none blocked">
+                <span data-ulex-bar-segment data-ulex-tone="success" style="--ulex-bar-part: 1106"></span>
+                <span data-ulex-bar-segment data-ulex-tone="info" style="--ulex-bar-part: 204"></span>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
 
     <h2>Cards, disclosure and progress</h2>
 
-    <div data-ex-cards>
-      <article data-ulex-card>
-        <header><h3>Manuscripts</h3>
-          <span data-ulex-badge data-ulex-tone="success" data-ulex-fill="soft">Indexed</span></header>
-        <p>902 of 1,056 records have a validated shelfmark.</p>
-        <label for="p1">Indexing progress</label>
-        <progress id="p1" value="902" max="1056"></progress>
-        <footer>
-          <button data-ulex-size="sm" data-ulex-fill="outline">Open</button>
-          <button data-ulex-size="sm" data-ulex-fill="ghost">Export</button>
-        </footer>
-      </article>
+    <div data-ulex-stack>
+      <div data-ex-cards>
+        <article data-ulex-card>
+          <header><h3>Manuscripts</h3>
+            <span data-ulex-badge data-ulex-tone="success" data-ulex-fill="soft">Indexed</span></header>
+          <p>902 of 1,056 records have a validated shelfmark.</p>
+          <label for="p1">Indexing progress</label>
+          <progress id="p1" value="902" max="1056"></progress>
+          <footer>
+            <button data-ulex-size="sm" data-ulex-fill="outline">Open</button>
+            <button data-ulex-size="sm" data-ulex-fill="ghost">Export</button>
+          </footer>
+        </article>
 
-      <article data-ulex-card data-ulex-tone="warning">
-        <header><h3>Maps</h3>
-          <span data-ulex-badge data-ulex-tone="warning" data-ulex-fill="soft">Blocked</span></header>
-        <p>Three sheets are waiting on a rights decision.</p>
-        <label for="m1">Disk used</label>
-        <meter id="m1" value="0.82" low="0.5" high="0.75" optimum="0.2">82%</meter>
-      </article>
+        <article data-ulex-card data-ulex-tone="warning">
+          <header><h3>Maps</h3>
+            <span data-ulex-badge data-ulex-tone="warning" data-ulex-fill="soft">Blocked</span></header>
+          <p>Three sheets are waiting on a rights decision.</p>
+          <label for="m1">Disk used</label>
+          <meter id="m1" value="0.82" low="0.5" high="0.75" optimum="0.2">82%</meter>
+        </article>
+      </div>
+
+      <details data-ulex-size="sm">
+        <summary>Why the nav stops being sticky when it wraps</summary>
+        <p>
+          A wrapped nav is taller than <code>--ulex-nav-h</code> says, and a stale
+          offset hides the focused element behind the header. Rather than measure
+          the nav, the shell removes the case.
+        </p>
+      </details>
+
+      <details>
+        <summary>Open state comes from the platform</summary>
+        <p>
+          The disclosure state is <code>[open]</code> — both the styling hook and
+          what the platform announces. There is no <code>data-ulex-open</code>,
+          and the linter rejects one.
+        </p>
+      </details>
+
+      <div data-ulex-row>
+        <button onclick="document.getElementById('confirm').showModal()">Delete collection…</button>
+      </div>
+
+      <dialog id="confirm" aria-labelledby="confirm-title">
+        <form method="dialog">
+          <header>
+            <h2 id="confirm-title">Delete Maps?</h2>
+          </header>
+          <p>412 records and their annotations will be removed. This cannot be undone.</p>
+          <footer>
+            <button value="cancel" data-ulex-fill="outline">Cancel</button>
+            <button value="delete" data-ulex-tone="danger">Delete</button>
+          </footer>
+        </form>
+      </dialog>
     </div>
-
-    <details data-ulex-size="sm">
-      <summary>Why the nav stops being sticky when it wraps</summary>
-      <p>
-        A wrapped nav is taller than <code>--ulex-nav-h</code> says, and a stale
-        offset hides the focused element behind the header. Rather than measure
-        the nav, the shell removes the case.
-      </p>
-    </details>
-
-    <details>
-      <summary>Open state comes from the platform</summary>
-      <p>
-        The disclosure state is <code>[open]</code> — both the styling hook and
-        what the platform announces. There is no <code>data-ulex-open</code>,
-        and the linter rejects one.
-      </p>
-    </details>
-
-    <div data-ulex-row>
-      <button onclick="document.getElementById('confirm').showModal()">Delete collection…</button>
-    </div>
-
-    <dialog id="confirm" aria-labelledby="confirm-title">
-      <form method="dialog">
-        <header>
-          <h2 id="confirm-title">Delete Maps?</h2>
-        </header>
-        <p>412 records and their annotations will be removed. This cannot be undone.</p>
-        <footer>
-          <button value="cancel" data-ulex-fill="outline">Cancel</button>
-          <button value="delete" data-ulex-tone="danger">Delete</button>
-        </footer>
-      </form>
-    </dialog>
 
 
     <h2>Tabs</h2>
@@ -324,96 +328,100 @@
 
     <h2>Tooltip, and a denser table</h2>
 
-    <div data-ulex-row>
-      <button data-ulex-fill="outline"
-              data-ulex-tooltip="Dismissible with Escape, hoverable, and it stays until you leave — 1.4.13.">
-        Hover or focus me
-      </button>
-      <span data-ulex-badge data-ulex-fill="soft"
-            data-ulex-tooltip="Never derived from [title].">opt-in only</span>
-    </div>
+    <div data-ulex-stack>
+      <div data-ulex-row>
+        <button data-ulex-fill="outline"
+                data-ulex-tooltip="Dismissible with Escape, hoverable, and it stays until you leave — 1.4.13.">
+          Hover or focus me
+        </button>
+        <span data-ulex-badge data-ulex-fill="soft"
+              data-ulex-tooltip="Never derived from [title].">opt-in only</span>
+      </div>
 
-    <table data-ulex-size="sm">
-      <caption>The same table at size sm — tighter rows, same 24px targets</caption>
-      <thead>
-        <tr><th scope="col">Collection</th><th scope="col" data-ulex-cell="numeric">Open</th></tr>
-      </thead>
-      <tbody>
-        <tr><th scope="row">Manuscripts</th><td data-ulex-cell="numeric">148</td></tr>
-        <tr><th scope="row">Maps</th><td data-ulex-cell="numeric">61</td></tr>
-      </tbody>
-    </table>
+      <table data-ulex-size="sm">
+        <caption>The same table at size sm — tighter rows, same 24px targets</caption>
+        <thead>
+          <tr><th scope="col">Collection</th><th scope="col" data-ulex-cell="numeric">Open</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Manuscripts</th><td data-ulex-cell="numeric">148</td></tr>
+          <tr><th scope="row">Maps</th><td data-ulex-cell="numeric">61</td></tr>
+        </tbody>
+      </table>
+    </div>
 
     <h2>Navigation, people and waiting</h2>
 
-    <nav data-ulex-breadcrumb aria-label="Breadcrumb">
-      <ol>
-        <li><a href="#top">Collections</a></li>
-        <li><a href="#top">Manuscripts</a></li>
-        <li><a href="#top">Western</a></li>
-        <li><a href="#top" aria-current="page">MS.1400&ndash;1899</a></li>
-      </ol>
-    </nav>
+    <div data-ulex-stack>
+      <nav data-ulex-breadcrumb aria-label="Breadcrumb">
+        <ol>
+          <li><a href="#top">Collections</a></li>
+          <li><a href="#top">Manuscripts</a></li>
+          <li><a href="#top">Western</a></li>
+          <li><a href="#top" aria-current="page">MS.1400&ndash;1899</a></li>
+        </ol>
+      </nav>
 
-    <nav data-ulex-pagination aria-label="Results">
-      <ul>
-        <li><a href="#top" rel="prev">&larr; Previous</a></li>
-        <li><a href="#top">1</a></li>
-        <li><a href="#top">2</a></li>
-        <li><span aria-current="page">3</span></li>
-        <li><a href="#top">4</a></li>
-        <li aria-hidden="true">&hellip;</li>
-        <li><a href="#top">27</a></li>
-        <li><a href="#top" rel="next">Next &rarr;</a></li>
-      </ul>
-    </nav>
+      <nav data-ulex-pagination aria-label="Results">
+        <ul>
+          <li><a href="#top" rel="prev">&larr; Previous</a></li>
+          <li><a href="#top">1</a></li>
+          <li><a href="#top">2</a></li>
+          <li><span aria-current="page">3</span></li>
+          <li><a href="#top">4</a></li>
+          <li aria-hidden="true">&hellip;</li>
+          <li><a href="#top">27</a></li>
+          <li><a href="#top" rel="next">Next &rarr;</a></li>
+        </ul>
+      </nav>
 
-    <div data-ulex-row>
-      <span data-ulex-group="avatar" role="group" aria-label="Catalogued by">
-        <figure data-ulex-avatar aria-label="Jane Doe">JD</figure>
-        <figure data-ulex-avatar aria-label="Alex Lee">AL</figure>
-        <figure data-ulex-avatar aria-label="Sam Ng">SN</figure>
-      </span>
-      <figure data-ulex-avatar data-ulex-size="lg" aria-label="National Library"
-              data-ulex-shape="box">NL</figure>
-      <label data-ulex-row>
-        <input type="checkbox" role="switch" checked>
-        Show catalogued items
-      </label>
-      <label data-ulex-row>
-        <input type="checkbox" role="switch" data-ulex-size="sm" disabled>
-        Include withdrawn
-      </label>
-    </div>
-
-    <p>
-      A spinner is a picture of waiting and is always <code>aria-hidden</code>;
-      the text beside it says what is being waited for. A skeleton is hidden the
-      same way, and the region announces itself once rather than once per
-      placeholder &mdash; which is what <code>role="status"</code> on every
-      skeleton would do.
-    </p>
-
-    <div data-ulex-row>
-      <span data-ulex-row>
-        <span data-ulex-spinner aria-hidden="true"></span>
-        <span>Fetching results</span>
-      </span>
-      <span data-ulex-row>
-        <span data-ulex-spinner data-ulex-size="lg" data-ulex-tone="accent"
-              aria-hidden="true"></span>
-        <span>Reindexing</span>
-      </span>
-    </div>
-
-    <article data-ulex-card aria-busy="true" aria-describedby="loading-note">
-      <p id="loading-note" data-ulex-visually-hidden>Loading the next collection</p>
-      <div data-ulex-stack data-ulex-size="sm">
-        <span data-ulex-skeleton="block" aria-hidden="true" style="--ulex-skeleton-w: 3rem"></span>
-        <span data-ulex-skeleton="line" aria-hidden="true"></span>
-        <span data-ulex-skeleton="line" aria-hidden="true" style="--ulex-skeleton-w: 60%"></span>
+      <div data-ulex-row>
+        <span data-ulex-group="avatar" role="group" aria-label="Catalogued by">
+          <figure data-ulex-avatar aria-label="Jane Doe">JD</figure>
+          <figure data-ulex-avatar aria-label="Alex Lee">AL</figure>
+          <figure data-ulex-avatar aria-label="Sam Ng">SN</figure>
+        </span>
+        <figure data-ulex-avatar data-ulex-size="lg" aria-label="National Library"
+                data-ulex-shape="box">NL</figure>
+        <label data-ulex-row>
+          <input type="checkbox" role="switch" checked>
+          Show catalogued items
+        </label>
+        <label data-ulex-row>
+          <input type="checkbox" role="switch" data-ulex-size="sm" disabled>
+          Include withdrawn
+        </label>
       </div>
-    </article>
+
+      <p>
+        A spinner is a picture of waiting and is always <code>aria-hidden</code>;
+        the text beside it says what is being waited for. A skeleton is hidden the
+        same way, and the region announces itself once rather than once per
+        placeholder &mdash; which is what <code>role="status"</code> on every
+        skeleton would do.
+      </p>
+
+      <div data-ulex-row>
+        <span data-ulex-row>
+          <span data-ulex-spinner aria-hidden="true"></span>
+          <span>Fetching results</span>
+        </span>
+        <span data-ulex-row>
+          <span data-ulex-spinner data-ulex-size="lg" data-ulex-tone="accent"
+                aria-hidden="true"></span>
+          <span>Reindexing</span>
+        </span>
+      </div>
+
+      <article data-ulex-card aria-busy="true" aria-describedby="loading-note">
+        <p id="loading-note" data-ulex-visually-hidden>Loading the next collection</p>
+        <div data-ulex-stack data-ulex-size="sm">
+          <span data-ulex-skeleton="block" aria-hidden="true" style="--ulex-skeleton-w: 3rem"></span>
+          <span data-ulex-skeleton="line" aria-hidden="true"></span>
+          <span data-ulex-skeleton="line" aria-hidden="true" style="--ulex-skeleton-w: 60%"></span>
+        </div>
+      </article>
+    </div>
 
     <h2>Menus and messages</h2>
 
@@ -448,27 +456,29 @@
 
     <h2>Badges and tags</h2>
 
-    <p>
-      A badge states a fact and is never clickable, so it carries no target-size
-      floor. A tag is a label you can act on, so an interactive one does.
-    </p>
+    <div data-ulex-stack>
+      <p>
+        A badge states a fact and is never clickable, so it carries no target-size
+        floor. A tag is a label you can act on, so an interactive one does.
+      </p>
 
-    <div data-ulex-row>
-      <span data-ulex-badge data-ulex-tone="success" data-ulex-fill="soft">Passed</span>
-      <span data-ulex-badge data-ulex-tone="danger" data-ulex-fill="soft">3 failed</span>
-      <span data-ulex-badge data-ulex-tone="neutral" data-ulex-shape="square">7</span>
-      <span data-ulex-badge data-ulex-tone="warning" data-ulex-fill="outline">Draft</span>
-    </div>
+      <div data-ulex-row>
+        <span data-ulex-badge data-ulex-tone="success" data-ulex-fill="soft">Passed</span>
+        <span data-ulex-badge data-ulex-tone="danger" data-ulex-fill="soft">3 failed</span>
+        <span data-ulex-badge data-ulex-tone="neutral" data-ulex-shape="square">7</span>
+        <span data-ulex-badge data-ulex-tone="warning" data-ulex-fill="outline">Draft</span>
+      </div>
 
-    <div data-ulex-row>
-      <a href="#tags" data-ulex-tag data-ulex-tone="info">Manuscripts</a>
-      <a href="#tags" data-ulex-tag data-ulex-tone="accent">Maps</a>
-      <button data-ulex-tag data-ulex-tone="neutral" aria-pressed="true">Digitised</button>
-      <button data-ulex-tag data-ulex-tone="neutral" aria-pressed="false">In copyright</button>
-      <span data-ulex-tag data-ulex-tone="warning" data-ulex-fill="soft">
-        Needs review
-        <button aria-label="Remove the Needs review filter">&times;</button>
-      </span>
+      <div data-ulex-row>
+        <a href="#tags" data-ulex-tag data-ulex-tone="info">Manuscripts</a>
+        <a href="#tags" data-ulex-tag data-ulex-tone="accent">Maps</a>
+        <button data-ulex-tag data-ulex-tone="neutral" aria-pressed="true">Digitised</button>
+        <button data-ulex-tag data-ulex-tone="neutral" aria-pressed="false">In copyright</button>
+        <span data-ulex-tag data-ulex-tone="warning" data-ulex-fill="soft">
+          Needs review
+          <button aria-label="Remove the Needs review filter">&times;</button>
+        </span>
+      </div>
     </div>
 
   </main>

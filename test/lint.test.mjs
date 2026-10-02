@@ -49,6 +49,7 @@ test('every rule fires on the broken fixture, and errors exit non-zero', () => {
     'requires-current', 'requires-attribute', 'inline-style', 'class-attribute',
     'style-element', 'title-as-tooltip', 'nav-name-when-multiple', 'nav-current',
     'skip-link', 'table-headers', 'caption-or-name', 'aria-pattern',
+    'unspaced-blocks',
   ]) assert.ok(rules.has(rule), `expected ${rule} to fire`);
   assert.equal(lint(BAD).code, 1);
 });
@@ -57,6 +58,15 @@ test('a renamed value names its replacement', () => {
   const f = findings(BAD, 'unknown-value').find(f => f.message.includes('quiet'));
   assert.ok(f, 'the old theme name is reported');
   assert.match(f.message, /renamed\. Use data-ulex-theme="compact"/);
+});
+
+test('touching blocks in main are a warning that names the fix', () => {
+  const f = findings(BAD, 'unspaced-blocks');
+  assert.ok(f.length, 'two rows straight in main are reported');
+  assert.equal(f[0].severity, 'warn');
+  assert.match(f[0].message, /data-ulex-stack/);
+  assert.equal(findings('examples/shell.html', 'unspaced-blocks').length, 0,
+    'a heading or paragraph between blocks spaces them');
 });
 
 test('findings are ordered by position', () => {

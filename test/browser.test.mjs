@@ -365,6 +365,30 @@ suite('a pressed button reads as pressed, and an unpressed one does not', async 
   });
 });
 
+/* A pressed-down button nudges; one in a group must not, or its edges leave
+   the line its neighbours share. */
+suite('a button in a group holds still while held down', async () => {
+  await withGallery(async page => {
+    const held = async sel => {
+      const { x, y } = await page.evaluate(new Function(`
+        var el = document.querySelector(${JSON.stringify(sel)});
+        el.scrollIntoView({ block: 'center' });
+        var r = el.getBoundingClientRect();
+        return { x: r.x + r.width / 2, y: r.y + r.height / 2 };`));
+      const at = (type, buttons) => page.send('Input.dispatchMouseEvent',
+        { type, x, y, button: 'left', buttons, clickCount: 1 }, page.sessionId);
+      await page.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y, buttons: 0 }, page.sessionId);
+      await at('mousePressed', 1);
+      const t = await page.evaluate(new Function(
+        `return getComputedStyle(document.querySelector(${JSON.stringify(sel)})).translate;`));
+      await at('mouseReleased', 0);
+      return t;
+    };
+    assert.equal(await held('[data-ulex-group="button"] > button:last-child'), 'none', 'grouped');
+    assert.notEqual(await held('#c-button button'), 'none', 'a button alone still nudges');
+  });
+});
+
 suite('menu items read down their left edge', async () => {
   await withGallery(async page => {
     const j = await page.evaluate(() =>

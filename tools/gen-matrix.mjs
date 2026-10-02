@@ -75,7 +75,9 @@ function render(name, comp) {
     html: `
     <h2 id="${name}">${name} <span data-ex-count>${combos.length}</span></h2>
     <p data-ex-axes>${axes.map(a => `${a.name} ${a.values.length}`).join(' &times; ')}</p>
-${chunks.map(c => `    <div data-${P}-row data-${P}-size="sm">\n${c.join('\n')}\n    </div>`).join('\n')}` };
+    <div data-${P}-stack data-${P}-size="sm">
+${chunks.map(c => `      <div data-${P}-row data-${P}-size="sm">\n${c.map(l => '  ' + l).join('\n')}\n      </div>`).join('\n')}
+    </div>` };
 }
 
 const rendered = named.map(([n, c]) => render(n, c));

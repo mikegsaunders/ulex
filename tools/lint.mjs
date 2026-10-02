@@ -98,6 +98,7 @@ function lintFile(file) {
 
   const navs = [];
   const shells = [];
+  const mains = [];
 
   /* Elements the HTML spec calls "labelable" can take their accessible name
      from an associated <label>, so the name check must look for one before
@@ -122,6 +123,7 @@ function lintFile(file) {
   walk(tree, el => {
     if (el.tag === 'nav') navs.push(el);
     if (hasAttr(el, `data-${P}-shell`)) shells.push(el);
+    if (hasAttr(el, `data-${P}-main`)) mains.push(el);
 
     const mine = componentsFor(el);
     const supported = new Set(mine.flatMap(c => c.spec.axes ?? []));
@@ -495,6 +497,32 @@ function lintFile(file) {
     let skip = false;
     walk(s, d => { if (hasAttr(d, `data-${P}-skip-link`)) skip = true; });
     if (!skip) add(s, null, 'warn', 'skip-link', `shell has no skip link to main content.`, '2.4.1');
+  }
+
+  /* R15 -- blocks that touch. Main adds no space between its children; the
+     space comes from a stack, or from the margins headings and paragraphs
+     carry. Two adjacent children with neither sit flush, which reads as a
+     layout bug, and the fix is always the same: a stack around them. */
+  const HEADING = /^h[1-6]$/;
+  /* Components that carry their own block margin, as headings do. */
+  const SPACED = [`data-${P}-admonition`, `data-${P}-code`];
+  const ownMargin = el => HEADING.test(el.tag) || SPACED.some(n => hasAttr(el, n));
+  const unrendered = el => ['script', 'template', 'style', 'dialog'].includes(el.tag) ||
+    hasAttr(el, 'popover') || hasAttr(el, 'hidden') || hasAttr(el, `data-${P}-skip-link`);
+  const describe = el => `<${el.tag}${el.attrs.filter(a => a.name.startsWith(`data-${P}-`))
+    .slice(0, 1).map(a => ` ${a.name}${a.value ? `="${a.value}"` : ''}`).join('')}>`;
+  for (const m of mains) {
+    const kids = m.children.filter(c => c.type === 'element' && !unrendered(c));
+    for (let i = 1; i < kids.length; i++) {
+      const [a, b] = [kids[i - 1], kids[i]];
+      const spaced = ownMargin(a) || ownMargin(b) || a.tag === 'p' ||
+        (a.tag === 'details' && b.tag === 'details');
+      if (!spaced) {
+        add(b, null, 'warn', 'unspaced-blocks',
+          `${describe(b)} sits flush against the ${describe(a)} before it: main adds no ` +
+          `space between its children. Wrap them in a [data-${P}-stack].`);
+      }
+    }
   }
 
   return out.sort((a, b) => a.line - b.line || a.col - b.col);

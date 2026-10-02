@@ -180,6 +180,10 @@
     border-end-end-radius: var(--ulex-radius-md);
   }
   [data-ulex-group="button"] > * + * { margin-inline-start: -1px; }
+  /* A button alone nudges down when pressed; in a group that pulls its top
+     and bottom edges out of line with its neighbours', which share them. The
+     group's buttons hold still and the press shows in the fill alone. */
+  [data-ulex-group="button"] > :is(button, a[data-ulex-button]):active:not(:disabled) { translate: none; }
   [data-ulex-group="button"] > :focus-visible,
   [data-ulex-group="button"] > :hover { z-index: 1; }
 }
