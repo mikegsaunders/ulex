@@ -48,7 +48,7 @@
     padding-inline: 0;
   }
 
-  [data-ulex-badge][data-ulex-size="sm"] { font-size: 0.6875rem; padding-inline: var(--ulex-space-1); }
+  [data-ulex-badge][data-ulex-size="sm"] { font-size: var(--ulex-text-min); padding-inline: var(--ulex-space-1); }
   [data-ulex-badge][data-ulex-size="lg"] { font-size: var(--ulex-text-7); padding-inline: var(--ulex-space-3); }
 
   [data-ulex-badge][data-ulex-shape="pill"]   { border-radius: var(--ulex-radius-full); }

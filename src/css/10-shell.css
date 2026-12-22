@@ -152,6 +152,17 @@
     max-inline-size: 100%;
     overflow-x: auto;
   }
+  /* A block table's rows shrink to their content, leaving a strip between the
+     last column and the border. An empty cell asking for a sliver of the width
+     makes the row fill the box: for one pixel to be a hundredth of a percent,
+     the table has to be as wide as it is allowed. It still scrolls when the
+     content is wider. */
+  [data-ulex-main] table > thead > tr:first-child::after {
+    content: "" / "";
+    display: table-cell;
+    inline-size: 0.01%;
+    padding-inline-start: 1px;
+  }
 
   /* ---------- sticky, and the offset it publishes ---------- */
 

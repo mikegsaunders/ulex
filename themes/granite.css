@@ -1,0 +1,86 @@
+/* granite — neutral greys and an indigo accent, soft shadows, sans throughout,
+   light-first.
+   A theme is colour and character: corners, shadows, the meta face, how a
+   label is cased, and the mode a page starts in. Text sizes and spacing are
+   the contract's, so changing theme does not change the layout. */
+
+/* Scoping. A theme's unnamed defaults apply only where no theme is named --
+   `:where(:root:not([data-ulex-theme]))`, at zero specificity -- so a page
+   that loads both themes gets the one its attribute asks for rather than
+   whichever file happened to load last. */
+:where(:root:not([data-ulex-theme])),
+[data-ulex-theme="granite"] {
+  /* Colour: light-dark(<light>, <dark>), verified by tools/contrast.mjs at AA.
+     Every value is stated, so nothing is inherited from the other palette. */
+  --ulex-bg:            light-dark(#ffffff, #09090b);
+  --ulex-surface:       light-dark(#fafafa, #121214);
+  --ulex-surface-hi:    light-dark(#f4f4f5, #1c1c1f);
+
+  --ulex-text:          light-dark(#18181b, #fafafa);
+  --ulex-text-dim:      light-dark(#3f3f46, #d4d4d8);
+  --ulex-text-subtle:   light-dark(#63636c, #a1a1aa);
+  --ulex-accent:        light-dark(#425bdd, #89a5ff);
+
+  --ulex-edge-subtle:   light-dark(#e4e4e7, #27272a);
+  --ulex-edge-control:  light-dark(#85858f, #71717a);
+  --ulex-edge-strong:   light-dark(#63636c, #a1a1aa);
+  --ulex-ring:          light-dark(#425bdd, #89a5ff);
+
+  --ulex-tone-accent:   light-dark(#425bdd, #89a5ff);
+  --ulex-tone-danger:   light-dark(#b91c1c, #f87171);
+  --ulex-tone-success:  light-dark(#166c3b, #5fc98d);
+  --ulex-tone-warning:  light-dark(#854d0e, #e3b341);
+  --ulex-tone-info:     light-dark(#0b6680, #63b9d6);
+
+  /* Solid neutral inverts here: ink as the fill, where the default palette
+     raises a surface. */
+  --ulex-tone-neutral:  light-dark(#18181b, #fafafa);
+  --ulex-neutral-fill:  light-dark(#18181b, #fafafa);
+  --ulex-neutral-on:    light-dark(#fafafa, #18181b);
+
+  --ulex-current-fill:  light-dark(#ebebed, #27272a);
+  --ulex-on-tone:       light-dark(#ffffff, #09090b);
+
+  --ulex-font-sans: system-ui, sans-serif;
+  --ulex-font-mono: ui-monospace, Consolas, monospace;
+  --ulex-font-meta: var(--ulex-font-sans);
+
+  --ulex-label-case: none;
+  --ulex-label-tracking: normal;
+
+  /* Elevation. A black shadow cannot be seen on a near-black page, so dark
+     needs far more of it than light: light tints with the ink at 8-22%, dark
+     is black at 55-85%. Every raised element also keeps its edge, so a shadow
+     adds depth and is never the only separation. */
+  --ulex-shadow-sm: 0 1px 3px light-dark(rgb(24 24 27 / 0.08), rgb(0 0 0 / 0.55));
+  --ulex-shadow-md: 0 2px 8px light-dark(rgb(24 24 27 / 0.12), rgb(0 0 0 / 0.6));
+  --ulex-shadow-lg: 0 16px 40px -6px light-dark(rgb(24 24 27 / 0.22), rgb(0 0 0 / 0.85)),
+                    0 2px 8px light-dark(rgb(24 24 27 / 0.10), rgb(0 0 0 / 0.6));
+
+  --ulex-radius-sm: 0.25rem;
+  --ulex-radius-md: 0.375rem;
+  --ulex-radius-lg: 0.5rem;
+}
+
+/* Light-first: the scheme this theme starts in. data-ulex-mode, when it is
+   set, decides instead. */
+:where(:root:not([data-ulex-theme])):not([data-ulex-mode]),
+[data-ulex-theme="granite"]:not([data-ulex-mode]) {
+  color-scheme: light;
+}
+
+/* @profile aaa */
+/* Each value keeps its hue and moves in lightness only. The level may sit on
+   the themed element, inside it, or around it. */
+:where(:root:not([data-ulex-theme]))[data-ulex-level="aaa"],
+[data-ulex-theme="granite"][data-ulex-level="aaa"],
+[data-ulex-theme="granite"] [data-ulex-level="aaa"],
+[data-ulex-level="aaa"] [data-ulex-theme="granite"] {
+  --ulex-text-subtle:   light-dark(#51515a, #a7a7b0);
+  --ulex-accent:        light-dark(#3042c3, #89a5ff);
+  --ulex-tone-accent:   light-dark(#3042c3, #89a5ff);
+  --ulex-tone-danger:   light-dark(#a70710, #fe8280);
+  --ulex-tone-success:  light-dark(#045f30, #5fc98d);
+  --ulex-tone-warning:  light-dark(#7c4500, #e3b341);
+  --ulex-tone-info:     light-dark(#025a72, #63b9d6);
+}

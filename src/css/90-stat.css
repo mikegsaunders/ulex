@@ -35,8 +35,8 @@
 
   [data-ulex-stat-label] {
     font-size: var(--ulex-text-8);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+    text-transform: var(--ulex-label-case);
+    letter-spacing: var(--ulex-label-tracking);
     color: var(--ulex-text-dim);
   }
 

@@ -62,7 +62,7 @@
     user-select: none;
   }
 
-  nav[data-ulex-pagination][data-ulex-size="sm"] :is(a, span) { font-size: 0.6875rem; }
+  nav[data-ulex-pagination][data-ulex-size="sm"] :is(a, span) { font-size: var(--ulex-text-min); }
   nav[data-ulex-pagination][data-ulex-size="lg"] :is(a, span) {
     font-size: var(--ulex-text-7);
     min-inline-size: 2rem;

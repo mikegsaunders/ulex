@@ -7,8 +7,8 @@
   "files": [
     "dist/ulex.css",
     "dist/ulex.js",
-    "dist/ulex-compact.css",
-    "dist/ulex-relaxed.css",
+    "dist/ulex-lichen.css",
+    "dist/ulex-granite.css",
     "dist/ulex-docs.css",
     "dist/ulex-docs.js",
     "src",
@@ -25,8 +25,8 @@
   "exports": {
     "./ulex.css": "./dist/ulex.css",
     "./ulex.js": "./dist/ulex.js",
-    "./themes/relaxed.css": "./themes/relaxed.css",
-    "./themes/compact.css": "./themes/compact.css",
+    "./themes/granite.css": "./themes/granite.css",
+    "./themes/lichen.css": "./themes/lichen.css",
     "./vocabulary.json": "./spec/vocabulary.json",
     "./ulex-docs.css": "./dist/ulex-docs.css",
     "./ulex-docs.js": "./dist/ulex-docs.js"

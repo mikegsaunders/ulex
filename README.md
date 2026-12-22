@@ -101,14 +101,17 @@ add styling. `examples/ulex.extend.json` is a working one.
 
 ## Themes
 
-One palette, two themes, each with a light and a dark mode, and an opt-in AAA
-level:
+Two themes, each with a light and a dark mode, and an opt-in AAA level:
 
-- **compact** — dense, hairline, monospaced metadata, dark-first
-- **relaxed** — open, soft elevation, light-first
+- **lichen** — a deep teal and cream palette, flat and thin-lined,
+  monospaced metadata, starts dark
+- **granite** — neutral greys with an indigo accent, soft shadows, starts light
 
-The themes share their colours and differ in structure. A theme is a file of
-token values; components read tokens and nothing else.
+A theme sets colour and character: corners, shadows, the metadata face, how
+labels are cased. Text sizes and spacing are the same in both, so changing
+theme does not change the layout. Where one part of a page needs to be denser,
+put `data-ulex-size="sm"` on that part. A theme is a file of token values;
+components read tokens and nothing else.
 
 ## Using it
 

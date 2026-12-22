@@ -70,7 +70,7 @@
      <pre> is a block's business, not this rule's. */
   :where(code, samp):not(pre > *) {
     font-family: var(--ulex-font-mono);
-    font-size: 0.875em;
+    font-size: max(var(--ulex-text-min), 0.875em);
     padding: 0.1em 0.35em;
     background: var(--ulex-surface-hi);
     border: 1px solid var(--ulex-edge-subtle);
@@ -117,7 +117,7 @@
     display: inline-block;
     padding: 0.1em 0.4em;
     font-family: var(--ulex-font-mono);
-    font-size: 0.85em;
+    font-size: max(var(--ulex-text-min), 0.85em);
     line-height: 1.4;
     color: var(--ulex-text);
     background: var(--ulex-surface-hi);

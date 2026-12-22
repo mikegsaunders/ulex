@@ -151,9 +151,14 @@ WCAG ${M.conformance.standard} ${M.conformance.enforced} is enforced. In practic
 
 ## Setting up a page
 
-Load \`${M.name}.css\`, one theme (\`themes/relaxed.css\` or \`themes/compact.css\`) and,
+Load \`${M.name}.css\`, one theme (\`themes/granite.css\` or \`themes/lichen.css\`) and,
 if the page uses tabs, tooltips, menus or toasts, \`${M.name}.js\`. Page-wide
 choices go on \`<html>\`: ${roots}.
+
+The themes differ in colour and character and share one scale of text and
+spacing, so a page needs no changes to move between them. When one part of a
+page is too loose, such as a long table, put \`data-${P}-size="sm"\` on that
+part; the rest needs no size at all.
 
 For documentation pages there is an opt-in module with admonitions, code
 blocks, a table of contents, a nav tree and a pager — see

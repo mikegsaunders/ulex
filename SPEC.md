@@ -3,7 +3,7 @@
 > **ulex** — Latin for gorse, which in Scotland is whin: everywhere, beautiful,
 > spiky, and flammable. Attribute prefix `ulex`.
 
-A lightweight, opinionated HTML + CSS UI library with one palette and two
+A lightweight, opinionated HTML + CSS UI library with two
 themes, built so that an agent can write correct markup **without having seen
 an example**, and a linter can prove it did.
 
@@ -283,7 +283,7 @@ directly out of comparing them:
 1. **Elevation as a zeroable token.** helical's stylesheet says *"no elevation
    theatre"* and uses no shadows at all. Every raised element has an edge,
    so layers separate without shadows; `--ulex-shadow-*` default to `none`,
-   and `relaxed` sets them for depth, `compact` does not. Neither touches a
+   and `granite` sets them for depth, `lichen` does not. Neither touches a
    component to do it.
 2. **A metadata type role.** helical uses mono for counts, IDs and timestamps as
    a semantic choice, not decoration. `--ulex-font-meta` is a first-class role
@@ -314,27 +314,37 @@ That is why paratext's overrides work at all, and it is worth keeping.
 
 ---
 
-## 6. Themes and the palette
+## 6. Themes
 
-Two themes, differing in structure; one palette, shared by both.
+Two themes, each a complete look, on one scale of text and space.
 
-- **`relaxed`** — open, soft elevation in both modes, sans throughout,
-  moderate radius, 16px base. Light-first.
-- **`compact`** — Zed/delta-inspired, from helical. Dense, hairline borders, no
-  elevation, mono for metadata, uppercase tracked micro-labels. Dark-first.
+- **`lichen`** — the default palette, adapted from the Spacedust terminal
+  colour scheme.
+  Flat, thin-lined, mono for metadata, labels in small tracked capitals.
+  Dark-first.
+- **`granite`** — neutral greys and an indigo accent. Soft shadows in both modes,
+  sans throughout, labels in normal case. Light-first.
 
-Colour is not part of what distinguishes them. Two palettes meant two audits,
-two sets of AAA values and two answers to "what is our blue", and neither
-palette was one anyone had chosen; a theme is a choice of density and
-furniture, and a reader should not have to learn a second set of colours to
-switch it.
+**A theme is colour and character.** It sets the colour tokens, corners,
+shadows, the metadata face, how a label is cased, and the mode a page starts
+in. It does not set text sizes or spacing: those are the contract's
+(`src/css/01-contract.css`), so a page keeps its layout when its theme changes
+and is checked for reflow once per layout, not once per look.
 
-The palette is `src/css/01-palette.css`, the colour half of the token contract
-(`01-contract.css` is the structural half). Its source is the Spacedust
-terminal scheme. Dark is close to the scheme as it stands; light is designed
-against the same contract rather than inverted — a warm cream page, deeper and
-more orange than the scheme's own greenish white, with the scheme's background
-as the ink; each tone keeps its hue and is darkened onto the threshold.
+**Density is the `size` axis, on the part that needs it.** A page is rarely
+dense all over; a table in it often is. The default has to look right with no
+`size` at all, and there is no page-wide setting, because a second scale is a
+second layout to design and test. `sm` tightens spacing more than it shrinks
+text: `--ulex-text-min` (12px) is the floor everywhere.
+
+**The default palette is core.** `src/css/01-palette.css` is lichen's
+colours, so `ulex.css` alone is coloured. Dark is close to the scheme as it
+stands; light is designed against the same contract rather than inverted — a
+warm cream page, deeper and more orange than the scheme's own greenish white,
+with the scheme's background as the ink; each tone keeps its hue and is
+darkened onto the threshold. `granite` states every colour token in its own file,
+so nothing leaks from one palette into the other, and a region in either theme
+can sit inside a page in the other.
 
 **Mode is the platform's `color-scheme`.** Every colour token is
 `light-dark(<light>, <dark>)`, which resolves where it is used, against the
@@ -342,11 +352,6 @@ element's own scheme. A theme sets the scheme it starts in; `data-ulex-mode`
 sets it explicitly, and because `color-scheme` inherits, a container can carry
 a mode of its own inside a page in the other. Nothing in a component knows
 which mode it is in.
-
-**A theme may override a colour where the difference is structural.** The one
-case is solid neutral: `relaxed` inverts it (ink as the fill), `compact` raises a
-surface. The values are still the palette's; the checker verifies each theme as
-the palette with its overrides on top.
 
 ### 6.1 Audit of the source palettes
 
@@ -492,7 +497,7 @@ Steal oat's build, which is genuinely good: `cat` the source CSS in a declared
 order, `esbuild --minify`, report gzip size, no dependencies. Add:
 
 - `vocabulary.json` validation against the built CSS
-- contrast check over the palette, both themes, both modes, both profiles
+- contrast check over both themes, both modes, both profiles
 - docs + `AGENTS.md` generation
 - a size budget that fails the build if exceeded
 
@@ -508,7 +513,7 @@ Not a component gallery. Two real rebuilds:
 1. **paratext's review UI**, whose ~60 lines of workaround CSS are the actual
    test. Target: near-zero custom CSS, and specifically zero JS measuring
    layout.
-2. **helical's board**, in the `compact` theme. Target: the dense data primitives
+2. **helical's board**, in the `lichen` theme. Target: the dense data primitives
    (numeric mono cells, stacked bars, meters, stat figures, tone-driven tags)
    come from the library, not the app.
 

@@ -122,8 +122,8 @@ CSS to four things, each for a reason:
   [data-ex-axes] {
     margin-block: 0 var(--ulex-space-3);
     font-size: var(--ulex-text-8);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: var(--ulex-label-tracking);
+    text-transform: var(--ulex-label-case);
     color: var(--ulex-text-subtle);
   }
 

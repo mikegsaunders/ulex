@@ -139,11 +139,11 @@ suite('the paratext review screens reflow at 320px in both themes', async () => 
   for (const file of ['review.html', 'review-results.html', 'review-eval.html']) {
     const url = pathToFileURL(join(ROOT, 'examples', file)).href;
     await browser.page(url, async (page, errors) => {
-      for (const theme of ['compact', 'relaxed']) {
+      for (const theme of ['lichen', 'granite']) {
         const r = await page.evaluate(new Function(`
-          if (!document.querySelector('link[href$="relaxed.css"]')) {
+          if (!document.querySelector('link[href$="lichen.css"]')) {
             var l = document.createElement('link');
-            l.rel = 'stylesheet'; l.href = '../themes/relaxed.css';
+            l.rel = 'stylesheet'; l.href = '../themes/lichen.css';
             document.head.append(l);
           }
           document.documentElement.setAttribute('data-ulex-theme', '${theme}');
@@ -401,7 +401,7 @@ suite('mode comes from the theme, the attribute, or the nearest container', asyn
         r.removeAttribute('data-ulex-level');
         return getComputedStyle(document.body).backgroundColor;
       };
-      const out = { compact: at('compact'), relaxed: at('relaxed'), relaxedDark: at('relaxed', 'dark') };
+      const out = { lichen: at('lichen'), granite: at('granite'), graniteDark: at('granite', 'dark') };
       const box = document.createElement('div');
       box.setAttribute('data-ulex-mode', 'light');
       box.style.background = 'var(--ulex-bg)';
@@ -410,10 +410,10 @@ suite('mode comes from the theme, the attribute, or the nearest container', asyn
       box.remove();
       return out;
     });
-    const DARK = 'rgb(10, 30, 36)', LIGHT = 'rgb(245, 224, 192)';
-    assert.equal(bg.compact, DARK, 'compact starts dark');
-    assert.equal(bg.relaxed, LIGHT, 'relaxed starts light');
-    assert.equal(bg.relaxedDark, DARK, 'the attribute overrides the theme');
+    const DARK = 'rgb(10, 30, 36)', LIGHT = 'rgb(255, 255, 255)', GRANITE_DARK = 'rgb(9, 9, 11)';
+    assert.equal(bg.lichen, DARK, 'lichen starts dark');
+    assert.equal(bg.granite, LIGHT, 'granite starts light');
+    assert.equal(bg.graniteDark, GRANITE_DARK, 'the attribute overrides the theme');
     assert.equal(bg.nested, LIGHT, 'a light container inside a dark page is light');
   });
 });
@@ -484,6 +484,90 @@ suite('menu items read down their left edge', async () => {
   });
 });
 
+/* A theme is colour and character; sizes and spacing are the contract's. */
+suite('changing theme changes no text size or spacing', async () => {
+  await withGallery(async page => {
+    const read = theme => page.evaluate(new Function(`
+      document.documentElement.setAttribute('data-ulex-theme', '${theme}');
+      var cs = getComputedStyle(document.documentElement), out = {};
+      ['text-1','text-2','text-3','text-4','text-5','text-6','text-7','text-8','text-min',
+       'space-1','space-2','space-3','space-4','space-6','space-8','row-h','measure','leading']
+        .forEach(function (t) { out[t] = cs.getPropertyValue('--ulex-' + t).trim(); });
+      return out;`));
+    const lichen = await read('lichen');
+    assert.ok(Object.values(lichen).every(Boolean), 'every token is set');
+    assert.deepEqual(await read('granite'), lichen);
+  });
+});
+
+/* A region in one theme inside a page in the other takes its own colours, and
+   its own at AAA when the page asks for that. */
+suite('a themed region keeps its own colours inside a page in the other theme', async () => {
+  const themes = resolveThemes(ROOT);
+  await withGallery(async page => {
+    for (const [outer, inner] of [['granite', 'lichen'], ['lichen', 'granite']])
+      for (const level of ['aa', 'aaa']) {
+        const got = await page.evaluate(new Function(`
+          var r = document.documentElement;
+          r.setAttribute('data-ulex-theme', '${outer}');
+          r.setAttribute('data-ulex-level', '${level}');
+          var box = document.createElement('div');
+          box.setAttribute('data-ulex-theme', '${inner}');
+          box.setAttribute('data-ulex-mode', 'light');
+          box.style.cssText = 'transition: none; color: var(--ulex-tone-danger)';
+          document.body.append(box);
+          var v = getComputedStyle(box).color.match(/[\\d.]+/g).slice(0, 3);
+          box.remove();
+          return '#' + v.map(function (x) { return (+x).toString(16).padStart(2, '0'); }).join('');`));
+        const want = themes[inner][level === 'aa' ? 'light' : 'light (aaa)']['--ulex-tone-danger'];
+        assert.equal(got, want, `${inner} inside ${outer} at ${level}`);
+      }
+  });
+});
+
+suite('no text renders below 12px', async () => {
+  const small = [];
+  for (const url of [GALLERY, PAGE, DOCS, ...['board', 'review', 'review-results', 'review-eval']
+    .map(f => pathToFileURL(join(ROOT, `examples/${f}.html`)).href)]) {
+    await browser.page(url, async page => {
+      small.push(...await page.evaluate(() => {
+        const out = new Set(), walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        while (walk.nextNode()) {
+          const el = walk.currentNode.parentElement;
+          if (!walk.currentNode.data.trim() || el.closest('script, style, svg')) continue;
+          const px = parseFloat(getComputedStyle(el).fontSize);
+          if (px < 12) out.add(`${location.pathname.split('/').pop()}: ${el.outerHTML.slice(0, 90)} at ${px}px`);
+        }
+        return [...out];
+      }));
+    });
+  }
+  assert.deepEqual(small, []);
+});
+
+/* A table in main is a block, so it can scroll; its rows still reach the
+   border, and a wide one still scrolls inside itself. */
+suite('a table fills its box, and scrolls when it cannot fit', async () => {
+  const text = pathToFileURL(join(ROOT, 'examples/review.html')).href;
+  const wide = pathToFileURL(join(ROOT, 'examples/board.html')).href;
+  const measure = page => page.evaluate(() => {
+    const t = document.querySelector('main table'), row = t.querySelector('tbody tr');
+    return { gap: t.getBoundingClientRect().right - row.getBoundingClientRect().right,
+             scrolls: t.scrollWidth > t.clientWidth,
+             page: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+  });
+  await browser.page(text, async page => {
+    const r = await measure(page);
+    assert.ok(Math.abs(r.gap) <= 2, `rows stop ${r.gap}px short of the border`);
+    assert.equal(r.scrolls, false);
+  }, { viewport: { width: 1300, height: 900 } });
+  await browser.page(wide, async page => {
+    const r = await measure(page);
+    assert.equal(r.scrolls, true, 'a narrow table scrolls itself');
+    assert.ok(r.page <= 0, 'and not the page');
+  }, { viewport: { width: 320, height: 800 } });
+});
+
 suite('a page with no theme, or an unknown one, is still sans', async () => {
   await withGallery(async page => {
     const f = await page.evaluate(() => {
@@ -498,18 +582,18 @@ suite('the switcher applies a choice and remembers it', async () => {
   await withGallery(async page => {
     await page.evaluate(() => {
       const el = document.getElementById('g-sw-theme');
-      el.value = 'relaxed';
+      el.value = 'granite';
       el.dispatchEvent(new Event('change'));
     });
     assert.equal(await page.evaluate(() =>
-      document.documentElement.getAttribute('data-ulex-theme')), 'relaxed');
+      document.documentElement.getAttribute('data-ulex-theme')), 'granite');
 
     await page.evaluate(() => location.reload());
     await page.wait(600);
     assert.equal(await page.evaluate(() =>
-      document.documentElement.getAttribute('data-ulex-theme')), 'relaxed', 'survives a reload');
+      document.documentElement.getAttribute('data-ulex-theme')), 'granite', 'survives a reload');
     assert.equal(await page.evaluate(() =>
-      document.getElementById('g-sw-theme').value), 'relaxed', 'and the control shows it');
+      document.getElementById('g-sw-theme').value), 'granite', 'and the control shows it');
   });
 });
 
@@ -546,10 +630,10 @@ suite('highlighting marks tokens and leaves the copied text alone', async () => 
   });
 });
 
-suite('compact and relaxed both keep raised elements readable', async () => {
+suite('lichen and granite both keep raised elements readable', async () => {
   await withGallery(async page => {
     const bad = [];
-    for (const theme of ['compact', 'relaxed']) for (const mode of ['light', 'dark']) {
+    for (const theme of ['lichen', 'granite']) for (const mode of ['light', 'dark']) {
       await page.evaluate(new Function(`
         var root = document.documentElement;
         root.setAttribute('data-ulex-theme', '${theme}');

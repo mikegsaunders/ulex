@@ -78,8 +78,8 @@ css:
 	@mkdir -p dist
 	@cat $(CSS_FILES) > dist/ulex.css
 	@cat $(DOCS_CSS_FILES) > dist/ulex-docs.css
-	@cat themes/relaxed.css > dist/ulex-relaxed.css
-	@cat themes/compact.css > dist/ulex-compact.css
+	@cat themes/granite.css > dist/ulex-granite.css
+	@cat themes/lichen.css > dist/ulex-lichen.css
 	@echo "dist/ulex.css: $$(wc -c < dist/ulex.css | tr -d ' ') bytes, ulex-docs.css: $$(wc -c < dist/ulex-docs.css | tr -d ' ')"
 
 js:

@@ -1,5 +1,7 @@
 /* Structural half of the token contract: everything that is not colour.
-   Themes override what differs; these are the defaults both build on. */
+   Text sizes and spacing are set here and nowhere else, so a page keeps its
+   layout when its theme changes; density is the size axis, on the part that
+   needs it. Themes set the character: faces, label case, corners, shadows. */
 
 /* The layer order, stated once so it never depends on which file loads first.
    Extensions sit above components: they build on the library, and a project
@@ -30,6 +32,16 @@
     --ulex-font-mono: ui-monospace, Consolas, monospace;
     --ulex-font-meta: var(--ulex-font-sans);
 
+    /* How a label is set: table headings, stat labels. */
+    --ulex-label-case: none;
+    --ulex-label-tracking: normal;
+
+    /* The smallest text anywhere. Sizes given in em take it as their floor. */
+    --ulex-text-min: 0.75rem;
+
+    --ulex-row-h: 2.25rem;
+    --ulex-measure: 70ch;
+
     --ulex-leading: 1.5;              /* 1.4.8 floor */
     --ulex-leading-prose: 1.6;
     --ulex-weight-normal: 400;
@@ -48,6 +60,9 @@
     --ulex-sidebar-w: 15rem;
     --ulex-toc-w: 13rem;
 
+    --ulex-radius-sm: 0.25rem;
+    --ulex-radius-md: 0.375rem;
+    --ulex-radius-lg: 0.5rem;
     --ulex-radius-full: 9999px;
 
     /* Stacked bar. --ulex-bar-part is set per segment, inline, as its
@@ -60,8 +75,8 @@
     --ulex-target-min: 24px;
 
     /* No elevation unless a theme sets it: every raised element has an
-       edge, so layers separate without shadows. compact leaves these;
-       relaxed sets them. */
+       edge, so layers separate without shadows. lichen leaves these;
+       granite sets them. */
     --ulex-shadow-sm: none;
     --ulex-shadow-md: none;
     --ulex-shadow-lg: none;

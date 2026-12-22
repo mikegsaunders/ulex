@@ -73,7 +73,8 @@
         "md",
         "lg"
       ],
-      "default": "md"
+      "default": "md",
+      "_note": "Density, on the part of a page that needs it: a long table, a crowded row. A page looks right with no size at all, so leave it off until something is too loose, and put it on that part rather than on everything. Themes do not change sizes or spacing."
     },
     "shape": {
       "attribute": "data-ulex-shape",
@@ -137,16 +138,18 @@
     "values": {
       "_comment": "Values ulex itself renamed. The linter names the new one rather than guessing.",
       "data-ulex-theme": {
-        "plain": "relaxed",
-        "quiet": "compact"
+        "plain": "granite",
+        "relaxed": "granite",
+        "quiet": "lichen",
+        "compact": "lichen"
       }
     }
   },
   "rootAttributes": {
     "_comment": "Attributes valid on <html> or any container to switch theme/profile. Declared here so the linter does not hardcode them.",
     "data-ulex-theme": [
-      "compact",
-      "relaxed"
+      "lichen",
+      "granite"
     ],
     "data-ulex-mode": [
       "light",
@@ -1258,8 +1261,9 @@
         "--ulex-font-mono",
         "--ulex-font-meta"
       ],
-      "_note": "--ulex-font-meta is a semantic role (counts, ids, timestamps), not decoration. The compact theme maps it to mono.",
-      "scale": "--ulex-text-1 … --ulex-text-8, all rem-based (1.4.4)"
+      "_note": "--ulex-font-meta is a semantic role (counts, ids, timestamps), not decoration. The lichen theme maps it to mono.",
+      "scale": "--ulex-text-1 … --ulex-text-8, all rem-based (1.4.4), and the same in every theme; --ulex-text-min is the floor",
+      "label": "--ulex-label-case and --ulex-label-tracking: how table headings and stat labels are set, a theme's choice"
     },
     "current": {
       "--ulex-current-fill": "the chip behind the current item in a nav, sidebar or nav tree; --ulex-text meets textContrast on it"
@@ -1289,20 +1293,20 @@
     }
   },
   "themes": {
-    "compact": {
+    "lichen": {
       "modes": [
         "light",
         "dark"
       ],
-      "basis": "dense, hairline, mono metadata, dark-first",
+      "basis": "the default palette, flat and thin-lined, mono metadata, dark-first",
       "elevation": false
     },
-    "relaxed": {
+    "granite": {
       "modes": [
         "light",
         "dark"
       ],
-      "basis": "open, soft elevation, sans metadata, light-first",
+      "basis": "neutral greys and an indigo accent, soft shadows, sans metadata, light-first",
       "elevation": true
     }
   },

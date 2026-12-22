@@ -50,7 +50,7 @@
   }
   [data-ulex-tag][data-ulex-fill="ghost"] { border-color: transparent; }
 
-  [data-ulex-tag][data-ulex-size="sm"] { font-size: 0.6875rem; padding-inline: var(--ulex-space-2); }
+  [data-ulex-tag][data-ulex-size="sm"] { font-size: var(--ulex-text-min); padding-inline: var(--ulex-space-2); }
   [data-ulex-tag][data-ulex-size="lg"] { font-size: var(--ulex-text-7); padding-inline: var(--ulex-space-4); }
 
   [data-ulex-tag][data-ulex-shape="box"]    { border-radius: var(--ulex-radius-md); }

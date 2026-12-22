@@ -128,9 +128,14 @@ WCAG WCAG 2.2 AA is enforced. In practice:
 
 ## Setting up a page
 
-Load `ulex.css`, one theme (`themes/relaxed.css` or `themes/compact.css`) and,
+Load `ulex.css`, one theme (`themes/granite.css` or `themes/lichen.css`) and,
 if the page uses tabs, tooltips, menus or toasts, `ulex.js`. Page-wide
-choices go on `<html>`: `data-ulex-theme` (`compact` · `relaxed`), `data-ulex-mode` (`light` · `dark`), `data-ulex-level` (`aa` · `aaa`).
+choices go on `<html>`: `data-ulex-theme` (`lichen` · `granite`), `data-ulex-mode` (`light` · `dark`), `data-ulex-level` (`aa` · `aaa`).
+
+The themes differ in colour and character and share one scale of text and
+spacing, so a page needs no changes to move between them. When one part of a
+page is too loose, such as a long table, put `data-ulex-size="sm"` on that
+part; the rest needs no size at all.
 
 For documentation pages there is an opt-in module with admonitions, code
 blocks, a table of contents, a nav tree and a pager — see

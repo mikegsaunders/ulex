@@ -41,7 +41,7 @@
     cursor: pointer;
 
     /* Off is a raised surface with a control edge. The solid neutral fill
-       is ink in relaxed, which reads as on. */
+       is ink in granite, which reads as on. */
     background: var(--ulex-surface-hi);
     border: 1px solid var(--ulex-edge-control);
     border-radius: var(--ulex-radius-full);

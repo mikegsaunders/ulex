@@ -23,14 +23,14 @@
     overflow: hidden;
 
     /* surface-hi with text-dim is a pair contrast.mjs verifies; the solid
-       neutral fill is ink in relaxed and would put dim text on it. */
+       neutral fill is ink in granite and would put dim text on it. */
     background: var(--ulex-surface-hi);
     color: var(--ulex-text-dim);
     border: 1px solid var(--ulex-edge-subtle);
     border-radius: var(--ulex-radius-full);
 
     font-family: var(--ulex-font-meta);
-    font-size: calc(var(--_avatar-size) * 0.4);
+    font-size: max(var(--ulex-text-min), var(--_avatar-size) * 0.4);
     font-weight: var(--ulex-weight-medium);
     line-height: 1;
     text-transform: uppercase;

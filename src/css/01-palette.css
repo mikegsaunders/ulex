@@ -1,10 +1,8 @@
-/* Colour half of the token contract: one palette, shared by every theme.
+/* Colour half of the token contract: the default palette.
  *
- * Themes differ in structure -- type scale, spacing, radius, the
- * meta face -- and agree in colour, so this file is the only place a colour
- * token is set, and the contrast audit covers one palette rather than one per
- * theme. A theme may still override a colour where the difference is
- * structural (relaxed's solid neutral inverts; compact's raises a surface).
+ * It is core, so ulex.css alone is coloured, and it is the lichen theme's.
+ * Another theme states every colour token itself, in its own file, and the
+ * contrast audit reads the two the same way.
  *
  * The source is the Spacedust terminal scheme. Dark is close to it as it
  * stands. Light is designed against the same contract, not inverted: a warm
@@ -23,8 +21,10 @@
   [data-ulex-mode="light"] { color-scheme: light; }
   [data-ulex-mode="dark"]  { color-scheme: dark; }
 
+  /* Named as well as rooted, so a lichen region inside a page in another
+     theme gets its own colours back. */
   /* @profile aa */
-  :root {
+  :root, [data-ulex-theme="lichen"] {
     /* surfaces */
     --ulex-bg:          light-dark(#f5e0c0, #0a1e24);
     --ulex-surface:     light-dark(#fae7cc, #0e2a33);
@@ -75,7 +75,8 @@
   /* AAA (1.4.6, 7:1). Each value keeps its hue and moves in lightness only.
      Soft carries no tint: at 7:1 the tones sit on the threshold, so any tint
      drops them below it, and soft reads as outline. */
-  [data-ulex-level="aaa"] {
+  [data-ulex-level="aaa"],
+  [data-ulex-level="aaa"] [data-ulex-theme="lichen"] {
     --ulex-text-subtle:  light-dark(#364c52, #9fc4d1);
     --ulex-accent:       light-dark(#004f60, #45cfe7);
     --ulex-tone-accent:  light-dark(#004f60, #45cfe7);

@@ -160,7 +160,7 @@ admonitions and code blocks with copy, line numbers and syntax highlighting.
 
 ### Root attributes
 
-- `data-ulex-theme`: `compact` · `relaxed`
+- `data-ulex-theme`: `lichen` · `granite`
 - `data-ulex-mode`: `light` · `dark`
 - `data-ulex-level`: `aa` · `aaa`
 
