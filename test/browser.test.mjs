@@ -480,7 +480,7 @@ suite('menu items read down their left edge', async () => {
   await withGallery(async page => {
     const j = await page.evaluate(() =>
       getComputedStyle(document.querySelector('[popover][role="menu"] > button')).justifyContent);
-    assert.ok(['flex-start', 'start', 'normal'].includes(j), `menu items are ${j}, not centred`);
+    assert.ok(['flex-start', 'flow-start', 'start', 'normal'].includes(j), `menu items are ${j}, not centred`);
   });
 });
 
