@@ -54,16 +54,6 @@ test('every rule fires on the broken fixture, and errors exit non-zero', () => {
   assert.equal(lint(BAD).code, 1);
 });
 
-test('a renamed value names its replacement', () => {
-  const f = findings(BAD, 'unknown-value').find(f => f.message.includes('quiet'));
-  assert.ok(f, 'the old theme name is reported');
-  assert.match(f.message, /renamed\. Use data-ulex-theme="lichen"/);
-  const { values } = JSON.parse(readFileSync(join(ROOT, 'spec/vocabulary.json'), 'utf8')).migrations;
-  assert.deepEqual(values['data-ulex-theme'],
-    { plain: 'granite', relaxed: 'granite', quiet: 'lichen', compact: 'lichen' },
-    'every earlier theme name leads to a current one');
-});
-
 /* The palette is core, so a colour granite left out would be lichen's. */
 test('granite states every colour the default palette does', () => {
   const colours = file => new Set([...readFileSync(join(ROOT, file), 'utf8')

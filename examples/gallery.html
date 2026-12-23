@@ -62,8 +62,7 @@
 
   function apply() {
     SWITCHES.forEach(function (s) {
-      /* A stored value the manifest no longer lists -- a renamed theme --
-         falls back to the default rather than naming nothing. */
+      /* Storage is outside our control, so only a listed value is used. */
       var stored = s.values.indexOf(state[s.key]) >= 0 ? state[s.key] : null;
       var v = stored || (s.key === 'mode' ? hostMode() : DEFAULTS[s.key] || s.values[0]);
       root.setAttribute(s.attr, v);
@@ -314,7 +313,9 @@
         <p data-ulex-prose data-ulex-size="sm" data-ulex-emphasis="quiet">A popover with role="menu", opened by a button carrying popovertarget. The platform supplies the top layer, light dismiss and Escape; the script adds arrow-key movement between items, aria-expanded on the trigger, and placement inside the viewport. With no script the menu still opens, because popovertarget is markup.</p>
         
         <div data-ulex-card>
-<button popovertarget="g-menu" data-ulex-fill="outline" aria-expanded="false">Actions</button>
+<div data-ulex-row>
+    <button popovertarget="g-menu" data-ulex-fill="outline" aria-expanded="false">Actions</button>
+  </div>
     <div popover id="g-menu" role="menu" aria-label="Actions for Maps">
       <button role="menuitem" type="button">Open in viewer</button>
       <button role="menuitem" type="button">Export MARC</button>
@@ -476,7 +477,7 @@
           <span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">size</span>
           <a href="../docs/meter.html">Reference</a>
         </div>
-        <p data-ulex-prose data-ulex-size="sm" data-ulex-emphasis="quiet">A measurement within a known range -- not a task advancing. Its optimum/suboptimum bands come from the element's own min/max/low/high, not from the tone axis.</p>
+        <p data-ulex-prose data-ulex-size="sm" data-ulex-emphasis="quiet">A measurement within a known range &mdash; not a task advancing. Its optimum/suboptimum bands come from the element's own min/max/low/high, not from the tone axis.</p>
         
         <div data-ulex-card>
 <div data-ulex-stack>
@@ -631,13 +632,13 @@
         <div data-ulex-card>
 <nav data-ulex-pagination aria-label="Results">
     <ul>
-      <li><a href="#c-pagination" rel="prev">&larr; Previous</a></li>
+      <li><a href="#c-pagination" rel="prev">Previous</a></li>
       <li><a href="#c-pagination">1</a></li>
       <li><span aria-current="page">2</span></li>
       <li><a href="#c-pagination">3</a></li>
       <li aria-hidden="true">&hellip;</li>
       <li><a href="#c-pagination">27</a></li>
-      <li><a href="#c-pagination" rel="next">Next &rarr;</a></li>
+      <li><a href="#c-pagination" rel="next">Next</a></li>
     </ul>
   </nav>
         </div>
@@ -757,7 +758,7 @@
           <span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">size</span>
           <a href="../docs/card.html">Reference</a>
         </div>
-        <p data-ulex-prose data-ulex-size="sm" data-ulex-emphasis="quiet">Parts are &lt;header&gt;, &lt;footer&gt; and the flow between them -- no slot attributes, because those elements already carry the meaning.</p>
+        <p data-ulex-prose data-ulex-size="sm" data-ulex-emphasis="quiet">Parts are &lt;header&gt;, &lt;footer&gt; and the flow between them &mdash; no slot attributes, because those elements already carry the meaning.</p>
         
         <div data-ulex-card>
 <div data-ulex-row data-ulex-align="start">
@@ -789,7 +790,9 @@
 
         
         <div data-ulex-card>
-<button type="button" id="g-dialog-open">Delete collection&hellip;</button>
+<div data-ulex-row>
+    <button type="button" id="g-dialog-open">Delete collection&hellip;</button>
+  </div>
   <dialog id="g-dialog" aria-labelledby="g-dialog-title">
     <form method="dialog">
       <header><h2 id="g-dialog-title">Delete Maps?</h2></header>
@@ -809,7 +812,7 @@
           <span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">size</span>
           <a href="../docs/accordion.html">Reference</a>
         </div>
-        <p data-ulex-prose data-ulex-size="sm" data-ulex-emphasis="quiet">Native &lt;details&gt;. The disclosure state is [open], which is both the styling hook and what the platform announces -- the reason data-ulex-open is forbidden.</p>
+        <p data-ulex-prose data-ulex-size="sm" data-ulex-emphasis="quiet">Native &lt;details&gt;. The disclosure state is [open], which is both the styling hook and what the platform announces &mdash; the reason data-ulex-open is forbidden.</p>
         
         <div data-ulex-card>
 <div data-ulex-stack>
@@ -832,7 +835,7 @@
           <span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">align</span>
           <a href="../docs/stack.html">Reference</a>
         </div>
-        <p data-ulex-prose data-ulex-size="sm" data-ulex-emphasis="quiet">Vertical flow. Gap comes from `size`, horizontal placement from `align` -- no new axis. The whole utility surface is this and `row`; it is deliberately not going to grow.</p>
+        <p data-ulex-prose data-ulex-size="sm" data-ulex-emphasis="quiet">Vertical flow. Gap comes from <code>size</code>, horizontal placement from <code>align</code> &mdash; no new axis. The whole utility surface is this and <code>row</code>; it is deliberately not going to grow.</p>
         <p data-ulex-prose data-ulex-size="sm" data-ulex-emphasis="quiet">Also shows <code>row</code>.</p>
         <div data-ulex-card>
 <div data-ulex-stack data-ulex-size="sm">
@@ -1003,7 +1006,7 @@
 
           <a href="../docs/code.html">Reference</a>
         </div>
-        <p data-ulex-prose data-ulex-size="sm" data-ulex-emphasis="quiet">Wraps &lt;pre&gt;&lt;code&gt;. Line numbers are a CSS counter on the wrapper, never markup, so copying gives the code and not the numbers — the single most common defect in a documentation code block. Highlighting reads the language from class="language-x" on the &lt;code&gt; -- the HTML specification's convention and what Markdown renderers emit -- for Python, JavaScript/TypeScript, HTML, CSS, JSON and shell. Token colours are tone tokens, already contrast-verified.</p>
+        <p data-ulex-prose data-ulex-size="sm" data-ulex-emphasis="quiet">Wraps &lt;pre&gt;&lt;code&gt;. Line numbers are a CSS counter on the wrapper, never markup, so copying gives the code and not the numbers — the single most common defect in a documentation code block. Highlighting reads the language from class="language-x" on the &lt;code&gt; &mdash; the HTML specification's convention and what Markdown renderers emit &mdash; for Python, JavaScript/TypeScript, HTML, CSS, JSON and shell. Token colours are tone tokens, already contrast-verified.</p>
         
         <div data-ulex-card>
 <div data-ulex-stack>
@@ -1104,9 +1107,11 @@ curl -s "https://example.org/records/$ID" | jq -r '.shelfmark'</code></pre>
         <p data-ulex-prose data-ulex-size="sm" data-ulex-emphasis="quiet">Clipped, not display:none — must stay in the accessibility tree.</p>
         
         <div data-ulex-card>
-<button data-ulex-fill="outline">
-    Delete<span data-ulex-visually-hidden> the Maps collection</span>
-  </button>
+<div data-ulex-row>
+    <button data-ulex-fill="outline">
+      Delete<span data-ulex-visually-hidden> the Maps collection</span>
+    </button>
+  </div>
         </div>
       </section>
     </section>

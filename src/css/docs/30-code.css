@@ -21,6 +21,8 @@
     overflow: hidden;
   }
 
+  :is([data-ulex-stack], [data-ulex-row], [role="tabpanel"]) > [data-ulex-code] { margin-block: 0; }
+
   [data-ulex-code] > pre {
     margin: 0;
     padding: var(--ulex-space-3) var(--ulex-space-4);

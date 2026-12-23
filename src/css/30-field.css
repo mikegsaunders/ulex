@@ -23,8 +23,9 @@
     line-height: var(--ulex-leading);
   }
 
-  [data-ulex-field] :is(input:not([type="checkbox"]):not([type="radio"]),
-                        select, textarea) {
+  /* :where, so the select and textarea rules below can add to this one. */
+  [data-ulex-field] :where(input:not([type="checkbox"], [type="radio"]),
+                           select, textarea) {
     inline-size: 100%;
     min-block-size: max(2.25rem, var(--ulex-target-min));
     padding-block: var(--ulex-space-2);
@@ -72,26 +73,58 @@
 
   /* ---------- checkbox and radio ---------- */
 
-  [data-ulex-field] :is(input[type="checkbox"], input[type="radio"]) {
+  /* Wherever it appears, in a field or not. On its own it keeps room for a
+     target around it, which is the spacing exception in 2.5.8. */
+  :where(input[type="checkbox"]:not([role="switch"]), input[type="radio"]) {
     inline-size: 1rem;
     block-size: 1rem;
     min-block-size: 0;
     min-inline-size: 0;
-    margin: 0;
-    accent-color: var(--ulex-accent);
+    margin: calc((var(--ulex-target-min) - 1rem) / 2);
+    vertical-align: middle;
     flex: none;
+
+    /* Drawn from the palette, since the browser's own dark box is a grey that
+       belongs to neither theme. The state read is still :checked. */
+    appearance: none;
+    display: inline-grid;
+    place-content: center;
+    background: var(--ulex-bg);
+    border: 1px solid var(--ulex-edge-control);
+    border-radius: var(--ulex-radius-sm);
   }
+  :where(input[type="radio"]) { border-radius: var(--ulex-radius-full); }
+  :where(input[type="checkbox"]:not([role="switch"]), input[type="radio"]):is(:checked, :indeterminate)::before {
+    content: "";
+    inline-size: 0.625rem;
+    block-size: 0.625rem;
+    background: var(--ulex-on-tone);
+    clip-path: polygon(14% 47%, 4% 58%, 38% 90%, 97% 24%, 86% 13%, 37% 68%);
+  }
+  input[type="checkbox"]:not([role="switch"]):indeterminate::before { clip-path: inset(40% 5%); }
+  input[type="radio"]:checked::before { clip-path: circle(30%); }
+  input[type="radio"]:not(:checked)::before { content: none; }
+  :is(input[type="checkbox"]:not([role="switch"]):is(:checked, :indeterminate), input[type="radio"]:checked) {
+    background: var(--ulex-tone-accent);
+    border-color: var(--ulex-tone-accent);
+  }
+  /* The system's own drawing is the one its forced palette is sure to show. */
+  @media (forced-colors: active) {
+    :where(input[type="checkbox"]:not([role="switch"]), input[type="radio"]) { appearance: auto; }
+    :where(input[type="checkbox"]:not([role="switch"]), input[type="radio"])::before { content: none !important; }
+  }
+  :is(label, [data-ulex-field-row]) > :is(input[type="checkbox"]:not([role="switch"]), input[type="radio"]) { margin: 0; }
 
   /* The control is small, so the LABEL carries the target: the whole row is
      clickable and clears 24px, rather than the 16px box alone (2.5.8). */
-  [data-ulex-field] [data-ulex-field-row] {
+  [data-ulex-field-row] {
     display: flex;
     align-items: center;
     gap: var(--ulex-space-3);
     min-block-size: var(--ulex-target-min);
     cursor: pointer;
   }
-  [data-ulex-field] [data-ulex-field-row] > label {
+  [data-ulex-field-row] > label {
     font-weight: var(--ulex-weight-normal);
     cursor: pointer;
   }

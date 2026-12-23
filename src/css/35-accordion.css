@@ -13,7 +13,7 @@
     border-radius: var(--ulex-radius-md);
     background: var(--ulex-surface);
   }
-  details + details { margin-block-start: var(--ulex-space-2); }
+  :where(:not([data-ulex-stack], [data-ulex-row])) > details + details { margin-block-start: var(--ulex-space-2); }
 
   details > summary {
     display: flex;
@@ -44,6 +44,8 @@
   }
   details[open] > summary { border-block-end: 1px solid var(--ulex-edge-subtle); }
   details[open] > :not(summary):first-of-type { padding-block-start: var(--ulex-space-3); }
+
+  details > :last-child { margin-block-end: 0; }
 
   details[data-ulex-size="sm"] > summary { padding: var(--ulex-space-1) var(--ulex-space-2); font-size: var(--ulex-text-8); }
   details[data-ulex-size="lg"] > summary { padding: var(--ulex-space-3) var(--ulex-space-4); font-size: var(--ulex-text-5); }

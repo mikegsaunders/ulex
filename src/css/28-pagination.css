@@ -21,6 +21,9 @@
     list-style: none;
   }
 
+  /* flex, so an item is placed by its box and not by its text baseline. */
+  nav[data-ulex-pagination] li { display: flex; }
+
   nav[data-ulex-pagination] :is(a, span) {
     display: inline-flex;
     align-items: center;
@@ -40,6 +43,22 @@
     border: 1px solid var(--ulex-edge-subtle);
     border-radius: var(--ulex-radius-sm);
   }
+
+  /* The arrows are drawn. An arrow character sits wherever the font puts it,
+     usually below the middle of the words, and is read out as "left arrow". */
+  nav[data-ulex-pagination] a:is([rel="prev"], [rel="next"]) { gap: var(--ulex-space-2); }
+  nav[data-ulex-pagination] a[rel="prev"]::before,
+  nav[data-ulex-pagination] a[rel="next"]::after {
+    content: "";
+    flex: none;
+    inline-size: 0.4375em;
+    block-size: 0.4375em;
+    border: solid currentColor;
+    border-width: 1.5px 1.5px 0 0;
+    rotate: 45deg;
+  }
+  nav[data-ulex-pagination] a[rel="prev"]:dir(ltr)::before,
+  nav[data-ulex-pagination] a[rel="next"]:dir(rtl)::after { rotate: -135deg; }
 
   nav[data-ulex-pagination] a:hover {
     color: var(--ulex-text);

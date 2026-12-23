@@ -43,5 +43,5 @@
   [data-ulex-bar][data-ulex-size="lg"] { block-size: 0.75rem; }
 
   /* In a table, the bar column takes a fixed share so bars align down it. */
-  [data-ulex-cell="bar"] { inline-size: 34%; min-inline-size: 6rem; }
+  [data-ulex-cell="bar"] { inline-size: 34%; min-inline-size: 6rem; vertical-align: middle; }
 }

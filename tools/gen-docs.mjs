@@ -24,6 +24,8 @@ const { ROOT, M, P } = load();
 const OUT = join(ROOT, 'docs');
 
 const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+/* A manifest note as prose: `code` and -- are how its plain text spells them. */
+const prose = t => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/ -- /g, ' &mdash; ');
 const slug = n => n.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
 
 const components = Object.entries(M.components).filter(([n]) => !n.startsWith('_'));
@@ -139,7 +141,7 @@ writeFileSync(join(OUT, 'axes.html'), page('Axes', navFor('axes'), `
     </p>
 ${axes.map(([name, a]) => `
     <h2 id="${name}">${name}</h2>
-    ${a._note ? `<p data-${P}-prose>${esc(a._note)}</p>` : ''}
+    ${a._note ? `<p data-${P}-prose>${prose(a._note)}</p>` : ''}
     <table data-${P}-size="sm">
       <caption><code>${a.attribute}</code> &mdash; default <code>${a.default}</code></caption>
       <thead><tr><th scope="col">Value</th><th scope="col">Supported on</th></tr></thead>
@@ -229,7 +231,7 @@ for (const [name, c] of components) {
   const rules = c.a11y?.rules ?? [];
   writeFileSync(join(OUT, `${slug(name)}.html`), page(name, navFor(name), `
     <h1>${esc(name)}</h1>
-    ${c._note ? `<p data-${P}-prose>${esc(c._note)}</p>` : ''}
+    ${c._note ? `<p data-${P}-prose>${prose(c._note)}</p>` : ''}
 
     <h2>Matches</h2>
     <p data-${P}-prose>

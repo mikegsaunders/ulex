@@ -27,7 +27,7 @@
     justify-content: space-between;
     gap: var(--ulex-space-3);
   }
-  [data-ulex-card] > header > :is(h1, h2, h3, h4, h5, h6) {
+  :is([data-ulex-card], [data-ulex-card] > header) > :is(h1, h2, h3, h4, h5, h6) {
     margin: 0;
     font-size: var(--ulex-text-4);
   }

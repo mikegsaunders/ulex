@@ -20,10 +20,8 @@
     flex: none;
     inline-size: var(--_track-w);
     block-size: var(--_track-h);
-    /* The box is the painted track, at every size. It used to carry
-       min-block-size: 24px, which stretched the small and medium tracks to
-       the large one's height while the thumb kept its real size. The 2.5.8
-       floor is met instead by its spacing exception: the block margin below
+    /* The box is the painted track, at every size. The 2.5.8 floor is met
+       by its spacing exception: the block margin below
        reserves room for a 24px target circle centred on the track, so no
        neighbouring target can intrude on it. The width already clears 24px
        at every size. min-block-size is reset because the base layer gives
@@ -66,6 +64,10 @@
   }
   input[type="checkbox"][role="switch"]:checked::before {
     background: var(--ulex-on-tone);
+    /* On, the border merges into the fill, which would leave the thumb a
+       pixel more margin than it has inside the off state's outline. The ring
+       takes that pixel up, so the visible margin is the same in both. */
+    box-shadow: 0 0 0 1px var(--ulex-on-tone);
     transform: translateX(calc(var(--_track-w) - var(--_track-h)));
   }
 

@@ -134,15 +134,6 @@
       "danger": "data-ulex-tone=\"danger\"",
       "secondary": "data-ulex-fill=\"soft\"",
       "primary": "the default -- no attribute needed"
-    },
-    "values": {
-      "_comment": "Values ulex itself renamed. The linter names the new one rather than guessing.",
-      "data-ulex-theme": {
-        "plain": "granite",
-        "relaxed": "granite",
-        "quiet": "lichen",
-        "compact": "lichen"
-      }
     }
   },
   "rootAttributes": {

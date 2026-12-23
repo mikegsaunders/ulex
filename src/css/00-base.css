@@ -29,6 +29,7 @@
   :is(a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])) {
     min-block-size: var(--ulex-target-min);
   }
+  a[href] { align-content: center; }   /* a taller target keeps its text in the middle */
   :is(button, input, select, textarea) {
     min-inline-size: var(--ulex-target-min);
     font: inherit;

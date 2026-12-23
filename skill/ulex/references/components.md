@@ -287,13 +287,13 @@ Links, not buttons: each page is a location with a URL. The current page is aria
 ```html
 <nav data-ulex-pagination aria-label="Results">
   <ul>
-    <li><a href="#c-pagination" rel="prev">&larr; Previous</a></li>
+    <li><a href="#c-pagination" rel="prev">Previous</a></li>
     <li><a href="#c-pagination">1</a></li>
     <li><span aria-current="page">2</span></li>
     <li><a href="#c-pagination">3</a></li>
     <li aria-hidden="true">&hellip;</li>
     <li><a href="#c-pagination">27</a></li>
-    <li><a href="#c-pagination" rel="next">Next &rarr;</a></li>
+    <li><a href="#c-pagination" rel="next">Next</a></li>
   </ul>
 </nav>
 ```
@@ -307,7 +307,9 @@ Links, not buttons: each page is a location with a URL. The current page is aria
 - **The linter checks:** aria-label or aria-labelledby; focus returns to the invoker on close
 
 ```html
-<button type="button" id="g-dialog-open">Delete collection&hellip;</button>
+<div data-ulex-row>
+  <button type="button" id="g-dialog-open">Delete collection&hellip;</button>
+</div>
 <dialog id="g-dialog" aria-labelledby="g-dialog-title">
   <form method="dialog">
     <header><h2 id="g-dialog-title">Delete Maps?</h2></header>
@@ -329,7 +331,9 @@ A popover with role="menu", opened by a button carrying popovertarget. The platf
 - **The linter checks:** arrow keys move between items; Escape closes and returns focus; aria-label on the menu itself
 
 ```html
-<button popovertarget="g-menu" data-ulex-fill="outline" aria-expanded="false">Actions</button>
+<div data-ulex-row>
+  <button popovertarget="g-menu" data-ulex-fill="outline" aria-expanded="false">Actions</button>
+</div>
   <div popover id="g-menu" role="menu" aria-label="Actions for Maps">
     <button role="menuitem" type="button">Open in viewer</button>
     <button role="menuitem" type="button">Export MARC</button>
@@ -680,9 +684,11 @@ Clipped, not display:none — must stay in the accessibility tree.
 - **Axes:** —
 
 ```html
-<button data-ulex-fill="outline">
-  Delete<span data-ulex-visually-hidden> the Maps collection</span>
-</button>
+<div data-ulex-row>
+  <button data-ulex-fill="outline">
+    Delete<span data-ulex-visually-hidden> the Maps collection</span>
+  </button>
+</div>
 ```
 
 ## skip link

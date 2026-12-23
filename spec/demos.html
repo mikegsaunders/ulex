@@ -56,7 +56,9 @@
 </template>
 
 <template data-demo="dropdown" data-group="Actions">
-  <button popovertarget="g-menu" data-ulex-fill="outline" aria-expanded="false">Actions</button>
+  <div data-ulex-row>
+    <button popovertarget="g-menu" data-ulex-fill="outline" aria-expanded="false">Actions</button>
+  </div>
     <div popover id="g-menu" role="menu" aria-label="Actions for Maps">
       <button role="menuitem" type="button">Open in viewer</button>
       <button role="menuitem" type="button">Export MARC</button>
@@ -239,13 +241,13 @@
 <template data-demo="pagination" data-group="Navigation">
   <nav data-ulex-pagination aria-label="Results">
     <ul>
-      <li><a href="#c-pagination" rel="prev">&larr; Previous</a></li>
+      <li><a href="#c-pagination" rel="prev">Previous</a></li>
       <li><a href="#c-pagination">1</a></li>
       <li><span aria-current="page">2</span></li>
       <li><a href="#c-pagination">3</a></li>
       <li aria-hidden="true">&hellip;</li>
       <li><a href="#c-pagination">27</a></li>
-      <li><a href="#c-pagination" rel="next">Next &rarr;</a></li>
+      <li><a href="#c-pagination" rel="next">Next</a></li>
     </ul>
   </nav>
 </template>
@@ -330,7 +332,9 @@
 </template>
 
 <template data-demo="dialog" data-group="Containers and layout">
-  <button type="button" id="g-dialog-open">Delete collection&hellip;</button>
+  <div data-ulex-row>
+    <button type="button" id="g-dialog-open">Delete collection&hellip;</button>
+  </div>
   <dialog id="g-dialog" aria-labelledby="g-dialog-title">
     <form method="dialog">
       <header><h2 id="g-dialog-title">Delete Maps?</h2></header>
@@ -535,9 +539,11 @@ curl -s "https://example.org/records/$ID" | jq -r '.shelfmark'</code></pre>
 </template>
 
 <template data-demo="visuallyHidden" data-group="Text">
-  <button data-ulex-fill="outline">
-    Delete<span data-ulex-visually-hidden> the Maps collection</span>
-  </button>
+  <div data-ulex-row>
+    <button data-ulex-fill="outline">
+      Delete<span data-ulex-visually-hidden> the Maps collection</span>
+    </button>
+  </div>
 </template>
 
 <!-- ===================== Skill-only examples =====================

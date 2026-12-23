@@ -58,10 +58,10 @@
     display: inline-flex;
     align-items: center;
   }
-  /* Overlap, with a ring cut out of the one behind so the edge stays legible
+  /* Overlap, short of the initials, with a ring cut out of the one behind so the edge stays legible
      on any surface. margin, not a negative gap: gap cannot go negative. */
   [data-ulex-group="avatar"] > [data-ulex-avatar] + [data-ulex-avatar] {
-    margin-inline-start: calc(var(--_avatar-size, 2rem) * -0.3);
+    margin-inline-start: calc(var(--_avatar-size, 2rem) * -0.125);
   }
   [data-ulex-group="avatar"] > [data-ulex-avatar] {
     box-shadow: 0 0 0 2px var(--ulex-surface);

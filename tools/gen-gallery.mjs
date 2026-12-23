@@ -22,6 +22,8 @@ const { ROOT, M, P } = load();
 const BUNDLE = process.argv.includes('--bundle');
 
 const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+/* A manifest note as prose: `code` and -- are how its plain text spells them. */
+const prose = t => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/ -- /g, ' &mdash; ');
 const slug = n => n.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
 const words = n => n.replace(/([a-z0-9])([A-Z])/g, '$1 $2').toLowerCase();
 
@@ -83,8 +85,7 @@ const pageScript = `
 
   function apply() {
     SWITCHES.forEach(function (s) {
-      /* A stored value the manifest no longer lists -- a renamed theme --
-         falls back to the default rather than naming nothing. */
+      /* Storage is outside our control, so only a listed value is used. */
       var stored = s.values.indexOf(state[s.key]) >= 0 ? state[s.key] : null;
       var v = stored || (s.key === 'mode' ? hostMode() : DEFAULTS[s.key] || s.values[0]);
       root.setAttribute(s.attr, v);
@@ -141,7 +142,7 @@ const sectionFor = d => {
 ${axes.map(a => `          <span data-${P}-tag data-${P}-size="sm" data-${P}-fill="soft">${esc(a)}</span>`).join('\n')}
 ${BUNDLE ? '' : `          <a href="../docs/${slug(d.name)}.html">Reference</a>`}
         </div>
-${c._note ? `        <p data-${P}-prose data-${P}-size="sm" data-${P}-emphasis="quiet">${esc(c._note)}</p>` : ''}
+${c._note ? `        <p data-${P}-prose data-${P}-size="sm" data-${P}-emphasis="quiet">${prose(c._note)}</p>` : ''}
         ${covers}
         <div data-${P}-card>
 ${/* Verbatim: re-indenting would rewrite the inside of every <pre>. */ d.html.trim()}

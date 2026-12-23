@@ -578,6 +578,35 @@ suite('a page with no theme, or an unknown one, is still sans', async () => {
   });
 });
 
+suite('the pagination items share one line', async () => {
+  await browser.page(GALLERY, async page => {
+    const tops = await page.evaluate(() => [...document.querySelectorAll('#c-pagination li > *')].map(e => e.getBoundingClientRect().top));
+    assert.equal(new Set(tops).size, 1, `tops: ${tops}`);
+  });
+});
+
+suite('native controls keep their size, and a select its arrow', async () => {
+  await browser.page(GALLERY, async page => {
+    const r = await page.evaluate(() => {
+      const box = s => document.querySelector(s).getBoundingClientRect();
+      const field = document.querySelector('#c-field [data-ulex-field]');
+      field.insertAdjacentHTML('beforeend', '<input type="checkbox" role="switch" id="t-switch" aria-label="t">');
+      const bar = document.querySelector('#c-table [data-ulex-bar]').getBoundingClientRect();
+      const cell = document.querySelector('#c-table td[data-ulex-cell="bar"]').getBoundingClientRect();
+      return {
+        check: box('#g-digitised').width,
+        inField: box('#t-switch').width, alone: box('#c-switch input:not([data-ulex-size])').width,
+        arrow: getComputedStyle(document.querySelector('#g-collection')).backgroundImage,
+        barOff: Math.abs((bar.top + bar.bottom) - (cell.top + cell.bottom)) / 2,
+      };
+    });
+    assert.equal(r.check, 16, 'a checkbox is not stretched to the target size');
+    assert.equal(r.inField, r.alone, 'a switch in a field is still a switch');
+    assert.match(r.arrow, /gradient/, 'a select shows that it opens');
+    assert.ok(r.barOff <= 1, `a bar sits in the middle of its cell, off by ${r.barOff}px`);
+  });
+});
+
 suite('the switcher applies a choice and remembers it', async () => {
   await withGallery(async page => {
     await page.evaluate(() => {

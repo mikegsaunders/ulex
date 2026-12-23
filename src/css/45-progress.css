@@ -29,7 +29,8 @@
   progress::-webkit-progress-value { background: var(--_ink); border-radius: var(--ulex-radius-full); }
   progress::-moz-progress-bar { background: var(--_ink); border-radius: var(--ulex-radius-full); }
 
-  meter::-webkit-meter-bar { background: var(--ulex-surface-hi); border: 0; border-radius: var(--ulex-radius-full); }
+  /* Chrome lays the bar in the middle half of the element; this fills it. */
+  meter::-webkit-meter-bar { grid-row: 1 / -1; background: var(--ulex-surface-hi); border: 0; border-radius: var(--ulex-radius-full); }
   meter::-webkit-meter-optimum-value { background: var(--ulex-tone-success); border-radius: var(--ulex-radius-full); }
   meter::-webkit-meter-suboptimum-value { background: var(--ulex-tone-warning); border-radius: var(--ulex-radius-full); }
   meter::-webkit-meter-even-less-good-value { background: var(--ulex-tone-danger); border-radius: var(--ulex-radius-full); }

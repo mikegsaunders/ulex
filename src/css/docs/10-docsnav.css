@@ -42,6 +42,7 @@
     background: none;
   }
   nav[data-ulex-nav-tree] details > summary { border: 0; padding-block: 0; }
+  nav[data-ulex-nav-tree] details[open] > ul { padding-block: 0; padding-inline-end: 0; }
   nav[data-ulex-nav-tree] :is(a, summary):hover {
     background: var(--ulex-surface-hi);
     color: var(--ulex-text);
@@ -91,6 +92,7 @@
     padding-block-start: var(--ulex-space-4);
     border-block-start: 1px solid var(--ulex-edge-subtle);
   }
+  nav[data-ulex-pager]:first-child { margin-block-start: 0; }
   nav[data-ulex-pager] a {
     flex: 1 1 12rem;
     display: flex;
