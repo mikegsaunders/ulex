@@ -427,7 +427,7 @@
           <span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">tone</span>
           <a href="../docs/toast.html">Reference</a>
         </div>
-        <p data-ulex-prose data-ulex-size="sm" data-ulex-emphasis="quiet">Announced from one live region per placement, created once. The tone picks the politeness the same way alert does, so an urgent message is not read politely after whatever the user was already hearing. Auto-dismiss pauses on hover and on focus and every toast carries a close button, because content that vanishes on a timer is 2.2.1.</p>
+        <p data-ulex-prose data-ulex-size="sm" data-ulex-emphasis="quiet">Announced from a polite and an urgent live region, stacked in one corner: bottom-end unless told otherwise. The tone picks the politeness the same way alert does, so an urgent message is not read politely after whatever the user was already hearing. Auto-dismiss pauses on hover and on focus and every toast carries a close button, because content that vanishes on a timer is 2.2.1.</p>
         
         <div data-ulex-card>
 <div data-ulex-row>
@@ -1097,6 +1097,7 @@ curl -s "https://example.org/records/$ID" | jq -r '.shelfmark'</code></pre>
     <button data-ulex-fill="outline">
       Delete<span data-ulex-visually-hidden> the Maps collection</span>
     </button>
+    <span>A screen reader announces &ldquo;Delete the Maps collection&rdquo;.</span>
   </div>
         </div>
       </section>

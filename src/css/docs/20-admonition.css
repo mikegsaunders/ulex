@@ -18,25 +18,36 @@
     margin-block: var(--ulex-space-4);
     padding: var(--ulex-space-3) var(--ulex-space-4);
 
-    background: color-mix(in srgb, var(--_ink) var(--ulex-fill-soft-mix), var(--ulex-surface));
+    background: transparent;
     color: var(--ulex-text);
-    border: 1px solid var(--ulex-edge-subtle);
-    /* The tone as a stripe. It is never the only channel -- the title says
-       which kind it is in words, and the linter requires the title. */
-    border-inline-start: 3px solid var(--_ink);
-    border-radius: var(--ulex-radius-md);
+    /* The tone as a line above and below, with its symbol beside the title.
+       Neither is the only channel -- the title says which kind it is in
+       words, and the linter requires the title. */
+    border: 1px solid var(--_ink);
+    border-inline-color: transparent;   /* so it lines up with an alert */
+    border-radius: 0;
+  }
+
+  /* With a symbol, the title and everything under it share one left edge, and
+     the symbol sits in the margin that leaves. */
+  [data-ulex-admonition][data-ulex-tone]:not([data-ulex-tone="neutral"]) {
+    --_gutter: calc(var(--ulex-symbol) + var(--ulex-space-3));
+    padding-inline-start: calc(var(--ulex-space-4) + var(--_gutter));
+  }
+  [data-ulex-admonition][data-ulex-tone]:not([data-ulex-tone="neutral"]) > [data-ulex-admonition-title] {
+    gap: var(--ulex-space-3);
+    margin-inline-start: calc(-1 * var(--_gutter));
   }
 
   :is([data-ulex-stack], [data-ulex-row]) > [data-ulex-admonition] { margin-block: 0; }
 
   [data-ulex-admonition-title] {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: var(--ulex-space-2);
-    margin: 0 0 var(--ulex-space-2);
+    margin: 0 0 var(--ulex-space-1);
     font-size: var(--ulex-text-7);
     font-weight: var(--ulex-weight-semibold);
-    color: var(--_ink);
   }
 
   /* As a <summary> the title is also the control, so it takes the target
@@ -44,12 +55,32 @@
   summary[data-ulex-admonition-title] {
     min-block-size: var(--ulex-target-min);
     padding: 0;
+    align-items: center;
     cursor: pointer;
     margin-block-end: 0;
   }
-  details[data-ulex-admonition][open] > [data-ulex-admonition-title] {
-    margin-block-end: var(--ulex-space-2);
+  details[data-ulex-admonition] > summary[data-ulex-admonition-title]:hover {
+    background: transparent;
+    text-decoration: underline;
   }
+  details[data-ulex-admonition][open] > [data-ulex-admonition-title] {
+    margin-block-end: var(--ulex-space-1);
+    border: 0;
+  }
+  details[data-ulex-admonition] > :not(summary),
+  details[data-ulex-admonition][open] > :not(summary):first-of-type { padding: 0; }
+
+  /* The symbol takes the place of the accordion's marker, so the marker moves
+     to the end of the title. */
+  [data-ulex-admonition][data-ulex-tone]:not([data-ulex-tone="neutral"]) > summary::after {
+    content: "";
+    flex: none;
+    inline-size: 0; block-size: 0;
+    border-block: 4px solid transparent;
+    border-inline-start: 5px solid currentColor;
+    transition: rotate var(--ulex-transition-fast);
+  }
+  [data-ulex-admonition][open] > summary::after { rotate: 90deg; }
 
   [data-ulex-admonition] > :last-child { margin-block-end: 0; }
 }

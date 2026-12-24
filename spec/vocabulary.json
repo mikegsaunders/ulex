@@ -350,7 +350,7 @@
         "tone"
       ],
       "optIn": true,
-      "_note": "Announced from one live region per placement, created once. The tone picks the politeness the same way alert does, so an urgent message is not read politely after whatever the user was already hearing. Auto-dismiss pauses on hover and on focus and every toast carries a close button, because content that vanishes on a timer is 2.2.1.",
+      "_note": "Announced from a polite and an urgent live region, stacked in one corner: bottom-end unless told otherwise. The tone picks the politeness the same way alert does, so an urgent message is not read politely after whatever the user was already hearing. Auto-dismiss pauses on hover and on focus and every toast carries a close button, because content that vanishes on a timer is 2.2.1.",
       "a11y": {
         "rules": [
           {

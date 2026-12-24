@@ -41,10 +41,6 @@
   }
   [data-ulex-card] > p { margin: 0; }
 
-  /* A toned card marks itself with an edge rather than a wash, so the text on
-     it keeps the full contrast of ordinary body copy. */
-  [data-ulex-card][data-ulex-tone] { border-inline-start: 3px solid var(--_ink); }
-
   [data-ulex-card][data-ulex-fill="soft"] {
     background: color-mix(in srgb, var(--_ink) var(--ulex-fill-soft-mix), var(--ulex-surface));
   }
@@ -53,6 +49,10 @@
     border-color: var(--ulex-edge-control);
     box-shadow: none;
   }
+  /* A toned card marks itself with its border rather than a wash, so the text
+     on it keeps the full contrast of ordinary body copy. */
+  [data-ulex-card][data-ulex-tone] { border-color: var(--_ink); }
+
   [data-ulex-card][data-ulex-fill="ghost"] {
     background: transparent;
     border-color: transparent;
@@ -69,5 +69,5 @@
     color: inherit;
     min-block-size: var(--ulex-target-min);
   }
-  a[data-ulex-card]:hover { border-color: var(--ulex-edge-control); }
+  a[data-ulex-card]:not([data-ulex-tone]):hover { border-color: var(--ulex-edge-control); }
 }

@@ -160,7 +160,7 @@ Every example is the markup the ulex gallery renders and the linter passes.
 
 ## toast
 
-Announced from one live region per placement, created once. The tone picks the politeness the same way alert does, so an urgent message is not read politely after whatever the user was already hearing. Auto-dismiss pauses on hover and on focus and every toast carries a close button, because content that vanishes on a timer is 2.2.1.
+Announced from a polite and an urgent live region, stacked in one corner: bottom-end unless told otherwise. The tone picks the politeness the same way alert does, so an urgent message is not read politely after whatever the user was already hearing. Auto-dismiss pauses on hover and on focus and every toast carries a close button, because content that vanishes on a timer is 2.2.1.
 
 - **Write it as:** `[data-ulex-toast]`
 - **Axes:** tone
@@ -688,6 +688,7 @@ Clipped, not display:none — must stay in the accessibility tree.
   <button data-ulex-fill="outline">
     Delete<span data-ulex-visually-hidden> the Maps collection</span>
   </button>
+  <span>A screen reader announces &ldquo;Delete the Maps collection&rdquo;.</span>
 </div>
 ```
 

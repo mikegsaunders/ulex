@@ -1,6 +1,7 @@
 /* Toast -- a transient message, announced once.
  *
- * One live region per placement, created on first use. The tone chooses the
+ * One stack per placement, created on first use, with a polite live region and
+ * an urgent one. The tone chooses the
  * politeness exactly as it does for alert, so an urgent message is not queued
  * politely behind whatever the user was already hearing.
  *
@@ -13,33 +14,40 @@
 
 @layer ulex.components {
 
-  :where([data-ulex-toast-region]) {
+  /* The stack is placed; the live regions inside it only hold their toasts. */
+  :where([data-ulex-toast-placement]) {
     position: fixed;
     z-index: var(--ulex-z-modal);
-    display: flex;
-    flex-direction: column;
-    gap: var(--ulex-space-2);
-    padding: var(--ulex-space-4);
-    /* The region spans the edge so toasts line up, but only the toasts
+    /* Half a gap less, because each toast carries half a gap of its own. An
+       empty region then takes no room, and is never hidden, which would stop
+       it announcing. */
+    padding: calc(var(--ulex-space-4) - var(--ulex-space-1));
+    /* The stack spans the edge so toasts line up, but only the toasts
        themselves take the pointer -- the rest of the page stays clickable. */
     pointer-events: none;
     max-inline-size: min(26rem, 100vw);
   }
-  [data-ulex-toast-region] > * { pointer-events: auto; }
+  [data-ulex-toast-placement],
+  [data-ulex-toast-placement] > [data-ulex-toast-region] {
+    display: flex;
+    flex-direction: column;
+  }
+  [data-ulex-toast-region] > * { pointer-events: auto; margin-block: var(--ulex-space-1); }
 
-  [data-ulex-toast-region][data-ulex-toast-placement^="top"]    { inset-block-start: 0; }
-  [data-ulex-toast-region][data-ulex-toast-placement^="bottom"] { inset-block-end: 0;
-                                                                  flex-direction: column-reverse; }
-  [data-ulex-toast-region][data-ulex-toast-placement$="start"]  { inset-inline-start: 0; }
-  [data-ulex-toast-region][data-ulex-toast-placement$="end"]    { inset-inline-end: 0; }
-  [data-ulex-toast-region][data-ulex-toast-placement$="center"] {
+  [data-ulex-toast-placement^="top"]    { inset-block-start: 0; }
+  [data-ulex-toast-placement^="bottom"] { inset-block-end: 0; }
+  [data-ulex-toast-placement^="bottom"],
+  [data-ulex-toast-placement^="bottom"] > [data-ulex-toast-region] { flex-direction: column-reverse; }
+  [data-ulex-toast-placement$="start"]  { inset-inline-start: 0; }
+  [data-ulex-toast-placement$="end"]    { inset-inline-end: 0; }
+  [data-ulex-toast-placement$="center"] {
     inset-inline: 0;
     margin-inline: auto;
-    align-items: center;
+    inline-size: fit-content;
   }
 
   :where([data-ulex-toast]) {
-    --_ink: var(--ulex-text-dim);
+    --_ink: var(--ulex-edge-control);
 
     display: flex;
     align-items: flex-start;
@@ -52,10 +60,10 @@
 
     background: var(--ulex-surface-hi);
     color: var(--ulex-text);
-    border: 1px solid var(--ulex-edge-subtle);
-    /* The tone as an edge rather than a wash: it must read at AA against the
-       surface, and a coloured stripe is a second channel the text can keep. */
-    border-inline-start: 3px solid var(--_ink);
+    /* A toast floats over the page, so unlike an alert it needs a whole box.
+       The tone is its edge rather than a wash, which keeps the text on a
+       plain surface. */
+    border: 1px solid var(--_ink);
     border-radius: var(--ulex-radius-md);
     box-shadow: var(--ulex-shadow-lg);
   }
@@ -68,8 +76,13 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    padding: 0;
+    /* level with the first line of the message */
+    margin-block: calc((var(--ulex-text-8) * var(--ulex-leading) - var(--ulex-target-min)) / 2);
 
     font: inherit;
+    font-size: 1.25rem;
+    line-height: 1;
     color: var(--ulex-text-subtle);
     background: transparent;
     border: 0;

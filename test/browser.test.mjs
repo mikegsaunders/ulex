@@ -233,8 +233,8 @@ suite('toast: the tone chooses the politeness, and it can be dismissed', async (
     await page.click('#toast-ok');
     await page.wait(150);
     assert.deepEqual(await page.evaluate(() => {
-      const r = document.querySelector('[data-ulex-toast-region]');
       const t = document.querySelector('[data-ulex-toast]');
+      const r = t.closest('[data-ulex-toast-region]');
       return { role: r.getAttribute('role'), live: r.getAttribute('aria-live'),
                tone: t.getAttribute('data-ulex-tone'),
                close: !!t.querySelector('[data-ulex-toast-close]') };
@@ -244,7 +244,7 @@ suite('toast: the tone chooses the politeness, and it can be dismissed', async (
     await page.click('#toast-bad');
     await page.wait(150);
     assert.ok(await page.evaluate(() =>
-      !!document.querySelector('[data-ulex-toast-region][role=alert][aria-live=assertive]')),
+      !!document.querySelector('[data-ulex-toast-region][role=alert][aria-live=assertive] > [data-ulex-tone=danger]')),
       'danger gets its own assertive region, not the polite queue');
 
     /* 2.2.1 -- the close button is what makes the timer optional. */
@@ -742,5 +742,86 @@ suite('strong emphasis adds weight and keeps the tone; quiet mutes it', async ()
     assert.equal(r.strong, r.plain, 'danger + strong keeps the danger colour');
     assert.equal(r.strongWeight, '600', 'and gets louder in weight');
     assert.notEqual(r.quiet, r.plain, 'danger + quiet is muted');
+  });
+});
+
+suite('callouts mark their tone with a symbol and an even border', async () => {
+  await withGallery(async page => {
+    const r = await page.evaluate(() => {
+      const tones = ['accent', 'danger', 'success', 'warning', 'info'];
+      const box = document.createElement('div');
+      box.innerHTML = ['alert', 'toast', 'admonition', 'card'].map(c => [...tones, 'neutral'].map(t =>
+        `<div data-ulex-${c} data-ulex-tone="${t}"><p data-ulex-admonition-title>x</p></div>`).join('')).join('');
+      document.querySelector('main').append(box);
+      const out = {};
+      for (const c of ['alert', 'toast', 'admonition', 'card']) {
+        const els = [...box.querySelectorAll(`[data-ulex-${c}]`)];
+        const mark = e => getComputedStyle(c === 'admonition' ? e.firstElementChild : e, '::before');
+        out[c] = {
+          uneven: els.filter(e => { const s = getComputedStyle(e); return s.borderLeftWidth !== s.borderRightWidth; }).length,
+          shapes: new Set(els.slice(0, 5).map(e => mark(e).maskImage).filter(m => m.startsWith('url'))).size,
+          neutral: mark(els[5]).content,
+        };
+      }
+      box.remove();
+      return out;
+    });
+    for (const [c, v] of Object.entries(r)) {
+      assert.equal(v.uneven, 0, `${c}: no bar down one side`);
+      assert.equal(v.shapes, c === 'card' ? 0 : 5, `${c}: a different symbol for each tone`);
+      assert.equal(v.neutral, 'none', `${c}: neutral has no symbol`);
+    }
+  });
+});
+
+suite('alert symbols line up, whatever the fill', async () => {
+  await withGallery(async page => {
+    const xs = await page.evaluate(() => {
+      const box = document.createElement('div');
+      box.innerHTML = ['', 'soft', 'solid', 'outline', 'ghost'].map(f =>
+        `<div data-ulex-alert data-ulex-tone="info" ${f && `data-ulex-fill="${f}"`}><span>x</span></div>`).join('') +
+        '<div data-ulex-admonition data-ulex-tone="info"><p data-ulex-admonition-title><span>x</span></p></div>';
+      document.querySelector('main').append(box);
+      const at = [...box.querySelectorAll('span')].map(e => e.getBoundingClientRect().left);
+      box.remove();
+      return at;
+    });
+    assert.equal(new Set(xs).size, 1, `text starts at ${xs.join(', ')}`);
+  });
+});
+
+suite('hidden text does not widen a button', async () => {
+  await withGallery(async page => {
+    const r = await page.evaluate(() => {
+      const w = html => {
+        const b = document.createElement('button');
+        b.innerHTML = html;
+        document.querySelector('main').append(b);
+        const n = b.getBoundingClientRect().width;
+        b.remove();
+        return n;
+      };
+      const h = '<span data-ulex-visually-hidden> the Maps collection</span>';
+      return { plain: w('Delete'), after: w(`Delete${h}\n  `), before: w(`\n${h}Delete`),
+               icon: w('<i>x</i>Delete'), iconHidden: w(`<i>x</i>Delete${h}\n`) };
+    });
+    assert.equal(r.after, r.plain);
+    assert.equal(r.before, r.plain);
+    assert.equal(r.iconHidden, r.icon);
+  });
+});
+
+suite('toast: polite and urgent share a corner without overlapping', async () => {
+  await withPage(async page => {
+    const boxes = await page.evaluate(() => {
+      for (const tone of ['success', 'danger', 'success', 'warning']) window.ulex.toast(tone, { tone, duration: 0 });
+      return [...document.querySelectorAll('[data-ulex-toast]')].map(t => {
+        const { top, bottom, right } = t.getBoundingClientRect();
+        return { top, bottom, right, h: innerHeight, w: document.documentElement.clientWidth };
+      }).sort((a, b) => a.top - b.top);
+    });
+    boxes.slice(1).forEach((b, i) => assert.ok(b.top >= boxes[i].bottom, 'toasts are stacked'));
+    const last = boxes.at(-1);
+    assert.ok(last.h - last.bottom < 24 && last.w - last.right < 24, 'in the bottom right corner by default');
   });
 });

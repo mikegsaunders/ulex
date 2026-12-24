@@ -1,7 +1,8 @@
 /* Toast.
  *
- * One live region per placement, created on first use and reused after, so a
- * page never accumulates regions. The tone chooses the politeness the same way
+ * One stack per placement, created on first use and reused after, holding a
+ * polite live region and an urgent one. The stack is what is positioned, so
+ * the two never cover each other. The tone chooses the politeness the same way
  * alert does: danger and warning are role="alert", everything else is
  * role="status", and that pairing is declared in the manifest rather than
  * guessed here.
@@ -21,25 +22,30 @@
   'use strict';
 
   var URGENT = { danger: 'alert', warning: 'alert' };
-  var DEFAULT_PLACEMENT = 'top-end';
+  var DEFAULT_PLACEMENT = 'bottom-end';
   var DEFAULT_DURATION = 6000;
 
-  function regionFor(placement, urgent) {
-    var role = urgent ? 'alert' : 'status';
-    var sel = '[data-ulex-toast-region][data-ulex-toast-placement="' + placement +
-              '"][role="' + role + '"]';
-    var region = document.querySelector(sel);
-    if (region) return region;
-
-    region = document.createElement('div');
-    region.setAttribute('data-ulex-toast-region', '');
-    region.setAttribute('data-ulex-toast-placement', placement);
+  function region(urgent) {
+    var el = document.createElement('div');
+    el.setAttribute('data-ulex-toast-region', '');
     /* role and aria-live together: role carries the semantics, aria-live is
        what older screen readers actually watch. */
-    region.setAttribute('role', role);
-    region.setAttribute('aria-live', urgent ? 'assertive' : 'polite');
-    document.body.appendChild(region);
-    return region;
+    el.setAttribute('role', urgent ? 'alert' : 'status');
+    el.setAttribute('aria-live', urgent ? 'assertive' : 'polite');
+    return el;
+  }
+
+  function regionFor(placement, urgent) {
+    var stack = document.querySelector('[data-ulex-toast-placement="' + placement + '"]');
+    if (!stack) {
+      stack = document.createElement('div');
+      stack.setAttribute('data-ulex-toast-placement', placement);
+      /* Urgent first, which the stylesheet puts nearest the edge. */
+      stack.appendChild(region(true));
+      stack.appendChild(region(false));
+      document.body.appendChild(stack);
+    }
+    return stack.children[urgent ? 0 : 1];
   }
 
   function dismiss(toast) {

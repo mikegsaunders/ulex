@@ -123,11 +123,31 @@
      not a label. */
   :is(button, a[data-ulex-button])[data-ulex-shape="square"] {
     padding-inline: 0;
+    padding-block: 0;
     aspect-ratio: 1;
     min-inline-size: max(2.25rem, var(--ulex-target-min));
+    /* A symbol at label size reads as punctuation. Drawn at a little over
+       half the button, it carries the weight of the words beside it. */
+    font-size: 1.375rem;
+    line-height: 1;
   }
-  [data-ulex-shape="square"][data-ulex-size="sm"] { min-inline-size: max(1.75rem, var(--ulex-target-min)); }
-  [data-ulex-shape="square"][data-ulex-size="lg"] { min-inline-size: max(2.75rem, var(--ulex-target-min)); }
+  :is(button, a[data-ulex-button])[data-ulex-shape="square"][data-ulex-size="sm"] {
+    min-inline-size: max(1.75rem, var(--ulex-target-min));
+    font-size: 1.125rem;
+  }
+  :is(button, a[data-ulex-button])[data-ulex-shape="square"][data-ulex-size="lg"] {
+    min-inline-size: max(2.75rem, var(--ulex-target-min));
+    font-size: 1.625rem;
+  }
+
+  /* Hidden text takes no room. Out of flow, as it is elsewhere, it leaves a
+     line break before </button> to count as an item of its own and earn a gap;
+     so here it stays in the row and gives back its width and one gap. */
+  :is(button, a[data-ulex-button]) > [data-ulex-visually-hidden]:not(:focus):not(:active) {
+    position: static;
+    flex: none;
+    margin-inline: calc(-1 * var(--ulex-space-2)) -1px;
+  }
 
   /* ---------- states ----------------------------------------------------- */
 

@@ -60,6 +60,7 @@
     /* 2.5.8 Target Size (Minimum), AA. CSS px, deliberately: the success
        criterion is defined in CSS px, not in the user's font size. */
     --ulex-target-min: 24px;
+    --ulex-symbol: 1.25rem;           /* the tone symbol on alerts, toasts and admonitions */
 
     --ulex-ring-width: 2px;           /* 2.4.13 floor */
     --ulex-ring-offset: 2px;
