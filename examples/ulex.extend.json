@@ -39,7 +39,7 @@
       "match": [
         "[data-ex-split]"
       ],
-      "_note": "A scan beside the fields that describe it, as in paratext's review screens; one column below the shell's breakpoint."
+      "_note": "A scan beside the fields that describe it; one column below the shell's breakpoint."
     },
     "splitMedia": {
       "match": [

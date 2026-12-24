@@ -63,4 +63,10 @@
     padding: var(--ulex-space-3) var(--ulex-space-4);
     font-size: var(--ulex-text-5);
   }
+
+  /* A transparent rule is drawn in forced colours, so every tab would have one. */
+  @media (forced-colors: active) {
+    [role="tablist"] [role="tab"] { border-block-end-color: Canvas; }
+    [role="tablist"] [role="tab"][aria-selected="true"] { border-block-end-color: Highlight; }
+  }
 }

@@ -160,7 +160,7 @@ Every example is the markup the ulex gallery renders and the linter passes.
 
 ## toast
 
-Announced from a polite and an urgent live region, stacked in one corner: bottom-end unless told otherwise. The tone picks the politeness the same way alert does, so an urgent message is not read politely after whatever the user was already hearing. Auto-dismiss pauses on hover and on focus and every toast carries a close button, because content that vanishes on a timer is 2.2.1.
+Announced from a polite and an urgent live region, stacked in one corner: bottom-end unless told otherwise. The tone picks the politeness the same way alert does, so an urgent message is not read politely after whatever the user was already hearing. Auto-dismiss pauses on hover and on focus and every toast carries a close button, because content that vanishes on a timer is 2.2.1. Show one from script: ulex.toast("Saved", { tone: "success" }) returns the element. Its options are tone, placement (top or bottom, then start, center or end), duration in milliseconds (6000 by default, 0 to stay until dismissed) and closeLabel.
 
 - **Write it as:** `[data-ulex-toast]`
 - **Axes:** tone
@@ -300,7 +300,7 @@ Links, not buttons: each page is a location with a URL. The current page is aria
 
 ## dialog
 
-
+Open it from script with showModal(), which supplies the backdrop, the focus trap and Escape. A button inside a form with method="dialog" closes it.
 
 - **Write it as:** `dialog`
 - **Axes:** size
@@ -632,7 +632,7 @@ One band of a bar. It has no semantic element to stand on, so it carries an expl
 
 ## tabs
 
-Styled from the ARIA roles: role="tablist", role="tab" and role="tabpanel" already say what this is. The tablist carries size and, to switch several groups together, data-ulex-tabs-sync; each tab names its panel with aria-controls. With no script every panel stays visible, so nothing is hidden behind a control that does not work. Tabs in synced groups are matched by visible label, or by data-ulex-tab-key where the labels differ.
+Styled from the ARIA roles: role="tablist", role="tab" and role="tabpanel" already say what this is. The tablist carries size and, to switch several groups together, data-ulex-tabs-sync; each tab names its panel with aria-controls. With no script every panel stays visible, so nothing is hidden behind a control that does not work. Tabs in synced groups are matched by visible label, or by data-ulex-tab-key where the labels differ. Tabs added after the page has loaded need ulex.tabs.init(tablist).
 
 - **Write it as:** `[role="tablist"]`
 - **Axes:** size
@@ -720,6 +720,5 @@ Opt-in with data-ulex-tooltip, and never derived from [title]: a global [title] 
           data-ulex-tooltip="Dismissible with Escape, hoverable, and it stays until you leave.">
     Hover or focus me
   </button>
-  <span data-ulex-badge data-ulex-fill="soft" data-ulex-tooltip="Never derived from [title].">opt-in only</span>
 </div>
 ```

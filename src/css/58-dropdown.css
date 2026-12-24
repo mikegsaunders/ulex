@@ -23,6 +23,10 @@
 
     min-inline-size: 10rem;
     max-inline-size: min(20rem, calc(100vw - var(--ulex-space-4)));
+    /* A menu taller than the window scrolls, clear of both edges. */
+    max-block-size: calc(100vh - 2 * var(--ulex-space-1));
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: var(--ulex-space-1);
 
     background: var(--ulex-surface-hi);

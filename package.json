@@ -1,21 +1,23 @@
 {
   "name": "@ulex/core",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "A lightweight, opinionated HTML + CSS UI library with a closed, lintable vocabulary and WCAG 2.2 AA, with AAA text contrast, as a build gate",
+  "keywords": ["css", "html", "ui", "design-system", "accessibility", "wcag", "linter", "agents"],
   "license": "MIT",
+  "author": "Mike Saunders",
   "type": "module",
   "files": [
     "dist/ulex.css",
     "dist/ulex.js",
     "dist/ulex-docs.css",
     "dist/ulex-docs.js",
-    "src",
-    "spec",
+    "spec/vocabulary.json",
     "skill/ulex",
-    "AGENTS.md",
     "tools/lint.mjs",
     "tools/check-extensions.mjs",
     "tools/vocabulary.mjs",
+    "tools/themes.mjs",
+    "src/css/01-themes.css",
     "tools/html.mjs",
     "tools/cli.mjs"
   ],
@@ -25,6 +27,9 @@
     "./vocabulary.json": "./spec/vocabulary.json",
     "./ulex-docs.css": "./dist/ulex-docs.css",
     "./ulex-docs.js": "./dist/ulex-docs.js"
+  },
+  "engines": {
+    "node": ">=22"
   },
   "scripts": {
     "check": "make check",

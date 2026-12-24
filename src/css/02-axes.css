@@ -81,7 +81,7 @@
  * tone selects *meaning* -- danger, success. emphasis selects *loudness*, and
  * the two are orthogonal: a figure can be quiet without being neutral, and
  * danger stays danger whether it is shouted or muttered. Collapsing loudness
- * into tone was the alternative considered in ULX-2 and rejected, because it
+ * into tone was the alternative considered and rejected, because it
  * would make the tone enum mean two things and the axes exist to each mean one.
  *
  * `quiet` replaces the text colour with the subtle level, whatever the tone;

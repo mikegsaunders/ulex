@@ -28,6 +28,8 @@
   var DEFAULT_PLACEMENT = 'bottom-end';
   var DEFAULT_DURATION = 6000;
 
+  var stacks = {};      /* placement -> its stack */
+
   function region(urgent) {
     var el = document.createElement('div');
     el.setAttribute('data-ulex-toast-region', '');
@@ -35,6 +37,8 @@
        what older screen readers actually watch. */
     el.setAttribute('role', urgent ? 'alert' : 'status');
     el.setAttribute('aria-live', urgent ? 'assertive' : 'polite');
+    /* Read the new toast, not every toast still showing. */
+    el.setAttribute('aria-atomic', 'false');
     return el;
   }
 
@@ -46,10 +50,22 @@
     return (active && active.closest('dialog:modal')) || modals[modals.length - 1] || document.body;
   }
 
+  /* A dialog can be taken off the page while open, with the toasts in it and no
+     event to say so. Watched for only while a stack is inside one. */
+  var removals = 'MutationObserver' in window && new MutationObserver(function () {
+    each(function (stack) { if (!stack.isConnected) settle(stack); });
+  });
+
+  function each(fn) { Object.keys(stacks).forEach(function (k) { fn(stacks[k]); }); }
+
   function settle(stack) {
     var to = host();
     if (stack.parentNode === to) return;
     to.appendChild(stack);
+    if (removals) {
+      if (to === document.body) removals.disconnect();
+      else removals.observe(document.body, { childList: true, subtree: true });
+    }
     /* The top layer, so a dialog neither covers nor clips it. Moving a popover
        closes it, hence showing it again here. */
     if (stack.showPopover) {
@@ -60,7 +76,7 @@
 
   function settleAll(e) {
     if (e.target.localName !== 'dialog') return;
-    document.querySelectorAll('[data-ulex-toast-placement]').forEach(settle);
+    each(settle);
   }
   /* Neither event bubbles. Browsers without toggle on dialogs still move the
      stack at the next toast. */
@@ -68,9 +84,9 @@
   document.addEventListener('close', settleAll, true);
 
   function regionFor(placement, urgent) {
-    var stack = document.querySelector('[data-ulex-toast-placement="' + placement + '"]');
+    var stack = stacks[placement];
     if (!stack) {
-      stack = document.createElement('div');
+      stack = stacks[placement] = document.createElement('div');
       stack.setAttribute('data-ulex-toast-placement', placement);
       /* Urgent first, which the stylesheet puts nearest the edge. */
       stack.appendChild(region(true));

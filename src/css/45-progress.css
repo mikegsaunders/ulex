@@ -51,4 +51,9 @@
     }
     @keyframes ulex-indeterminate { from { background-position: 150% 0; } to { background-position: -50% 0; } }
   }
+
+  /* The bar is the information, and forced colours would remove it. */
+  @media (forced-colors: active) {
+    :is(progress, meter) { forced-color-adjust: none; --_ink: Highlight; border: 1px solid CanvasText; }
+  }
 }

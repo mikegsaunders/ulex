@@ -14,6 +14,14 @@
    * exists in the HTML but cannot copy is worse than none: it is a control
    * that lies. Line numbers are a CSS counter, so what is copied is the code.
    */
+  function codeOf(pre) {
+    /* A numbered block has one span per line, and may have nothing between. */
+    var lines = pre.parentNode.getAttribute('data-ulex-code') === 'numbered' ? pre.querySelectorAll('code > span') : [];
+    return lines.length
+      ? Array.prototype.map.call(lines, function (l) { return l.textContent.replace(/\n$/, ''); }).join('\n')
+      : pre.textContent;
+  }
+
   document.querySelectorAll('[data-ulex-code]').forEach(function (block) {
     var pre = block.querySelector('pre');
     if (!pre) return;
@@ -26,20 +34,26 @@
     var button = document.createElement('button');
     button.type = 'button';
     button.setAttribute('data-ulex-code-copy', '');
-    button.textContent = 'Copy';
 
-    var label = block.getAttribute('aria-label') || 'code';
-    button.setAttribute('aria-label', 'Copy ' + label);
+    /* The confirmation is the button's own name, so it is announced by the
+       element that was activated -- no second live region. */
+    var timer;
+    function say(text, name) {
+      button.textContent = text;
+      button.setAttribute('aria-label', name || text);
+    }
+    function reset() { say('Copy', 'Copy ' + (block.getAttribute('aria-label') || 'code')); }
+    function report(text) {
+      say(text);
+      clearTimeout(timer);
+      timer = setTimeout(reset, 2000);
+    }
+    reset();
 
     button.addEventListener('click', function () {
-      navigator.clipboard.writeText(pre.textContent).then(function () {
-        /* The confirmation is the button's own name, so it is announced by
-           the same element that was activated -- no second live region. */
-        button.textContent = 'Copied';
-        setTimeout(function () { button.textContent = 'Copy'; }, 2000);
-      }, function () {
-        button.textContent = 'Press Ctrl+C';
-      });
+      navigator.clipboard.writeText(codeOf(pre)).then(
+        function () { report('Copied'); },
+        function () { report('Press Ctrl+C'); });
     });
 
     block.appendChild(button);
@@ -58,7 +72,9 @@
     var byId = {};
     var targets = [];
     links.forEach(function (a) {
-      var el = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+      var id = a.hash.slice(1);
+      try { id = decodeURIComponent(id); } catch (e) { /* a bare % in the id */ }
+      var el = document.getElementById(id);
       if (!el) return;
       byId[el.id] = a;
       targets.push(el);
@@ -86,8 +102,10 @@
       /* At the foot of the page the last section can never reach the top —
          there is no scroll left to give it — so geometry alone would leave
          the entry above it marked while the reader is plainly looking at the
-         last one. Being at the bottom is the answer to that. */
-      if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+         last one. Being at the bottom is the answer to that, on a page that
+         scrolls at all. */
+      var height = document.documentElement.scrollHeight;
+      if (height > innerHeight + 2 && scrollY + innerHeight >= height - 2) {
         current = targets[targets.length - 1];
       }
 

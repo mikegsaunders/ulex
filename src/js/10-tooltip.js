@@ -97,7 +97,14 @@
     hideTimer = setTimeout(hide, HIDE_DELAY);
   }
 
+  /* A control taken off the page sends no mouseout. */
+  function settle() {
+    if (!current) return;
+    if (current.isConnected) place(current); else hide();
+  }
+
   document.addEventListener('mouseover', function (e) {
+    if (current && !current.isConnected) hide();
     var t = e.target.closest && e.target.closest('[data-ulex-tooltip]');
     if (t) show(t);
   });
@@ -120,8 +127,8 @@
     if (e.key === 'Escape' && current) { e.preventDefault(); e.stopPropagation(); hide(); }
   }, true);
 
-  window.addEventListener('scroll', function () { if (current) place(current); }, true);
-  window.addEventListener('resize', function () { if (current) place(current); });
+  window.addEventListener('scroll', settle, true);
+  window.addEventListener('resize', settle);
 
   window.ulex = window.ulex || {};
   window.ulex.tooltip = { show: show, hide: hide };

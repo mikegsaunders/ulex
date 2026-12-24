@@ -1363,6 +1363,125 @@ suite('a reading page: one centred column, text that steps with size, and headin
   assert.equal(r.codeSize, 0);
 });
 
+/* Contrast of an element's text against whatever is painted behind it. */
+const MEASURE = `window.contrast = el => {
+  const c = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  const px = v => { c.clearRect(0, 0, 1, 1); c.fillStyle = v; c.fillRect(0, 0, 1, 1); return [...c.getImageData(0, 0, 1, 1).data]; };
+  let b = el; while (px(getComputedStyle(b).backgroundColor)[3] < 255 && b.parentElement) b = b.parentElement;
+  const l = v => px(v).slice(0, 3).map(x => x / 255).map(x => x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)
+    .reduce((s, x, i) => s + x * [0.2126, 0.7152, 0.0722][i], 0);
+  const [x, y] = [l(getComputedStyle(el).color), l(getComputedStyle(b).backgroundColor)].sort((p, q) => q - p);
+  return +((x + 0.05) / (y + 0.05)).toFixed(2);
+}`;
+
+suite('everything inside a solid alert, and in a region with its own theme, is readable [1.4.6]', async () => {
+  const inside = '<p>Text <a href="#x">link</a> <code>code</code></p><button data-ulex-fill="outline">Retry</button><button data-ulex-fill="ghost">Hide</button><button>Go</button>';
+  const regions = ['lichen', 'granite', 'chalk'].map(t => `<section data-ulex-theme="${t}">${inside}` +
+    ['neutral', 'accent', 'danger', 'success', 'warning', 'info'].map(n => `<div data-ulex-alert role="status" data-ulex-tone="${n}" data-ulex-fill="solid">${inside}</div>`).join('') +
+    `<div data-ulex-card>${inside}</div></section>`).join('');
+  const low = await probe(regions + `<section data-ulex-theme="lichen" data-ulex-card>${inside}</section>`, async page => {
+    await page.evaluate(new Function(MEASURE));
+    return page.evaluate(() => ['granite', 'chalk'].flatMap(outer => {
+      document.documentElement.setAttribute('data-ulex-theme', outer);
+      return [...document.querySelectorAll('main :is(p, a, code, button)')].map(e => [contrast(e), outer,
+        e.closest('section').getAttribute('data-ulex-theme'), e.closest('[data-ulex-alert]')?.getAttribute('data-ulex-tone'), e.outerHTML.slice(0, 40)]).filter(r => r[0] < 7);
+    }));
+  });
+  assert.deepEqual(low, []);
+});
+
+const TABS = '<div role="tablist" aria-label="t" id="tl">' + ['a', 'b', 'c'].map(k =>
+  `<button role="tab" id="t-${k}" aria-controls="p-${k}" aria-selected="${k === 'a'}"${k === 'b' ? ' disabled' : ''}>${k}</button>`).join('') + '</div>' +
+  ['a', 'b', 'c'].map(k => `<div role="tabpanel" id="p-${k}">${k}</div>`).join('');
+
+suite('tabs step over a disabled tab, leave modified arrows alone, and follow the writing direction', async () => {
+  await probe(TABS, async page => {
+    const on = () => page.evaluate(() => document.activeElement.id + ' ' + document.querySelector('main [aria-selected="true"]').id);
+    const arrow = (key, mods = {}) => page.evaluate(new Function(`document.activeElement.dispatchEvent(new KeyboardEvent('keydown', ${JSON.stringify({ key, bubbles: true, cancelable: true, ...mods })}))`));
+    await page.evaluate(() => { const l = document.getElementById('tl'); ulex.tabs.init(l); ulex.tabs.init(l); document.getElementById('t-a').focus(); });
+    await arrow('ArrowRight', { altKey: true });
+    assert.equal(await on(), 't-a t-a');
+    await arrow('ArrowRight');
+    assert.equal(await on(), 't-c t-c');
+    await page.evaluate(() => { document.getElementById('tl').dir = 'rtl'; });
+    await arrow('ArrowRight');
+    assert.equal(await on(), 't-a t-a');
+  });
+});
+
+suite('a tooltip goes when its control does', async () => {
+  const left = await probe('<button data-ulex-tooltip="Tip" id="b">x</button><p id="p">y</p>', page => page.evaluate(() => {
+    const over = id => document.getElementById(id).dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
+    over('b');
+    const shown = !document.querySelector('[role="tooltip"]').hidden;
+    document.getElementById('b').remove(); over('p');
+    return [shown, !document.querySelector('[role="tooltip"]').hidden];
+  }));
+  assert.deepEqual(left, [true, false]);
+});
+
+suite('a menu shared by two buttons opens at the one pressed, and scrolls when it is taller than the window', async () => {
+  const menu = id => `<div popover role="menu" id="${id}">${'<button role="menuitem">Item</button>'.repeat(40)}</div>`;
+  const r = await probe(`<div data-ulex-stack><button popovertarget="m" id="one">One</button><button popovertarget="m" id="two">Two</button></div>${menu('m')}`, async page => {
+    await page.evaluate(() => document.getElementById('two').click());
+    await page.wait(100);
+    return page.evaluate(() => {
+      const m = document.getElementById('m'), b = m.getBoundingClientRect();
+      m.lastElementChild.focus();
+      return { expanded: ['one', 'two'].map(i => document.getElementById(i).getAttribute('aria-expanded')), top: b.top, bottom: b.bottom,
+        last: m.lastElementChild.getBoundingClientRect().bottom, h: innerHeight };
+    });
+  });
+  assert.deepEqual(r.expanded, ['false', 'true']);
+  assert.ok(r.top >= 0 && r.bottom <= r.h && r.last <= r.h, JSON.stringify(r));
+});
+
+suite('toasts outlive a dialog taken off the page, and are read one at a time', async () => {
+  const r = await probe('<dialog id="d" closedby="any" aria-label="d"><p>x</p></dialog>', async page => {
+    await page.evaluate(() => { const d = document.getElementById('d'); d.showModal(); ulex.toast('Saved', { duration: 0 }); });
+    await page.wait(50);
+    await page.evaluate(() => { document.getElementById('d').remove(); });
+    await page.wait(50);
+    return page.evaluate(() => { const t = document.querySelector('[data-ulex-toast]');
+      return [!!t && t.getClientRects().length > 0, t && t.parentNode.getAttribute('aria-atomic')]; });
+  });
+  assert.deepEqual(r, [true, 'false']);
+});
+
+suite('copying a numbered block keeps its lines, and the button says it copied', async () => {
+  const r = await withDocs(async page => {
+    await page.evaluate(() => {
+      const src = document.querySelector('[data-ulex-code]:has([data-ulex-code-copy])');
+      src.setAttribute('data-ulex-code', 'numbered');
+      src.querySelector('pre').innerHTML = '<code><span>one</span><span>two</span></code>';
+      navigator.clipboard.writeText = t => { window.copied = t; return Promise.resolve(); };
+      window.b = src.querySelector('[data-ulex-code-copy]'); b.click();
+    });
+    await page.wait(50);
+    return page.evaluate(() => [window.copied, b.getAttribute('aria-label')]);
+  });
+  assert.deepEqual(r, ['one\ntwo', 'Copied']);
+});
+
+suite('in forced colours a bar is still drawn, and one tab is marked', async () => {
+  const r = await probe(TABS + '<progress id="pr" value="1" max="2" aria-label="p"></progress>', async page => {
+    await page.media([{ name: 'forced-colors', value: 'active' }]);
+    return page.evaluate(() => ({ adjust: getComputedStyle(document.getElementById('pr')).forcedColorAdjust,
+      rules: ['t-a', 't-c'].map(i => getComputedStyle(document.getElementById(i)).borderBlockEndColor) }));
+  });
+  assert.equal(r.adjust, 'none');
+  assert.notEqual(r.rules[0], r.rules[1]);
+});
+
+test('the bundles load without a page, and only start once', async () => {
+  for (const f of ['ulex', 'ulex-docs']) {
+    const src = readFileSync(join(ROOT, `dist/${f}.js`), 'utf8');
+    assert.doesNotThrow(() => new Function('document', 'window', src)(undefined, undefined), f);
+    const untouched = new Proxy({}, { get() { throw new Error(`${f} started twice`); } });
+    new Function('document', 'window', src)(untouched, { ulex: { started: true, docsStarted: true } });
+  }
+});
+
 /* ---------- run ---------- */
 
 describe('in a browser', { concurrency: Math.max(1, Math.floor(availableParallelism() * 0.75)), skip: !EXE }, () => {

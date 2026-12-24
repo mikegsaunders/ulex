@@ -83,8 +83,18 @@ css:
 js:
 	@mkdir -p dist
 	@for f in $(JS_FILES) $(DOCS_JS_FILES); do node --check $$f || exit 1; done
-	@cat $(JS_FILES) > dist/ulex.js
-	@cat $(DOCS_JS_FILES) > dist/ulex-docs.js
+	@{ echo '(function () {'; \
+	   echo '/* Nothing to do on a server, or the second time it is loaded. */'; \
+	   echo 'if (typeof document === "undefined" || (window.ulex && window.ulex.started)) return;'; \
+	   echo '(window.ulex = window.ulex || {}).started = true;'; \
+	   cat $(JS_FILES); echo '})();'; } > dist/ulex.js
+	@{ echo '(function () {'; \
+	   echo 'if (typeof document === "undefined" || (window.ulex && window.ulex.docsStarted)) return;'; \
+	   echo '(window.ulex = window.ulex || {}).docsStarted = true;'; \
+	   echo 'function start() {'; cat $(DOCS_JS_FILES); echo '}'; \
+	   echo 'if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();'; \
+	   echo '})();'; } > dist/ulex-docs.js
+	@node --check dist/ulex.js && node --check dist/ulex-docs.js
 	@echo "dist/ulex.js: $$(wc -c < dist/ulex.js | tr -d ' ') bytes"
 
 size: css js

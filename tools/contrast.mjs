@@ -136,6 +136,20 @@ for (const [themeName, tok] of Object.entries(resolveThemes(ROOT))) {
       }
     }
   }
+  /* A soft card holds more than its own tone: any text level, or a control in
+     another tone. So everything readable is held to every tint. */
+  for (const k of [...toneKeys, '--ulex-tone-neutral']) {
+    const tint = mix(tok[k], tok['--ulex-surface'], softPct);
+    for (const t of [...textKeys, ...toneKeys, '--ulex-tone-neutral'].filter(t => t !== k && tok[t])) {
+      checks++;
+      const r = ratio(tok[t], tint);
+      const ok = r >= profile.textContrast;
+      if (!ok) failures++;
+      results.push({ theme: themeName, token: t, value: tok[t],
+        surface: `--ulex-surface + ${Math.round(softPct * 100)}% ${k}`, surfaceValue: tint,
+        ratio: +r.toFixed(2), need: profile.textContrast, sc: '1.4.6 inside fill=soft', ok });
+    }
+  }
   for (const k of toneKeys) if (tok[k]) check(k, tok[k], profile.textContrast, '1.4.6');
   for (const [k, spec] of Object.entries(edges)) {
     if (k.startsWith('_') || !tok[k] || spec.minContrast == null) continue;

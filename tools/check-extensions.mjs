@@ -21,8 +21,8 @@
  * Usage: node tools/check-extensions.mjs [ulex.extend.json ...]
  * With no arguments it checks every ulex.extend.json in the repository.
  */
-import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { join, relative, dirname } from 'node:path';
 import { load, readExtension } from './vocabulary.mjs';
 import { resolveThemes } from './themes.mjs';
 
@@ -32,12 +32,29 @@ const { ROOT, M, P } = load();
    and spacing may be set again inside an extension. */
 const COLOURS = new Set(Object.entries(resolveThemes(ROOT).lichen).filter(([, v]) => v.startsWith('#')).map(([k]) => k));
 
-const find = dir => readdirSync(dir).flatMap(f => {
-  if (f === 'node_modules' || f.startsWith('.') || f === 'dist' || f === 'reference') return [];
-  const p = join(dir, f);
-  return statSync(p).isDirectory() ? find(p) : f === 'ulex.extend.json' ? [p] : [];
+/* Links are not followed: one can be broken, or lead back to where it is. */
+const find = dir => readdirSync(dir, { withFileTypes: true }).flatMap(e => {
+  const f = e.name;
+  if (f === 'node_modules' || f.startsWith('.') || f === 'dist') return [];
+  return e.isDirectory() ? find(join(dir, f)) : e.isFile() && f === 'ulex.extend.json' ? [join(dir, f)] : [];
 });
-const files = process.argv.slice(2).length ? process.argv.slice(2) : find(ROOT);
+/* With none named: every one below here, or the nearest above, as the linter
+   would use. Finding none is not a pass. */
+const above = dir => {
+  const f = join(dir, 'ulex.extend.json');
+  return existsSync(f) ? [f] : dirname(dir) === dir ? [] : above(dirname(dir));
+};
+const named = process.argv.slice(2);
+if (named.some(a => a.startsWith('-'))) {
+  console.log('usage: ulex check-extensions [ulex.extend.json ...]');
+  process.exit(named.includes('--help') ? 0 : 2);
+}
+const below = named.length ? named : find(process.cwd());
+const files = below.length ? below : above(process.cwd());
+if (!files.length) {
+  console.error('No ulex.extend.json here, below or above, so nothing was checked.');
+  process.exit(2);
+}
 
 /* The CSS named colours. `transparent` and `currentColor` carry no colour of
    their own, so they are allowed. */
@@ -65,7 +82,12 @@ const LITERAL = /#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|co
 /* Walk a stylesheet into { prelude, body, line } blocks, tracking nesting so
    @layer and @media contents are visited with their enclosing at-rules. */
 function blocks(css) {
-  const src = css.replace(/\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, ' '));
+  /* Comments go, and so does punctuation inside strings and url(), which would
+     otherwise read as CSS. */
+  const src = css.replace(/\/\*[\s\S]*?\*\/|"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|url\([^"')]*\)/g, m =>
+    m.startsWith('/*') ? m.replace(/[^\n]/g, ' ')
+      : m.startsWith('url(') ? `url(${m.slice(4, -1).replace(/[^\n]/g, ' ')})`
+      : m[0] + m.slice(1, -1).replace(/[{};,:#.()[\]]/g, ' ') + m.at(-1));
   const out = [];
   const stack = [];
   let start = 0;
@@ -87,6 +109,34 @@ function blocks(css) {
   return { out, src };
 }
 
+/* A block's own declarations, without the blocks nested in it. */
+const ownBody = body => {
+  for (let was; was !== body;) { was = body; body = body.replace(/[^;{}]*\{[^{}]*\}/g, ''); }
+  return body;
+};
+
+/* Split on a character, but not inside () or []. */
+function split(s, at) {
+  const out = ['']; let depth = 0;
+  for (const c of s) {
+    if ('(['.includes(c)) depth++; else if (')]'.includes(c)) depth--;
+    if (depth === 0 && at.includes(c)) out.push(c === ',' ? '' : c); else out[out.length - 1] += c;
+  }
+  return out;
+}
+
+/* True when a selector can match only the extension's own elements and what is
+   inside them. A sibling of one is somebody else's, and so is `:not()` of one. */
+function ownsSubject(sel, own) {
+  const parts = split(sel.replace(/\s*([>+~])\s*/g, '$1').trim(), ' >+~');
+  let sibling = false;
+  for (const p of parts.reverse()) {
+    if (!sibling && p.replace(/:not\((?:[^()]|\([^()]*\))*\)/g, '').includes(`[${own}`)) return true;
+    sibling = p[0] === '+' || p[0] === '~';
+  }
+  return false;
+}
+
 const problems = [];
 let rules = 0;
 
@@ -97,7 +147,7 @@ for (const file of files) {
   const ownVar = `--${X.prefix}-`;
 
   for (const css of X.css) {
-    const at = line => `${relative(ROOT, css)}:${line}`;
+    const at = line => `${relative(process.cwd(), css)}:${line}`;
     const { out, src } = blocks(readFileSync(css, 'utf8'));
 
     /* Everything must sit inside the extensions layer. */
@@ -113,12 +163,15 @@ for (const file of files) {
     }
 
     for (const b of out) {
-      if (b.prelude.startsWith('@')) continue;       // @layer, @media, @supports
-      rules++;
-      for (const sel of b.prelude.split(',').map(s => s.trim())) {
-        if (/(^|[\s>+~(])\.[A-Za-z_-]/.test(sel)) {
+      /* Not selectors: at-rules, and the steps of an animation. A rule nested in
+         another is about whatever that one matched. */
+      const step = b.parents.some(p => /^@(-\w+-)?keyframes/.test(p));
+      const nested = b.parents.some(p => !p.startsWith('@'));
+      if (!b.prelude.startsWith('@')) rules++;
+      for (const sel of b.prelude.startsWith('@') || step ? [] : split(b.prelude, ',').map(s => s.trim())) {
+        if (/\.[A-Za-z_-]/.test(sel.replace(/\[[^\]]*\]/g, ''))) {
           problems.push(`${at(b.line)}  "${sel}" uses a class; select data-${X.prefix}-* attributes`);
-        } else if (!sel.includes(`[${own}`)) {
+        } else if (!(nested && !/[+~]/.test(split(sel, ' ').join(''))) && !ownsSubject(sel, own)) {
           problems.push(`${at(b.line)}  "${sel}" does not target a data-${X.prefix}-* attribute, ` +
                         `so it would restyle core markup`);
         }
@@ -126,7 +179,7 @@ for (const file of files) {
           problems.push(`${at(b.line)}  "${sel}" selects core attributes`);
         }
       }
-      for (const decl of b.body.split(';').map(d => d.trim()).filter(Boolean)) {
+      for (const decl of ownBody(b.body).split(';').map(d => d.trim()).filter(Boolean)) {
         const k = decl.indexOf(':');
         if (k < 0) continue;
         const prop = decl.slice(0, k).trim(), value = decl.slice(k + 1).trim();
@@ -136,8 +189,8 @@ for (const file of files) {
         }
         if (LITERAL.test(value)) {
           problems.push(`${at(b.line)}  ${prop}: ${value} -- a literal colour; use a --${P}-* token`);
-        } else if (COLOUR_PROP.test(prop)) {
-          const named = value.toLowerCase().match(/\b[a-z]+\b/g)?.find(w => NAMED.has(w));
+        } else if (COLOUR_PROP.test(prop) || prop.startsWith(ownVar)) {
+          const named = value.toLowerCase().match(/(?<![\w-])[a-z]+(?![\w-])/g)?.find(w => NAMED.has(w));
           if (named) problems.push(`${at(b.line)}  ${prop}: ${value} -- "${named}" is a literal colour; use a --${P}-* token`);
         }
         for (const [, v] of value.matchAll(/var\(\s*(--[a-z0-9_-]+)/gi)) {
@@ -152,6 +205,5 @@ for (const file of files) {
 if (problems.length) {
   for (const p of problems) console.log(`  ${p}`);
   console.log(`\n${files.length} extension(s): FAILED -- ${problems.length} problem(s)`);
-  process.exit(1);
-}
-console.log(`${files.length} extension(s), ${rules} rule(s): every selector its own, every colour a token`);
+  process.exitCode = 1;
+} else console.log(`${files.length} extension(s), ${rules} rule(s): every selector its own, every colour a token`);

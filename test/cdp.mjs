@@ -121,6 +121,8 @@ class Session {
   }
 
   /** A PNG of the viewport, or of one element's box. */
+  media(features) { return this.send('Emulation.setEmulatedMedia', { features }, this.sessionId); }
+
   async screenshot(path, selector) {
     let clip;
     if (selector) {

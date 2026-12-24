@@ -18,7 +18,7 @@ finds the nearest one, the way most linters find their configuration.
 
 ## Write its CSS
 
-The build (`npx ulex check-extensions`, or `make check` in the ulex repository) holds extension
+The build (`npx @ulex/core check-extensions`, or `make check` in the ulex repository) holds extension
 CSS to four things, each for a reason:
 
 - everything sits in `@layer ulex.extensions`, so it layers predictably above
@@ -75,7 +75,7 @@ CSS to four things, each for a reason:
       "match": [
         "[data-ex-split]"
       ],
-      "_note": "A scan beside the fields that describe it, as in paratext's review screens; one column below the shell's breakpoint."
+      "_note": "A scan beside the fields that describe it; one column below the shell's breakpoint."
     },
     "splitMedia": {
       "match": [
@@ -93,7 +93,7 @@ CSS to four things, each for a reason:
  * Everything here is page layout the core vocabulary deliberately lacks. It is
  * held to the extension rules by tools/check-extensions.mjs: it lives in the
  * extensions layer, selects only data-ex-* attributes, and takes every colour
- * from a --ulex-* token, so it cannot break a contrast guarantee. */
+ * from a --ulex-* token. */
 
 @layer ulex.extensions {
 
@@ -127,10 +127,9 @@ CSS to four things, each for a reason:
     color: var(--ulex-text-subtle);
   }
 
-  /* paratext's review screens: the scan beside the fields, held under the
-     shell's nav by its published height -- the offset paratext measures in
-     JavaScript today -- and stacked below the shell's breakpoint, where the
-     nav stops being sticky. */
+  /* The scan beside the fields, held under the shell's nav by its published
+     height, and stacked below the shell's breakpoint, where the nav stops
+     being sticky. */
   [data-ex-split] {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);

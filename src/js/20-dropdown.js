@@ -26,8 +26,21 @@
       function (el) { return !el.disabled && el.getAttribute('aria-disabled') !== 'true'; });
   }
 
+  /* Several buttons may share one menu: it belongs to the one last pressed. */
+  var pressed = {};
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[popovertarget], [commandfor]');
+    if (t) pressed[t.getAttribute('popovertarget') || t.getAttribute('commandfor')] = t;
+  }, true);
+
+  function triggersFor(menu) {
+    var id = CSS.escape(menu.id);
+    return document.querySelectorAll('[popovertarget="' + id + '"], [commandfor="' + id + '"]');
+  }
+
   function triggerFor(menu) {
-    return document.querySelector('[popovertarget="' + menu.id + '"]');
+    var t = pressed[menu.id];
+    return t && t.isConnected ? t : triggersFor(menu)[0];
   }
 
   /* Placed below the trigger, flipped above when there is no room, and always
@@ -66,7 +79,9 @@
     var trigger = triggerFor(menu);
     var open = e.newState === 'open';
 
-    if (trigger) trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    triggersFor(menu).forEach(function (t) {
+      t.setAttribute('aria-expanded', open && t === trigger ? 'true' : 'false');
+    });
     if (!open) return;
 
     place(menu);
@@ -76,7 +91,7 @@
 
   document.addEventListener('keydown', function (e) {
     var menu = e.target.closest && e.target.closest(MENU);
-    if (!menu) return;
+    if (!menu || e.altKey || e.ctrlKey || e.metaKey) return;
 
     if (e.key === 'ArrowDown')      { e.preventDefault(); move(menu, e.target, 1); }
     else if (e.key === 'ArrowUp')   { e.preventDefault(); move(menu, e.target, -1); }

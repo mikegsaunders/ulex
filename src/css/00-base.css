@@ -15,6 +15,10 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  /* A region with a theme of its own paints itself: the tokens alone would
+     leave the page's text colour on it, or its text on the page. */
+  :where([data-ulex-theme]:not(html)) { background: var(--ulex-bg); color: var(--ulex-text); }
+
   /* 2.4.7 / 2.4.13. One ring, everywhere, never removed without replacement.
      --ulex-ring is contrast-checked at >= 3:1 against every surface. */
   :focus-visible {

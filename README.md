@@ -6,7 +6,33 @@ A small, opinionated HTML and CSS UI library, built so that **an agent
 can write correct markup it has never seen an example of**, and a linter can
 prove it did. WCAG 2.2 AA is a build gate, with text contrast held to AAA.
 
-> Pre-alpha. Not yet published to npm.
+> 0.1.0, an early release: names and tokens may still change before 1.0.
+
+## Install
+
+```bash
+npm install @ulex/core
+```
+
+With a bundler:
+
+```js
+import '@ulex/core/ulex.css';
+import '@ulex/core/ulex.js';        // tabs, tooltips, menus, toasts, dialogs
+import '@ulex/core/ulex-docs.css';  // documentation pages only
+import '@ulex/core/ulex-docs.js';
+```
+
+Without one, copy the files you need from `node_modules/@ulex/core/dist/` and
+link them:
+
+```html
+<html lang="en" data-ulex-theme="granite">
+<link rel="stylesheet" href="ulex.css">
+<script src="ulex.js" defer></script>
+```
+
+Then write HTML, and check it with `npx @ulex/core lint <files>`.
 
 ## The idea
 
@@ -62,7 +88,7 @@ tone, current-page markers, references that point at something, decorative
 placeholders hidden from assistive technology.
 
 ```
-$ node tools/lint.mjs page.html
+$ npx @ulex/core lint page.html
     16:5   error  unknown-attribute
          `data-ulex-varient` is not in the vocabulary. `variant` maps to `data-ulex-tone`.
     30:5   error  tone-second-channel [1.4.1]
@@ -78,10 +104,9 @@ else: the workflow, the vocabulary, a worked example per component, and the
 linter as the check. Install it where agents look for skills:
 
 ```bash
-npm install -D @ulex/core         # the package; its command is `ulex`
-npx ulex skill install            # ~/.agents/skills (Codex, pi, …) and ~/.claude/skills
-npx ulex skill install --project  # ./.agents/skills and ./.claude/skills, committed with the repo
-npx ulex lint <files>             # the check the skill tells agents to run
+npx @ulex/core skill install            # ~/.agents/skills (Codex, pi, …) and ~/.claude/skills
+npx @ulex/core skill install --project  # ./.agents/skills and ./.claude/skills, committed with the repo
+npx @ulex/core lint <files>             # the check the skill tells agents to run
 ```
 
 It copies by default, so an installed skill does not shift when `node_modules`
@@ -92,12 +117,13 @@ does; `--link` symlinks instead.
 A page that needs something the vocabulary lacks declares it as an extension:
 authored components in a `ulex.extend.json`, under a prefix of the project's
 choosing, with CSS in the files it names. The linter treats that namespace as
-closed, exactly like `data-ulex-*`, and `make check` holds the extension's CSS
+closed, exactly like `data-ulex-*`, and `npx @ulex/core check-extensions` holds the extension's CSS
 to its own layer, its own attributes and `--ulex-*` colour tokens — so an
-extension cannot restyle core components or break a contrast guarantee.
+extension leaves core components alone. Which of those colours it puts together
+is its own to check.
 
 Classes and page `<style>` blocks are lint errors; an extension is the way to
-add styling. `examples/ulex.extend.json` is a working one.
+add styling. `skill/ulex/references/extending.md` shows a whole one.
 
 ## Themes
 
@@ -125,7 +151,9 @@ theme does not change the layout. Where one part of a page needs to be denser,
 put `data-ulex-size="sm"` on that part. All three are in `ulex.css`; a theme is
 a block of token values, and components read tokens and nothing else.
 
-## Using it
+## Working on ulex
+
+In a checkout of the repository:
 
 ```bash
 make check     # drift, contrast, lint, tests — run before pushing
@@ -161,9 +189,3 @@ examples/                  gallery, matrix, and real pages built with ulex
 docs/                      generated reference
 SPEC.md                    design rationale
 ```
-
-## Backlog
-
-Tasks are markdown in `.helical/tasks/`, managed with
-[helical](https://github.com/mikegsaunders/helical) — `helical ls`, or
-`make tasks` without it.

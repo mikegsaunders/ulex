@@ -8,7 +8,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync, cpSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { lintSource } from '../tools/lint.mjs';
@@ -132,6 +133,9 @@ const VOCABULARY = {
     ['<main data-ulex-main><div data-ulex-row>1</div><div data-ulex-row>2</div></main>', /data-ulex-stack/],
   'duplicate-attribute': ['<button data-ulex-tone="danger" data-ulex-tone="info">Delete</button>', /keeps only the first, "danger"/],
   'duplicate-id': ['<p id="a">One</p><p id="a">Two</p>', /id="a" is already used/],
+  'unfinished-tag': ['<p>Hi</p><button data-ulex-tone="danger>Delete</button>', /never ends/],
+  'self-closing': ['<span data-ulex-spinner aria-hidden="true" /><button>Pay</button>', /does not close itself/],
+  'control-name': ['<form><input type="email" placeholder="Email"></form>', /placeholder is not a label/],
   'missing-reference': ['<button popovertarget="gone">Actions</button>', /`popovertarget` points at "gone"/],
 };
 const WARNINGS = ['title-as-tooltip', 'unspaced-blocks'];
@@ -291,3 +295,164 @@ test('extension CSS is held to its layer, its own attributes and token colours',
     ['a core component', /"\[data-ulex-card\]" selects core attributes/],
   ]) assert.match(bad.stdout, pattern, what);
 });
+
+test('every command works from the published files alone, on the project it is run in', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ulex-pack-'));
+  const pkg = join(dir, 'pkg'), app = join(dir, 'app');
+  const run = (...args) => {
+    try { return { code: 0, out: execFileSync('node', [join(pkg, 'tools/cli.mjs'), ...args], { cwd: app, encoding: 'utf8', stdio: 'pipe' }) }; }
+    catch (e) { return { code: e.status, out: e.stdout + e.stderr }; }
+  };
+  try {
+    /* dist is built when packing; no command reads it. */
+    for (const f of JSON.parse(read('package.json')).files.filter(f => !f.startsWith('dist/'))) {
+      cpSync(join(ROOT, f), join(pkg, f), { recursive: true });
+    }
+    cpSync(join(ROOT, 'test/fixtures/extension'), app, { recursive: true });
+    writeFileSync(join(app, 'page.html'), page('<button data-ulex-varient="danger">Delete</button>'));
+
+    const lint = run('lint', 'page.html');
+    assert.equal(lint.code, 1, lint.out);
+    assert.match(lint.out, /^page\.html$/m, 'paths are relative to where it is run');
+    const ext = run('check-extensions');
+    assert.equal(ext.code, 0, ext.out);
+    assert.match(ext.out, /^1 extension\(s\)/m, 'with no argument it finds the project\'s own');
+    assert.equal(run('skill', 'install', '--project').code, 0);
+    assert.ok(existsSync(join(app, '.claude/skills/ulex/SKILL.md')));
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('a run that checked nothing is not a pass', () => outside(({ app, run }) => {
+  writeFileSync(join(app, 'ok.html'), '<p>Fine</p>');
+  writeFileSync(join(app, 'BAD.HTML'), '<button data-ulex-tone="loud">x</button>');
+  writeFileSync(join(app, 'page.jsx'), '<p/>');
+  mkdirSync(join(app, 'empty'));
+  symlinkSync(join(app, 'gone'), join(app, 'broken.html'));
+  for (const args of [['nope.html'], ['ok.html', 'nope.html'], ['page.jsx'], ['empty'], ['--jsno', 'ok.html']]) {
+    assert.equal(run('lint', ...args).code, 2, args.join(' '));
+  }
+  assert.equal(run('lint', 'ok.html').code, 0);
+  assert.equal(run('lint', '--help').code, 0);
+  const all = run('lint');
+  assert.equal(all.code, 1);
+  assert.match(all.out, /BAD\.HTML[\s\S]*2 file\(s\)/, 'the current folder, whatever the case of the name');
+  assert.equal(run('check-extensions').code, 2, 'no extension found');
+  assert.equal(run('skill', 'install', '--projct').code, 2, 'a mistyped option installs nothing');
+}));
+
+test('--json arrives whole down a pipe', () => outside(({ app, run }) => {
+  writeFileSync(join(app, 'big.html'), '<button data-ulex-tone="loud">x</button>\n'.repeat(1500));
+  const r = run('lint', '--json', 'big.html');
+  assert.equal(r.code, 1);
+  assert.equal(JSON.parse(r.out).findings.length, 1500);
+}));
+
+test('values: a template\'s are left alone, and a missing or invented one is not', () => {
+  const rules = html => lintSource(html).filter(f => f.severity === 'error').map(f => f.rule);
+  for (const html of ['<button data-ulex-tone="{{ tone }}">x</button>', '<button data-ulex-tone="<%= t %>">x</button>',
+    '<button data-ulex-tone="{% if ok %}success{% else %}danger{% endif %}">x</button>',
+    '<button><?= $label ?></button>', '<p style="{{ s }}">x</p>']) assert.deepEqual(rules(html), [], html);
+  for (const html of ['<button data-ulex-tone>x</button>', '<span data-ulex-badge="danger">x</span>',
+    '<div data-ulex-skeleton="circle" aria-hidden="true"></div>', '<div data-ulex-code="fancy"><pre><code>x</code></pre></div>']) {
+    assert.deepEqual(rules(html), ['unknown-value'], html);
+  }
+  assert.deepEqual(rules('<div data-ulex-code="numbered"><pre><code>x</code></pre></div>'), []);
+});
+
+test('a plain dot is only its colour, unless it is labelled', () => {
+  const tone = html => findings(`<span data-ulex-badge data-ulex-tone="danger"${html}</span>`, 'tone-second-channel').length;
+  for (const html of ['>●', '>&#9679;', '> ■ ', '>&bull;']) assert.equal(tone(html), 1, html);
+  for (const html of [' role="img" aria-label="Failed">●', '>● Failed', '>✗', '>{{ status }}']) assert.equal(tone(html), 0, html);
+});
+
+test('names and entities a browser would read differently', () => {
+  assert.equal(findings('<progress value="1">50%</progress>', 'accessible-name').length, 1, 'fallback text is no name');
+  assert.equal(findings('<button>&#99999999999;</button>', 'accessible-name').length, 1, 'an impossible character');
+  assert.equal(findings('<a href=/docs/>Docs</a><p id="a">x</p>', 'self-closing').length, 0);
+  assert.equal(findings('<button><svg><path d="M0 0"/></svg>Go</button>', 'self-closing').length, 0);
+});
+
+test('an extension declares only names of its own, and only core values that exist', () => outside(({ app }) => {
+  const file = join(app, 'ulex.extend.json');
+  const load = box => {
+    writeFileSync(file, JSON.stringify({ prefix: 'x', css: [], components: { box } }));
+    return () => lintSource('<p>x</p>', { extensionFiles: [file] });
+  };
+  assert.throws(load({ match: ['[data-x-box]'], slots: ['data-ulex-tone'] }), /declares data-ulex-tone/);
+  assert.throws(load({ match: ['[data-x-box]'], attributes: { 'data-ulex-size': ['huge'] } }), /declares data-ulex-size/);
+  assert.throws(load({ match: ['[data-x-box][data-ulex-tone="loud"]'] }), /not in the core vocabulary/);
+  assert.doesNotThrow(load({ match: ['[data-x-box]'], slots: ['data-x-lid'] }));
+}));
+
+test('extension CSS: what reaches past its own elements fails, and valid CSS does not', () => outside(({ app, run }) => {
+  mkdirSync(join(app, 'reference'));
+  writeFileSync(join(app, 'reference', 'ulex.extend.json'),
+    JSON.stringify({ prefix: 'x', css: ['x.css'], components: { box: { match: ['[data-x-box]'] } } }));
+  const check = css => {
+    writeFileSync(join(app, 'reference', 'x.css'), `@layer ulex.extensions {\n${css}\n}\n`);
+    return run('check-extensions');
+  };
+  for (const css of ['button:not([data-x-box]) { display: none }', '[data-x-box] ~ button { color: inherit }',
+    '[data-x-box].loud { margin: 0 }', '[data-x-box] { --x-c: red; }',
+    '[data-x-box] { @media print { color: red; } }']) assert.equal(check(css).code, 1, css);
+  for (const css of ['@keyframes x-in { from { opacity: 0 } 50%, to { opacity: 1 } }',
+    '[data-x-box] { &:hover { margin: 0 } }', '[data-x-box]:is(a, button) { margin: 0 }', '[data-x-box] > p { margin: 0 }',
+    '[data-x-box]::before { content: "a { b; } , c"; }',
+    '[data-x-box] { background: url("data:image/svg+xml;utf8,<svg/>"); }']) {
+    const r = check(css);
+    assert.equal(r.code, 0, `${css}\n${r.out}`);
+  }
+}));
+
+/* A repository being worked on is not trusted: neither command may read or
+   replace anything outside it, whatever its files name or link to. */
+const outside = body => {
+  const dir = mkdtempSync(join(tmpdir(), 'ulex-out-')), app = join(dir, 'app');
+  const run = (...args) => {
+    try { return { code: 0, out: execFileSync('node', [join(ROOT, 'tools/cli.mjs'), ...args], { cwd: app, encoding: 'utf8', stdio: 'pipe' }) }; }
+    catch (e) { return { code: e.status, out: e.stdout + e.stderr }; }
+  };
+  mkdirSync(app);
+  try { body({ dir, app, run }); } finally { rmSync(dir, { recursive: true, force: true }); }
+};
+
+test('an extension manifest cannot make the checker read another file', () => outside(({ dir, app, run }) => {
+  writeFileSync(join(dir, 'secret'), 'KEY=canary\nURL=https://${HOST}\n');
+  writeFileSync(join(app, '.env'), 'KEY=canary\nURL=https://${HOST}\n');
+  symlinkSync(join(dir, 'secret'), join(app, 'linked.css'));
+  for (const css of ['../secret', join(dir, 'secret'), 'linked.css', '.env']) {
+    writeFileSync(join(app, 'ulex.extend.json'), JSON.stringify({ prefix: 'ex', css: [css] }));
+    const r = run('check-extensions');
+    assert.equal(r.code, 1, css);
+    assert.match(r.out, /not a \.css file in the manifest's folder/, css);
+    assert.doesNotMatch(r.out, /canary/, css);
+  }
+}));
+
+test('a project skill install stays inside the project', () => outside(({ dir, app, run }) => {
+  mkdirSync(join(dir, 'dev/ulex'), { recursive: true });
+  writeFileSync(join(dir, 'dev/ulex/work.txt'), 'x');
+  mkdirSync(join(app, '.claude'));
+  symlinkSync('../../dev', join(app, '.claude/skills'));
+  const r = run('skill', 'install', '--project');
+  assert.equal(r.code, 1, r.out);
+  assert.match(r.out, /leads outside this project/);
+  assert.ok(existsSync(join(dir, 'dev/ulex/work.txt')), 'what the link leads to is untouched');
+  assert.ok(!existsSync(join(app, '.agents')), 'nothing is half installed');
+
+  /* One skills folder shared by a link within the project is fine. */
+  rmSync(join(app, '.claude/skills'));
+  mkdirSync(join(app, '.agents/skills'), { recursive: true });
+  symlinkSync('../.agents/skills', join(app, '.claude/skills'));
+  assert.equal(run('skill', 'install', '--project').code, 0);
+  assert.ok(existsSync(join(app, '.claude/skills/ulex/SKILL.md')));
+}));
+
+test('a broken or circular link does not stop either check', () => outside(({ app, run }) => {
+  symlinkSync('nowhere', join(app, 'broken'));
+  symlinkSync('.', join(app, 'loop'));
+  writeFileSync(join(app, 'ulex.extend.json'), JSON.stringify({ prefix: 'x', css: [], components: {} }));
+  writeFileSync(join(app, 'a.html'), '<p>x</p>');
+  assert.equal(run('check-extensions').code, 0);
+  assert.equal(run('lint').code, 0);
+}));

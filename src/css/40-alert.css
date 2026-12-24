@@ -64,6 +64,19 @@
     border-color: var(--_fill);
   }
 
+  /* What is inside sits on the tone too, so it takes the label's colour. */
+  [data-ulex-alert][data-ulex-fill="solid"] :is(a:not([data-ulex-button]), code, samp) { color: inherit; }
+  [data-ulex-alert][data-ulex-fill="solid"] :is(code, samp) { background: none; border-color: currentColor; }
+
+  [data-ulex-alert][data-ulex-fill="solid"] :is(button, a[data-ulex-button]):is([data-ulex-fill="outline"], [data-ulex-fill="ghost"]) {
+    color: inherit;
+    border-color: currentColor;
+  }
+  [data-ulex-alert][data-ulex-fill="solid"] :is(button, a[data-ulex-button]):is([data-ulex-fill="outline"], [data-ulex-fill="ghost"]):hover:not(:disabled) {
+    background: none;
+    text-decoration: underline;
+  }
+
   /* The symbol alone. */
   [data-ulex-alert][data-ulex-fill="ghost"] { border-color: transparent; }
 }

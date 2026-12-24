@@ -23,6 +23,8 @@
     return { root: root, list: list, tabs: tabs };
   }
 
+  function usable(tab) { return !tab.disabled && tab.getAttribute('aria-disabled') !== 'true'; }
+
   function panelFor(tab) {
     var id = tab.getAttribute('aria-controls');
     return id ? document.getElementById(id) : null;
@@ -62,7 +64,7 @@
         if (other === group.root) return;
         var g = tabsIn(other);
         if (!g) return;
-        var match = g.tabs.filter(function (t) { return keyOf(t) === keyOf(tab); })[0];
+        var match = g.tabs.filter(function (t) { return usable(t) && keyOf(t) === keyOf(tab); })[0];
         if (match) select(g, match, { fromSync: true });
       });
     }
@@ -70,33 +72,40 @@
 
   function init(root) {
     var group = tabsIn(root);
-    if (!group) return;
+    if (!group || root.ulexTabs) return;
+    root.ulexTabs = true;
 
     var sync = root.getAttribute('data-ulex-tabs-sync');
     var remembered = sync ? recall(sync) : null;
     var initial =
-      (remembered && group.tabs.filter(function (t) { return keyOf(t) === remembered; })[0]) ||
+      (remembered && group.tabs.filter(function (t) { return usable(t) && keyOf(t) === remembered; })[0]) ||
       group.tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] ||
-      group.tabs[0];
+      group.tabs.filter(usable)[0] || group.tabs[0];
 
     select(group, initial, { fromSync: true });
 
-    group.list.addEventListener('click', function (e) {
-      var tab = e.target.closest('[role="tab"]');
-      if (tab && group.tabs.indexOf(tab) !== -1) select(group, tab, { focus: true });
+    /* The tabs are looked up each time, so one added later works too. */
+    root.addEventListener('click', function (e) {
+      var tab = e.target.closest('[role="tab"]'), group = tabsIn(root);
+      if (tab && group && group.tabs.indexOf(tab) !== -1 && usable(tab)) select(group, tab, { focus: true });
     });
 
-    group.list.addEventListener('keydown', function (e) {
-      var i = group.tabs.indexOf(document.activeElement);
+    root.addEventListener('keydown', function (e) {
+      /* With a modifier it is the browser's: Alt+Left goes back a page. */
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      var group = tabsIn(root);
+      var tabs = group ? group.tabs.filter(usable) : [];
+      var i = tabs.indexOf(document.activeElement);
       if (i === -1) return;
+      var rtl = getComputedStyle(root).direction === 'rtl';
       var next = null;
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (i + 1) % group.tabs.length;
-      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (i - 1 + group.tabs.length) % group.tabs.length;
+      if (e.key === (rtl ? 'ArrowLeft' : 'ArrowRight') || e.key === 'ArrowDown') next = (i + 1) % tabs.length;
+      else if (e.key === (rtl ? 'ArrowRight' : 'ArrowLeft') || e.key === 'ArrowUp') next = (i - 1 + tabs.length) % tabs.length;
       else if (e.key === 'Home') next = 0;
-      else if (e.key === 'End') next = group.tabs.length - 1;
+      else if (e.key === 'End') next = tabs.length - 1;
       if (next === null) return;
       e.preventDefault();
-      select(group, group.tabs[next], { focus: true });
+      select(group, tabs[next], { focus: true });
     });
   }
 

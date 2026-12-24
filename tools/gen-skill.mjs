@@ -80,7 +80,7 @@ element, refined where needed by a small, closed vocabulary of attributes.
 2. **Refine with the vocabulary below** — axes to vary a component, component
    attributes where no element carries the meaning. Every attribute an agent
    may use is listed here or in the reference files.
-3. **Lint, and fix what it reports.** Run \`npx ulex lint <files>\` (in the
+3. **Lint, and fix what it reports.** Run \`npx @ulex/core lint <files>\` (in the
    ${M.name} repository itself, \`node tools/lint.mjs <files>\`). Its messages name
    the attribute, axis or component to use instead, so a fix is usually one
    edit. Repeat until it reports nothing.
@@ -232,7 +232,7 @@ finds the nearest one, the way most linters find their configuration.
 
 ## Write its CSS
 
-The build (\`npx ulex check-extensions\`, or \`make check\` in the ulex repository) holds extension
+The build (\`npx @ulex/core check-extensions\`, or \`make check\` in the ulex repository) holds extension
 CSS to four things, each for a reason:
 
 - everything sits in \`@layer ulex.extensions\`, so it layers predictably above

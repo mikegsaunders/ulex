@@ -91,7 +91,7 @@
   <main id="main" data-ulex-main>
 
     <h1>tabs</h1>
-    <p data-ulex-prose>Styled from the ARIA roles: role="tablist", role="tab" and role="tabpanel" already say what this is. The tablist carries size and, to switch several groups together, data-ulex-tabs-sync; each tab names its panel with aria-controls. With no script every panel stays visible, so nothing is hidden behind a control that does not work. Tabs in synced groups are matched by visible label, or by data-ulex-tab-key where the labels differ.</p>
+    <p data-ulex-prose>Styled from the ARIA roles: role="tablist", role="tab" and role="tabpanel" already say what this is. The tablist carries size and, to switch several groups together, data-ulex-tabs-sync; each tab names its panel with aria-controls. With no script every panel stays visible, so nothing is hidden behind a control that does not work. Tabs in synced groups are matched by visible label, or by data-ulex-tab-key where the labels differ. Tabs added after the page has loaded need ulex.tabs.init(tablist).</p>
 
     <h2>Matches</h2>
     <p data-ulex-prose>

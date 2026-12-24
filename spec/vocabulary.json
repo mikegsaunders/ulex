@@ -136,6 +136,11 @@
       "dark"
     ]
   },
+  "freeText": [
+    "data-ulex-tooltip",
+    "data-ulex-tabs-sync",
+    "data-ulex-tab-key"
+  ],
   "htmlOnly": {
     "data-ulex-mode": "put data-ulex-theme on this element instead: chalk for a light region, lichen or granite for a dark one"
   },
@@ -358,7 +363,7 @@
         "tone"
       ],
       "optIn": true,
-      "_note": "Announced from a polite and an urgent live region, stacked in one corner: bottom-end unless told otherwise. The tone picks the politeness the same way alert does, so an urgent message is not read politely after whatever the user was already hearing. Auto-dismiss pauses on hover and on focus and every toast carries a close button, because content that vanishes on a timer is 2.2.1.",
+      "_note": "Announced from a polite and an urgent live region, stacked in one corner: bottom-end unless told otherwise. The tone picks the politeness the same way alert does, so an urgent message is not read politely after whatever the user was already hearing. Auto-dismiss pauses on hover and on focus and every toast carries a close button, because content that vanishes on a timer is 2.2.1. Show one from script: ulex.toast(\"Saved\", { tone: \"success\" }) returns the element. Its options are tone, placement (top or bottom, then start, center or end), duration in milliseconds (6000 by default, 0 to stay until dismissed) and closeLabel.",
       "a11y": {
         "rules": [
           {
@@ -660,6 +665,7 @@
       "match": [
         "dialog"
       ],
+      "_note": "Open it from script with showModal(), which supplies the backdrop, the focus trap and Escape. A button inside a form with method=\"dialog\" closes it.",
       "axes": [
         "size"
       ],
@@ -811,6 +817,9 @@
     "code": {
       "match": [
         "[data-ulex-code]"
+      ],
+      "values": [
+        "numbered"
       ],
       "slots": [
         "data-ulex-code-copy"
@@ -1117,7 +1126,7 @@
         "data-ulex-tabs-sync",
         "data-ulex-tab-key"
       ],
-      "_note": "Styled from the ARIA roles: role=\"tablist\", role=\"tab\" and role=\"tabpanel\" already say what this is. The tablist carries size and, to switch several groups together, data-ulex-tabs-sync; each tab names its panel with aria-controls. With no script every panel stays visible, so nothing is hidden behind a control that does not work. Tabs in synced groups are matched by visible label, or by data-ulex-tab-key where the labels differ.",
+      "_note": "Styled from the ARIA roles: role=\"tablist\", role=\"tab\" and role=\"tabpanel\" already say what this is. The tablist carries size and, to switch several groups together, data-ulex-tabs-sync; each tab names its panel with aria-controls. With no script every panel stays visible, so nothing is hidden behind a control that does not work. Tabs in synced groups are matched by visible label, or by data-ulex-tab-key where the labels differ. Tabs added after the page has loaded need ulex.tabs.init(tablist).",
       "a11y": {
         "rules": [
           {

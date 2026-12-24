@@ -3,7 +3,7 @@
  * Everything here is page layout the core vocabulary deliberately lacks. It is
  * held to the extension rules by tools/check-extensions.mjs: it lives in the
  * extensions layer, selects only data-ex-* attributes, and takes every colour
- * from a --ulex-* token, so it cannot break a contrast guarantee. */
+ * from a --ulex-* token. */
 
 @layer ulex.extensions {
 
@@ -37,10 +37,9 @@
     color: var(--ulex-text-subtle);
   }
 
-  /* paratext's review screens: the scan beside the fields, held under the
-     shell's nav by its published height -- the offset paratext measures in
-     JavaScript today -- and stacked below the shell's breakpoint, where the
-     nav stops being sticky. */
+  /* The scan beside the fields, held under the shell's nav by its published
+     height, and stacked below the shell's breakpoint, where the nav stops
+     being sticky. */
   [data-ex-split] {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);

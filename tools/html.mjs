@@ -11,11 +11,34 @@
 const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input',
   'link', 'meta', 'param', 'source', 'track', 'wbr']);
 const RAW = new Set(['script', 'style', 'textarea', 'title']);
-/* Elements that implicitly close a previous sibling of the same kind. */
+/* End tags HTML lets an author leave out: opening one of these closes the
+   listed elements, looking outwards as far as the container named. */
+const SECTIONS = ['caption', 'colgroup', 'thead', 'tbody', 'tfoot'];
 const CLOSES = {
-  li: ['li'], dt: ['dt', 'dd'], dd: ['dt', 'dd'], p: ['p'],
-  tr: ['tr', 'td', 'th'], td: ['td', 'th'], th: ['td', 'th'],
-  option: ['option'], thead: ['thead', 'tbody'], tbody: ['thead', 'tbody'],
+  li: [['li'], ['ul', 'ol', 'menu']],
+  dt: [['dt', 'dd'], ['dl']], dd: [['dt', 'dd'], ['dl']],
+  option: [['option'], ['select', 'datalist', 'optgroup']], optgroup: [['option', 'optgroup'], ['select']],
+  td: [['td', 'th'], ['tr', 'table']], th: [['td', 'th'], ['tr', 'table']],
+  tr: [['tr', 'caption', 'colgroup'], ['table']],
+  thead: [SECTIONS, ['table']], tbody: [SECTIONS, ['table']], tfoot: [SECTIONS, ['table']],
+};
+const CLOSES_P = new Set(('address article aside blockquote center details dialog dir div dl fieldset ' +
+  'figcaption figure footer form h1 h2 h3 h4 h5 h6 header hgroup hr main menu nav ol p pre search ' +
+  'section table ul li dt dd').split(' '));
+const P_ENDS_AT = ['button', 'td', 'th', 'caption', 'object', 'template', 'svg', 'math'];
+const FOREIGN = new Set(['svg', 'math']);
+
+/* Template syntax: the start of a tag and what ends it. */
+const TEMPLATE_TAGS = [['{{', '}}'], ['{%', '%}'], ['<%', '%>'], ['<?', '?>']];
+const TAG = '\\{\\{[\\s\\S]*?\\}\\}|\\{%[\\s\\S]*?%\\}|<%[\\s\\S]*?%>|<\\?[\\s\\S]*?\\?>';
+export const TEMPLATED = /\{\{|\{%|<\?|<%|\$\{/;
+const templateEnd = (src, i) => {
+  for (const [open, close] of TEMPLATE_TAGS) {
+    if (!src.startsWith(open, i)) continue;
+    const end = src.indexOf(close, i + 2);
+    if (end !== -1) return end + 2;
+  }
+  return -1;
 };
 
 export const lineCol = (src, i) => {
@@ -26,7 +49,10 @@ export const lineCol = (src, i) => {
 
 function parseAttrs(src, from, to) {
   const attrs = [];
-  const re = /([^\s"'>\/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
+  /* A template tag between attributes is kept as an attribute of its own, so
+     the ones it wraps are still read. */
+  const re = new RegExp(`(${TAG}|[^\\s"'>/=]+?(?=${TAG})|[^\\s"'>/=]+)` +
+    `(?:\\s*=\\s*(?:"((?:${TAG}|[^"])*)"|'((?:${TAG}|[^'])*)'|((?:${TAG}|[^\\s"'>])(?:${TAG}|[^\\s>])*)))?`, 'g');
   re.lastIndex = 0;
   const chunk = src.slice(from, to);
   let m;
@@ -43,11 +69,15 @@ export function parse(src) {
   const root = { type: 'root', tag: '#root', attrs: [], children: [], parent: null };
   let cur = root, i = 0;
 
+  const closeUpTo = (tags, until) => {
+    for (let n = cur; n !== root && !until.includes(n.tag); n = n.parent) if (tags.includes(n.tag)) cur = n.parent;
+  };
+  const inForeign = () => { for (let n = cur; n !== root; n = n.parent) if (FOREIGN.has(n.tag)) return true; return false; };
+
   const openEl = (tag, attrs, index, selfClosing) => {
-    const auto = CLOSES[tag];
-    if (auto) {
-      while (cur !== root && auto.includes(cur.tag)) cur = cur.parent;
-    }
+    const [auto, until] = CLOSES[tag] ?? [];
+    if (auto) closeUpTo(auto, [...until, 'template']);
+    if (CLOSES_P.has(tag)) closeUpTo(['p'], P_ENDS_AT);
     const el = { type: 'element', tag, attrs, children: [], parent: cur, index };
     cur.children.push(el);
     if (!selfClosing && !VOID.has(tag)) cur = el;
@@ -61,9 +91,12 @@ export function parse(src) {
 
     /* comment / doctype / CDATA -- skipped wholesale */
     if (src.startsWith('<!--', lt)) {
-      const end = src.indexOf('-->', lt + 4);
-      i = end === -1 ? src.length : end + 3; continue;
+      const end = /--!?>/g; end.lastIndex = lt + 4;
+      i = end.exec(src) ? end.lastIndex : src.length; continue;
     }
+    /* What a template prints is text, as far as anyone can tell from here. */
+    const tpl = src.startsWith('<?xml', lt) ? -1 : templateEnd(src, lt);
+    if (tpl !== -1) { pushText(cur, src.slice(lt, tpl)); i = tpl; continue; }
     if (src.startsWith('<!', lt) || src.startsWith('<?', lt)) {
       const end = src.indexOf('>', lt);
       i = end === -1 ? src.length : end + 1; continue;
@@ -90,21 +123,27 @@ export function parse(src) {
     let j = lt + nameMatch[0].length, quote = null;
     while (j < src.length) {
       const c = src[j];
+      const skip = templateEnd(src, j);
+      if (skip !== -1) { j = skip; continue; }
       if (quote) { if (c === quote) quote = null; }
       else if (c === '"' || c === "'") quote = c;
       else if (c === '>') break;
       j++;
     }
-    if (j >= src.length) { i = src.length; continue; }
-    const selfClosing = src[j - 1] === '/';
-    const attrs = parseAttrs(src, lt + nameMatch[0].length, selfClosing ? j - 1 : j);
+    if (j >= src.length) { root.unfinished = lt; i = src.length; continue; }
+    const attrs = parseAttrs(src, lt + nameMatch[0].length, j);
+    /* Browsers honour "/>" only inside SVG and MathML. Elsewhere it is ignored,
+       and the element stays open. */
+    const slash = src[j - 1] === '/' && !(attrs.at(-1)?.value ?? '').endsWith('/');
+    const selfClosing = slash && (FOREIGN.has(tag) || inForeign());
     const el = openEl(tag, attrs, lt, selfClosing);
+    if (slash && !selfClosing && !VOID.has(tag)) el.slash = true;
     i = j + 1;
 
     /* raw-text elements: consume to the matching close tag */
     if (RAW.has(tag) && !selfClosing) {
-      const close = src.toLowerCase().indexOf(`</${tag}`, i);
-      const end = close === -1 ? src.length : close;
+      const close = new RegExp(`</${tag}(?=[\\s/>])`, 'gi'); close.lastIndex = i;
+      const end = close.exec(src)?.index ?? src.length;
       if (end > i) pushText(el, src.slice(i, end));
       if (cur === el) cur = el.parent;
       i = end;
@@ -150,9 +189,10 @@ const ENTITIES = {
   laquo: '\u00ab', raquo: '\u00bb', copy: '\u00a9', reg: '\u00ae', deg: '\u00b0',
   star: '\u2606', starf: '\u2605', hearts: '\u2665', spades: '\u2660',
 };
+const codePoint = n => (n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : '\ufffd');
 export const decode = t => t
-  .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
-  .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d))
+  .replace(/&#x([0-9a-f]+);/gi, (_, h) => codePoint(parseInt(h, 16)))
+  .replace(/&#(\d+);/g, (_, d) => codePoint(+d))
   .replace(/&([a-z][a-z0-9]*);/gi, (m, n) => ENTITIES[n.toLowerCase()] ?? '\ufffd');
 
 /**
@@ -176,8 +216,12 @@ export function textOf(node, { announced = false } = {}) {
   return out.replace(/\s+/g, ' ').trim();
 }
 
-/** True if the element, or anything in it, says something in words. */
-export const hasNonColourChannel = el => !!textOf(el) || [el, ...descendants(el)].some(d =>
+/* Plain shapes say nothing but their colour. A tick and a cross differ by
+   shape, so they are not among them. */
+const PLAIN_SHAPES = /^[\s\u00b7\u2022\u2219\u25a0\u25aa\u25cf\u25c6\u25fc\u25fe\u2b1b\u2b24]*$/u;
+
+/** True if the element, or anything in it, says something colour does not. */
+export const hasNonColourChannel = el => !PLAIN_SHAPES.test(decode(textOf(el))) || [el, ...descendants(el)].some(d =>
   attrValue(d, 'aria-label')?.trim() || attrValue(d, 'aria-labelledby')?.trim() ||
   (d.tag === 'img' && attrValue(d, 'alt')?.trim()) ||
   (d.tag === 'title' && d.children.some(c => c.text?.trim())));

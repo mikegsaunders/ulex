@@ -26,8 +26,8 @@
     font-weight: var(--ulex-weight-semibold);
     font-variant-numeric: tabular-nums;
     line-height: 1.1;
-    /* emphasis before tone: a de-emphasised figure is the point of the axis,
-       and `.figure.dim` is what helical wanted. --_emph is unset at the
+    /* emphasis before tone: a de-emphasised figure is the point of the axis.
+       --_emph is unset at the
        default level, so an untouched stat still takes its tone ink. */
     color: var(--_emph, var(--_ink));
     font-weight: var(--_emph-weight, var(--ulex-weight-semibold));

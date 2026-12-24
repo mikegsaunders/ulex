@@ -77,8 +77,7 @@
 
   /* Loudness, from the emphasis axis. It is declared after the tone rule and
      with equal specificity on purpose: on a cell that carries both, quiet
-     wins, because a muttered figure is quiet before it is red. This is the
-     `.num.dim` and `.num.nil` helical was hand-rolling. */
+     wins, because a muttered figure is quiet before it is red. */
   [data-ulex-cell][data-ulex-emphasis] { font-weight: var(--_emph-weight, inherit); }
   /* Only quiet recolours, so a strong danger figure keeps the tone rule's ink. */
   [data-ulex-cell][data-ulex-emphasis="quiet"] { color: var(--_emph); }

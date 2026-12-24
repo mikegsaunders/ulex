@@ -5,8 +5,8 @@
  * disagree about what the vocabulary is -- which would be the same drift the
  * manifest exists to prevent.
  */
-import { readFileSync, existsSync } from 'node:fs';
-import { join, dirname, resolve } from 'node:path';
+import { readFileSync, existsSync, realpathSync } from 'node:fs';
+import { join, dirname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -43,11 +43,26 @@ export function readExtension(file, M) {
     for (const i of Object.keys(spec.inputs ?? {})) {
       if (!i.startsWith(`--${X.prefix}-`)) fail(`input ${i} must be named --${X.prefix}-*`);
     }
+    for (const key of ['slots', 'attributes', 'cellModifiers']) {
+      const names = Array.isArray(spec[key]) ? spec[key] : Object.keys(spec[key] ?? {});
+      for (const a of names.filter(a => !a.startsWith('_') && !own.test(a))) {
+        fail(`"${name}" declares ${a} under "${key}"; an extension declares only data-${X.prefix}-* attributes`);
+      }
+    }
   }
   const base = dirname(resolve(file));
   X.file = resolve(file);
   X.css = (X.css ?? []).map(c => resolve(base, c));
-  for (const c of X.css) if (!existsSync(c)) fail(`declares ${c}, which does not exist`);
+  /* The checker quotes what it reads, so it reads only stylesheets under the
+     manifest: a repository being checked must not be able to name another file. */
+  const inside = realpathSync(base) + sep;
+  for (const c of X.css) {
+    if (!existsSync(c)) fail(`declares ${c}, which does not exist`);
+    const real = realpathSync(c);
+    if (!real.startsWith(inside) || !real.endsWith('.css')) {
+      fail(`declares ${c}, which is not a .css file in the manifest's folder or below it`);
+    }
+  }
   return X;
 }
 
@@ -65,6 +80,8 @@ export function load(extensionFiles = []) {
   }
 
   const known = new Map();
+  /* Attributes that mean something with no value at all. */
+  const bare = new Set();
   for (const [a, spec] of axisByAttr) known.set(a, spec.values);
   for (const [a, values] of Object.entries(M.rootAttributes)) {
     if (!a.startsWith('_')) known.set(a, values);
@@ -84,9 +101,16 @@ export function load(extensionFiles = []) {
     });
     components.push({ name, spec, selectors, extension });
     for (const sel of selectors) for (const a of sel.attrs) {
-      if (NS.test(a.name) && !known.has(a.name)) known.set(a.name, a.value ? [a.value] : null);
+      if (!NS.test(a.name)) continue;
+      if (extension && a.name.startsWith(`data-${P}-`)
+          && !(known.has(a.name) && (a.value == null || known.get(a.name)?.includes(a.value)))) {
+        throw new Error(`${extension.file}: "${name}" matches ${a.name}${a.value ? `="${a.value}"` : ''}, ` +
+          `which is not in the core vocabulary`);
+      }
+      if (!a.value) bare.add(a.name);
+      if (!known.has(a.name)) known.set(a.name, a.value ? [a.value] : !extension && spec.values ? [...spec.values] : null);
     }
-    for (const slot of spec.slots ?? []) if (!known.has(slot)) known.set(slot, null);
+    for (const slot of spec.slots ?? []) { bare.add(slot); if (!known.has(slot)) known.set(slot, null); }
     /* Attributes that belong to one component and take a closed set of
        values, declared on that component rather than at the root. */
     for (const [a, values] of Object.entries(spec.attributes ?? {})) known.set(a, values);
@@ -100,7 +124,7 @@ export function load(extensionFiles = []) {
     if (Array.isArray(cur) && !cur.includes(a.value)) cur.push(a.value);
   }
 
-  return { ROOT, M, P, NS, axisByAttr, known, components, extensions,
+  return { ROOT, M, P, NS, axisByAttr, known, bare, components, extensions,
            migrations: M.migrations ?? { attributes: {}, classes: {} } };
 }
 

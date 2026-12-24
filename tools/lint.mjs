@@ -20,13 +20,13 @@ import { join, relative, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { load } from './vocabulary.mjs';
 import { parse, walk, descendants, contains, attr, attrValue, hasAttr, textOf, hasNonColourChannel,
-         isGlyphOnly, ancestors, lineCol } from './html.mjs';
+         isGlyphOnly, ancestors, lineCol, TEMPLATED } from './html.mjs';
 
 /* Rebound per extension, so every rule below reads the vocabulary that applies
    to the page being checked: the core, plus that page's extension if any. */
-let { ROOT, M, P, NS, axisByAttr, known, components, extensions, migrations: MIG } = load();
+let { M, P, NS, axisByAttr, known, bare, components, extensions, migrations: MIG } = load();
 function use(extensionFiles) {
-  ({ ROOT, M, P, NS, axisByAttr, known, components, extensions, migrations: MIG } = load(extensionFiles));
+  ({ M, P, NS, axisByAttr, known, bare, components, extensions, migrations: MIG } = load(extensionFiles));
 }
 
 const stateForbidden = (M.state.forbiddenPatterns ?? []).map(p => new RegExp(p));
@@ -84,7 +84,6 @@ function suggestAttribute(name) {
 
 /* ---------- names ---------- */
 
-const TEMPLATED = /\{\{|\{%|<\?|\$\{/;
 const labelledBy = el => !!attrValue(el, 'aria-labelledby')?.trim();
 const ariaNamed = el => !!attrValue(el, 'aria-label')?.trim() || labelledBy(el);
 
@@ -108,7 +107,7 @@ const contentName = el => {
   /* A submit or reset input has a name of the browser's own; a plain
      input[type=button] has only its value. */
   if (el.tag === 'input') {
-    name += attrValue(el, 'value') ?? (/^(submit|reset)$/.test(attrValue(el, 'type')) ? 'Submit' : '');
+    name += attrValue(el, 'value') ?? (/^(submit|reset)$/i.test(attrValue(el, 'type')) ? 'Submit' : '');
   }
   return name.trim();
 };
@@ -126,7 +125,8 @@ const contentName = el => {
  */
 const RULES = {
   'accessible-name': (el, rule, page) => {
-    const text = contentName(el);
+    /* A bar's contents are what a browser without <progress> shows, not its name. */
+    const text = ['progress', 'meter'].includes(el.tag) ? '' : contentName(el);
     if ((text && !isGlyphOnly(text)) || ariaNamed(el) || attrValue(el, 'title')?.trim()
         || page.labelled(el)) return;
     return `<${el.tag}> has no accessible name` +
@@ -244,6 +244,7 @@ const RULES = {
     const { control, label } = fieldParts(el);
     if (!control) return;
     if (!label) return `field has no <label>.`;
+    if (!textOf(label) && !hasNonColourChannel(label)) return `<label> is empty, so the control has no name.`;
     const id = attrValue(control, 'id');
     if (!ancestors(control).includes(label) && (!id || attrValue(label, 'for') !== id)) {
       return `<label> is not associated with the control (label[for] must match the control id).`;
@@ -321,7 +322,11 @@ export function lintSource(src, { file = '', extensionFiles = [] } = {}) {
 
   /* In a fragment or a template, what an attribute points at may be in another
      file, and two branches may share an id. There these are warnings. */
-  const whole = all.some(el => el.tag === 'html') && !/\{%|<\?/.test(src);
+  const whole = all.some(el => el.tag === 'html') && !/\{%|<\?|<%/.test(src);
+  if (tree.unfinished != null) {
+    add({ index: tree.unfinished }, null, 'error', 'unfinished-tag',
+      `this tag never ends, so nothing after it was checked. Look for a missing quote or ">".`);
+  }
   const page = {
     byId,
     missing: whole ? 'error' : 'warn',
@@ -333,6 +338,22 @@ export function lintSource(src, { file = '', extensionFiles = [] } = {}) {
   for (const el of all) {
     const mine = componentsFor(el);
     const supported = new Set(mine.flatMap(c => c.spec.axes ?? []));
+
+    if (el.slash) {
+      add(el, null, 'error', 'self-closing',
+        `<${el.tag} /> does not close itself in HTML: what follows ends up inside it. Write <${el.tag}></${el.tag}>.`);
+    }
+
+    /* A control needs a name wherever it is; inside a field, the field's own
+       rule says so. */
+    if ((['select', 'textarea'].includes(el.tag) ||
+         (el.tag === 'input' && !/^(hidden|submit|reset|button|image)$/i.test(attrValue(el, 'type') ?? '')))
+        && !ariaNamed(el) && !attrValue(el, 'title')?.trim() && !page.labelled(el)
+        && ![el, ...ancestors(el)].some(a => hasAttr(a, `data-${P}-field`))) {
+      add(el, null, 'error', 'control-name',
+        `<${el.tag}> has no label. Put it in a [data-${P}-field] with a <label>, or give it an aria-label` +
+        `${attrValue(el, 'placeholder') ? '; a placeholder is not a label' : ''}.`, '4.1.2');
+    }
 
     /* The same attribute twice: the browser keeps the first and says nothing.
        A template may choose between two, so those are left alone. */
@@ -384,7 +405,16 @@ export function lintSource(src, { file = '', extensionFiles = [] } = {}) {
       }
 
       const allowed = known.get(a.name);
-      if (allowed && a.value != null && !allowed.includes(a.value)) {
+      if (TEMPLATED.test(a.value ?? '')) {
+        /* Its value is not known until the page is rendered. */
+      } else if (allowed && !a.value && !bare.has(a.name)) {
+        add(el, a, 'error', 'unknown-value', `\`${a.name}\` needs a value: ${allowed.join(', ')}.`);
+        continue;
+      } else if (!allowed && a.value && a.name.startsWith(`data-${P}-`) && !M.freeText.includes(a.name)) {
+        add(el, a, 'error', 'unknown-value', `\`${a.name}\` takes no value, so "${a.value}" does nothing.` +
+          `${M.axes.tone.values.includes(a.value) ? ` Did you mean ${M.axes.tone.attribute}="${a.value}"?` : ''}`);
+        continue;
+      } else if (allowed && a.value && !allowed.includes(a.value)) {
         const guess = nearest(a.value, allowed);
         add(el, a, 'error', 'unknown-value',
           `\`${a.value}\` is not a valid ${a.name}. Allowed: ${allowed.join(', ')}.` +
@@ -479,7 +509,7 @@ export function lintSource(src, { file = '', extensionFiles = [] } = {}) {
     /* Inline style may set only a component's declared inputs. Everything that
        looks different comes from an axis or a component. */
     const style = attr(el, 'style');
-    if (style) {
+    if (style && !TEMPLATED.test(style.value ?? '')) {
       const inputs = new Set(mine.flatMap(c => Object.keys(c.spec.inputs ?? {})));
       const decls = (style.value ?? '').split(';').map(d => d.trim()).filter(Boolean);
       const bad = decls.map(d => d.split(':')[0].trim()).filter(prop => !inputs.has(prop));
@@ -544,18 +574,35 @@ export function lintSource(src, { file = '', extensionFiles = [] } = {}) {
 
 /* ---------- run ---------- */
 
+const USAGE = 'usage: ulex lint [--json] [files or folders...]   (the current folder if none are named)';
+
+/* Exits 0 for clean, 1 for errors in the markup, 2 when it could not check what
+   it was asked to: a run that looked at nothing must not read as a pass. */
 function main(argv) {
   const asJson = argv.includes('--json');
-  const paths = argv.filter(a => !a.startsWith('--'));
-  const collect = p => {
-    const st = statSync(p);
-    if (st.isFile()) return /\.(html?|htm)$/.test(p) ? [p] : [];
-    return readdirSync(p).flatMap(f => (f === 'node_modules' || f.startsWith('.'))
-      ? [] : collect(join(p, f)));
-  };
-  const targets = (paths.length ? paths : ['examples'])
-    .filter(p => { try { statSync(p); return true; } catch { return false; } })
-    .flatMap(collect);
+  if (argv.includes('--help')) { console.log(USAGE); return 0; }
+  const stop = message => { console.error(message); return 2; };
+  const unknown = argv.find(a => a.startsWith('-') && a !== '--json');
+  if (unknown) return stop(`${unknown}: no such option\n${USAGE}`);
+
+  /* In a folder, the pages. A template named outright is read too; a script is
+     not HTML until it has been rendered. */
+  const PAGE = /\.x?html?$/i;
+  const TEMPLATE = /\.(php|erb|ejs|njk|liquid|twig|hbs|mustache|j2|jinja2?|tmpl|gohtml)$/i;
+  const under = dir => readdirSync(dir, { withFileTypes: true }).flatMap(e => {
+    if (e.name === 'node_modules' || e.name.startsWith('.')) return [];
+    const p = join(dir, e.name);
+    return e.isDirectory() ? under(p) : e.isFile() && PAGE.test(e.name) ? [p] : [];
+  });
+  const targets = [];
+  for (const p of argv.filter(a => a !== '--json').concat(argv.some(a => a !== '--json') ? [] : ['.'])) {
+    const st = statSync(p, { throwIfNoEntry: false });
+    if (!st) return stop(`${p}: no such file or folder`);
+    if (st.isDirectory()) targets.push(...under(p));
+    else if (PAGE.test(p) || TEMPLATE.test(p)) targets.push(p);
+    else return stop(`${p}: not HTML. Lint the page it renders.`);
+  }
+  if (!targets.length) return stop('No .html files there, so nothing was checked.');
 
   /* The nearest ulex.extend.json at or above a file, if any. */
   const extensionFor = file => {
@@ -568,10 +615,13 @@ function main(argv) {
       dir = up;
     }
   };
-  const findings = targets.flatMap(file => {
-    const ext = extensionFor(file);
-    return lintSource(readFileSync(file, 'utf8'), { file, extensionFiles: ext ? [ext] : [] });
-  });
+  let findings;
+  try {
+    findings = targets.flatMap(file => {
+      const ext = extensionFor(file);
+      return lintSource(readFileSync(file, 'utf8'), { file, extensionFiles: ext ? [ext] : [] });
+    });
+  } catch (e) { return stop(e.message); }
   const errors = findings.filter(f => f.severity === 'error').length;
   const warns = findings.length - errors;
 
@@ -580,7 +630,7 @@ function main(argv) {
   } else {
     let last = '';
     for (const f of findings) {
-      if (f.file !== last) { console.log(`\n${relative(ROOT, f.file)}`); last = f.file; }
+      if (f.file !== last) { console.log(`\n${relative(process.cwd(), f.file)}`); last = f.file; }
       const tag = f.severity === 'error' ? 'error' : 'warn ';
       console.log(`  ${String(f.line).padStart(4)}:${String(f.col).padEnd(3)} ${tag}  ` +
                   `${f.rule}${f.sc ? ` [${f.sc}]` : ''}\n         ${f.message}`);
@@ -588,8 +638,11 @@ function main(argv) {
     console.log(`\n${targets.length} file(s), ${errors} error(s), ${warns} warning(s)`);
     if (!findings.length) console.log('clean');
   }
-  process.exit(errors ? 1 : 0);
+  return errors ? 1 : 0;
 }
 
 /* Run as a command, and also when reached through a symlink in node_modules/.bin. */
-if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) main(process.argv.slice(2));
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  /* Not process.exit, which cuts off output still on its way down a pipe. */
+  process.exitCode = main(process.argv.slice(2));
+}

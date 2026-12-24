@@ -44,4 +44,9 @@
 
   /* In a table, the bar column takes a fixed share so bars align down it. */
   [data-ulex-cell="bar"] { inline-size: 34%; min-inline-size: 6rem; vertical-align: middle; }
+
+  /* The colours are the information, and forced colours would remove them. */
+  @media (forced-colors: active) {
+    [data-ulex-bar] { forced-color-adjust: none; border: 1px solid CanvasText; }
+  }
 }

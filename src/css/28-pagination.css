@@ -87,4 +87,13 @@
     min-inline-size: 2rem;
     min-block-size: 2rem;
   }
+
+  @media (forced-colors: active) {
+    nav[data-ulex-pagination] [aria-current="page"] {
+      forced-color-adjust: none;
+      color: HighlightText;
+      background: Highlight;
+      border-color: Highlight;
+    }
+  }
 }
