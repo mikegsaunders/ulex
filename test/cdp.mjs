@@ -136,6 +136,20 @@ class Session {
     (await import('node:fs')).writeFileSync(path, Buffer.from(data, 'base64'));
   }
 
+  /**
+   * Wait for something to become true in the page. Prefer it to wait(): a fixed
+   * delay that is enough here is too short on a busier machine. Returns whether
+   * it did, for the caller to assert.
+   */
+  async until(fn, ms = 5000) {
+    for (const end = Date.now() + ms; ;) {
+      /* A page part-way through loading may not have what fn looks for. */
+      if (await this.evaluate(fn).catch(() => false)) return true;
+      if (Date.now() > end) return false;
+      await this.wait(20);
+    }
+  }
+
   wait(ms) {
     return new Promise(r => setTimeout(r, ms));
   }

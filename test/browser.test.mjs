@@ -10,6 +10,7 @@
  */
 import { describe, test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
+import { availableParallelism } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { findChrome, launch } from './cdp.mjs';
@@ -201,7 +202,7 @@ suite('dropdown: the platform opens it, the script makes it a menu [dropdown/men
       'false', 'closed to begin with');
 
     await page.click('[popovertarget="actions-menu"]');
-    await page.wait(150);
+    await page.until(() => document.activeElement.getAttribute('role') === 'menuitem');
     assert.equal(await page.getAttribute('[popovertarget=actions-menu]', 'aria-expanded'),
       'true', 'the trigger announces the open state');
     assert.equal(await focused(), 'Open in viewer', 'focus enters the menu');
@@ -221,7 +222,7 @@ suite('dropdown: the platform opens it, the script makes it a menu [dropdown/men
     assert.equal(await focused(), 'Open in viewer', 'wraps');
 
     await page.press('Escape');
-    await page.wait(150);
+    await page.until(() => document.querySelector('[popovertarget=actions-menu]').getAttribute('aria-expanded') === 'false');
     assert.equal(await focused(), 'Actions', 'Escape returns focus to the trigger');
     assert.equal(await page.getAttribute('[popovertarget=actions-menu]', 'aria-expanded'), 'false');
   });
@@ -260,19 +261,18 @@ suite('toast: the tone chooses the politeness, and it can be dismissed [toast/di
 suite('toast: the timer holds while the pointer or focus is on it, whichever leaves first', async () => {
   await withPage(async page => {
     const there = () => page.evaluate(() => !!document.querySelector('[data-ulex-toast]'));
-    await page.evaluate(() => { window.ulex.toast('Held', { duration: 200 }); });
+    await page.evaluate(() => { window.ulex.toast('Held', { duration: 1000 }); });
     await page.hover('[data-ulex-toast]');
     await page.focus('[data-ulex-toast-close]');
     await page.hover('h1');
-    await page.wait(400);
+    await page.wait(1300);
     assert.ok(await there(), 'the pointer left, but focus is still inside');
     await page.hover('[data-ulex-toast]');
     await page.focus('#toast-ok');
-    await page.wait(400);
+    await page.wait(1300);
     assert.ok(await there(), 'focus left, but the pointer is still on it');
     await page.hover('h1');
-    await page.wait(400);
-    assert.equal(await there(), false, 'and it goes once neither is');
+    assert.ok(await page.until(() => !document.querySelector('[data-ulex-toast]')), 'and it goes once neither is');
   });
 });
 
@@ -570,12 +570,12 @@ suite('the switcher applies a choice and remembers it', async () => {
     assert.equal(await page.evaluate(() =>
       document.documentElement.getAttribute('data-ulex-theme')), 'granite');
 
-    await page.evaluate(() => location.reload());
-    await page.wait(600);
-    assert.equal(await page.evaluate(() =>
-      document.documentElement.getAttribute('data-ulex-theme')), 'granite', 'survives a reload');
-    assert.equal(await page.evaluate(() =>
-      document.getElementById('g-sw-theme').value), 'granite', 'and the control shows it');
+    await page.evaluate(() => { window.before = true; location.reload(); });
+    assert.ok(await page.until(() => !window.before && document.readyState === 'complete'), 'reloads');
+    assert.ok(await page.until(() =>
+      document.documentElement.getAttribute('data-ulex-theme') === 'granite'), 'survives a reload');
+    assert.ok(await page.until(() =>
+      document.getElementById('g-sw-theme').value === 'granite'), 'and the control shows it');
   });
 });
 
@@ -886,11 +886,9 @@ suite('prose holds its measure and is never justified [prose/measure] [prose/nev
 suite('a dialog closes on Escape and gives focus back [dialog/escape-closes] [dialog/focus-returns]', async () => {
   await withGallery(async page => {
     await page.click('#g-dialog-open');
-    await page.wait(100);
-    assert.ok(await page.evaluate(() => document.querySelector('#g-dialog').open), 'open');
+    assert.ok(await page.until(() => document.querySelector('#g-dialog').open), 'open');
     await page.press('Escape');
-    await page.wait(100);
-    assert.equal(await page.evaluate(() => document.querySelector('#g-dialog').open), false);
+    assert.ok(await page.until(() => !document.querySelector('#g-dialog').open), 'closed');
     assert.equal(await page.evaluate(() => document.activeElement.id), 'g-dialog-open');
   });
 });
@@ -979,31 +977,31 @@ const ALWAYS = {
 
 /* Runs in the page. Returns what is broken, in words. */
 const INVARIANTS = () => {
-  const bad = [], $ = s => [...document.querySelectorAll(s)];
+  const bad = window.lost ??= [], state = [], $ = s => [...document.querySelectorAll(s)];
   for (const list of $('[role=tablist]')) {
     const tabs = [...list.querySelectorAll('[role=tab]')];
     const on = tabs.filter(t => t.getAttribute('aria-selected') === 'true');
-    if (on.length !== 1) bad.push(`${on.length} selected tabs`);
-    if (tabs.filter(t => t.tabIndex === 0).length !== 1) bad.push('not one tab stop');
+    if (on.length !== 1) state.push(`${on.length} selected tabs`);
+    if (tabs.filter(t => t.tabIndex === 0).length !== 1) state.push('not one tab stop');
     for (const t of tabs) {
-      if (document.getElementById(t.getAttribute('aria-controls')).hidden === on.includes(t)) bad.push('panel and tab disagree');
+      if (document.getElementById(t.getAttribute('aria-controls')).hidden === on.includes(t)) state.push('panel and tab disagree');
     }
   }
   for (const menu of $('[popover][role=menu]')) {
     const open = menu.matches(':popover-open');
     const said = document.querySelector(`[popovertarget="${menu.id}"]`).getAttribute('aria-expanded');
-    if (said !== String(open)) bad.push(`menu open is ${open}, aria-expanded says ${said}`);
+    if (said !== String(open)) state.push(`menu open is ${open}, aria-expanded says ${said}`);
   }
   const tip = document.querySelector('[data-ulex-tooltip-bubble]');
   const described = tip?.id ? $(`[aria-describedby="${tip.id}"]`).length : 0;
-  if (tip && described !== (tip.hidden ? 0 : 1)) bad.push(`tooltip hidden is ${tip.hidden}, described by ${described}`);
+  if (tip && described !== (tip.hidden ? 0 : 1)) state.push(`tooltip hidden is ${tip.hidden}, described by ${described}`);
   const held = window.heldToast;
   if (held && !held.isConnected && !window.closedToast) bad.push('a toast went while it was being read');
   const reading = $('[data-ulex-toast]').find(t => t.matches(':hover') || t.contains(document.activeElement));
   window.heldToast = reading;
   window.closedToast = false;
-  if (document.documentElement.scrollWidth > document.documentElement.clientWidth) bad.push('the page scrolls sideways');
-  return bad;
+  if (document.documentElement.scrollWidth > document.documentElement.clientWidth) state.push('the page scrolls sideways');
+  return [...bad, ...state];
 };
 
 /* Every pair of components, so each is tried with each. */
@@ -1030,7 +1028,12 @@ for (const seed of process.env.ULEX_SEED ? [Number(process.env.ULEX_SEED)] : PAI
         /* Its target may have gone since: a toast expires by design. */
         await actions[name](page).catch(e => { if (!/no element matches|null/.test(e.message)) throw e; });
         await page.wait(30);
-        const bad = [...await page.evaluate(INVARIANTS), ...errors];
+        /* The browser may report a change, such as a menu opening, a moment
+           after making it, so allow the page to catch up. A toast lost while
+           it was being read is remembered, and never forgiven. */
+        let bad = await page.evaluate(INVARIANTS);
+        for (let n = 0; bad.length && n < 20; n++) { await page.wait(50); bad = await page.evaluate(INVARIANTS); }
+        bad = [...bad, ...errors];
         assert.deepEqual(bad, [], `after: ${steps.slice(-8).join(' > ')} (ULEX_SEED=${seed}, step ${i})`);
       }
     });
@@ -1039,7 +1042,7 @@ for (const seed of process.env.ULEX_SEED ? [Number(process.env.ULEX_SEED)] : PAI
 
 /* ---------- run ---------- */
 
-describe('in a browser', { concurrency: 6, skip: !EXE }, () => {
+describe('in a browser', { concurrency: Math.max(1, Math.floor(availableParallelism() * 0.75)), skip: !EXE }, () => {
   before(async () => { browser = await launch(EXE); });
   after(async () => { await browser?.close(); });
   for (const [name, fn] of cases) test(name, fn);
