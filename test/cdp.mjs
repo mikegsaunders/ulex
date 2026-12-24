@@ -227,7 +227,7 @@ export async function launch(exe) {
    * cache, so nothing one test does can leak into the next -- hand the page
    * to `fn`, and close the context afterwards.
    */
-  async function page(url, fn, { viewport = { width: 1200, height: 900 }, scripts = true } = {}) {
+  async function page(url, fn, { viewport = { width: 1200, height: 900 }, scripts = true, scheme = 'dark' } = {}) {
     const { browserContextId } = await send('Target.createBrowserContext', {});
     const { targetId } = await send('Target.createTarget', { url: 'about:blank', browserContextId });
     const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
@@ -254,6 +254,8 @@ export async function launch(exe) {
       await send('Log.enable', {}, sessionId);
       await send('Emulation.setDeviceMetricsOverride',
         { ...viewport, deviceScaleFactor: 1, mobile: false }, sessionId);
+      await send('Emulation.setEmulatedMedia',
+        { features: [{ name: 'prefers-color-scheme', value: scheme }] }, sessionId);
       if (!scripts) await send('Emulation.setScriptExecutionDisabled', { value: true }, sessionId);
 
       const loaded = new Promise(resolve => {

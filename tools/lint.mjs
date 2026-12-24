@@ -13,7 +13,7 @@
  * Each page is checked against the core vocabulary plus the nearest
  * ulex.extend.json above it, found the way most linters find their config.
  *
- * Usage: node tools/lint.mjs [--level=aa|aaa] [--json] [paths...]
+ * Usage: node tools/lint.mjs [--json] [paths...]
  */
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative, dirname, resolve } from 'node:path';
@@ -22,7 +22,6 @@ import { parse, walk, attr, attrValue, hasAttr, textOf, hasNonColourChannel, isG
          ancestors } from './html.mjs';
 
 const argv = process.argv.slice(2);
-const level = (argv.find(a => a.startsWith('--level=')) ?? '--level=aa').split('=')[1];
 const asJson = argv.includes('--json');
 const paths = argv.filter(a => !a.startsWith('--'));
 
@@ -155,6 +154,13 @@ function lintFile(file) {
         add(el, a, 'error', 'unknown-value',
           `\`${a.value}\` is not a valid ${a.name}. Allowed: ${allowed.join(', ')}.` +
           (guess ? ` Did you mean \`${guess}\`?` : ''));
+        continue;
+      }
+
+      /* R2b -- a page-wide attribute on something inside the page */
+      const htmlOnly = M.htmlOnly?.[a.name];
+      if (htmlOnly && el.tag !== 'html') {
+        add(el, a, 'error', 'html-only', `\`${a.name}\` works only on <html>: ${htmlOnly}.`);
         continue;
       }
 
@@ -554,7 +560,7 @@ const errors = findings.filter(f => f.severity === 'error').length;
 const warns = findings.length - errors;
 
 if (asJson) {
-  console.log(JSON.stringify({ level, files: targets.length, errors, warns, findings }, null, 2));
+  console.log(JSON.stringify({ files: targets.length, errors, warns, findings }, null, 2));
 } else {
   let last = '';
   for (const f of findings) {
@@ -563,8 +569,7 @@ if (asJson) {
     console.log(`  ${String(f.line).padStart(4)}:${String(f.col).padEnd(3)} ${tag}  ` +
                 `${f.rule}${f.sc ? ` [${f.sc}]` : ''}\n         ${f.message}`);
   }
-  console.log(`\n${targets.length} file(s), ${errors} error(s), ${warns} warning(s) ` +
-              `at level ${level.toUpperCase()}`);
+  console.log(`\n${targets.length} file(s), ${errors} error(s), ${warns} warning(s)`);
   if (!findings.length) console.log('clean');
 }
 process.exit(errors ? 1 : 0);

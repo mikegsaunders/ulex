@@ -5,7 +5,7 @@
  *
  * The page is derived. Its sections come from spec/demos.html, each section's
  * notes and axes from the manifest, and the switcher from the manifest's
- * rootAttributes -- so a new theme, mode or level appears in the
+ * rootAttributes -- so a new theme or mode appears in the
  * switcher without anyone touching this file, and a new component without a
  * demo fails the browser test that checks the gallery for every selector.
  *
@@ -53,7 +53,7 @@ const switcher = switches.map(s => `
       <div data-${P}-field data-${P}-size="sm">
         <label for="g-sw-${s.key}">${esc(s.label)}</label>
         <select id="g-sw-${s.key}">
-${s.values.map(v => `          <option value="${esc(v)}">${esc(v)}</option>`).join('\n')}
+${s.key === 'mode' ? '          <option value="">browser</option>\n' : ''}${s.values.map(v => `          <option value="${esc(v)}">${esc(v)}</option>`).join('\n')}
         </select>
       </div>`).join('');
 
@@ -71,34 +71,28 @@ const pageScript = `
   function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { /* private mode */ } }
 
   /* With no stored choice, the mode follows whoever is hosting the page: an
-     explicit data-theme on the root if a host stamps one, else the system. */
+     explicit data-theme on the root if a host stamps one, else the browser,
+     which the stylesheet reads for itself when the attribute is absent. */
   function hostMode() {
     var t = root.getAttribute('data-theme');
-    if (t === 'light' || t === 'dark') return t;
-    return matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    return t === 'light' || t === 'dark' ? t : '';
   }
 
   var state = read();
-  var chosen = {};
-  for (var k in state) chosen[k] = true;
-  var DEFAULTS = { theme: 'lichen', level: 'aa' };
 
   function apply() {
     SWITCHES.forEach(function (s) {
       /* Storage is outside our control, so only a listed value is used. */
       var stored = s.values.indexOf(state[s.key]) >= 0 ? state[s.key] : null;
-      var v = stored || (s.key === 'mode' ? hostMode() : DEFAULTS[s.key] || s.values[0]);
-      root.setAttribute(s.attr, v);
+      var v = stored || (s.key === 'mode' ? hostMode() : s.values[0]);
+      if (v) root.setAttribute(s.attr, v); else root.removeAttribute(s.attr);
       var el = document.getElementById('g-sw-' + s.key);
-      if (el) el.value = v;
+      if (el) el.value = stored || (s.key === 'mode' ? '' : v);
     });
   }
   apply();
 
-  if (!chosen.mode) {
-    new MutationObserver(apply).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-    matchMedia('(prefers-color-scheme: light)').addEventListener('change', apply);
-  }
+  new MutationObserver(apply).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 
   document.addEventListener('DOMContentLoaded', function () {
     apply();
@@ -182,9 +176,8 @@ ${demos.filter(d => d.group === g).map(d =>
     <h1>Every component</h1>
     <p data-${P}-prose>
       ${Object.keys(M.components).length} components, generated from the manifest,
-      in whichever theme, mode and contrast level the switcher is set to.
-      Every combination is contrast-checked; switch to <code>aaa</code> and watch
-      the text hierarchy move from colour into weight.
+      in whichever theme the switcher is set to. Mode follows your browser
+      until you choose one: light is chalk, whichever dark theme is selected.
     </p>
 ${groups.map(g => `
     <section data-${P}-stack data-${P}-size="lg" aria-labelledby="g-${slug(g.replace(/\s+/g, '-'))}">
@@ -204,7 +197,7 @@ ${groups.map(g => `      <li><a href="#g-${slug(g.replace(/\s+/g, '-'))}">${esc(
 
 /* ---------- assets ---------- */
 
-const cssFiles = ['src/css/01-contract.css', 'themes/granite.css', 'themes/lichen.css',
+const cssFiles = ['src/css/01-contract.css',
   ...readdirSync(join(ROOT, 'src/css')).filter(f => f.endsWith('.css') && f !== '01-contract.css')
     .sort().map(f => `src/css/${f}`),
   ...readdirSync(join(ROOT, 'src/css/docs')).filter(f => f.endsWith('.css')).sort().map(f => `src/css/docs/${f}`)];

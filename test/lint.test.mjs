@@ -13,6 +13,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { resolveThemes } from '../tools/themes.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const M = JSON.parse(readFileSync(join(ROOT, 'spec/vocabulary.json'), 'utf8'));
@@ -49,17 +50,15 @@ test('every rule fires on the broken fixture, and errors exit non-zero', () => {
     'requires-current', 'requires-attribute', 'inline-style', 'class-attribute',
     'style-element', 'title-as-tooltip', 'nav-name-when-multiple', 'nav-current',
     'skip-link', 'table-headers', 'caption-or-name', 'aria-pattern',
-    'unspaced-blocks',
+    'unspaced-blocks', 'html-only',
   ]) assert.ok(rules.has(rule), `expected ${rule} to fire`);
   assert.equal(lint(BAD).code, 1);
 });
 
-/* The palette is core, so a colour granite left out would be lichen's. */
-test('granite states every colour the default palette does', () => {
-  const colours = file => new Set([...readFileSync(join(ROOT, file), 'utf8')
-    .matchAll(/(--ulex-[a-z-]+):\s*(?:light-dark\(\s*)?#/g)].map(m => m[1]));
-  const granite = colours('themes/granite.css');
-  assert.deepEqual([...colours('src/css/01-palette.css')].filter(t => !granite.has(t)), []);
+/* resolveThemes throws if a theme leaves a token out, which it would then take
+   from lichen, or if chalk's two copies differ. */
+test('three themes, each stating every token', () => {
+  assert.deepEqual(Object.keys(resolveThemes(ROOT)), ['lichen', 'granite', 'chalk']);
 });
 
 test('touching blocks in main are a warning that names the fix', () => {

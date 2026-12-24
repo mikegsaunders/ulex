@@ -57,9 +57,9 @@
  *
  * Every level is one of the three verified text tokens. Nothing here mixes or
  * fades a colour, because a mixed colour is not a measured one, and
- * tools/contrast.mjs can only hold the library to pairs it can name. At AAA
- * --ulex-text-dim and --ulex-text-subtle converge, so `quiet` gets quieter in
- * weight but not in contrast -- which is the correct behaviour, not a bug.
+ * tools/contrast.mjs can only hold the library to pairs it can name. At 7:1
+ * there is little room between --ulex-text-dim and --ulex-text-subtle, so
+ * `quiet` separates by weight as well as colour.
  */
 
 @layer ulex.components {

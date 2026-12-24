@@ -5,10 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ulex gallery</title>
   <link rel="stylesheet" href="../src/css/01-contract.css">
-  <link rel="stylesheet" href="../themes/granite.css">
-  <link rel="stylesheet" href="../themes/lichen.css">
   <link rel="stylesheet" href="../src/css/00-base.css">
-  <link rel="stylesheet" href="../src/css/01-palette.css">
+  <link rel="stylesheet" href="../src/css/01-themes.css">
   <link rel="stylesheet" href="../src/css/02-axes.css">
   <link rel="stylesheet" href="../src/css/03-layout.css">
   <link rel="stylesheet" href="../src/css/10-shell.css">
@@ -42,40 +40,34 @@
   'use strict';
   var KEY = 'ulex:gallery';
   var root = document.documentElement;
-  var SWITCHES = [{"attr":"data-ulex-theme","key":"theme","values":["lichen","granite"]},{"attr":"data-ulex-mode","key":"mode","values":["light","dark"]},{"attr":"data-ulex-level","key":"level","values":["aa","aaa"]}];
+  var SWITCHES = [{"attr":"data-ulex-theme","key":"theme","values":["lichen","granite","chalk"]},{"attr":"data-ulex-mode","key":"mode","values":["light","dark"]}];
 
   function read() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { /* private mode */ } }
 
   /* With no stored choice, the mode follows whoever is hosting the page: an
-     explicit data-theme on the root if a host stamps one, else the system. */
+     explicit data-theme on the root if a host stamps one, else the browser,
+     which the stylesheet reads for itself when the attribute is absent. */
   function hostMode() {
     var t = root.getAttribute('data-theme');
-    if (t === 'light' || t === 'dark') return t;
-    return matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    return t === 'light' || t === 'dark' ? t : '';
   }
 
   var state = read();
-  var chosen = {};
-  for (var k in state) chosen[k] = true;
-  var DEFAULTS = { theme: 'lichen', level: 'aa' };
 
   function apply() {
     SWITCHES.forEach(function (s) {
       /* Storage is outside our control, so only a listed value is used. */
       var stored = s.values.indexOf(state[s.key]) >= 0 ? state[s.key] : null;
-      var v = stored || (s.key === 'mode' ? hostMode() : DEFAULTS[s.key] || s.values[0]);
-      root.setAttribute(s.attr, v);
+      var v = stored || (s.key === 'mode' ? hostMode() : s.values[0]);
+      if (v) root.setAttribute(s.attr, v); else root.removeAttribute(s.attr);
       var el = document.getElementById('g-sw-' + s.key);
-      if (el) el.value = v;
+      if (el) el.value = stored || (s.key === 'mode' ? '' : v);
     });
   }
   apply();
 
-  if (!chosen.mode) {
-    new MutationObserver(apply).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-    matchMedia('(prefers-color-scheme: light)').addEventListener('change', apply);
-  }
+  new MutationObserver(apply).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 
   document.addEventListener('DOMContentLoaded', function () {
     apply();
@@ -119,20 +111,15 @@
         <select id="g-sw-theme">
           <option value="lichen">lichen</option>
           <option value="granite">granite</option>
+          <option value="chalk">chalk</option>
         </select>
       </div>
       <div data-ulex-field data-ulex-size="sm">
         <label for="g-sw-mode">Mode</label>
         <select id="g-sw-mode">
+          <option value="">browser</option>
           <option value="light">light</option>
           <option value="dark">dark</option>
-        </select>
-      </div>
-      <div data-ulex-field data-ulex-size="sm">
-        <label for="g-sw-level">Level</label>
-        <select id="g-sw-level">
-          <option value="aa">aa</option>
-          <option value="aaa">aaa</option>
         </select>
       </div>
     </div>
@@ -239,9 +226,8 @@
     <h1>Every component</h1>
     <p data-ulex-prose>
       39 components, generated from the manifest,
-      in whichever theme, mode and contrast level the switcher is set to.
-      Every combination is contrast-checked; switch to <code>aaa</code> and watch
-      the text hierarchy move from colour into weight.
+      in whichever theme the switcher is set to. Mode follows your browser
+      until you choose one: light is chalk, whichever dark theme is selected.
     </p>
 
     <section data-ulex-stack data-ulex-size="lg" aria-labelledby="g-actions">

@@ -2,28 +2,16 @@
   "$schema": "./vocabulary.schema.json",
   "version": "0.0.0-draft",
   "name": "ulex",
-  "description": "A lightweight, opinionated HTML and CSS UI library with a closed, lintable vocabulary, two themes, and WCAG 2.2 AA as a build gate rather than an aspiration.",
+  "description": "A lightweight, opinionated HTML and CSS UI library with a closed, lintable vocabulary, three themes, and WCAG 2.2 AA with AAA text contrast as a build gate.",
   "prefix": "ulex",
   "_comment": "Single source of truth. CSS, docs, linter rules, AGENTS.md and editor completions are all generated from this file. The build fails if source CSS and this manifest disagree.",
   "conformance": {
     "standard": "WCAG 2.2",
     "enforced": "AA",
-    "profiles": {
-      "aa": {
-        "textContrast": 4.5,
-        "largeTextContrast": 3,
-        "nonTextContrast": 3,
-        "targetSize": 24,
-        "measureMax": null
-      },
-      "aaa": {
-        "textContrast": 7,
-        "largeTextContrast": 4.5,
-        "nonTextContrast": 3,
-        "targetSize": 44,
-        "measureMax": 80
-      }
-    },
+    "textContrast": 7,
+    "nonTextContrast": 3,
+    "targetSize": 24,
+    "_note": "Text contrast is held to AAA (1.4.6). Target size is AA (2.5.8): at 44px every button size is the same height.",
     "exempt": [
       "disabled",
       "aria-disabled=true",
@@ -137,19 +125,19 @@
     }
   },
   "rootAttributes": {
-    "_comment": "Attributes valid on <html> or any container to switch theme/profile. Declared here so the linter does not hardcode them.",
+    "_comment": "Page-wide choices, set on <html>. A theme can also go on any container, which then takes exactly that theme.",
     "data-ulex-theme": [
       "lichen",
-      "granite"
+      "granite",
+      "chalk"
     ],
     "data-ulex-mode": [
       "light",
       "dark"
-    ],
-    "data-ulex-level": [
-      "aa",
-      "aaa"
     ]
+  },
+  "htmlOnly": {
+    "data-ulex-mode": "put data-ulex-theme on this element instead: chalk for a light region, lichen or granite for a dark one"
   },
   "components": {
     "button": {
@@ -181,8 +169,7 @@
       "a11y": {
         "requiresAccessibleName": true,
         "minTarget": {
-          "aa": 24,
-          "aaa": 44
+          "aa": 24
         },
         "rules": [
           {
@@ -273,7 +260,6 @@
       "a11y": {
         "minTarget": {
           "aa": 24,
-          "aaa": 44,
           "_when": "interactive"
         },
         "rules": [
@@ -1206,7 +1192,7 @@
       "--ulex-surface-hi"
     ],
     "text": {
-      "_contract": "every entry must meet the profile's textContrast against every surface listed above",
+      "_contract": "every entry must meet textContrast against every surface listed above",
       "members": [
         "--ulex-text",
         "--ulex-text-dim",
@@ -1265,7 +1251,7 @@
         "--ulex-shadow-md",
         "--ulex-shadow-lg"
       ],
-      "_note": "none by default, since every raised element has an edge; a theme sets them without patching components"
+      "_note": "a theme's choice, and none in lichen: every raised element also has an edge"
     },
     "layout": [
       "--ulex-space-1 … --ulex-space-16",
@@ -1285,19 +1271,18 @@
   },
   "themes": {
     "lichen": {
-      "modes": [
-        "light",
-        "dark"
-      ],
-      "basis": "the default palette, flat and thin-lined, mono metadata, dark-first",
+      "scheme": "dark",
+      "basis": "the default: deep teal and cream, flat and thin-lined, mono metadata",
       "elevation": false
     },
     "granite": {
-      "modes": [
-        "light",
-        "dark"
-      ],
-      "basis": "neutral greys and an indigo accent, soft shadows, sans metadata, light-first",
+      "scheme": "dark",
+      "basis": "near-black greys and a pale indigo accent, soft shadows, sans metadata",
+      "elevation": true
+    },
+    "chalk": {
+      "scheme": "light",
+      "basis": "warm off-white with an indigo accent, soft shadows, sans metadata; what a page in lichen or granite becomes when the reader asks for light",
       "elevation": true
     }
   },

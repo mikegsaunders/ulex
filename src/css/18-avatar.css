@@ -23,7 +23,7 @@
     overflow: hidden;
 
     /* surface-hi with text-dim is a pair contrast.mjs verifies; the solid
-       neutral fill is ink in granite and would put dim text on it. */
+       neutral fill is ink in granite and chalk and would put dim text on it. */
     background: var(--ulex-surface-hi);
     color: var(--ulex-text-dim);
     border: 1px solid var(--ulex-edge-subtle);

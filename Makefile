@@ -1,7 +1,7 @@
 # ulex
 
 CSS_FILES = src/css/01-contract.css \
-            src/css/01-palette.css \
+            src/css/01-themes.css \
             src/css/00-base.css \
             src/css/02-axes.css \
             src/css/03-layout.css \
@@ -60,8 +60,7 @@ extensions:
 	@node tools/check-extensions.mjs
 
 contrast:
-	@node tools/contrast.mjs --level=aa
-	@node tools/contrast.mjs --level=aaa
+	@node tools/contrast.mjs
 
 lint:
 	@node tools/lint.mjs examples docs
@@ -78,8 +77,6 @@ css:
 	@mkdir -p dist
 	@cat $(CSS_FILES) > dist/ulex.css
 	@cat $(DOCS_CSS_FILES) > dist/ulex-docs.css
-	@cat themes/granite.css > dist/ulex-granite.css
-	@cat themes/lichen.css > dist/ulex-lichen.css
 	@echo "dist/ulex.css: $$(wc -c < dist/ulex.css | tr -d ' ') bytes, ulex-docs.css: $$(wc -c < dist/ulex-docs.css | tr -d ' ')"
 
 js:

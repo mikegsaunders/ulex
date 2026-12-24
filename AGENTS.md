@@ -160,21 +160,25 @@ admonitions and code blocks with copy, line numbers and syntax highlighting.
 
 ### Root attributes
 
-- `data-ulex-theme`: `lichen` · `granite`
+- `data-ulex-theme`: `lichen` · `granite` · `chalk`
 - `data-ulex-mode`: `light` · `dark`
-- `data-ulex-level`: `aa` · `aaa`
+
+Set these on `<html>`. `lichen` and `granite` are dark themes, and follow the
+browser: a reader who prefers light gets `chalk`. `data-ulex-mode` overrides the
+browser, which is what a page's own light/dark button sets. A region can carry
+`data-ulex-theme` too, and is then exactly the theme named.
 
 ### Accessibility
 
-WCAG 2.2 level AA is a build gate, and an opt-in AAA profile
-exists. In practice: give every toned element text or a label as well as its
+WCAG 2.2 level AA is a build gate, with text contrast held to
+AAA (7:1). In practice: give every toned element text or a label as well as its
 colour, give icon-only controls an `aria-label` (a glyph is not a name), and
 keep low contrast for disabled controls, which the standard exempts.
 
 ### Commands
 
 ```bash
-make check     # drift, contrast at AA and AAA, lint, tests — run before pushing
+make check     # drift, contrast, lint, tests — run before pushing
 make gen       # regenerate the axis matrix and this file from the manifest
 make size      # built CSS, raw and gzipped
 ```
@@ -184,7 +188,7 @@ make size      # built CSS, raw and gzipped
 - `SPEC.md` — the reasoning behind all of the above
 - `spec/vocabulary.json` — the single source of truth. Change it before the
   CSS; `make check` fails while the two disagree
-- `src/css/` — the palette and components; `themes/` — structure (density, radius, elevation, type)
+- `src/css/` — the token contract, the three themes and the components
 - `hc ls` — the backlog, kept in the helical workspace rather than here
 
 To add a component, declare it in the manifest and then write its CSS. The

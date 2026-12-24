@@ -151,9 +151,13 @@ WCAG ${M.conformance.standard} ${M.conformance.enforced} is enforced. In practic
 
 ## Setting up a page
 
-Load \`${M.name}.css\`, one theme (\`themes/granite.css\` or \`themes/lichen.css\`) and,
-if the page uses tabs, tooltips, menus or toasts, \`${M.name}.js\`. Page-wide
+Load \`${M.name}.css\` and, if the page uses tabs, tooltips, menus or toasts, \`${M.name}.js\`. Page-wide
 choices go on \`<html>\`: ${roots}.
+
+\`lichen\` and \`granite\` are dark themes that follow the browser: a reader who
+prefers light gets \`chalk\`. \`data-${P}-mode\` overrides that, and is what a
+page's own light/dark button sets. Name \`chalk\` for a page that is always light.
+A region can name a theme too, and gets exactly that one.
 
 The themes differ in colour and character and share one scale of text and
 spacing, so a page needs no changes to move between them. When one part of a

@@ -1,7 +1,7 @@
 # Everything the project claims about itself, on every push.
 #
-# `make check` is the whole gate: the manifest and the CSS must agree, both
-# themes must pass contrast at AA and AAA, both example pages must lint clean,
+# `make check` is the whole gate: the manifest and the CSS must agree, all
+# themes must pass contrast at AAA (7:1), both example pages must lint clean,
 # and the tests — including the six that drive a real browser — must pass.
 #
 # There is nothing to install. ulex has no dependencies, and the browser tests

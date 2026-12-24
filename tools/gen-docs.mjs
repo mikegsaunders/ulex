@@ -45,7 +45,6 @@ const page = (title, nav, body) => `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)} — ${M.name}</title>
   <link rel="stylesheet" href="../src/css/01-contract.css">
-  <link rel="stylesheet" href="../themes/lichen.css">
 ${sheets.filter(f => f !== '01-contract.css')
         .map(f => `  <link rel="stylesheet" href="../src/css/${f}">`).join('\n')}
 </head>
@@ -204,7 +203,7 @@ writeFileSync(join(OUT, 'tokens.html'), page('Tokens', navFor('tokens'), `
     <h1>Tokens</h1>
     <p data-${P}-prose>
       The contract between the library and a theme. A theme supplies these; the
-      components read them and nothing else, which is why a new theme is a file
+      components read them and nothing else, which is why a new theme is a block
       of values rather than a fork of the CSS.
     </p>
 ${tokenGroups.map(([group, entries]) => `

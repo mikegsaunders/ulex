@@ -19,7 +19,7 @@ import { join, relative } from 'node:path';
 import { load } from './vocabulary.mjs';
 
 const { ROOT, M, P, known } = load();
-const cssDirs = ['src/css', 'src/css/docs', 'themes'];
+const cssDirs = ['src/css', 'src/css/docs'];
 const jsDirs = ['src/js', 'src/js/docs'];
 
 const files = cssDirs.flatMap(d => {

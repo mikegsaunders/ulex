@@ -128,9 +128,13 @@ WCAG WCAG 2.2 AA is enforced. In practice:
 
 ## Setting up a page
 
-Load `ulex.css`, one theme (`themes/granite.css` or `themes/lichen.css`) and,
-if the page uses tabs, tooltips, menus or toasts, `ulex.js`. Page-wide
-choices go on `<html>`: `data-ulex-theme` (`lichen` · `granite`), `data-ulex-mode` (`light` · `dark`), `data-ulex-level` (`aa` · `aaa`).
+Load `ulex.css` and, if the page uses tabs, tooltips, menus or toasts, `ulex.js`. Page-wide
+choices go on `<html>`: `data-ulex-theme` (`lichen` · `granite` · `chalk`), `data-ulex-mode` (`light` · `dark`).
+
+`lichen` and `granite` are dark themes that follow the browser: a reader who
+prefers light gets `chalk`. `data-ulex-mode` overrides that, and is what a
+page's own light/dark button sets. Name `chalk` for a page that is always light.
+A region can name a theme too, and gets exactly that one.
 
 The themes differ in colour and character and share one scale of text and
 spacing, so a page needs no changes to move between them. When one part of a

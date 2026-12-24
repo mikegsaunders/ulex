@@ -65,8 +65,8 @@
 
   /* The tint is a token because its ceiling is a property of the palette, not
      a design preference: tinting moves the background toward the text, so it
-     erodes the contrast it depends on. Measured per theme; 0% at AAA, where
-     soft reads as outline. */
+     erodes the contrast it depends on. Set per theme, and verified by
+     tools/contrast.mjs against --ulex-surface. */
   :is(button, a[data-ulex-button])[data-ulex-fill="soft"] {
     background: color-mix(in srgb, var(--_ink) var(--ulex-fill-soft-mix), var(--ulex-surface));
     color: var(--_ink);

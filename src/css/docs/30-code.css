@@ -60,7 +60,7 @@
 
   /* ---------- highlighting ----------
      Set by src/js/45-highlight.js. Every colour is a tone token that
-     contrast.mjs verifies at 4.5:1 (7:1 at AAA) on every surface, so there is
+     contrast.mjs verifies at 7:1 on every surface, so there is
      no palette of its own to verify and none that can drift. Comments are the
      quietest thing in a block, so they take the subtle text level and an
      italic as a second, non-colour channel. */

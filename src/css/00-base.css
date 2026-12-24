@@ -105,11 +105,11 @@
   }
   :where(ins) {
     color: var(--ulex-tone-success);
-    background: color-mix(in srgb, var(--ulex-tone-success) var(--ulex-fill-soft-mix), transparent);
+    background: color-mix(in srgb, var(--ulex-tone-success) var(--ulex-fill-soft-mix), var(--ulex-surface));
   }
   :where(del) {
     color: var(--ulex-tone-danger);
-    background: color-mix(in srgb, var(--ulex-tone-danger) var(--ulex-fill-soft-mix), transparent);
+    background: color-mix(in srgb, var(--ulex-tone-danger) var(--ulex-fill-soft-mix), var(--ulex-surface));
   }
 
   /* A key, from the element: <kbd> already means this. */

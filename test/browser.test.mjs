@@ -133,19 +133,14 @@ suite('the page reflows and raises no errors', async () => {
 
 /* ULX-8: paratext's review screens, rebuilt. They are the real acceptance
    test, so they are held to the same reflow bar at the narrowest width WCAG
-   names (1.4.10, 320 CSS px), in both themes. */
-suite('the paratext review screens reflow at 320px in both themes', async () => {
+   names (1.4.10, 320 CSS px), in every theme. */
+suite('the paratext review screens reflow at 320px in every theme', async () => {
   const bad = [];
   for (const file of ['review.html', 'review-results.html', 'review-eval.html']) {
     const url = pathToFileURL(join(ROOT, 'examples', file)).href;
     await browser.page(url, async (page, errors) => {
-      for (const theme of ['lichen', 'granite']) {
+      for (const theme of ['lichen', 'granite', 'chalk']) {
         const r = await page.evaluate(new Function(`
-          if (!document.querySelector('link[href$="lichen.css"]')) {
-            var l = document.createElement('link');
-            l.rel = 'stylesheet'; l.href = '../themes/lichen.css';
-            document.head.append(l);
-          }
           document.documentElement.setAttribute('data-ulex-theme', '${theme}');
           return new Promise(function (done) { setTimeout(function () {
             done([document.documentElement.scrollWidth, document.documentElement.clientWidth]);
@@ -343,79 +338,55 @@ suite('the gallery shows every component in the manifest', async () => {
   });
 });
 
-/* The contrast checker verifies the palette and each theme's overrides as the
-   files declare them. It cannot see selectors or color-scheme, so it cannot
-   see a rule from elsewhere winning, or light-dark() resolving to the other
-   half. This checks the browser delivers what was verified, for every theme,
-   mode and level. A token's specified value is the light-dark() call itself,
-   so each is resolved by using it as a probe's colour. */
-suite('every theme, mode and level computes the values the contrast checker verified', async () => {
-  const cases = [];
-  for (const [theme, modes] of Object.entries(resolveThemes(ROOT))) {
-    for (const [key, tokens] of Object.entries(modes)) {
-      const [, mode, level] = /^(\w+)(?: \((\w+)\))?$/.exec(key);
-      cases.push({ theme, mode, level: level ?? 'aa', tokens });
-    }
-  }
-  assert.equal(cases.length, 8, 'two themes, two modes, two levels');
+/* The contrast checker reads each theme's block. It cannot see selectors, so
+   it cannot see a rule from elsewhere winning. This checks the browser delivers
+   what was verified, by every route to each theme: named on the page, named on
+   a region inside every other, chosen by the mode, and asked for by the
+   browser. */
+const readTokens = `function (el, names) {
+  var cs = getComputedStyle(el), out = {};
+  names.forEach(function (n) {
+    out[n] = n === 'color-scheme' ? cs.colorScheme : cs.getPropertyValue(n).trim(); });
+  return out;
+}`;
+/* Computed values keep var() substituted, so compare what a var() resolves to. */
+const settled = t => Object.fromEntries(Object.entries(t).map(([k, v]) =>
+  [k, v.replace(/var\((--[a-z-]+)\)/g, (_, n) => t[n])]));
 
-  await withGallery(async page => {
-    const wrong = [];
-    for (const c of cases) {
+suite('every route to a theme delivers the values the contrast checker verified', async () => {
+  const themes = Object.fromEntries(Object.entries(resolveThemes(ROOT)).map(([n, t]) => [n, settled(t)]));
+  const names = Object.keys(themes);
+  const routes = [];
+  for (const scheme of ['dark', 'light']) for (const theme of [null, ...names]) for (const mode of [null, 'light', 'dark']) {
+    const light = theme === 'chalk' || (mode ?? scheme) === 'light';
+    routes.push({ scheme, theme, mode, want: light ? 'chalk' : theme ?? 'lichen' });
+  }
+  const wrong = [];
+  await Promise.all(['dark', 'light'].map(scheme => browser.page(PAGE, async page => {
+    for (const c of routes.filter(r => r.scheme === scheme)) {
       const got = await page.evaluate(new Function(`
-        var r = document.documentElement;
-        r.setAttribute('data-ulex-theme', ${JSON.stringify(c.theme)});
-        r.setAttribute('data-ulex-mode', ${JSON.stringify(c.mode)});
-        r.setAttribute('data-ulex-level', ${JSON.stringify(c.level)});
-        var probe = document.createElement('i'), out = {};
-        probe.style.transition = 'none';
-        document.body.append(probe);
-        ${JSON.stringify(Object.entries(c.tokens))}.forEach(function (e) {
-          if (!e[1].startsWith('#')) {
-            out[e[0]] = getComputedStyle(r).getPropertyValue(e[0]).trim();
-            return;
-          }
-          probe.style.color = 'var(' + e[0] + ')';
-          var v = getComputedStyle(probe).color.match(/[\\d.]+/g).slice(0, 3);
-          out[e[0]] = '#' + v.map(function (x) { return (+x).toString(16).padStart(2, '0'); }).join('');
+        var read = ${readTokens}, r = document.documentElement;
+        [['data-ulex-theme', ${JSON.stringify(c.theme)}], ['data-ulex-mode', ${JSON.stringify(c.mode)}]]
+          .forEach(function (a) { if (a[1]) r.setAttribute(a[0], a[1]); else r.removeAttribute(a[0]); });
+        var names = ${JSON.stringify(Object.keys(themes.lichen))}, out = { page: read(r, names) };
+        ${JSON.stringify(names)}.forEach(function (t) {
+          var box = document.createElement('div');
+          box.setAttribute('data-ulex-theme', t);
+          document.body.append(box);
+          out[t] = read(box, names);
+          box.remove();
         });
-        probe.remove();
         return out;`));
-      for (const [t, want] of Object.entries(c.tokens)) {
-        if (got[t] !== want) wrong.push(`${c.theme}/${c.mode}/${c.level} ${t}: verified ${want}, browser ${got[t]}`);
+      const at = `browser ${c.scheme}, theme ${c.theme}, mode ${c.mode}`;
+      for (const [where, tokens] of Object.entries(got)) {
+        const want = themes[where === 'page' ? c.want : where];
+        for (const [t, v] of Object.entries(want)) {
+          if (tokens[t] !== v) wrong.push(`${at}, ${where}: ${t} is ${tokens[t]}, not ${v}`);
+        }
       }
     }
-    assert.deepEqual(wrong, [], 'the cascade delivers something other than what was verified');
-  });
-});
-
-/* Colour follows color-scheme: each theme starts in its own, data-ulex-mode
-   overrides it, and a container can carry a mode of its own. */
-suite('mode comes from the theme, the attribute, or the nearest container', async () => {
-  await withGallery(async page => {
-    const bg = await page.evaluate(() => {
-      const r = document.documentElement;
-      const at = (theme, mode) => {
-        r.setAttribute('data-ulex-theme', theme);
-        if (mode) r.setAttribute('data-ulex-mode', mode); else r.removeAttribute('data-ulex-mode');
-        r.removeAttribute('data-ulex-level');
-        return getComputedStyle(document.body).backgroundColor;
-      };
-      const out = { lichen: at('lichen'), granite: at('granite'), graniteDark: at('granite', 'dark') };
-      const box = document.createElement('div');
-      box.setAttribute('data-ulex-mode', 'light');
-      box.style.background = 'var(--ulex-bg)';
-      document.body.append(box);
-      out.nested = getComputedStyle(box).backgroundColor;
-      box.remove();
-      return out;
-    });
-    const DARK = 'rgb(10, 30, 36)', LIGHT = 'rgb(255, 255, 255)', GRANITE_DARK = 'rgb(9, 9, 11)';
-    assert.equal(bg.lichen, DARK, 'lichen starts dark');
-    assert.equal(bg.granite, LIGHT, 'granite starts light');
-    assert.equal(bg.graniteDark, GRANITE_DARK, 'the attribute overrides the theme');
-    assert.equal(bg.nested, LIGHT, 'a light container inside a dark page is light');
-  });
+  }, { scheme })));
+  assert.deepEqual(wrong.slice(0, 12), []);
 });
 
 /* ULX-23: a pressed button inverts to its tone's ink, whatever its fill. */
@@ -496,32 +467,7 @@ suite('changing theme changes no text size or spacing', async () => {
       return out;`));
     const lichen = await read('lichen');
     assert.ok(Object.values(lichen).every(Boolean), 'every token is set');
-    assert.deepEqual(await read('granite'), lichen);
-  });
-});
-
-/* A region in one theme inside a page in the other takes its own colours, and
-   its own at AAA when the page asks for that. */
-suite('a themed region keeps its own colours inside a page in the other theme', async () => {
-  const themes = resolveThemes(ROOT);
-  await withGallery(async page => {
-    for (const [outer, inner] of [['granite', 'lichen'], ['lichen', 'granite']])
-      for (const level of ['aa', 'aaa']) {
-        const got = await page.evaluate(new Function(`
-          var r = document.documentElement;
-          r.setAttribute('data-ulex-theme', '${outer}');
-          r.setAttribute('data-ulex-level', '${level}');
-          var box = document.createElement('div');
-          box.setAttribute('data-ulex-theme', '${inner}');
-          box.setAttribute('data-ulex-mode', 'light');
-          box.style.cssText = 'transition: none; color: var(--ulex-tone-danger)';
-          document.body.append(box);
-          var v = getComputedStyle(box).color.match(/[\\d.]+/g).slice(0, 3);
-          box.remove();
-          return '#' + v.map(function (x) { return (+x).toString(16).padStart(2, '0'); }).join('');`));
-        const want = themes[inner][level === 'aa' ? 'light' : 'light (aaa)']['--ulex-tone-danger'];
-        assert.equal(got, want, `${inner} inside ${outer} at ${level}`);
-      }
+    for (const t of ['granite', 'chalk']) assert.deepEqual(await read(t), lichen, t);
   });
 });
 
@@ -659,16 +605,15 @@ suite('highlighting marks tokens and leaves the copied text alone', async () => 
   });
 });
 
-suite('lichen and granite both keep raised elements readable', async () => {
+suite('every theme keeps raised elements readable', async () => {
   await withGallery(async page => {
     const bad = [];
-    for (const theme of ['lichen', 'granite']) for (const mode of ['light', 'dark']) {
+    for (const theme of ['lichen', 'granite', 'chalk']) {
       await page.evaluate(new Function(`
         var root = document.documentElement;
-        root.setAttribute('data-ulex-theme', '${theme}');
-        root.setAttribute('data-ulex-mode', '${mode}');`));
+        root.setAttribute('data-ulex-theme', '${theme}');`));
       /* The switch transitions its background, so reading it the moment the
-         mode changes measures the fade from the previous theme. */
+         theme changes measures the fade from the previous theme. */
       await page.wait(350);
       const r = await page.evaluate(new Function(`
         var contrast = ${CONTRAST};
@@ -683,9 +628,9 @@ suite('lichen and granite both keep raised elements readable', async () => {
           skeleton: contrast(sk.backgroundColor, bg),
           switchOff: contrast(sw.backgroundColor, bg),
         };`));
-      if (r.avatar < 4.5) bad.push(`${theme}/${mode} avatar initials ${r.avatar.toFixed(2)}:1`);
-      if (r.skeleton > 1.5) bad.push(`${theme}/${mode} skeleton ${r.skeleton.toFixed(2)}:1 against the page`);
-      if (r.switchOff > 1.5) bad.push(`${theme}/${mode} an off switch is ${r.switchOff.toFixed(2)}:1 against the page, so it reads as on`);
+      if (r.avatar < 7) bad.push(`${theme} avatar initials ${r.avatar.toFixed(2)}:1`);
+      if (r.skeleton > 1.5) bad.push(`${theme} skeleton ${r.skeleton.toFixed(2)}:1 against the page`);
+      if (r.switchOff > 1.5) bad.push(`${theme} an off switch is ${r.switchOff.toFixed(2)}:1 against the page, so it reads as on`);
     }
     assert.deepEqual(bad, []);
   });

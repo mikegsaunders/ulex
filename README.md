@@ -4,7 +4,7 @@ Latin for gorse — *whin*, in Scotland. Everywhere, beautiful, spiky, flammable
 
 A small, opinionated HTML and CSS design language, built so that **an agent
 can write correct markup it has never seen an example of**, and a linter can
-prove it did. WCAG 2.2 AA is a build gate, not an aspiration.
+prove it did. WCAG 2.2 AA is a build gate, with text contrast held to AAA.
 
 > Pre-alpha. Not yet published to npm.
 
@@ -47,15 +47,15 @@ it:
 |---|---|
 | `AGENTS.md` | the agent guide — every component, axis and value |
 | `docs/` | a reference page per component, plus axes, rules and tokens |
-| `examples/gallery.html` | every component, with a theme / mode / level switcher |
+| `examples/gallery.html` | every component, with a theme and mode switcher |
 | `examples/matrix.html` | every legal axis combination, linted |
 | `tools/lint.mjs` | every lint rule reads its component's declaration |
 | `tools/check-manifest.mjs` | fails the build if the CSS and manifest disagree |
 
 ## Accessibility
 
-Contrast is verified for every theme, mode and level — 240 token pairs at AA
-and again at AAA — and a browser test confirms the cascade actually delivers
+Text contrast is 7:1 (AAA) in every theme, checked against every surface text
+can sit on, and a browser test confirms the cascade actually delivers
 the verified values. The linter checks the rest in the same pass: colour never
 the only channel, accessible names, labels, live-region politeness chosen by
 tone, current-page markers, decorative placeholders hidden from assistive
@@ -101,22 +101,29 @@ add styling. `examples/ulex.extend.json` is a working one.
 
 ## Themes
 
-Two themes, each with a light and a dark mode, and an opt-in AAA level:
+Two dark themes, and one light theme that both share:
 
-- **lichen** — a deep teal and cream palette, flat and thin-lined,
-  monospaced metadata, starts dark
-- **granite** — neutral greys with an indigo accent, soft shadows, starts light
+- **lichen** — deep teal and cream, flat and thin-lined, monospaced metadata;
+  the default
+- **granite** — near-black greys with a pale indigo accent, soft shadows
+- **chalk** — warm off-white with an indigo accent, soft shadows
+
+Put `data-ulex-theme="lichen"` or `"granite"` on `<html>` and the page follows
+the browser: a reader who prefers light gets chalk. `data-ulex-mode="light"` or
+`"dark"` overrides the browser, which is what a page's own light/dark button
+should set. For a page that is always light, name `chalk`. A region inside a
+page can name a theme too, and gets exactly that one.
 
 A theme sets colour and character: corners, shadows, the metadata face, how
-labels are cased. Text sizes and spacing are the same in both, so changing
+labels are cased. Text sizes and spacing are the same in all three, so changing
 theme does not change the layout. Where one part of a page needs to be denser,
-put `data-ulex-size="sm"` on that part. A theme is a file of token values;
-components read tokens and nothing else.
+put `data-ulex-size="sm"` on that part. All three are in `ulex.css`; a theme is
+a block of token values, and components read tokens and nothing else.
 
 ## Using it
 
 ```bash
-make check     # drift, contrast at AA and AAA, lint, tests — run before pushing
+make check     # drift, contrast, lint, tests — run before pushing
 make serve     # examples and docs on http://localhost:4173
 make gen       # regenerate everything derived from the manifest
 make bundle    # dist/gallery.html — the gallery as one self-contained file
@@ -141,9 +148,8 @@ work.
 ```
 spec/vocabulary.json       the single source of truth — edit this first
 spec/demos.html            one example per component, for the gallery
-src/css/                   base, axes, layout and components
+src/css/                   tokens, themes, base, axes, layout and components
 src/js/                    the scripts above
-themes/                    token sets
 tools/                     linter, contrast checker, drift check, generators
 test/                      lint and browser tests
 examples/                  gallery, matrix, and real pages built with ulex

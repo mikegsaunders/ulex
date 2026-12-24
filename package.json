@@ -1,18 +1,15 @@
 {
   "name": "@ulex/core",
   "version": "0.0.0",
-  "description": "A lightweight, opinionated HTML + CSS UI library with a closed, lintable vocabulary and WCAG 2.2 AA as a build gate",
+  "description": "A lightweight, opinionated HTML + CSS UI library with a closed, lintable vocabulary and WCAG 2.2 AA, with AAA text contrast, as a build gate",
   "license": "MIT",
   "type": "module",
   "files": [
     "dist/ulex.css",
     "dist/ulex.js",
-    "dist/ulex-lichen.css",
-    "dist/ulex-granite.css",
     "dist/ulex-docs.css",
     "dist/ulex-docs.js",
     "src",
-    "themes",
     "spec",
     "skill/ulex",
     "AGENTS.md",
@@ -25,8 +22,6 @@
   "exports": {
     "./ulex.css": "./dist/ulex.css",
     "./ulex.js": "./dist/ulex.js",
-    "./themes/granite.css": "./themes/granite.css",
-    "./themes/lichen.css": "./themes/lichen.css",
     "./vocabulary.json": "./spec/vocabulary.json",
     "./ulex-docs.css": "./dist/ulex-docs.css",
     "./ulex-docs.js": "./dist/ulex-docs.js"

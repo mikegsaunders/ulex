@@ -150,8 +150,7 @@ Where a component reads both, `quiet` wins for text colour — a muted figure is
 muted whatever it means — while `strong` only adds weight, so a loud danger
 figure stays danger. Each colour resolves to one of the three verified text
 tokens or a verified tone rather than a mixed or faded colour, so no emphasis
-level can be quieter than AA allows — at AAA the dim and subtle tokens converge
-and `quiet` separates on weight alone.
+level can be quieter than 7:1.
 
 ### 3.4 Structural attributes
 
@@ -188,27 +187,26 @@ not a real cost; ambiguity is.
 
 ## 4. Accessibility contract
 
-**WCAG 2.2 Level AA is an enforced floor, not an aspiration.** A build that
-fails it does not ship. An opt-in AAA profile raises the bar where AAA is
-actually achievable.
+**WCAG 2.2 Level AA is an enforced floor, and text contrast is held to AAA.** A
+build that fails either does not ship. There is one level and no setting for it,
+so there is one set of colours per theme to design, check and explain.
 
-Being straight about AAA: 1.4.6 (7:1) is comfortably reachable for body text and
-UI chrome, and **not** reachable for saturated accent-on-white fills at usable
-saturation. WCAG itself notes that AAA conformance is not required for entire
-sites. So the honest position is:
+AAA is taken where it costs little and left where it costs the design:
 
-- **AA everywhere, enforced, no exceptions.** Verified: 108/108 pairs.
-- **AAA for text, prose measure, focus appearance, target size and motion**, via
-  a profile — `--level=aaa` in the linter, `data-ulex-level="aaa"` on `<html>`.
-- Claims in the README state exactly this rather than "AAA compliant".
+- **Text contrast (1.4.6), focus appearance, motion and prose measure** are AAA.
+- **Target size is AA**, 24px. At 44px every button size is the same height, and
+  `size` stops meaning anything.
+- The claim is "AA, with AAA text contrast", not "AAA compliant": AAA covers much
+  that belongs to a page's content, and WCAG does not recommend requiring it of
+  whole sites.
 
 ### 4.1 Enforced at build time
 
 | SC | Level | Rule |
 |---|---|---|
-| 1.4.3 Contrast (Minimum) | AA | every text token ≥ 4.5:1 against **every** surface it is allowed on; large-text tokens ≥ 3:1 |
+| 1.4.3 Contrast (Minimum) | AA | covered by 1.4.6 |
 | 1.4.11 Non-text Contrast | AA | every control edge, focus ring and meaningful graphic ≥ 3:1 |
-| 1.4.6 Contrast (Enhanced) | AAA | text tokens ≥ 7:1 in the AAA profile |
+| 1.4.6 Contrast (Enhanced) | AAA | every text token and tone ≥ 7:1 against **every** surface it is allowed on, and every tone on its own soft tint |
 
 This is a **token-graph check**, not a spot check: the manifest declares which
 surfaces each foreground token may appear on, and the checker verifies the
@@ -222,7 +220,6 @@ cartesian product. See §6 for what it found in the existing palettes.
 | 2.4.13 Focus Appearance | AAA | ring ≥ 2px, ≥ 3:1 against both the component and the adjacent background |
 | 2.4.11 Focus Not Obscured | AA | `scroll-margin-block-start: var(--ulex-nav-h)` on focusable content under a sticky nav |
 | 2.5.8 Target Size (Minimum) | AA | every interactive target ≥ 24×24px, **including at the densest setting** |
-| 2.5.5 Target Size (Enhanced) | AAA | ≥ 44×44px in the AAA profile |
 | 1.4.4 Resize Text | AA | all type in `rem`; no `px` font sizes |
 | 1.4.12 Text Spacing | AA | no fixed heights on text containers — `min-height` + padding only |
 | 1.4.10 Reflow | AA | no horizontal scroll at 320px / 400% zoom; nav wraps |
@@ -282,8 +279,8 @@ directly out of comparing them:
 
 1. **Elevation as a zeroable token.** helical's stylesheet says *"no elevation
    theatre"* and uses no shadows at all. Every raised element has an edge,
-   so layers separate without shadows; `--ulex-shadow-*` default to `none`,
-   and `granite` sets them for depth, `lichen` does not. Neither touches a
+   so layers separate without shadows; `--ulex-shadow-*` are `none`
+   in `lichen`, and `granite` and `chalk` set them for depth. None touches a
    component to do it.
 2. **A metadata type role.** helical uses mono for counts, IDs and timestamps as
    a semantic choice, not decoration. `--ulex-font-meta` is a first-class role
@@ -316,18 +313,27 @@ That is why paratext's overrides work at all, and it is worth keeping.
 
 ## 6. Themes
 
-Two themes, each a complete look, on one scale of text and space.
+Three themes, each a complete look, on one scale of text and space.
 
-- **`lichen`** — the default palette, adapted from the Spacedust terminal
-  colour scheme.
-  Flat, thin-lined, mono for metadata, labels in small tracked capitals.
-  Dark-first.
-- **`granite`** — neutral greys and an indigo accent. Soft shadows in both modes,
-  sans throughout, labels in normal case. Light-first.
+- **`lichen`** — dark, and the default. Deep teal and cream, adapted from the
+  Spacedust terminal colour scheme. Flat, thin-lined, mono for metadata, labels
+  in small tracked capitals.
+- **`granite`** — dark. Near-black greys and a pale indigo accent. Soft shadows,
+  sans throughout, labels in normal case.
+- **`chalk`** — light. Warm off-white with an indigo accent, otherwise
+  built like granite.
+
+**One light theme serves both dark ones.** Light and dark are not two halves of
+every theme: a reader who asks for light mostly wants something plain and
+familiar, and one light theme done well serves that better than a light variant
+of each. On `<html>`, a page in `lichen` or `granite` follows the browser's
+setting and becomes `chalk` in light. `data-ulex-mode` overrides the browser, so
+a page's own switch can return to the dark theme it came from. It works only on
+`<html>`. Anywhere else a theme is exactly the one named, so a dark band in a
+light page names a dark theme.
 
 **A theme is colour and character.** It sets the colour tokens, corners,
-shadows, the metadata face, how a label is cased, and the mode a page starts
-in. It does not set text sizes or spacing: those are the contract's
+shadows, the metadata face and how a label is cased. It does not set text sizes or spacing: those are the contract's
 (`src/css/01-contract.css`), so a page keeps its layout when its theme changes
 and is checked for reflow once per layout, not once per look.
 
@@ -337,21 +343,11 @@ dense all over; a table in it often is. The default has to look right with no
 second layout to design and test. `sm` tightens spacing more than it shrinks
 text: `--ulex-text-min` (12px) is the floor everywhere.
 
-**The default palette is core.** `src/css/01-palette.css` is lichen's
-colours, so `ulex.css` alone is coloured. Dark is close to the scheme as it
-stands; light is designed against the same contract rather than inverted — a
-warm cream page, deeper and more orange than the scheme's own greenish white,
-with the scheme's background as the ink; each tone keeps its hue and is
-darkened onto the threshold. `granite` states every colour token in its own file,
-so nothing leaks from one palette into the other, and a region in either theme
-can sit inside a page in the other.
-
-**Mode is the platform's `color-scheme`.** Every colour token is
-`light-dark(<light>, <dark>)`, which resolves where it is used, against the
-element's own scheme. A theme sets the scheme it starts in; `data-ulex-mode`
-sets it explicitly, and because `color-scheme` inherits, a container can carry
-a mode of its own inside a page in the other. Nothing in a component knows
-which mode it is in.
+**The themes are core.** All three are blocks in `src/css/01-themes.css`, since
+every page needs its dark theme and chalk. Each block states every token, so
+nothing leaks from one into another. CSS cannot share a block between a selector
+and a media query, so chalk is written twice; `tools/themes.mjs` fails when the
+copies differ.
 
 ### 6.1 Audit of the source palettes
 
@@ -378,26 +374,17 @@ are oat's semantic colours. The failures are concentrated in exactly the two
 places §5 predicts: the undifferentiated border token, and a "faint" text token
 doing live-content work it is not contrast-legal for.
 
-### 6.2 What AAA actually costs
+### 6.2 What 7:1 costs
 
-Running the AAA profile produced two findings worth recording, because they
-constrain the design rather than the palette:
-
-1. **The three-level text hierarchy collapses.** Solved at 7:1,
-   `--ulex-text-dim` and `--ulex-text-subtle` land close together: in light,
-   `#30474e` and `#364c52`. There is not enough range left between the
-   surface and the ink for three distinguishable levels. **At AAA, hierarchy
-   below the primary text colour has to come from weight and size, not
-   colour.** Dark keeps two levels apart by hue rather than lightness: dim is
-   the scheme's warm foreground, subtle its cool cyan.
-2. **Saturated tones converge.** Light's danger goes `#a73d07` → `#8a2100` and
-   success `#286a59` → `#075242`; at 7:1 the tones meet in lightness and read
-   as "dark" before they read as "orange/green". This is the concrete reason
-   AAA is a profile and not the default, and the reason 1.4.1 (never colour
-   alone) is enforced at AA too.
-
-Both profiles pass: `tools/contrast.mjs --level=aa` and `--level=aaa` each
-verify 244/244 token/surface pairs, across both themes and both modes.
+1. **The text levels crowd together.** There is little range between 7:1 and the
+   ink, so the middle level has to move towards the ink to keep a visible step
+   above the quietest. Hierarchy should not rest on colour alone: weight and
+   size carry it too.
+2. **Tones converge in lightness.** In lichen, danger's orange lifts to a pale
+   apricot close to warning's yellow, so danger is coral instead. It is also why
+   1.4.1, never colour alone, is enforced.
+3. **Soft tints are faint.** A tint moves the background towards its own label.
+   Chalk has room for 3%, the dark themes 5%.
 
 ---
 
@@ -442,10 +429,10 @@ implementation beyond a parser.
 | required structure missing | `data-ulex-field` with unassociated label | error |
 | contrast regression in a theme | any token pair below floor | error |
 
-`--level=aa` (default) or `--level=aaa`. `--fix` for the mechanical ones.
+`--fix` for the mechanical ones.
 
 The contrast check is the same code path as `tools/contrast.mjs`, run over the
-theme files in CI, so a palette edit that breaks AA fails the build rather than
+themes in CI, so a palette edit that breaks 7:1 fails the build rather than
 shipping.
 
 ### 7.3 Agent-facing output
@@ -497,7 +484,7 @@ Steal oat's build, which is genuinely good: `cat` the source CSS in a declared
 order, `esbuild --minify`, report gzip size, no dependencies. Add:
 
 - `vocabulary.json` validation against the built CSS
-- contrast check over both themes, both modes, both profiles
+- contrast check over every theme
 - docs + `AGENTS.md` generation
 - a size budget that fails the build if exceeded
 
@@ -517,7 +504,7 @@ Not a component gallery. Two real rebuilds:
    (numeric mono cells, stacked bars, meters, stat figures, tone-driven tags)
    come from the library, not the app.
 
-Plus, for every documented example: `ulex-lint --level=aa` clean, axe-core clean,
+Plus, for every documented example: `ulex-lint` clean, axe-core clean,
 and no horizontal scroll at 320px.
 
 ---

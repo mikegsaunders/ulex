@@ -2,7 +2,7 @@
 /**
  * The ulex command.
  *
- *   ulex lint [--level=aa|aaa] [--json] <paths...>   check markup against the vocabulary
+ *   ulex lint [--json] <paths...>   check markup against the vocabulary
  *   ulex check-extensions [ulex.extend.json ...]     check extension CSS
  *   ulex skill install [--project] [--link]          install the agent skill
  *   ulex skill path                                  print where the skill lives
@@ -59,7 +59,7 @@ switch (cmd) {
     break;
   default:
     console.log(`usage:
-  ulex lint [--level=aa|aaa] [--json] <paths...>
+  ulex lint [--json] <paths...>
   ulex check-extensions [ulex.extend.json ...]
   ulex skill install [--project] [--link]
   ulex skill path`);
