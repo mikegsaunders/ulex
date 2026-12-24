@@ -675,6 +675,7 @@
             ],
             "sc": "4.1.2"
           },
+          {"id": "outside-click", "require": "closedby=\"any\", or closedby=\"closerequest\" where a stray click would lose work", "severity": "warn"},
           {
             "id": "escape-closes",
             "by": "browser",

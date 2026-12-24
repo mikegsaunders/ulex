@@ -10,6 +10,8 @@
 @layer ulex.components {
 
   :where(dialog) {
+    /* A width of its own, so it holds still when what is inside it changes. */
+    inline-size: 100%;
     max-inline-size: min(32rem, calc(100vw - var(--ulex-space-8)));
     max-block-size: calc(100dvh - var(--ulex-space-12));
     margin: auto;                       /* centred in the top layer */

@@ -35,6 +35,7 @@ DOCS_CSS_FILES = $(sort $(wildcard src/css/docs/*.css))
 DOCS_JS_FILES  = $(sort $(wildcard src/js/docs/*.js))
 
 JS_FILES = src/js/00-tabs.js \
+           src/js/05-dialog.js \
            src/js/10-tooltip.js \
            src/js/20-dropdown.js \
            src/js/30-toast.js

@@ -779,7 +779,7 @@
 <div data-ulex-row>
     <button type="button" id="g-dialog-open">Delete collection&hellip;</button>
   </div>
-  <dialog id="g-dialog" aria-labelledby="g-dialog-title">
+  <dialog id="g-dialog" closedby="any" aria-labelledby="g-dialog-title">
     <form method="dialog">
       <header><h2 id="g-dialog-title">Delete Maps?</h2></header>
       <p>412 records and their annotations will be removed. This cannot be undone.</p>
@@ -1120,6 +1120,7 @@ curl -s "https://example.org/records/$ID" | jq -r '.shelfmark'</code></pre>
 </div>
 
 <script src="../src/js/00-tabs.js"></script>
+<script src="../src/js/05-dialog.js"></script>
 <script src="../src/js/10-tooltip.js"></script>
 <script src="../src/js/20-dropdown.js"></script>
 <script src="../src/js/30-toast.js"></script>

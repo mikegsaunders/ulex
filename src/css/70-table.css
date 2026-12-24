@@ -69,6 +69,8 @@
     inline-size: 1%;
     white-space: nowrap;
   }
+  /* Its heading is a word, set like the other headings. */
+  thead [data-ulex-cell="numeric"] { font-family: inherit; }
   /* A numeric cell takes its colour from the tone axis, like everything else:
      <td data-ulex-cell="numeric" data-ulex-tone="danger">. */
   [data-ulex-cell="numeric"][data-ulex-tone] { color: var(--_ink); }

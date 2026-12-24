@@ -73,7 +73,8 @@ ulex relies on features that are **Baseline widely available**: in every major
 browser for two and a half years. It uses a newer one only where the page still
 works without it, and with no polyfill. Popover is the main example. Without it
 a menu's items show in the page, and toasts and tooltips are placed by
-`z-index`, so a modal dialog can cover them. Menus and tooltips are placed by
+`z-index`, so a modal dialog can cover them. `closedby` is another: a small
+script closes a dialog on an outside click where the browser does not. Menus and tooltips are placed by
 script until CSS anchor positioning is widely available.
 
 ---

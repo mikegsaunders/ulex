@@ -34,6 +34,11 @@
   :is([data-ulex-stack], [data-ulex-row])[data-ulex-size="sm"] { gap: var(--ulex-space-1); }
   :is([data-ulex-stack], [data-ulex-row])[data-ulex-size="lg"] { gap: var(--ulex-space-6); }
 
+  /* A stack stretches what it holds, which suits text, fields and cards. A
+     control is as wide as its label, there as anywhere. */
+  :where([data-ulex-stack]:not([data-ulex-align="center"], [data-ulex-align="end"])) >
+    :where(button, a[data-ulex-button], [data-ulex-group], [data-ulex-badge], [data-ulex-tag]) { align-self: flex-start; }
+
   /* `align` is horizontal placement in both, which is what keeps it one idea:
      the main axis of a row, the cross axis of a stack. */
   [data-ulex-row][data-ulex-align="center"] { justify-content: center; }

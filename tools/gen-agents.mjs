@@ -65,6 +65,9 @@ ${Object.entries(M.axes).map(axisRow).join('\n')}
 <button data-${P}-tone="danger" data-${P}-fill="outline" data-${P}-size="sm">Delete</button>
 \`\`\`
 
+A page's main action is a plain \`<button>\`, and the ones beside it are
+\`outline\`. Keep a tone for a button that means something, such as \`danger\`.
+
 ### State comes from the platform
 
 Express state with the attributes and pseudo-classes the platform already has:

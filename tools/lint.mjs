@@ -145,6 +145,14 @@ const RULES = {
     if (!named) return `has no accessible name: ${rule.require}.`;
   },
 
+  /* Without closedby a click outside does nothing, which people read as a
+     fault, so the page says which it means. */
+  'outside-click': el => {
+    if (hasAttr(el, 'open') || ['any', 'closerequest', 'none'].includes(attrValue(el, 'closedby'))) return;
+    return `does not say whether a click outside closes it. Add closedby="any", ` +
+      `or closedby="closerequest" where a stray click would lose work.`;
+  },
+
   'group-name': (el, rule) => {
     const legend = el.tag === 'fieldset' && el.children.some(k => k.tag === 'legend' && textOf(k));
     if (legend || ((attrValue(el, 'role') === 'group' || el.tag === 'fieldset') && ariaNamed(el))) return;

@@ -11,6 +11,7 @@
     font-family: var(--ulex-font-sans);
     font-size: var(--ulex-text-5);
     line-height: var(--ulex-leading);
+    overflow-wrap: break-word;   /* 1.4.10 -- a word longer than its line wraps */
     -webkit-font-smoothing: antialiased;
   }
 

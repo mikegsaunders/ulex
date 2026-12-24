@@ -35,6 +35,9 @@ Defaults never need writing.
 <button data-ulex-tone="danger" data-ulex-fill="outline" data-ulex-size="sm">Delete</button>
 ```
 
+A page's main action is a plain `<button>`, and the ones beside it are
+`outline`. Keep a tone for a button that means something, such as `danger`.
+
 ### State comes from the platform
 
 Express state with the attributes and pseudo-classes the platform already has:

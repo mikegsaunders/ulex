@@ -15,6 +15,8 @@
     /* A field is a form row, not a page-width element. */
     max-inline-size: 28rem;
   }
+  /* A dialog is already as wide as a form should be, so its fields fill it. */
+  dialog [data-ulex-field] { max-inline-size: none; }
   /* Room to write is measured in words, like the text it holds. */
   [data-ulex-field]:has(> textarea) { max-inline-size: var(--ulex-measure); }
 

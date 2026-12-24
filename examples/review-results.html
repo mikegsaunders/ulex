@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="../src/css/90-stat.css">
   <link rel="stylesheet" href="ext/examples.css">
   <script src="../src/js/00-tabs.js" defer></script>
+  <script src="../src/js/05-dialog.js" defer></script>
 </head>
 <body>
 
@@ -48,7 +49,7 @@
       </div>
 
       <div data-ulex-row>
-        <a href="review-eval.html" data-ulex-button data-ulex-tone="accent">Build eval set <span data-ulex-badge data-ulex-shape="square">30</span></a>
+        <a href="review-eval.html" data-ulex-button>Build eval set <span data-ulex-badge data-ulex-shape="square">30</span></a>
         <button data-ulex-fill="outline" command="show-modal" commandfor="export">Export&hellip;</button>
         <span data-ulex-emphasis="quiet" data-ulex-cell="meta">23 good enough + 7 corrected by hand</span>
       </div>
@@ -172,7 +173,7 @@
       </table>
     </div>
 
-    <dialog id="export" aria-labelledby="export-title" data-ulex-size="lg">
+    <dialog id="export" closedby="any" aria-labelledby="export-title" data-ulex-size="lg">
       <form method="dialog">
         <header>
           <h2 id="export-title">Export</h2>
@@ -226,7 +227,7 @@
           <a href="#main" data-ulex-button data-ulex-fill="ghost" data-ulex-size="sm" download>JSONL and review &darr;</a>
           <span data-ulex-cell="meta" data-ulex-emphasis="quiet">41 records &rarr; chapbooks-r3-marc.xml</span>
           <button value="close" data-ulex-fill="outline">Close</button>
-          <button value="download" data-ulex-tone="accent">Download MARCXML</button>
+          <button value="download">Download MARCXML</button>
         </footer>
       </form>
     </dialog>

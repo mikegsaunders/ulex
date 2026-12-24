@@ -64,6 +64,7 @@ const BROKEN = {
   'pagination/requires-current': '<nav data-ulex-pagination aria-label="Results"><a href="/1">1</a></nav>',
   'pager/requires-name': '<nav data-ulex-pager><a href="/1">Next</a></nav>',
   'dialog/requires-name': '<dialog><p>Are you sure?</p></dialog>',
+  'dialog/outside-click': '<dialog aria-label="Export"><p>Export</p></dialog>',
   'dropdown/requires-name': '<div popover role="menu"><button role="menuitem">Open</button></div>',
   'table/table-headers': '<table><caption>T</caption><tr><th>A</th></tr></table>',
   'table/caption-or-name': '<table><tr><th scope="col">A</th></tr></table>',

@@ -1240,7 +1240,7 @@ suite('an alert lays its content out as a page would', async () => {
 });
 
 suite('at 320px a dialog scrolls its table, and long buttons wrap, not the dialog', async () => {
-  const r = await probe(`<dialog id="d" aria-label="t"><div><div data-ulex-group="button" role="group" aria-label="g"><button>Good enough and needs tweaks as well</button><button>All</button></div>
+  const r = await probe(`<dialog id="d" closedby="any" aria-label="t"><div><div data-ulex-group="button" role="group" aria-label="g"><button>Good enough and needs tweaks as well</button><button>All</button></div>
     <table aria-label="t"><thead><tr><th scope="col">Field</th><th scope="col">Tag</th><th scope="col">Skip</th></tr></thead><tbody><tr><td><code id="k">continued_from_previous</code></td><td><input aria-label="Tag"></td><td>no</td></tr></tbody></table></div></dialog>`,
     page => page.evaluate(() => {
       const d = document.getElementById('d'); d.showModal();
@@ -1248,6 +1248,65 @@ suite('at 320px a dialog scrolls its table, and long buttons wrap, not the dialo
     }), 320);
   assert.ok(r.over <= 0, `the dialog is ${r.over}px too wide`);
   assert.equal(r.lines, 1, 'an identifier is not split');
+});
+
+suite('a click outside closes a dialog that allows it, with or without closedby', async () => {
+  const html = `<dialog id="any" closedby="any" aria-label="a" data-ulex-size="sm"><div><input aria-label="i" id="in"></div></dialog>
+    <dialog id="form" closedby="closerequest" aria-label="b" data-ulex-size="sm"><div>Form</div></dialog>`;
+  const script = readFileSync(join(ROOT, 'src/js/05-dialog.js'), 'utf8');
+  const mouse = (page, type, x, y) => page.send('Input.dispatchMouseEvent',
+    { type, x, y, button: 'left', buttons: type === 'mouseReleased' ? 0 : 1, clickCount: 1 }, page.sessionId);
+  for (const native of [true, false]) {
+    await probe(html, async page => {
+      if (!native) {
+        await page.evaluate(new Function(`delete HTMLDialogElement.prototype.closedBy;
+          document.querySelectorAll('dialog').forEach(d => { const was = d.getAttribute('closedby'); d.setAttribute('closedby', 'closerequest');
+            d.getAttribute = n => n === 'closedby' ? was : Element.prototype.getAttribute.call(d, n); });
+          ${script}`));
+      }
+      const open = id => page.evaluate(new Function(`return document.getElementById('${id}').open`));
+      const show = id => page.evaluate(new Function(`document.getElementById('${id}').showModal()`));
+      await show('any');
+      const at = await page.evaluate(() => { const b = document.getElementById('in').getBoundingClientRect(); return [b.x + 5, b.y + 5]; });
+      await mouse(page, 'mousePressed', ...at); await mouse(page, 'mouseReleased', 5, 5);
+      assert.equal(await open('any'), true, 'a drag out of a field leaves it open');
+      await mouse(page, 'mousePressed', ...at); await mouse(page, 'mouseReleased', ...at);
+      assert.equal(await open('any'), true, 'a click inside leaves it open');
+      await mouse(page, 'mousePressed', 5, 5); await mouse(page, 'mouseReleased', 5, 5);
+      assert.ok(await page.until(() => !document.getElementById('any').open), `closed, native ${native}`);
+      await show('form');
+      await mouse(page, 'mousePressed', 5, 5); await mouse(page, 'mouseReleased', 5, 5);
+      assert.equal(await open('form'), true, 'closerequest stays open');
+    });
+  }
+});
+
+suite('a control in a stack keeps its own width, and a dialog keeps its width when its content changes', async () => {
+  const r = await probe('<div data-ulex-stack><button id="b">Edit</button><span data-ulex-tag id="t">now</span><div data-ulex-card id="c">x</div></div><dialog id="d" closedby="any" aria-label="d"><div id="in">x</div></dialog>',
+    page => page.evaluate(() => {
+      const w = id => document.getElementById(id).offsetWidth;
+      const one = [w('b'), w('t'), w('c')];
+      document.getElementById('d').showModal();
+      const before = w('d'); document.getElementById('in').textContent = 'word '.repeat(200);
+      return { one, before, after: w('d') };
+    }));
+  assert.ok(r.one[0] < 120 && r.one[1] < 120 && r.one[2] > 400, `widths ${r.one}`);
+  assert.equal(r.before, r.after);
+});
+
+suite('fields fill a dialog, and a long word wraps in it', async () => {
+  const r = await probe(`<dialog id="d" closedby="any" aria-label="d"><div><div data-ulex-field><label for="a">A</label><input id="a"></div>
+    <div data-ulex-field><label for="b">B</label><textarea id="b"></textarea></div><p>${'pneumono'.repeat(12)}</p></div></dialog>`,
+    page => page.evaluate(() => { const d = document.getElementById('d'); d.showModal();
+      return [document.getElementById('a').offsetWidth, document.getElementById('b').offsetWidth, d.scrollWidth - d.clientWidth]; }));
+  assert.equal(r[0], r[1]);
+  assert.equal(r[2], 0, `${r[2]}px of sideways scroll`);
+});
+
+suite('the heading of a numeric column is set like the others', async () => {
+  const f = await probe('<table aria-label="t"><thead><tr><th scope="col">A</th><th scope="col" data-ulex-cell="numeric">B</th></tr></thead><tbody><tr><td>x</td><td data-ulex-cell="numeric">1</td></tr></tbody></table>',
+    page => page.evaluate(() => { document.documentElement.setAttribute('data-ulex-theme', 'lichen'); return [...document.querySelectorAll('main th')].map(e => getComputedStyle(e).fontFamily); }));
+  assert.equal(f[0], f[1]);
 });
 
 /* ---------- run ---------- */

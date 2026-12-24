@@ -304,13 +304,13 @@ Links, not buttons: each page is a location with a URL. The current page is aria
 
 - **Write it as:** `dialog`
 - **Axes:** size
-- **The linter checks:** aria-label or aria-labelledby
+- **The linter checks:** aria-label or aria-labelledby; closedby="any", or closedby="closerequest" where a stray click would lose work
 
 ```html
 <div data-ulex-row>
   <button type="button" id="g-dialog-open">Delete collection&hellip;</button>
 </div>
-<dialog id="g-dialog" aria-labelledby="g-dialog-title">
+<dialog id="g-dialog" closedby="any" aria-labelledby="g-dialog-title">
   <form method="dialog">
     <header><h2 id="g-dialog-title">Delete Maps?</h2></header>
     <p>412 records and their annotations will be removed. This cannot be undone.</p>

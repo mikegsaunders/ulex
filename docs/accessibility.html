@@ -96,7 +96,7 @@
       checked, and <code>make check</code> fails on any of them. The linter
       checks your markup; the browser tests and
       <code>tools/contrast.mjs</code> check what ulex does for you.
-      66 rules across 39 components,
+      67 rules across 39 components,
       grouped by the success criterion they serve.
     </p>
 
@@ -721,7 +721,7 @@
     </table>
     <h2>no SC</h2>
     <table data-ulex-size="sm">
-      <caption>9 rules</caption>
+      <caption>10 rules</caption>
       <thead><tr>
         <th scope="col">Component</th><th scope="col">Rule</th>
         <th scope="col">Requires</th><th scope="col">Checked by</th>
@@ -755,6 +755,13 @@
           <td>—</td>
           <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./dialog.html">dialog</a></th>
+          <td><code>outside-click</code></td>
+          <td>closedby="any", or closedby="closerequest" where a stray click would lose work</td>
+          <td>linter</td>
+          <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="warning">warn</span></td>
         </tr>
         <tr>
           <th scope="row"><a href="./table.html">table</a></th>

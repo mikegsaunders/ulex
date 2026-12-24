@@ -65,6 +65,9 @@ writing.
 <td data-ulex-cell="numeric" data-ulex-emphasis="quiet">0</td>
 ```
 
+A page's main action is a plain `<button>`, and the ones beside it are
+`outline`. Keep a tone for a button that means something, such as `danger`.
+
 ## Core components
 
 Each links to its entry in [references/components.md](references/components.md),

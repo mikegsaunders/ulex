@@ -277,7 +277,7 @@
         <button onclick="document.getElementById('confirm').showModal()">Delete collection…</button>
       </div>
 
-      <dialog id="confirm" aria-labelledby="confirm-title">
+      <dialog closedby="any" id="confirm" aria-labelledby="confirm-title">
         <form method="dialog">
           <header>
             <h2 id="confirm-title">Delete Maps?</h2>
@@ -484,6 +484,7 @@
 </div>
 
 <script src="../src/js/00-tabs.js"></script>
+<script src="../src/js/05-dialog.js"></script>
 <script src="../src/js/10-tooltip.js"></script>
 <script src="../src/js/20-dropdown.js"></script>
 <script src="../src/js/30-toast.js"></script>
