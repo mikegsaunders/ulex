@@ -16,10 +16,12 @@
    */
   document.querySelectorAll('[data-ulex-code]').forEach(function (block) {
     var pre = block.querySelector('pre');
-    if (!pre || !navigator.clipboard) return;
+    if (!pre) return;
 
     /* 2.1.1 -- a region that scrolls must be scrollable from the keyboard. */
     if (!pre.hasAttribute('tabindex')) pre.tabIndex = 0;
+
+    if (!navigator.clipboard || block.getAttribute('data-ulex-copy') === 'off') return;
 
     var button = document.createElement('button');
     button.type = 'button';

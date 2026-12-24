@@ -295,9 +295,12 @@ suite('the copy button is created, not authored, and copies the code alone [code
   await withDocs(async page => {
     assert.equal(await page.evaluate(() =>
       document.querySelectorAll('[data-ulex-code-copy]').length), 2,
-      'one per code block, added by the script');
+      'one per code block that has not turned it off, added by the script');
     assert.equal(await page.getAttribute('[data-ulex-code-copy]', 'aria-label'),
       'Copy a minimal ulex page', 'the name says what it copies');
+    assert.equal(await page.evaluate(() =>
+      document.querySelectorAll('[data-ulex-copy="off"] button').length), 0,
+      'data-ulex-copy="off" leaves the button out');
 
     assert.ok(await page.evaluate(() =>
       [...document.querySelectorAll('[data-ulex-code] pre')].every(p => p.tabIndex === 0)),

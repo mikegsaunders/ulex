@@ -104,7 +104,7 @@ Previous and next in reading order. Distinct from pagination, which moves throug
 
 ## code
 
-Wraps <pre><code>. Line numbers are a CSS counter on the wrapper, never markup, so copying gives the code and not the numbers — the single most common defect in a documentation code block. Highlighting reads the language from class="language-x" on the <code> -- the HTML specification's convention and what Markdown renderers emit -- for Python, JavaScript/TypeScript, HTML, CSS, JSON and shell. Token colours are tone tokens, already contrast-verified.
+Wraps <pre><code>. Line numbers are a CSS counter on the wrapper, never markup, so copying gives the code and not the numbers — the single most common defect in a documentation code block. Highlighting reads the language from class="language-x" on the <code> -- the HTML specification's convention and what Markdown renderers emit -- for Python, JavaScript/TypeScript, HTML, CSS, JSON and shell. Token colours are tone tokens, already contrast-verified. The docs script adds a copy button to every block; data-ulex-copy="off" leaves it out where nobody would paste the code, such as sample output.
 
 - **Write it as:** `[data-ulex-code]`
 - **Axes:** —
