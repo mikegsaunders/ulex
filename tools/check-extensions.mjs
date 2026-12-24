@@ -14,6 +14,7 @@
  *     tone and emphasis axes set), never a literal -- so an extension cannot
  *     break a contrast guarantee, because every colour it can reach is one
  *     tools/contrast.mjs has already verified
+ *   - it gives no core colour token a new value, for the same reason
  *   - custom properties it reads are core tokens, axis properties, or its own
  *     --<prefix>-* names
  *
@@ -23,8 +24,13 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { load, readExtension } from './vocabulary.mjs';
+import { resolveThemes } from './themes.mjs';
 
 const { ROOT, M, P } = load();
+
+/* Contrast is verified for the themes' own values, so these keep them. Sizes
+   and spacing may be set again inside an extension. */
+const COLOURS = new Set(Object.entries(resolveThemes(ROOT).lichen).filter(([, v]) => v.startsWith('#')).map(([k]) => k));
 
 const find = dir => readdirSync(dir).flatMap(f => {
   if (f === 'node_modules' || f.startsWith('.') || f === 'dist' || f === 'reference') return [];
@@ -124,6 +130,10 @@ for (const file of files) {
         const k = decl.indexOf(':');
         if (k < 0) continue;
         const prop = decl.slice(0, k).trim(), value = decl.slice(k + 1).trim();
+        if (COLOURS.has(prop)) {
+          problems.push(`${at(b.line)}  sets ${prop}; its contrast is verified only at the theme's value. ` +
+                        `Set color or background instead`);
+        }
         if (LITERAL.test(value)) {
           problems.push(`${at(b.line)}  ${prop}: ${value} -- a literal colour; use a --${P}-* token`);
         } else if (COLOUR_PROP.test(prop)) {

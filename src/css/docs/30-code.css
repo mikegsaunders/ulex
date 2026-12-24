@@ -46,7 +46,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding-inline: var(--ulex-space-2);
+    padding: 0 var(--ulex-space-2);   /* no taller than a block of one line */
 
     font: inherit;
     font-size: var(--ulex-text-8);

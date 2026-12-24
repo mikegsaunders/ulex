@@ -824,6 +824,12 @@
             "severity": "error"
           },
           {
+            "id": "name-needs-role",
+            "require": "role=\"group\" on a named <div>",
+            "severity": "error",
+            "sc": "4.1.2"
+          },
+          {
             "id": "scrollable-region",
             "by": "browser",
             "require": "the <pre> is focusable so a keyboard can scroll it",
@@ -1132,8 +1138,10 @@
       ],
       "axes": [
         "size",
-        "emphasis"
+        "emphasis",
+        "align"
       ],
+      "_note": "A passage of text, held to the reading measure. `align=\"center\"` makes it the single centred column of a blog post or article page; put the whole page's content inside. `size` steps the text.",
       "a11y": {
         "rules": [
           {

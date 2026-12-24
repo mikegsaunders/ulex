@@ -962,9 +962,10 @@
           <h3 id="c-prose-h">prose</h3>
           <span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">size</span>
           <span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">emphasis</span>
+          <span data-ulex-tag data-ulex-size="sm" data-ulex-fill="soft">align</span>
           <a href="../docs/prose.html">Reference</a>
         </div>
-
+        <p data-ulex-prose data-ulex-size="sm" data-ulex-emphasis="quiet">A passage of text, held to the reading measure. <code>align="center"</code> makes it the single centred column of a blog post or article page; put the whole page's content inside. <code>size</code> steps the text.</p>
         
         <div data-ulex-card>
 <div data-ulex-stack>
@@ -1003,7 +1004,7 @@
         <button role="tab" id="g-c-sh" aria-controls="g-cp-sh" aria-selected="false">Shell</button>
       </div>
       <div role="tabpanel" id="g-cp-py" aria-labelledby="g-c-py">
-        <div data-ulex-code aria-label="the Python example">
+        <div data-ulex-code role="group" aria-label="the Python example">
           <pre><code class="language-python"># Fetch one record and report its shelfmark
 import httpx
 
@@ -1017,7 +1018,7 @@ print(shelfmark(1400))</code></pre>
         </div>
       </div>
       <div role="tabpanel" id="g-cp-js" aria-labelledby="g-c-js">
-        <div data-ulex-code aria-label="the JavaScript example">
+        <div data-ulex-code role="group" aria-label="the JavaScript example">
           <pre><code class="language-js">// Fetch one record and report its shelfmark
 async function shelfmark(recordId, timeout = 2500) {
   const r = await fetch(`https://example.org/records/${recordId}`, {
@@ -1031,17 +1032,17 @@ console.log(await shelfmark(1400));</code></pre>
         </div>
       </div>
       <div role="tabpanel" id="g-cp-sh" aria-labelledby="g-c-sh">
-        <div data-ulex-code aria-label="the shell example">
+        <div data-ulex-code role="group" aria-label="the shell example">
           <pre><code class="language-bash"># Fetch one record and report its shelfmark
 ID=1400
 curl -s "https://example.org/records/$ID" | jq -r '.shelfmark'</code></pre>
         </div>
       </div>
     </div>
-    <div data-ulex-code="numbered" aria-label="the emphasis axis">
+    <div data-ulex-code="numbered" role="group" aria-label="the emphasis axis">
       <pre><code class="language-html"><span>&lt;td data-ulex-cell="numeric"&gt;1,204&lt;/td&gt;</span><span>&lt;!-- a nil figure is quiet, not neutral --&gt;</span><span>&lt;td data-ulex-cell="numeric" data-ulex-emphasis="quiet"&gt;0&lt;/td&gt;</span><span>&lt;td data-ulex-cell="numeric" data-ulex-tone="danger"&gt;6&lt;/td&gt;</span></code></pre>
     </div>
-    <div data-ulex-code aria-label="the emphasis rules">
+    <div data-ulex-code role="group" aria-label="the emphasis rules">
       <pre><code class="language-css">/* quiet is a verified token, never a faded colour */
 [data-ulex-emphasis="quiet"] {
   --_emph: var(--ulex-text-subtle);

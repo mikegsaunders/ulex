@@ -755,9 +755,9 @@ suite('strong emphasis adds weight and keeps the tone; quiet mutes it', async ()
 suite('callouts mark their tone with a symbol and an even border', async () => {
   await withGallery(async page => {
     const r = await page.evaluate(() => {
-      const tones = ['accent', 'danger', 'success', 'warning', 'info'];
+      const tones = ['danger', 'success', 'warning', 'info'];
       const box = document.createElement('div');
-      box.innerHTML = ['alert', 'toast', 'admonition', 'card'].map(c => [...tones, 'neutral'].map(t =>
+      box.innerHTML = ['alert', 'toast', 'admonition', 'card'].map(c => [...tones, 'neutral', 'accent'].map(t =>
         `<div data-ulex-${c} data-ulex-tone="${t}"><p data-ulex-admonition-title>x</p></div>`).join('')).join('');
       document.querySelector('main').append(box);
       const out = {};
@@ -766,8 +766,8 @@ suite('callouts mark their tone with a symbol and an even border', async () => {
         const mark = e => getComputedStyle(c === 'admonition' ? e.firstElementChild : e, '::before');
         out[c] = {
           uneven: els.filter(e => { const s = getComputedStyle(e); return s.borderLeftWidth !== s.borderRightWidth; }).length,
-          shapes: new Set(els.slice(0, 5).map(e => mark(e).maskImage).filter(m => m.startsWith('url'))).size,
-          neutral: mark(els[5]).content,
+          shapes: new Set(els.slice(0, 4).map(e => mark(e).maskImage).filter(m => m.startsWith('url'))).size,
+          none: els.slice(4).map(e => mark(e).content).join(),
         };
       }
       box.remove();
@@ -775,8 +775,8 @@ suite('callouts mark their tone with a symbol and an even border', async () => {
     });
     for (const [c, v] of Object.entries(r)) {
       assert.equal(v.uneven, 0, `${c}: no bar down one side`);
-      assert.equal(v.shapes, c === 'card' ? 0 : 5, `${c}: a different symbol for each tone`);
-      assert.equal(v.neutral, 'none', `${c}: neutral has no symbol`);
+      assert.equal(v.shapes, c === 'card' ? 0 : 4, `${c}: a different symbol for each tone`);
+      assert.equal(v.none, 'none,none', `${c}: neutral and accent have no symbol`);
     }
   });
 });
@@ -795,6 +795,20 @@ suite('alert symbols line up, whatever the fill', async () => {
     });
     assert.equal(new Set(xs).size, 1, `text starts at ${xs.join(', ')}`);
   });
+});
+
+suite('a callout\'s symbol sits on the first line of a title that wraps', async () => {
+  const r = await probe(['details', 'div'].map(t => `<${t} data-ulex-admonition data-ulex-tone="warning" style="inline-size:14rem">
+      <${t === 'details' ? 'summary' : 'p'} data-ulex-admonition-title><span>A title long enough to run to a second line or a third</span></${t === 'details' ? 'summary' : 'p'}><p>x</p></${t}>`).join(''),
+    page => page.evaluate(() => [...document.querySelectorAll('[data-ulex-admonition-title]')].map(t => {
+      const s = getComputedStyle(t, '::before'), line = parseFloat(getComputedStyle(t).lineHeight), text = t.querySelector('span').getBoundingClientRect();
+      return { lines: Math.round(text.height / line), align: getComputedStyle(t).alignItems, shift: s.translate, top: text.top - t.getBoundingClientRect().top };
+    })));
+  for (const v of r) {
+    assert.ok(v.lines > 1, 'the title wraps');
+    assert.match(v.align, /baseline/);
+    assert.ok(v.top < 4, `the text starts ${v.top}px down`);
+  }
 });
 
 suite('hidden text does not widen a button', async () => {
@@ -1307,6 +1321,43 @@ suite('the heading of a numeric column is set like the others', async () => {
   const f = await probe('<table aria-label="t"><thead><tr><th scope="col">A</th><th scope="col" data-ulex-cell="numeric">B</th></tr></thead><tbody><tr><td>x</td><td data-ulex-cell="numeric">1</td></tr></tbody></table>',
     page => page.evaluate(() => { document.documentElement.setAttribute('data-ulex-theme', 'lichen'); return [...document.querySelectorAll('main th')].map(e => getComputedStyle(e).fontFamily); }));
   assert.equal(f[0], f[1]);
+});
+
+suite('the copy button fits inside a block of one line', async () => {
+  const gap = await withDocs(page => page.evaluate(() => {
+    const block = document.querySelector('[data-ulex-code]:has([data-ulex-code-copy])');
+    block.querySelector('code').textContent = 'uv tool install ulex';
+    return block.getBoundingClientRect().bottom - block.querySelector('[data-ulex-code-copy]').getBoundingClientRect().bottom;
+  }));
+  assert.ok(gap >= 4, `${gap}px under the button`);
+});
+
+suite('a long title in the nav does not widen the page [1.4.10]', async () => {
+  const over = await withPage(page => page.evaluate(() => {
+    document.querySelector('[data-ulex-nav]').insertAdjacentHTML('beforeend',
+      '<span style="flex:1 1 0;min-inline-size:0;overflow:hidden;white-space:nowrap">' + 'A long page title '.repeat(12) + '</span>');
+    return document.documentElement.scrollWidth - document.documentElement.clientWidth;
+  }), { viewport: { width: 360, height: 800 } });
+  assert.ok(over <= 0, `${over}px of sideways scroll`);
+});
+
+suite('a reading page: one centred column, text that steps with size, and headings nearer what they introduce', async () => {
+  const r = await probe(`<div data-ulex-prose data-ulex-align="center" id="col"><p id="p">Text</p><h2 id="h">Part</h2><p id="q">Text</p>
+      <pre id="pre"><code id="code">x</code></pre><nav data-ulex-pager aria-label="More" id="pager"><a href="/a">Older</a></nav></div>
+      <p data-ulex-prose data-ulex-size="sm" id="sm">s</p><p data-ulex-prose data-ulex-size="lg" id="lg">l</p>`,
+    page => page.evaluate(() => {
+      const $ = id => document.getElementById(id), box = id => $(id).getBoundingClientRect(), size = id => parseFloat(getComputedStyle($(id)).fontSize);
+      const main = document.querySelector('main').getBoundingClientRect();
+      return { left: box('col').left - main.left, right: main.right - box('col').right, pager: box('pager').width - box('col').width,
+        above: box('h').top - box('p').bottom, below: box('q').top - box('h').bottom, sizes: ['sm', 'p', 'lg'].map(size),
+        fonts: [getComputedStyle($('pre')).fontFamily, getComputedStyle($('code')).fontFamily], codeSize: size('code') - size('pre') };
+    }), 1280);
+  assert.ok(r.left > 50 && Math.abs(r.left - r.right) < 2, `centred: ${r.left} ${r.right}`);
+  assert.equal(r.pager, 0, 'the pager is as wide as the text');
+  assert.ok(r.above > 1.5 * r.below, `above ${r.above}, below ${r.below}`);
+  assert.ok(r.sizes[0] < r.sizes[1] && r.sizes[1] < r.sizes[2], `sizes ${r.sizes}`);
+  assert.equal(r.fonts[0], r.fonts[1], 'code in a block takes the block\'s font');
+  assert.equal(r.codeSize, 0);
 });
 
 /* ---------- run ---------- */

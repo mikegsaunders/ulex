@@ -142,7 +142,7 @@ Bare semantic markup is always valid: `<button>`, `<table>`, `<dialog>`,
 | **barSegment** | `[data-ulex-bar-segment]` | tone | — |
 | **stat** | `[data-ulex-stat]` | tone, size, emphasis | requires-slot |
 | **tabs** | `[role="tablist"]` | size | aria-pattern |
-| **prose** | `[data-ulex-prose]` | size, emphasis | — |
+| **prose** | `[data-ulex-prose]` | size, emphasis, align | — |
 | **visuallyHidden** | `[data-ulex-visually-hidden]` | — | — |
 | **skipLink** | `[data-ulex-skip-link]` | — | targets-main |
 | **tooltip** | `[data-ulex-tooltip]` | — | — |
@@ -159,7 +159,7 @@ admonitions and code blocks with copy, line numbers and syntax highlighting.
 | **toc** | `nav[data-ulex-toc]` | — | requires-name |
 | **navTree** | `nav[data-ulex-nav-tree]` | — | requires-name, requires-current |
 | **pager** | `nav[data-ulex-pager]` | — | requires-name |
-| **code** | `[data-ulex-code]` | — | requires-element |
+| **code** | `[data-ulex-code]` | — | requires-element, name-needs-role |
 
 ### Root attributes
 

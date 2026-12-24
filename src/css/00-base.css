@@ -79,6 +79,9 @@
     border-radius: var(--ulex-radius-sm);
     overflow-wrap: anywhere;   /* 1.4.10 -- a long identifier wraps, never scrolls the page */
   }
+  /* The browser gives <code> a font of its own, which would win over the
+     <pre> it sits in. */
+  :where(pre > :is(code, samp)) { font: inherit; }
   /* A group of controls, from the element. min-inline-size: 0 undoes the
      browser's min-content default, which let a fieldset holding a table or
      a long input push the page sideways (1.4.10). Inside a field it is
@@ -173,6 +176,17 @@
   }
   [data-ulex-prose] > * + * { margin-block-start: var(--ulex-space-4); }
   [data-ulex-prose] :is(p, li) { text-align: start !important; }
+  /* A heading belongs to what follows it, so the wider gap is above. */
+  [data-ulex-prose] > * + :is(h2, h3, h4, h5, h6) { margin-block-start: 1.6em; }
+  [data-ulex-prose] > :is(h1, h2, h3, h4, h5, h6) + * { margin-block-start: 0; }
+
+  [data-ulex-prose][data-ulex-size="sm"] { font-size: var(--ulex-text-7); }
+  [data-ulex-prose][data-ulex-size="lg"] { font-size: var(--ulex-text-4); }
+
+  /* A reading page is one column in the middle: everything inside, a list or
+     a pager as well as the text, keeps to the measure. */
+  [data-ulex-prose][data-ulex-align="center"] { inline-size: 100%; margin-inline: auto; }
+  [data-ulex-prose][data-ulex-align="end"] { margin-inline-start: auto; }
   /* A quieter or louder voice for a whole passage -- a caption, a note, a
      lede. Inherited, so everything inside the passage follows. */
   [data-ulex-prose][data-ulex-emphasis] {

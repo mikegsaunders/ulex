@@ -30,11 +30,11 @@
 
   /* With a symbol, the title and everything under it share one left edge, and
      the symbol sits in the margin that leaves. */
-  [data-ulex-admonition][data-ulex-tone]:not([data-ulex-tone="neutral"]) {
+  [data-ulex-admonition][data-ulex-tone]:not([data-ulex-tone="neutral"], [data-ulex-tone="accent"]) {
     --_gutter: calc(var(--ulex-symbol) + var(--ulex-space-3));
     padding-inline-start: calc(var(--ulex-space-4) + var(--_gutter));
   }
-  [data-ulex-admonition][data-ulex-tone]:not([data-ulex-tone="neutral"]) > [data-ulex-admonition-title] {
+  [data-ulex-admonition][data-ulex-tone]:not([data-ulex-tone="neutral"], [data-ulex-tone="accent"]) > [data-ulex-admonition-title] {
     gap: var(--ulex-space-3);
     margin-inline-start: calc(-1 * var(--_gutter));
   }
@@ -43,11 +43,17 @@
 
   [data-ulex-admonition-title] {
     display: flex;
-    align-items: flex-start;
+    align-items: baseline;
     gap: var(--ulex-space-2);
     margin: 0 0 var(--ulex-space-1);
     font-size: var(--ulex-text-7);
     font-weight: var(--ulex-weight-semibold);
+  }
+
+  /* The symbol's middle on the middle of the first line's capitals. */
+  [data-ulex-admonition] > [data-ulex-admonition-title]::before {
+    margin-block: calc(1cap - var(--ulex-symbol)) 0;
+    translate: 0 calc((var(--ulex-symbol) - 1cap) / 2);
   }
 
   /* As a <summary> the title is also the control, so it takes the target
@@ -55,7 +61,8 @@
   summary[data-ulex-admonition-title] {
     min-block-size: var(--ulex-target-min);
     padding: 0;
-    align-items: center;
+    align-items: baseline;
+    align-content: center;
     cursor: pointer;
     margin-block-end: 0;
   }
@@ -69,18 +76,6 @@
   }
   details[data-ulex-admonition] > :not(summary),
   details[data-ulex-admonition][open] > :not(summary):first-of-type { padding: 0; }
-
-  /* The symbol takes the place of the accordion's marker, so the marker moves
-     to the end of the title. */
-  [data-ulex-admonition][data-ulex-tone]:not([data-ulex-tone="neutral"]) > summary::after {
-    content: "";
-    flex: none;
-    inline-size: 0; block-size: 0;
-    border-block: 4px solid transparent;
-    border-inline-start: 5px solid currentColor;
-    transition: rotate var(--ulex-transition-fast);
-  }
-  [data-ulex-admonition][open] > summary::after { rotate: 90deg; }
 
   [data-ulex-admonition] > :last-child { margin-block-end: 0; }
 }

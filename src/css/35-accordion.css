@@ -27,16 +27,21 @@
   }
   details > summary::-webkit-details-marker { display: none; }
 
-  /* Our own marker, so it can rotate and match the type colour. */
-  details > summary::before {
+  /* Our own marker, a chevron at the end of the row, so the title lines up
+     with the text under it. Physical sides: it points down, and up when open,
+     in either writing direction. */
+  details > summary::after {
     content: "";
     flex: none;
-    inline-size: 0; block-size: 0;
-    border-block: 4px solid transparent;
-    border-inline-start: 5px solid currentColor;
-    transition: rotate var(--ulex-transition-fast);
+    inline-size: 0.5em; block-size: 0.5em;
+    margin-inline: auto 0.125em;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    translate: 0 -25%;
+    rotate: 45deg;
+    transition: rotate var(--ulex-transition-fast), translate var(--ulex-transition-fast);
   }
-  details[open] > summary::before { rotate: 90deg; }
+  details[open] > summary::after { translate: 0 25%; rotate: 225deg; }
   details > summary:hover { background: var(--ulex-surface-hi); }
 
   details > :not(summary) {

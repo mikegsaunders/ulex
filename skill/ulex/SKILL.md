@@ -106,7 +106,7 @@ checks.
 | [bar segment](references/components.md#bar-segment) | `[data-ulex-bar-segment]` | tone |
 | [stat](references/components.md#stat) | `[data-ulex-stat]` | tone, size, emphasis |
 | [tabs](references/components.md#tabs) | `[role="tablist"]` | size |
-| [prose](references/components.md#prose) | `[data-ulex-prose]` | size, emphasis |
+| [prose](references/components.md#prose) | `[data-ulex-prose]` | size, emphasis, align |
 | [visually hidden](references/components.md#visually-hidden) | `[data-ulex-visually-hidden]` | — |
 | [skip link](references/components.md#skip-link) | `[data-ulex-skip-link]` | — |
 | [tooltip](references/components.md#tooltip) | `[data-ulex-tooltip]` | — |

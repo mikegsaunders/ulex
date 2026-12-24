@@ -653,10 +653,10 @@ Styled from the ARIA roles: role="tablist", role="tab" and role="tabpanel" alrea
 
 ## prose
 
-
+A passage of text, held to the reading measure. `align="center"` makes it the single centred column of a blog post or article page; put the whole page's content inside. `size` steps the text.
 
 - **Write it as:** `[data-ulex-prose]`
-- **Axes:** size, emphasis
+- **Axes:** size, emphasis, align
 
 ```html
 <div data-ulex-stack>

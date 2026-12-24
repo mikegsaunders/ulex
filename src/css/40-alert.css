@@ -37,7 +37,7 @@
   :where([data-ulex-alert]) > :is(p, div, ul, ol, details):not(:first-child) { margin-block-start: var(--ulex-space-2); }
 
   /* The symbol sits in the margin, so everything beside it shares one edge. */
-  [data-ulex-alert][data-ulex-tone]:not([data-ulex-tone="neutral"]) {
+  [data-ulex-alert][data-ulex-tone]:not([data-ulex-tone="neutral"], [data-ulex-tone="accent"]) {
     padding-inline-start: calc(var(--_inset) + var(--ulex-symbol) + var(--ulex-space-3));
   }
   [data-ulex-alert]::before {

@@ -37,33 +37,35 @@
                                --_edge: var(--ulex-edge-control); }
 }
 
-/* A symbol for each tone, drawn on the components that carry a message.
+/* A symbol for each tone that says something, drawn on the components that carry a message.
  *
  * Each has its own outline, so warning and danger differ in shape as well as
  * colour (1.4.1). It is decoration: the text still says what happened, so the
- * symbol has no accessible name. neutral means nothing in particular and has
- * none.
+ * symbol has no accessible name. neutral and accent say nothing about what the
+ * message is, so they have none.
  */
 
 @layer ulex.components {
-  [data-ulex-tone="accent"] { --_symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.3 2h7.4v12L8 11l-3.7 3z'/%3E%3C/svg%3E"); }
   [data-ulex-tone="danger"] { --_symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.3 1.5h5.4l3.8 3.8v5.4l-3.8 3.8H5.3l-3.8-3.8V5.3zM5.8 5.8l4.4 4.4M10.2 5.8l-4.4 4.4'/%3E%3C/svg%3E"); }
   [data-ulex-tone="success"] { --_symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.5 8a6.5 6.5 0 1 1-13 0a6.5 6.5 0 0 1 13 0zM5.2 8.2l2 2 3.6-4.2'/%3E%3C/svg%3E"); }
   [data-ulex-tone="warning"] { --_symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 1.8l6.7 11.9H1.3zM8 6.3v3.2M8 11.6v.1'/%3E%3C/svg%3E"); }
   [data-ulex-tone="info"] { --_symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.5 8a6.5 6.5 0 1 1-13 0a6.5 6.5 0 0 1 13 0zM8 7.4v3.8M8 4.8v.1'/%3E%3C/svg%3E"); }
 
-  :is([data-ulex-alert], [data-ulex-toast])[data-ulex-tone]:not([data-ulex-tone="neutral"])::before,
-  [data-ulex-admonition][data-ulex-tone]:not([data-ulex-tone="neutral"]) > [data-ulex-admonition-title]::before {
+  :is([data-ulex-alert], [data-ulex-toast])[data-ulex-tone]:not([data-ulex-tone="neutral"], [data-ulex-tone="accent"])::before,
+  [data-ulex-admonition][data-ulex-tone]:not([data-ulex-tone="neutral"], [data-ulex-tone="accent"]) > [data-ulex-admonition-title]::before {
     content: "";
     flex: none;
     inline-size: var(--ulex-symbol);
     block-size: var(--ulex-symbol);
-    /* centred on the first line of text, however many follow */
-    margin-block: calc((1lh - var(--ulex-symbol)) / 2);
     border: 0;
     rotate: none;
     background: var(--_symbol-ink, var(--_ink));
     mask: var(--_symbol) center / contain no-repeat;
+  }
+  /* Centred on the first line of text, however many follow. A title's symbol
+     sits on the line's baseline; see 20-admonition.css. */
+  :is([data-ulex-alert], [data-ulex-toast])::before {
+    margin-block: round(up, (1lh - var(--ulex-symbol)) / 2, 1px);
   }
   @media (forced-colors: active) {
     :is([data-ulex-alert], [data-ulex-toast])[data-ulex-tone]::before,

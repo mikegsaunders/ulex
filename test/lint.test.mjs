@@ -69,6 +69,7 @@ const BROKEN = {
   'table/table-headers': '<table><caption>T</caption><tr><th>A</th></tr></table>',
   'table/caption-or-name': '<table><tr><th scope="col">A</th></tr></table>',
   'card/tone-second-channel': '<div data-ulex-card data-ulex-tone="danger"></div>',
+  'code/name-needs-role': '<div data-ulex-code aria-label="Example"><pre><code>x</code></pre></div>',
   'code/requires-element': '<div data-ulex-code>x = 1</div>',
   'avatar/requires-name': '<figure data-ulex-avatar></figure>',
   'avatarGroup/group-name': '<span data-ulex-group="avatar" aria-label="Team"></span>',
@@ -286,6 +287,7 @@ test('extension CSS is held to its layer, its own attributes and token colours',
     ['a named colour', /"white" is a literal colour/],
     ['a variable that is not a token', /reads --brand/],
     ['a bare element', /"button" does not target a data-bad-\* attribute/],
+    ['a core colour given a new value', /sets --ulex-text/],
     ['a core component', /"\[data-ulex-card\]" selects core attributes/],
   ]) assert.match(bad.stdout, pattern, what);
 });

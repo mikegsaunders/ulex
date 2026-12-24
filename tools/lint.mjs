@@ -191,6 +191,14 @@ const RULES = {
     }
   },
 
+  /* A <div> or <span> with no role is generic, and a generic element cannot
+     be named: assistive technology drops the label. */
+  'name-needs-role': el => {
+    if (['div', 'span'].includes(el.tag) && ariaNamed(el) && !hasAttr(el, 'role')) {
+      return `has a name but no role, so the name is ignored. Add role="group".`;
+    }
+  },
+
   'requires-slot': (el, rule) => {
     if (!contains(el, d => hasAttr(d, rule.slot))) return `needs a [${rule.slot}].`;
   },

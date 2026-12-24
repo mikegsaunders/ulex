@@ -114,6 +114,11 @@ the browser: a reader who prefers light gets chalk. `data-ulex-mode="light"` or
 should set. For a page that is always light, name `chalk`. A region inside a
 page can name a theme too, and gets exactly that one.
 
+The Dark Reader extension paints a grey theme of its own while a page loads,
+then removes it on finding the page already dark, which shows as a flash. If
+your site has a dark theme, `<meta name="darkreader-lock">` early in `<head>`
+turns Dark Reader off there.
+
 A theme sets colour and character: corners, shadows, the metadata face, how
 labels are cased. Text sizes and spacing are the same in all three, so changing
 theme does not change the layout. Where one part of a page needs to be denser,
