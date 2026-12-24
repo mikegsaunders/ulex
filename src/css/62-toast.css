@@ -15,8 +15,15 @@
 @layer ulex.components {
 
   /* The stack is placed; the live regions inside it only hold their toasts. */
-  :where([data-ulex-toast-placement]) {
+  [data-ulex-toast-placement] {
+    /* A popover where the browser has them, so these undo its defaults. */
     position: fixed;
+    inset: auto;
+    margin: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    overflow: visible;
     z-index: var(--ulex-z-modal);
     /* Half a gap less, because each toast carries half a gap of its own. An
        empty region then takes no room, and is never hidden, which would stop

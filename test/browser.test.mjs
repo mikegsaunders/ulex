@@ -818,6 +818,139 @@ suite('hidden text does not widen a button', async () => {
   });
 });
 
+/* What is painted, and takes the pointer, in the middle of an element. */
+const onTop = (page, selector) => page.evaluate(new Function(`
+  const el = document.querySelector(${JSON.stringify(selector)}), r = el.getBoundingClientRect();
+  return el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));`));
+
+suite('a toast can be seen and dismissed while a modal dialog is open, and outlives it', async () => {
+  await withGallery(async page => {
+    await page.evaluate(() => { window.ulex.toast('Before', { duration: 0 }); });
+    await page.click('#g-dialog-open');
+    assert.ok(await page.until(() => document.querySelector('dialog [data-ulex-toast]')), 'an earlier toast joins the dialog');
+    await page.evaluate(() => { window.ulex.toast('During', { duration: 0 }); });
+    await page.wait(400);
+    assert.ok(await onTop(page, '[data-ulex-toast-close]'), 'on top of the dialog');
+    const r = await page.evaluate(() => {
+      const b = document.querySelector('[data-ulex-toast]').getBoundingClientRect();
+      return [innerWidth - b.right, innerHeight - b.bottom];
+    });
+    assert.ok(r.every(gap => gap >= 0 && gap < 40), `in the corner of the page, not of the dialog: ${r}`);
+    await page.click('[data-ulex-toast-close]');
+    assert.equal(await page.evaluate(() => document.querySelectorAll('[data-ulex-toast]').length), 1, 'dismissed');
+    assert.ok(await page.evaluate(() => document.querySelector('#g-dialog').open), 'and the dialog stays');
+    await page.press('Escape');
+    assert.ok(await page.until(() => document.querySelector('body > [data-ulex-toast-placement] [data-ulex-toast]')), 'back on the page');
+    await page.wait(400);
+    assert.ok(await onTop(page, '[data-ulex-toast-close]'), 'and still showing');
+  });
+});
+
+suite('closing a toast from the keyboard keeps focus: the next toast, then where it was', async () => {
+  await withGallery(async page => {
+    const steps = await page.evaluate(() => {
+      const start = document.querySelector('#g-toast-ok'), out = [];
+      start.focus();
+      window.ulex.toast('One', { duration: 0 });
+      window.ulex.toast('Two', { duration: 0 });
+      document.querySelector('[data-ulex-toast-close]').focus();
+      for (let i = 0; i < 2; i++) {
+        document.activeElement.click();
+        out.push(document.activeElement === start ? 'start' : document.activeElement.closest('[data-ulex-toast]') ? 'toast' : 'lost');
+      }
+      return out;
+    });
+    assert.deepEqual(steps, ['toast', 'start']);
+  });
+});
+
+suite('a tooltip inside a modal dialog shows, keeps the author\'s description, and takes the first Escape', async () => {
+  await withGallery(async page => {
+    await page.evaluate(() => {
+      const b = document.querySelector('#g-dialog footer button');
+      b.id = 'tipped';
+      b.setAttribute('data-ulex-tooltip', 'Keeps everything');
+      b.setAttribute('aria-describedby', 'g-dialog-title');
+    });
+    await page.click('#g-dialog-open');
+    await page.focus('#tipped');
+    await page.wait(400);
+    assert.ok(await onTop(page, '[data-ulex-tooltip-bubble]'), 'on top of the dialog');
+    const described = () => page.evaluate(() => document.querySelector('#tipped').getAttribute('aria-describedby').split(' ').length);
+    assert.equal(await described(), 2, 'added to the description');
+    await page.press('Escape');
+    assert.ok(await page.until(() => document.querySelector('[data-ulex-tooltip-bubble]').hidden), 'the tooltip goes');
+    await page.wait(200);
+    assert.ok(await page.evaluate(() => document.querySelector('#g-dialog').open), 'the dialog stays');
+    assert.equal(await page.evaluate(() => document.querySelector('#tipped').getAttribute('aria-describedby')), 'g-dialog-title');
+    await page.press('Escape');
+    assert.ok(await page.until(() => !document.querySelector('#g-dialog').open), 'the second Escape closes it');
+  });
+});
+
+suite('a tooltip is centred on its control right to left', async () => {
+  await withGallery(async page => {
+    const off = await page.evaluate(() => {
+      document.documentElement.dir = 'rtl';
+      const b = document.createElement('button');
+      b.textContent = 'A control';
+      b.setAttribute('data-ulex-tooltip', 'Tip');
+      b.style.cssText = 'position:fixed;left:300px;top:300px';
+      document.body.append(b);
+      window.ulex.tooltip.show(b);
+      const mid = el => { const r = el.getBoundingClientRect(); return r.x + r.width / 2; };
+      return Math.abs(mid(b) - mid(document.querySelector('[data-ulex-tooltip-bubble]')));
+    });
+    assert.ok(off <= 1, `${off}px off centre`);
+  });
+});
+
+suite('an open menu stays beside its trigger as the page scrolls', async () => {
+  await withGallery(async page => {
+    await page.evaluate(() => {
+      const menu = document.querySelector('[popover][role=menu]');
+      const trigger = document.querySelector(`[popovertarget="${menu.id}"]`);
+      window.gap = () => Math.round(menu.getBoundingClientRect().top - trigger.getBoundingClientRect().bottom);
+      trigger.scrollIntoView({ block: 'center', behavior: 'instant' });
+      menu.showPopover();
+    });
+    await page.wait(100);
+    const before = await page.evaluate(() => window.gap());
+    await page.evaluate(() => scrollBy({ top: 80, behavior: 'instant' }));
+    await page.wait(100);
+    assert.equal(await page.evaluate(() => window.gap()), before);
+  });
+});
+
+suite('a long dialog scrolls with its title and actions in view, and the page behind stays put', async () => {
+  await withGallery(async page => {
+    await page.evaluate(() => {
+      const p = document.querySelector('#g-dialog form > p');
+      for (let i = 0; i < 100; i++) p.after(p.cloneNode(true));
+      document.querySelector('#g-dialog-open').scrollIntoView({ block: 'center', behavior: 'instant' });
+    });
+    await page.click('#g-dialog-open');
+    await page.wait(400);
+    const at = () => page.evaluate(() => {
+      const d = document.querySelector('#g-dialog'), box = d.getBoundingClientRect();
+      const inside = s => { const r = d.querySelector(s).getBoundingClientRect(); return r.top >= box.top && r.bottom <= box.bottom; };
+      return { title: inside('h2'), actions: inside('footer'), scrolled: d.scrollTop, page: scrollY };
+    });
+    const wheel = (x, y, deltaY) => page.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x, y, deltaX: 0, deltaY }, page.sessionId);
+    const first = await at();
+    assert.ok(first.title && first.actions, 'both in view at first');
+    assert.equal(first.scrolled, 0, 'opens at the top');
+    const [x, y] = await page.evaluate(() => [innerWidth / 2, innerHeight / 2]);
+    await wheel(x, y, 300);
+    assert.ok(await page.until(() => document.querySelector('#g-dialog').scrollTop > 0), 'the body scrolls');
+    await wheel(5, y, 300);
+    await page.wait(400);
+    const then = await at();
+    assert.ok(then.title && then.actions, 'both still in view');
+    assert.equal(then.page, first.page, 'the page has not moved');
+  });
+});
+
 suite('toast: polite and urgent share a corner without overlapping', async () => {
   await withPage(async page => {
     const boxes = await page.evaluate(() => {

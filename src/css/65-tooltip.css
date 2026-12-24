@@ -27,8 +27,8 @@
     box-shadow: var(--ulex-shadow-md);
     /* Placed by script, so it can be clamped into the viewport rather than
        overflowing it -- the whole point of not doing this in CSS. */
-    inset-block-start: 0;
-    inset-inline-start: 0;
+    inset: 0 auto auto 0;
+    overflow: visible;
   }
 
   [data-ulex-tooltip-bubble][hidden] { display: none; }

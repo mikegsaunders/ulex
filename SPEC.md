@@ -59,13 +59,22 @@ be right; and where it is wrong, the failure must be loud.
 - **No build step to consume.** One CSS file, one optional JS file, a `<link>`
   and a `<script>`. No npm install required to use it.
 - **No runtime dependency.** Zero, in both CSS and JS.
-- **No JS for anything the platform does.** `<details>`, `<dialog>`, the popover
-  API and CSS anchor positioning are baseline. JS only where behaviour genuinely
-  cannot be expressed declaratively.
+- **No JS for anything the platform does.** `<details>`, `<dialog>` and the
+  popover API are the platform's. JS only where behaviour genuinely cannot be
+  expressed declaratively in the browsers ulex supports.
 - **No component that only exists to look good in a gallery.** Every component
   in v1 must be one paratext or helical actually needed.
 - **Not a Tailwind.** The utility set is closed and small, and deliberately does
   not grow to cover arbitrary layout.
+
+### Browser support
+
+ulex relies on features that are **Baseline widely available**: in every major
+browser for two and a half years. It uses a newer one only where the page still
+works without it, and with no polyfill. Popover is the main example. Without it
+a menu's items show in the page, and toasts and tooltips are placed by
+`z-index`, so a modal dialog can cover them. Menus and tooltips are placed by
+script until CSS anchor positioning is widely available.
 
 ---
 
@@ -257,7 +266,8 @@ naming it, so nothing can be declared and not enforced. These are errors:
   and roving `tabindex`; a `data-ulex-bar` needs `role="img"` plus a text summary
 - **Correct live-region semantics by tone** — `data-ulex-alert` with tone
   `danger`/`warning` requires `role="alert"`; with `neutral`/`info`/`success`,
-  `role="status"`. Toasts render into a single `aria-live` region.
+  `role="status"`. Toasts render into a polite live region or an urgent one, by
+  the same rule.
 - **Never restyle a platform attribute globally** — the library must not
   transform `[title]`, `[alt]` or any other native affordance. Tooltips are
   opt-in `data-ulex-tooltip` only, and must satisfy 1.4.13 (dismissible with

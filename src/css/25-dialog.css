@@ -19,10 +19,17 @@
     border: 1px solid var(--ulex-edge-control);
     border-radius: var(--ulex-radius-lg);
     box-shadow: var(--ulex-shadow-lg);
-    overflow: hidden;
+    /* The dialog scrolls and its header and footer stick, so a long one never
+       pushes its title or actions off-screen. */
+    overflow: auto;
+    overscroll-behavior: contain;
   }
 
   dialog::backdrop {
+    /* A scroll container, so that scrolling over it does not move the page.
+       Browsers that ignore this here scroll the page, as before. */
+    overflow: hidden;
+    overscroll-behavior: contain;
     background: rgb(0 0 0 / 0.55);
     backdrop-filter: blur(2px);
   }
@@ -39,13 +46,16 @@
   }
   dialog :is(h1, h2, h3) { margin: 0; font-size: var(--ulex-text-4); }
 
-  /* The body scrolls, the header and footer stay put, so a long dialog never
-     pushes its actions off-screen. */
   dialog > :is(section, p, div), dialog > form > :is(section, p, div) {
     padding: var(--ulex-space-4);
-    overflow-y: auto;
-    overscroll-behavior: contain;
   }
+  dialog > :is(header, footer), dialog > form > :is(header, footer) {
+    position: sticky;
+    z-index: 1;
+    background: var(--ulex-surface);
+  }
+  dialog > header, dialog > form > header { inset-block-start: 0; }
+  dialog > footer, dialog > form > footer { inset-block-end: 0; }
 
   dialog > footer, dialog > form > footer {
     display: flex;

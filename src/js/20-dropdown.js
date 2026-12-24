@@ -96,7 +96,11 @@
     if (menu && menu.matches(':popover-open')) menu.hidePopover();
   });
 
-  addEventListener('resize', function () {
+  /* The menu is in the top layer, so it does not move with the page: keep it
+     beside its trigger. */
+  function placeOpen() {
     document.querySelectorAll(MENU + ':popover-open').forEach(place);
-  });
+  }
+  addEventListener('resize', placeOpen);
+  addEventListener('scroll', placeOpen, true);
 })();

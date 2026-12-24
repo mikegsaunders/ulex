@@ -20,7 +20,6 @@
     position: fixed;
     inset: auto;
     margin: 0;
-    z-index: var(--ulex-z-dropdown);
 
     min-inline-size: 10rem;
     max-inline-size: min(20rem, calc(100vw - var(--ulex-space-4)));
@@ -31,6 +30,12 @@
     border: 1px solid var(--ulex-edge-subtle);
     border-radius: var(--ulex-radius-md);
     box-shadow: var(--ulex-shadow-lg);
+  }
+
+  /* Without popover support nothing can open the menu, so its items simply show
+     in the page. */
+  @supports not selector(:popover-open) {
+    [popover][role="menu"] { position: static; }
   }
 
   [popover][role="menu"]::backdrop { background: transparent; }

@@ -14,6 +14,9 @@
  *   - the timer pauses while the pointer is over the toast or focus is inside
  *   - duration 0 means it stays until dismissed
  *
+ * An open modal makes the rest of the page inert, so the stacks move into it
+ * while it is open and back out when it closes.
+ *
  * The API is deliberately small: one function. The escape hatch is that
  * ulex.toast returns the element, so anything else can be done to it
  * directly rather than through more options.
@@ -35,6 +38,35 @@
     return el;
   }
 
+  /* The modal in use, or the page. Focus is in the topmost one; if it is
+     nowhere useful, the last in the document is the best guess. */
+  function host() {
+    var modals = document.querySelectorAll('dialog:modal');
+    var active = document.activeElement;
+    return (active && active.closest('dialog:modal')) || modals[modals.length - 1] || document.body;
+  }
+
+  function settle(stack) {
+    var to = host();
+    if (stack.parentNode === to) return;
+    to.appendChild(stack);
+    /* The top layer, so a dialog neither covers nor clips it. Moving a popover
+       closes it, hence showing it again here. */
+    if (stack.showPopover) {
+      stack.setAttribute('popover', 'manual');
+      stack.showPopover();
+    }
+  }
+
+  function settleAll(e) {
+    if (e.target.localName !== 'dialog') return;
+    document.querySelectorAll('[data-ulex-toast-placement]').forEach(settle);
+  }
+  /* Neither event bubbles. Browsers without toggle on dialogs still move the
+     stack at the next toast. */
+  document.addEventListener('toggle', settleAll, true);
+  document.addEventListener('close', settleAll, true);
+
   function regionFor(placement, urgent) {
     var stack = document.querySelector('[data-ulex-toast-placement="' + placement + '"]');
     if (!stack) {
@@ -43,8 +75,12 @@
       /* Urgent first, which the stylesheet puts nearest the edge. */
       stack.appendChild(region(true));
       stack.appendChild(region(false));
-      document.body.appendChild(stack);
+      /* Where focus came from, to give it back once the toasts are gone. */
+      stack.addEventListener('focusin', function (e) {
+        if (e.relatedTarget && !stack.contains(e.relatedTarget)) stack.ulexReturn = e.relatedTarget;
+      });
     }
+    settle(stack);
     return stack.children[urgent ? 0 : 1];
   }
 
@@ -77,7 +113,16 @@
     close.setAttribute('data-ulex-toast-close', '');
     close.setAttribute('aria-label', options.closeLabel || 'Dismiss');
     close.textContent = '×';
-    close.addEventListener('click', function () { dismiss(el); });
+    close.addEventListener('click', function (e) {
+      var stack = el.closest('[data-ulex-toast-placement]');
+      var focused = el.contains(document.activeElement);
+      dismiss(el);
+      if (!stack || !focused) return;
+      /* From the keyboard, on to the next toast. After a pointer that would
+         hold the next toast's timer, so focus goes straight back. */
+      var next = (!e.detail && stack.querySelector('[data-ulex-toast-close]')) || stack.ulexReturn;
+      if (next && next.isConnected) next.focus({ preventScroll: true });
+    });
     el.appendChild(close);
 
     regionFor(placement, urgent).appendChild(el);

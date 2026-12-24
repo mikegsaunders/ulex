@@ -15,6 +15,8 @@
   var GAP = 8;          /* px between anchor and bubble */
   var HIDE_DELAY = 120; /* ms grace so the pointer can reach the bubble */
 
+  var LAYER = 'popover' in HTMLElement.prototype;
+
   var bubble = null, current = null, hideTimer = null, seq = 0;
 
   function ensureBubble() {
@@ -23,10 +25,12 @@
     bubble.setAttribute('data-ulex-tooltip-bubble', '');
     bubble.setAttribute('role', 'tooltip');
     bubble.hidden = true;
+    /* The top layer, so an open dialog or menu cannot cover it. Where popover is
+       missing it falls back to the stylesheet's z-index. */
+    if (LAYER) bubble.setAttribute('popover', 'manual');
     /* Hoverable: entering the bubble cancels the pending hide. */
     bubble.addEventListener('mouseenter', function () { clearTimeout(hideTimer); });
     bubble.addEventListener('mouseleave', scheduleHide);
-    document.body.appendChild(bubble);
     return bubble;
   }
 
@@ -42,8 +46,9 @@
     var max = document.documentElement.clientWidth - b.width - GAP;
     if (left > max) left = max;
     if (left < GAP) left = GAP;
-    bubble.style.insetBlockStart = Math.round(top) + 'px';
-    bubble.style.insetInlineStart = Math.round(left) + 'px';
+    /* Physical, because the measurements are: this holds right to left too. */
+    bubble.style.top = Math.round(top) + 'px';
+    bubble.style.left = Math.round(left) + 'px';
   }
 
   function show(anchor) {
@@ -51,26 +56,37 @@
     if (!text) return;
     clearTimeout(hideTimer);
     ensureBubble();
-    if (current && current !== anchor) clearDescribedBy(current);
+    if (current !== anchor) hide();
     current = anchor;
+    /* Inside the anchor's own dialog: a modal makes everything else inert, and
+       an inert tooltip cannot be hovered. */
+    var host = anchor.closest('dialog') || document.body;
+    if (bubble.parentNode !== host) host.appendChild(bubble);
     bubble.textContent = text;
     if (!bubble.id) bubble.id = 'ulex-tooltip-' + (++seq);
     bubble.hidden = false;
+    if (LAYER && !bubble.matches(':popover-open')) bubble.showPopover();
     /* Described-by, not labelled-by: a tooltip supplements the control's own
-       name, it does not replace it. */
-    anchor.setAttribute('aria-describedby', bubble.id);
+       name, it does not replace it. Added to any description the author gave. */
+    var ids = describedBy(anchor);
+    if (ids.indexOf(bubble.id) < 0) anchor.setAttribute('aria-describedby', ids.concat(bubble.id).join(' '));
     place(anchor);
   }
 
+  function describedBy(el) {
+    return (el.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
+  }
+
   function clearDescribedBy(el) {
-    if (bubble && el.getAttribute('aria-describedby') === bubble.id) {
-      el.removeAttribute('aria-describedby');
-    }
+    var ids = describedBy(el).filter(function (id) { return id !== bubble.id; });
+    if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+    else el.removeAttribute('aria-describedby');
   }
 
   function hide() {
     clearTimeout(hideTimer);
     if (!bubble || bubble.hidden) return;
+    if (LAYER && bubble.matches(':popover-open')) bubble.hidePopover();
     bubble.hidden = true;
     if (current) clearDescribedBy(current);
     current = null;
@@ -98,10 +114,11 @@
     if (t && t === current) hide();
   });
 
-  /* Dismissible without moving focus (1.4.13). */
+  /* Dismissible without moving focus (1.4.13). Escape is spent on the tooltip:
+     preventDefault keeps the dialog or menu around it open. */
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && current) { e.stopPropagation(); hide(); }
-  });
+    if (e.key === 'Escape' && current) { e.preventDefault(); e.stopPropagation(); hide(); }
+  }, true);
 
   window.addEventListener('scroll', function () { if (current) place(current); }, true);
   window.addEventListener('resize', function () { if (current) place(current); });
