@@ -136,33 +136,37 @@
     <h2>Accessibility</h2>
     
     <table data-ulex-size="sm">
-      <caption>Rules the linter enforces on this component</caption>
+      <caption>Rules this component is held to</caption>
       <thead><tr>
-        <th scope="col">Rule</th><th scope="col">Requires</th>
+        <th scope="col">Rule</th><th scope="col">Requires</th><th scope="col">Checked by</th>
         <th scope="col">SC</th><th scope="col">Severity</th>
       </tr></thead>
       <tbody>
         <tr>
-          <th scope="row"><code>label-association</code></th>
+          <th scope="row"><code>field-label</code></th>
           <td>label[for] matching control id, or a wrapping label</td>
+          <td>linter</td>
           <td>3.3.2</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
           <th scope="row"><code>error-message-linked</code></th>
           <td>aria-describedby pointing at the message</td>
+          <td>linter</td>
           <td>3.3.1</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
           <th scope="row"><code>control-edge-contrast</code></th>
           <td>--ulex-edge-control &gt;= 3:1</td>
+          <td>contrast check</td>
           <td>1.4.11</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
-          <th scope="row"><code>no-placeholder-as-label</code></th>
-          <td>—</td>
+          <th scope="row"><code>placeholder-as-label</code></th>
+          <td>a &lt;label&gt;, not only a placeholder</td>
+          <td>linter</td>
           <td>3.3.2</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>

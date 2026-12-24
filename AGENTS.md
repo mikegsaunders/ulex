@@ -109,26 +109,26 @@ Bare semantic markup is always valid: `<button>`, `<table>`, `<dialog>`,
 
 | component | matches | axes | must have |
 |---|---|---|---|
-| **button** | `button`, `a[data-ulex-button]`, `input[type=submit]`, `input[type=button]`, `input[type=reset]` | tone, fill, size, shape | icon-only-name, no-fixed-height, anchor-needs-href, accessible-name |
+| **button** | `button`, `a[data-ulex-button]`, `input[type=submit]`, `input[type=button]`, `input[type=reset]` | tone, fill, size, shape | accessible-name, anchor-needs-href |
 | **buttonGroup** | `[data-ulex-group="button"]` | size | group-name, no-li-wrapper |
 | **badge** | `[data-ulex-badge]` | tone, fill, size, shape | tone-second-channel |
 | **tag** | `[data-ulex-tag]` | tone, fill, size, shape | tone-second-channel |
 | **alert** | `[data-ulex-alert]` | tone, fill | live-role-by-tone, tone-second-channel |
-| **toast** | `[data-ulex-toast]` | tone | live-role-by-tone, tone-second-channel, dismissible |
-| **field** | `[data-ulex-field]` | size, tone | label-association, error-message-linked, control-edge-contrast, no-placeholder-as-label |
-| **switch** | `input[type="checkbox"][role="switch"]` | size | requires-name, target-size |
-| **shell** | `[data-ulex-shell]` | — | nav-name-when-multiple, current-page, focus-not-obscured, reflow, skip-link |
+| **toast** | `[data-ulex-toast]` | tone | live-role-by-tone, tone-second-channel |
+| **field** | `[data-ulex-field]` | size, tone | field-label, error-message-linked, placeholder-as-label |
+| **switch** | `input[type="checkbox"][role="switch"]` | size | requires-name |
+| **shell** | `[data-ulex-shell]` | — | nav-name-when-multiple |
 | **breadcrumb** | `nav[data-ulex-breadcrumb]` | — | requires-name, requires-current, requires-element |
 | **pagination** | `nav[data-ulex-pagination]` | size | requires-name, requires-current |
-| **dialog** | `dialog` | size | dialog-name, escape-closes, focus-returns |
-| **dropdown** | `[popover][role="menu"]` | — | menu-keyboard, requires-name |
+| **dialog** | `dialog` | size | requires-name |
+| **dropdown** | `[popover][role="menu"]` | — | requires-name |
 | **table** | `table` | size | — |
 | **stack** | `[data-ulex-stack]` | size, align | — |
 | **row** | `[data-ulex-row]` | size, align | — |
 | **card** | `[data-ulex-card]`, `a[data-ulex-card]` | tone, fill, size | tone-second-channel |
 | **kbd** | `kbd` | — | — |
 | **avatar** | `[data-ulex-avatar]` | size, shape | requires-name |
-| **avatarGroup** | `[data-ulex-group="avatar"]` | size | requires-name |
+| **avatarGroup** | `[data-ulex-group="avatar"]` | size | group-name |
 | **accordion** | `details` | size | requires-element |
 | **progress** | `progress` | tone, size | accessible-name |
 | **skeleton** | `[data-ulex-skeleton]` | — | requires-attribute |
@@ -138,11 +138,11 @@ Bare semantic markup is always valid: `<button>`, `<table>`, `<dialog>`,
 | **bar** | `[data-ulex-bar]` | size | graphic-alt, requires-slot |
 | **barSegment** | `[data-ulex-bar-segment]` | tone | — |
 | **stat** | `[data-ulex-stat]` | tone, size, emphasis | requires-slot |
-| **tabs** | `[role="tablist"]` | size | aria-pattern, roving-tabindex |
-| **prose** | `[data-ulex-prose]` | size, emphasis | measure, never-justified |
+| **tabs** | `[role="tablist"]` | size | aria-pattern |
+| **prose** | `[data-ulex-prose]` | size, emphasis | — |
 | **visuallyHidden** | `[data-ulex-visually-hidden]` | — | — |
-| **skipLink** | `[data-ulex-skip-link]` | — | targets-main, visible-on-focus |
-| **tooltip** | `[data-ulex-tooltip]` | — | dismissible, hoverable, no-global-title |
+| **skipLink** | `[data-ulex-skip-link]` | — | targets-main |
+| **tooltip** | `[data-ulex-tooltip]` | — | — |
 
 ### Documentation module
 
@@ -156,7 +156,7 @@ admonitions and code blocks with copy, line numbers and syntax highlighting.
 | **toc** | `nav[data-ulex-toc]` | — | requires-name |
 | **navTree** | `nav[data-ulex-nav-tree]` | — | requires-name, requires-current |
 | **pager** | `nav[data-ulex-pager]` | — | requires-name |
-| **code** | `[data-ulex-code]` | — | requires-element, scrollable-region |
+| **code** | `[data-ulex-code]` | — | requires-element |
 
 ### Root attributes
 

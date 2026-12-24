@@ -5,8 +5,8 @@
  * none of them is reimplemented correctly, so this file only paints: the state
  * read is :checked, and there is no data attribute for it.
  *
- * The track is the target. It is held at --ulex-target-min on both axes so
- * no size can take it below the 2.5.8 floor.
+ * The track is the target. It is shorter than --ulex-target-min, so its margin
+ * reserves the rest, which is how it meets 2.5.8 at every size.
  */
 
 @layer ulex.components {

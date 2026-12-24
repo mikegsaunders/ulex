@@ -68,7 +68,7 @@ lint:
 test:
 	@node --test test/*.test.mjs
 
-## Behavioural tests for tabs and tooltip. Needs a Chrome or Chromium on the
+## Behaviour, layout and random use. ULEX_SEED=n replays one random run. Needs a Chrome or Chromium on the
 ## machine and nothing else; set ULEX_CHROME if it is somewhere unusual.
 browser:
 	@node --test test/browser.test.mjs

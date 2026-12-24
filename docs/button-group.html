@@ -124,21 +124,23 @@
     <h2>Accessibility</h2>
     
     <table data-ulex-size="sm">
-      <caption>Rules the linter enforces on this component</caption>
+      <caption>Rules this component is held to</caption>
       <thead><tr>
-        <th scope="col">Rule</th><th scope="col">Requires</th>
+        <th scope="col">Rule</th><th scope="col">Requires</th><th scope="col">Checked by</th>
         <th scope="col">SC</th><th scope="col">Severity</th>
       </tr></thead>
       <tbody>
         <tr>
           <th scope="row"><code>group-name</code></th>
           <td>role=group with aria-label, or a fieldset/legend</td>
+          <td>linter</td>
           <td data-ulex-cell="meta">&mdash;</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
           <th scope="row"><code>no-li-wrapper</code></th>
-          <td>—</td>
+          <td>the controls are direct children, with no &lt;li&gt;</td>
+          <td>linter</td>
           <td data-ulex-cell="meta">&mdash;</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>

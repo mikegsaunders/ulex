@@ -43,7 +43,7 @@ Every example is the markup the ulex gallery renders and the linter passes.
 
 - **Write it as:** `button`, `a[data-ulex-button]`, `input[type=submit]`, `input[type=button]`, `input[type=reset]`
 - **Axes:** tone, fill, size, shape
-- **The linter checks:** aria-label or aria-labelledby; min-height, not height; href
+- **The linter checks:** text content, a <label>, aria-label or aria-labelledby; a glyph alone is not a name; href
 
 ```html
 <div data-ulex-stack>
@@ -79,7 +79,7 @@ Every example is the markup the ulex gallery renders and the linter passes.
 
 - **Write it as:** `[data-ulex-group="button"]`
 - **Axes:** size
-- **The linter checks:** role=group with aria-label, or a fieldset/legend
+- **The linter checks:** role=group with aria-label, or a fieldset/legend; the controls are direct children, with no <li>
 
 ```html
 <div data-ulex-group="button" role="group" aria-label="Result view">
@@ -164,7 +164,7 @@ Announced from a polite and an urgent live region, stacked in one corner: bottom
 
 - **Write it as:** `[data-ulex-toast]`
 - **Axes:** tone
-- **The linter checks:** text content; a close button, and the timer pauses on hover or focus
+- **The linter checks:** text content
 
 ```html
 <div data-ulex-row>
@@ -179,7 +179,7 @@ Announced from a polite and an urgent live region, stacked in one corner: bottom
 
 - **Write it as:** `[data-ulex-field]`
 - **Axes:** size, tone
-- **The linter checks:** label[for] matching control id, or a wrapping label; aria-describedby pointing at the message; --ulex-edge-control >= 3:1
+- **The linter checks:** label[for] matching control id, or a wrapping label; aria-describedby pointing at the message; a <label>, not only a placeholder
 
 ```html
 <div data-ulex-stack>
@@ -213,7 +213,7 @@ A checkbox with role="switch" — not a div. The platform gives keyboard operati
 
 - **Write it as:** `input[type="checkbox"][role="switch"]`
 - **Axes:** size
-- **The linter checks:** an associated <label>, or aria-label; the track is at least 24x24 including padding
+- **The linter checks:** an associated <label>, or aria-label
 
 ```html
 <div data-ulex-stack>
@@ -234,7 +234,7 @@ One primitive, not three. With a [data-ulex-toc] it is the three-column document
 
 - **Write it as:** `[data-ulex-shell]`
 - **Axes:** —
-- **The linter checks:** aria-label on each nav when more than one; aria-current="page" on the active item; scroll-margin-block-start: var(--ulex-nav-h) under sticky nav; nav wraps; no horizontal scroll at 320px; a skip link to [data-ulex-main]
+- **The linter checks:** aria-label on each nav when more than one; aria-current="page" on the active item; a skip link to [data-ulex-main]
 
 ```html
 <body>
@@ -304,7 +304,7 @@ Links, not buttons: each page is a location with a URL. The current page is aria
 
 - **Write it as:** `dialog`
 - **Axes:** size
-- **The linter checks:** aria-label or aria-labelledby; focus returns to the invoker on close
+- **The linter checks:** aria-label or aria-labelledby
 
 ```html
 <div data-ulex-row>
@@ -328,7 +328,7 @@ A popover with role="menu", opened by a button carrying popovertarget. The platf
 
 - **Write it as:** `[popover][role="menu"]`
 - **Axes:** —
-- **The linter checks:** arrow keys move between items; Escape closes and returns focus; aria-label on the menu itself
+- **The linter checks:** aria-label on the menu itself
 
 ```html
 <div data-ulex-row>
@@ -514,6 +514,7 @@ A task advancing. The element carries its value in the accessibility tree alread
 
 - **Write it as:** `progress`
 - **Axes:** tone, size
+- **The linter checks:** text content, a <label>, aria-label or aria-labelledby; a glyph alone is not a name
 
 ```html
 <div data-ulex-stack>
@@ -575,6 +576,7 @@ A measurement within a known range -- not a task advancing. Its optimum/suboptim
 
 - **Write it as:** `meter`
 - **Axes:** tone, size
+- **The linter checks:** text content, a <label>, aria-label or aria-labelledby; a glyph alone is not a name
 
 ```html
 <div data-ulex-stack>
@@ -634,7 +636,7 @@ Styled from the ARIA roles: role="tablist", role="tab" and role="tabpanel" alrea
 
 - **Write it as:** `[role="tablist"]`
 - **Axes:** size
-- **The linter checks:** role=tablist / tab / tabpanel with aria-selected and aria-controls; arrow-key navigation, single tab stop
+- **The linter checks:** role=tablist / tab / tabpanel with aria-selected and aria-controls
 
 ```html
 <div>
@@ -655,7 +657,6 @@ Styled from the ARIA roles: role="tablist", role="tab" and role="tabpanel" alrea
 
 - **Write it as:** `[data-ulex-prose]`
 - **Axes:** size, emphasis
-- **The linter checks:** max-inline-size: var(--ulex-measure)
 
 ```html
 <div data-ulex-stack>
@@ -712,7 +713,6 @@ Opt-in with data-ulex-tooltip, and never derived from [title]: a global [title] 
 
 - **Write it as:** `[data-ulex-tooltip]`
 - **Axes:** —
-- **The linter checks:** Escape dismisses without moving focus; pointer can move onto the tooltip without it closing; library must not style [title]
 
 ```html
 <div data-ulex-row>

@@ -124,27 +124,30 @@
     <h2>Accessibility</h2>
     
     <table data-ulex-size="sm">
-      <caption>Rules the linter enforces on this component</caption>
+      <caption>Rules this component is held to</caption>
       <thead><tr>
-        <th scope="col">Rule</th><th scope="col">Requires</th>
+        <th scope="col">Rule</th><th scope="col">Requires</th><th scope="col">Checked by</th>
         <th scope="col">SC</th><th scope="col">Severity</th>
       </tr></thead>
       <tbody>
         <tr>
-          <th scope="row"><code>dialog-name</code></th>
+          <th scope="row"><code>requires-name</code></th>
           <td>aria-label or aria-labelledby</td>
-          <td data-ulex-cell="meta">&mdash;</td>
+          <td>linter</td>
+          <td>4.1.2</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
           <th scope="row"><code>escape-closes</code></th>
-          <td>—</td>
+          <td>Escape closes it</td>
+          <td>browser tests</td>
           <td>2.1.2</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
           <th scope="row"><code>focus-returns</code></th>
           <td>focus returns to the invoker on close</td>
+          <td>browser tests</td>
           <td>2.4.3</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>

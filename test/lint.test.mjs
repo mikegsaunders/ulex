@@ -1,11 +1,9 @@
 /**
  * Linter, generator and extension-check tests.
  *
- * Each input is linted once and the result shared: the linter is a separate
- * process, and spawning it per assertion was most of this file's running time.
- * A rule that only needs to fire is one row in the first test; a test of its
- * own is kept for something more -- a message's content, a severity, or an
- * exemption the rule must respect.
+ * The manifest says what each component must have, so the tests start there:
+ * BROKEN holds one piece of markup for every rule the linter owns, and the first
+ * test fails if a declared rule has none, or if its markup is not reported.
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -13,10 +11,12 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { lintSource } from '../tools/lint.mjs';
 import { resolveThemes } from '../tools/themes.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const M = JSON.parse(readFileSync(join(ROOT, 'spec/vocabulary.json'), 'utf8'));
+const read = f => readFileSync(join(ROOT, f), 'utf8');
+const M = JSON.parse(read('spec/vocabulary.json'));
 
 const exec = (tool, args) => {
   try {
@@ -25,35 +25,203 @@ const exec = (tool, args) => {
     return { code: e.status, stdout: e.stdout };
   }
 };
-const cache = new Map();
-const lint = target => {
-  if (!cache.has(target)) {
-    const { code, stdout } = exec('tools/lint.mjs', ['--json', target]);
-    cache.set(target, { code, out: JSON.parse(stdout) });
-  }
-  return cache.get(target);
+/** A whole page, so a missing reference is an error rather than a warning. */
+const page = body => `<!doctype html><html lang="en"><body>${body}</body></html>`;
+const findings = (body, rule) => lintSource(page(body)).filter(f => !rule || f.rule === rule);
+
+/* ---------- every rule a component declares ---------- */
+
+const BROKEN = {
+  'button/accessible-name': '<button data-ulex-shape="square">&#9881;</button>',
+  'button/anchor-needs-href': '<a data-ulex-button>Open</a>',
+  'buttonGroup/group-name': '<div data-ulex-group="button"><button>List</button></div>',
+  'buttonGroup/no-li-wrapper':
+    '<div data-ulex-group="button" role="group" aria-label="View"><li><button>List</button></li></div>',
+  'badge/tone-second-channel': '<span data-ulex-badge data-ulex-tone="danger"></span>',
+  'tag/tone-second-channel': '<span data-ulex-tag data-ulex-tone="danger"></span>',
+  'alert/live-role-by-tone': '<div data-ulex-alert data-ulex-tone="danger" role="status">Failed.</div>',
+  'alert/tone-second-channel': '<div data-ulex-alert data-ulex-tone="danger" role="alert"></div>',
+  'admonition/requires-slot': '<div data-ulex-admonition><p>Text</p></div>',
+  'admonition/tone-second-channel':
+    '<div data-ulex-admonition data-ulex-tone="info"><p data-ulex-admonition-title></p></div>',
+  'toast/live-role-by-tone': '<output data-ulex-toast data-ulex-tone="danger">Failed.</output>',
+  'toast/tone-second-channel': '<output data-ulex-toast data-ulex-tone="danger" role="alert"></output>',
+  'field/field-label': '<div data-ulex-field><label for="b">Name</label><input id="a"></div>',
+  'field/error-message-linked':
+    '<div data-ulex-field><label for="a">Name</label><input id="a" aria-invalid="true"></div>',
+  'field/placeholder-as-label': '<div data-ulex-field><input placeholder="Email"></div>',
+  'switch/requires-name': '<input type="checkbox" role="switch">',
+  'shell/nav-name-when-multiple': '<div data-ulex-shell><nav></nav><nav></nav></div>',
+  'shell/nav-current': '<div data-ulex-shell><nav><a href="/">A</a><a href="/b">B</a></nav></div>',
+  'shell/skip-link': '<div data-ulex-shell><main id="m" data-ulex-main></main></div>',
+  'toc/requires-name': '<nav data-ulex-toc><a href="#a">A</a></nav>',
+  'navTree/requires-name': '<nav data-ulex-nav-tree><a href="/" aria-current="page">A</a></nav>',
+  'navTree/requires-current': '<nav data-ulex-nav-tree aria-label="Site"><a href="/">A</a></nav>',
+  'breadcrumb/requires-name': '<nav data-ulex-breadcrumb><ol><li><a href="/" aria-current="page">A</a></li></ol></nav>',
+  'breadcrumb/requires-current': '<nav data-ulex-breadcrumb aria-label="Path"><ol><li><a href="/">A</a></li></ol></nav>',
+  'breadcrumb/requires-element': '<nav data-ulex-breadcrumb aria-label="Path"><a href="/" aria-current="page">A</a></nav>',
+  'pagination/requires-name': '<nav data-ulex-pagination><span aria-current="page">1</span></nav>',
+  'pagination/requires-current': '<nav data-ulex-pagination aria-label="Results"><a href="/1">1</a></nav>',
+  'pager/requires-name': '<nav data-ulex-pager><a href="/1">Next</a></nav>',
+  'dialog/requires-name': '<dialog><p>Are you sure?</p></dialog>',
+  'dropdown/requires-name': '<div popover role="menu"><button role="menuitem">Open</button></div>',
+  'table/table-headers': '<table><caption>T</caption><tr><th>A</th></tr></table>',
+  'table/caption-or-name': '<table><tr><th scope="col">A</th></tr></table>',
+  'card/tone-second-channel': '<div data-ulex-card data-ulex-tone="danger"></div>',
+  'code/requires-element': '<div data-ulex-code>x = 1</div>',
+  'avatar/requires-name': '<figure data-ulex-avatar></figure>',
+  'avatarGroup/group-name': '<span data-ulex-group="avatar" aria-label="Team"></span>',
+  'accordion/requires-element': '<details><p>No summary.</p></details>',
+  'progress/accessible-name': '<progress value="70" max="100"></progress>',
+  'meter/accessible-name': '<meter value="0.5"></meter>',
+  'skeleton/requires-attribute': '<div data-ulex-skeleton="line"></div>',
+  'spinner/requires-attribute': '<span data-ulex-spinner></span>',
+  'cell/tone-second-channel': '<table aria-label="T"><tr><td data-ulex-cell="numeric" data-ulex-tone="danger"></td></tr></table>',
+  'bar/graphic-alt': '<div data-ulex-bar><span data-ulex-bar-segment></span></div>',
+  'bar/requires-slot': '<div data-ulex-bar role="img" aria-label="None"></div>',
+  'stat/requires-slot': '<div data-ulex-stat><b data-ulex-stat-value>12</b></div>',
+  'tabs/aria-pattern': '<div role="tablist" aria-label="T"><button role="tab" aria-selected="true">One</button></div>',
+  'skipLink/targets-main': '<a data-ulex-skip-link href="#a">Skip</a><p id="a">Not main</p>',
 };
-const findings = (target, rule) => lint(target).out.findings.filter(f => f.rule === rule);
 
-const BAD = 'test/fixtures/bad.html';
-const EXT = 'test/fixtures/extension/page.html';
+const declared = Object.entries(M.components).flatMap(([name, c]) =>
+  (c.a11y?.rules ?? []).map(r => ({ key: `${name}/${r.id}`, ...r })));
 
-/* ---------- the broken fixture ---------- */
-
-test('every rule fires on the broken fixture, and errors exit non-zero', () => {
-  const rules = new Set(lint(BAD).out.findings.map(f => f.rule));
-  for (const rule of [
-    'unknown-attribute', 'unknown-value', 'axis-unsupported', 'invented-state',
-    'axis-on-unknown-component', 'tone-second-channel', 'live-role-by-tone',
-    'missing-accessible-name', 'field-label', 'placeholder-as-label',
-    'graphic-alt', 'requires-slot', 'requires-element', 'requires-name',
-    'requires-current', 'requires-attribute', 'inline-style', 'class-attribute',
-    'style-element', 'title-as-tooltip', 'nav-name-when-multiple', 'nav-current',
-    'skip-link', 'table-headers', 'caption-or-name', 'aria-pattern',
-    'unspaced-blocks', 'html-only',
-  ]) assert.ok(rules.has(rule), `expected ${rule} to fire`);
-  assert.equal(lint(BAD).code, 1);
+test('every rule the manifest gives the linter is enforced', () => {
+  const rules = declared.filter(r => !r.by);
+  assert.deepEqual(Object.keys(BROKEN).sort(), rules.map(r => r.key).sort(),
+    'BROKEN needs exactly one entry for each rule without a `by`');
+  for (const { key, id, severity } of rules) {
+    const hit = findings(BROKEN[key], id);
+    assert.ok(hit.length, `${key} is declared, but its broken markup passes`);
+    assert.equal(hit[0].severity, severity ?? 'error', key);
+  }
 });
+
+test('every rule the manifest gives to another check has one', () => {
+  const browser = read('test/browser.test.mjs');
+  for (const { key, by } of declared.filter(r => r.by)) {
+    if (by === 'browser') assert.ok(browser.includes(`[${key}]`), `no test in browser.test.mjs names [${key}]`);
+    else assert.equal(by, 'contrast', `${key}: "${by}" is not a check`);
+  }
+});
+
+test('a rule nothing checks is refused, in an extension too', () => {
+  const file = 'test/fixtures/extension/unknown-rule.json';
+  assert.throws(() => lintSource('<div data-odd-box></div>', { extensionFiles: [join(ROOT, file)] }),
+    /box declares the rule "sparkles", which the linter has no check for/);
+});
+
+/* ---------- rules about any markup ---------- */
+
+/* rule: [broken markup, what the message must say] */
+const VOCABULARY = {
+  'unknown-attribute': ['<button data-ulex-varient="danger">Delete</button>', /data-ulex-varient.*data-ulex-tone/],
+  'unknown-value': ['<button data-ulex-tone="primary">Save</button>', /neutral, accent, danger, success, warning, info/],
+  'axis-unsupported': ['<div data-ulex-alert data-ulex-shape="pill" role="status">Hi</div>', /does not support `shape`/],
+  'axis-on-unknown-component': ['<div data-ulex-tone="accent">Notice</div>', /not a ulex component/],
+  'invented-state': ['<button data-ulex-active="true">One</button>', /Use the platform/],
+  'html-only': ['<div data-ulex-mode="dark"><p>Dark?</p></div>', /only on <html>/],
+  'class-attribute': ['<button class="outline small">Cancel</button>', /"outline"/],
+  'style-element': ['<style>.loud { color: red; }</style>', /ulex\.extend\.json/],
+  'inline-style': ['<p style="color: red">Loud</p>', /`color`/],
+  'title-as-tooltip': ['<button title="Removes it for good">Remove</button>', /data-ulex-tooltip/],
+  'unspaced-blocks':
+    ['<main data-ulex-main><div data-ulex-row>1</div><div data-ulex-row>2</div></main>', /data-ulex-stack/],
+  'duplicate-attribute': ['<button data-ulex-tone="danger" data-ulex-tone="info">Delete</button>', /keeps only the first, "danger"/],
+  'duplicate-id': ['<p id="a">One</p><p id="a">Two</p>', /id="a" is already used/],
+  'missing-reference': ['<button popovertarget="gone">Actions</button>', /`popovertarget` points at "gone"/],
+};
+const WARNINGS = ['title-as-tooltip', 'unspaced-blocks'];
+
+test('every rule about the vocabulary is enforced, and says what to do', () => {
+  for (const [rule, [html, says]] of Object.entries(VOCABULARY)) {
+    const [hit] = findings(html, rule);
+    assert.ok(hit, rule);
+    assert.match(hit.message, says, rule);
+    assert.equal(hit.severity, WARNINGS.includes(rule) ? 'warn' : 'error', rule);
+  }
+});
+
+test('no rule in the linter is left untested', () => {
+  const tested = new Set([...Object.keys(VOCABULARY), ...Object.keys(BROKEN).map(k => k.split('/')[1])]);
+  const inPage = [...read('tools/lint.mjs').matchAll(/add\([^;]*?'([a-z]+(?:-[a-z]+)+)',/g)].map(m => m[1]);
+  assert.ok(inPage.length > 10, 'the linter\'s rule names are found');
+  assert.deepEqual(inPage.filter(r => !tested.has(r)), []);
+});
+
+/* ---------- where the line falls ---------- */
+
+test('what gives a control its name, and what does not', () => {
+  const named = html => findings(html, 'accessible-name').length === 0;
+  for (const html of ['<button>Save</button>', '<button aria-label="Close">&times;</button>',
+    '<button><img src="x.png" alt="Settings"></button>', '<input type="submit">',
+    '<input type="button" value="Save">', '<label for="p">Done</label><progress id="p"></progress>',
+    '<p id="n">Close</p><button aria-labelledby="n">&times;</button>']) assert.ok(named(html), html);
+  for (const html of ['<button></button>', '<button>&times;</button>', '<button aria-label=""></button>',
+    '<button aria-labelledby=""></button>', '<button><img src="x.png" alt=""></button>',
+    '<button><span aria-hidden="true">Save</span></button>', '<input type="button">']) assert.ok(!named(html), html);
+});
+
+test('a group is named by role and label, or by a fieldset\'s legend', () => {
+  for (const html of ['<fieldset data-ulex-group="button"><legend>View</legend><button>List</button></fieldset>',
+    '<div data-ulex-group="button" role="group" aria-label="View"><button>List</button></div>']) {
+    assert.deepEqual(findings(html), [], html);
+  }
+});
+
+test('references are errors in a page, warnings in a fragment, and left alone in a template', () => {
+  const severity = src => lintSource(src).filter(f => f.rule === 'missing-reference').map(f => f.severity);
+  const html = '<button popovertarget="m">Actions</button>';
+  assert.deepEqual(severity(page(html)), ['error']);
+  assert.deepEqual(severity(html), ['warn'], 'the menu may be in another file');
+  assert.deepEqual(severity(page('<button popovertarget="m-{{ id }}">Actions</button>')), []);
+  assert.deepEqual(findings('<button {% if a %}data-ulex-tone="info"{% else %}data-ulex-tone="danger"{% endif %}>Go</button>',
+    'duplicate-attribute'), [], 'a template choosing between two values');
+  assert.equal(findings('<p id="a">A</p><p aria-describedby="a b c">Text</p>', 'missing-reference').length, 2,
+    'each id in a list');
+});
+
+test('inline style may set a declared input, and nothing beside it', () => {
+  const bar = style => findings(`<div data-ulex-bar role="img" aria-label="3 of 4">
+    <span data-ulex-bar-segment style="${style}"></span></div>`, 'inline-style').map(f => f.message);
+  assert.deepEqual(bar('--ulex-bar-part: 3'), []);
+  assert.match(bar('--ulex-bar-part: 3; margin: 0 2px')[0], /sets `margin`,/);
+  assert.match(findings('<span data-ulex-badge style="--ulex-bar-part: 3">3</span>', 'inline-style')[0].message, /badge/);
+});
+
+test('findings are in order and point at the attribute', () => {
+  const out = lintSource('<p>\n  <button\n    data-ulex-tone="primary">Save</button>\n</p>\n<div data-ulex-tone="info">x</div>');
+  assert.deepEqual(out.map(f => [f.line, f.col]), [[3, 5], [5, 6]]);
+});
+
+/* ---------- pages that must pass ---------- */
+
+test('the examples and the generated docs lint clean, and errors exit non-zero', () => {
+  for (const target of ['examples', 'docs']) {
+    const { code, stdout } = exec('tools/lint.mjs', ['--json', target]);
+    const out = JSON.parse(stdout);
+    assert.deepEqual(out.findings.slice(0, 5), []);
+    assert.ok(out.files > 3);
+    assert.equal(code, 0);
+  }
+  assert.equal(exec('tools/cli.mjs', ['lint', 'test/fixtures/extension/page.html']).code, 1);
+});
+
+/* ULX-8: paratext's review UI carried about sixty lines of workaround CSS
+   over oat. Rebuilt on ulex, its only page CSS is the split layout in the
+   examples' extension, and this holds it there. */
+test('the paratext review screens need no more than twelve declarations of their own', () => {
+  let count = 0;
+  for (const m of read('examples/ext/examples.css').matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    if (!m[1].includes('data-ex-split')) continue;
+    count += m[2].split(';').filter(d => d.trim() && d.includes(':')).length;
+  }
+  assert.ok(count > 0, 'the split rules are found');
+  assert.ok(count <= 12, `${count} declarations`);
+});
+
+/* ---------- generated output ---------- */
 
 /* resolveThemes throws if a theme leaves a token out, which it would then take
    from lichen, or if chalk's two copies differ. */
@@ -61,92 +229,8 @@ test('three themes, each stating every token', () => {
   assert.deepEqual(Object.keys(resolveThemes(ROOT)), ['lichen', 'granite', 'chalk']);
 });
 
-test('touching blocks in main are a warning that names the fix', () => {
-  const f = findings(BAD, 'unspaced-blocks');
-  assert.ok(f.length, 'two rows straight in main are reported');
-  assert.equal(f[0].severity, 'warn');
-  assert.match(f[0].message, /data-ulex-stack/);
-  assert.equal(findings('examples/shell.html', 'unspaced-blocks').length, 0,
-    'a heading or paragraph between blocks spaces them');
-});
-
-/* ULX-8: paratext's review UI carried about sixty lines of workaround CSS
-   over oat. Rebuilt on ulex, its only page CSS is the split layout in the
-   examples' extension, and this holds it there. */
-test('the paratext review screens need no more than twelve declarations of their own', () => {
-  const css = readFileSync(join(ROOT, 'examples/ext/examples.css'), 'utf8');
-  let count = 0;
-  for (const m of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
-    if (!m[1].includes('data-ex-split')) continue;
-    count += m[2].split(';').filter(d => d.trim() && d.includes(':')).length;
-  }
-  assert.ok(count > 0, 'the split rules are found');
-  assert.ok(count <= 12, `${count} declarations`);
-  for (const f of ['review.html', 'review-results.html', 'review-eval.html']) {
-    assert.equal(lint(`examples/${f}`).out.findings.length, 0, `${f} lints clean`);
-  }
-});
-
-test('findings are ordered by position', () => {
-  const lines = lint(BAD).out.findings.map(f => f.line);
-  assert.deepEqual(lines, [...lines].sort((a, b) => a - b));
-});
-
-test('a misspelling is caught, with the likely meaning offered', () => {
-  const f = findings(BAD, 'unknown-attribute')[0];
-  assert.match(f.message, /data-ulex-varient/);
-  assert.match(f.message, /tone/, 'should suggest the axis it most likely meant');
-});
-
-test('an unknown axis value is rejected with the legal set', () => {
-  assert.match(findings(BAD, 'unknown-value')[0].message, /neutral, accent, danger, success, warning, info/);
-});
-
-test('messages say what was wrong specifically', () => {
-  assert.ok(findings(BAD, 'missing-accessible-name').some(f => /glyph/.test(f.message)),
-    'an icon-only button: a glyph is not a name');
-  assert.ok(findings(BAD, 'missing-accessible-name').some(f => /progress/.test(f.message)),
-    'an unnamed progress');
-  const roles = findings(BAD, 'live-role-by-tone').map(f => f.message);
-  assert.ok(roles.some(m => /but this is role=/.test(m)), 'a wrong live-region role');
-  assert.ok(roles.some(m => /needs role="status"/.test(m)), 'a missing one');
-  assert.ok(findings(BAD, 'requires-name').some(f => /breadcrumb/.test(f.message)),
-    'a landmark is named by aria-label, not by the links inside it');
-});
-
-test('table header and caption rules are warnings, not errors', () => {
-  for (const r of ['table-headers', 'caption-or-name']) {
-    assert.ok(findings(BAD, r).every(f => f.severity === 'warn'), `${r} should warn`);
-  }
-});
-
-test('inline style may set only a component\'s declared inputs', () => {
-  const hits = findings(BAD, 'inline-style').map(f => f.message);
-  assert.ok(hits.some(m => /`color`/.test(m)), 'a raw declaration');
-  assert.ok(hits.some(m => /--ulex-bar-part/.test(m) && /badge/.test(m)),
-    'an input on a component that does not declare it');
-  assert.ok(hits.some(m => /`margin`/.test(m) && !/`--ulex-bar-part`,/.test(m)),
-    'a real input does not license a raw declaration beside it');
-});
-
-/* ---------- pages that must pass ---------- */
-
-/* These pages exercise every exemption the rules make -- a <label for> naming
-   a progress, bar segments inside a named graphic, an aria-hidden spinner
-   carrying a tone, the current page as a <span>, language-* on <code>,
-   declared inputs in style -- so a rule that grows too strict fails here. */
-test('the examples and the generated docs lint clean', () => {
-  for (const target of ['examples', 'docs']) {
-    const { code, out } = lint(target);
-    assert.equal(out.errors + out.warns, 0, JSON.stringify(out.findings.slice(0, 5), null, 2));
-    assert.equal(code, 0);
-  }
-});
-
-/* ---------- generated output ---------- */
-
 test('the matrix holds the whole product of every component axis', () => {
-  const html = readFileSync(join(ROOT, 'examples/matrix.html'), 'utf8');
+  const html = read('examples/matrix.html');
   for (const [name, c] of Object.entries(M.components)) {
     if (!c.example) continue;
     const expected = c.axes.map(a => (c[a]?.values ?? M.axes[a].values).length)
@@ -169,17 +253,12 @@ test('the docs have a page for every component and nothing else', () => {
 
 /* ---------- extensions ---------- */
 
-test('an extension\'s declared components pass, and its namespace is closed', () => {
-  const all = lint(EXT).out.findings;
-  assert.ok(!all.some(f => f.line <= 8), 'the declared panel, with a core axis and its input, is clean');
-  const typo = findings(EXT, 'unknown-attribute');
-  assert.equal(typo.length, 1);
-  assert.match(typo[0].message, /data-demo-pannel.*not declared in .*ulex\.extend\.json/);
-});
-
-test('classes and <style> stay errors on a page with an extension', () => {
-  assert.equal(findings(EXT, 'class-attribute').length, 1);
-  assert.equal(findings(EXT, 'style-element').length, 1);
+test('an extension is as closed as the core, and lifts no other rule', () => {
+  const out = lintSource(read('test/fixtures/extension/page.html'),
+    { extensionFiles: [join(ROOT, 'test/fixtures/extension/ulex.extend.json')] });
+  assert.deepEqual(out.map(f => f.rule), ['unknown-attribute', 'class-attribute', 'style-element'],
+    'the declared panel, with a core axis and its input, is clean');
+  assert.match(out[0].message, /data-demo-pannel.*not declared in .*ulex\.extend\.json/);
 });
 
 test('extension CSS is held to its layer, its own attributes and token colours', () => {

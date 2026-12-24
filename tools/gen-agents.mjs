@@ -24,10 +24,10 @@ const axisRow = ([name, a]) =>
 const componentRow = ([name, c]) => {
   const match = (c.match ?? []).map(m => `\`${m}\``).join(', ');
   const axes = (c.axes ?? []).length ? c.axes.join(', ') : '—';
+  /* A rule with a `by` is the library's to keep, not the author's. */
   const musts = (c.a11y?.rules ?? [])
-    .filter(r => (r.severity ?? 'error') === 'error')
-    .map(r => r.id)
-    .concat(c.a11y?.requiresAccessibleName ? ['accessible-name'] : []);
+    .filter(r => !r.by && (r.severity ?? 'error') === 'error')
+    .map(r => r.id);
   return `| **${name}** | ${match} | ${axes} | ${musts.join(', ') || '—'} |`;
 };
 

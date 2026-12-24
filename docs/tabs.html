@@ -129,21 +129,23 @@
     <h2>Accessibility</h2>
     
     <table data-ulex-size="sm">
-      <caption>Rules the linter enforces on this component</caption>
+      <caption>Rules this component is held to</caption>
       <thead><tr>
-        <th scope="col">Rule</th><th scope="col">Requires</th>
+        <th scope="col">Rule</th><th scope="col">Requires</th><th scope="col">Checked by</th>
         <th scope="col">SC</th><th scope="col">Severity</th>
       </tr></thead>
       <tbody>
         <tr>
           <th scope="row"><code>aria-pattern</code></th>
           <td>role=tablist / tab / tabpanel with aria-selected and aria-controls</td>
+          <td>linter</td>
           <td data-ulex-cell="meta">&mdash;</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
           <th scope="row"><code>roving-tabindex</code></th>
           <td>arrow-key navigation, single tab stop</td>
+          <td>browser tests</td>
           <td>2.1.1</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>

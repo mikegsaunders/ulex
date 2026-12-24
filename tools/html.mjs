@@ -18,7 +18,7 @@ const CLOSES = {
   option: ['option'], thead: ['thead', 'tbody'], tbody: ['thead', 'tbody'],
 };
 
-const lineCol = (src, i) => {
+export const lineCol = (src, i) => {
   let line = 1, last = 0;
   for (let k = 0; k < i; k++) if (src.charCodeAt(k) === 10) { line++; last = k + 1; }
   return { line, col: i - last + 1 };
@@ -48,8 +48,7 @@ export function parse(src) {
     if (auto) {
       while (cur !== root && auto.includes(cur.tag)) cur = cur.parent;
     }
-    const el = { type: 'element', tag, attrs, children: [], parent: cur, index,
-                 ...lineCol(src, index) };
+    const el = { type: 'element', tag, attrs, children: [], parent: cur, index };
     cur.children.push(el);
     if (!selfClosing && !VOID.has(tag)) cur = el;
     return el;
@@ -127,6 +126,9 @@ export function walk(node, fn) {
   }
 }
 
+export const descendants = node => { const out = []; walk(node, el => { out.push(el); }); return out; };
+export const contains = (node, test) => descendants(node).some(test);
+
 export const attr = (el, name) => el.attrs.find(a => a.name === name);
 export const attrValue = (el, name) => attr(el, name)?.value ?? null;
 export const hasAttr = (el, name) => el.attrs.some(a => a.name === name);
@@ -159,13 +161,14 @@ export const decode = t => t
  */
 export const isGlyphOnly = t => t.length > 0 && !/[\p{L}\p{N}]/u.test(decode(t));
 
-/** Visible text content, ignoring template expressions and comments. */
-export function textOf(node) {
+/** Text content without comments; `announced` leaves out aria-hidden parts. */
+export function textOf(node, { announced = false } = {}) {
   let out = '';
   const visit = n => {
     for (const c of n.children ?? []) {
       if (c.type === 'text') out += c.text;
-      else if (c.type === 'element' && !RAW.has(c.tag)) visit(c);
+      else if (c.type === 'element' && !RAW.has(c.tag) &&
+               !(announced && attrValue(c, 'aria-hidden') === 'true')) visit(c);
     }
   };
   visit(node);
@@ -173,19 +176,10 @@ export function textOf(node) {
   return out.replace(/\s+/g, ' ').trim();
 }
 
-/** True if the element or a descendant supplies a non-colour channel. */
-export function hasNonColourChannel(el) {
-  if (textOf(el)) return true;
-  if (attrValue(el, 'aria-label')?.trim()) return true;
-  if (hasAttr(el, 'aria-labelledby')) return true;
-  let found = false;
-  walk(el, d => {
-    if (d.tag === 'img' && (attrValue(d, 'alt') ?? '').trim()) found = true;
-    if (d.tag === 'svg' && (attrValue(d, 'aria-label') ?? '').trim()) found = true;
-    if (hasAttr(d, 'data-ulex-visually-hidden')) found = true;
-  });
-  return found;
-}
+/** True if the element, or anything in it, says something in words. */
+export const hasNonColourChannel = el => !!textOf(el) || [el, ...descendants(el)].some(d =>
+  attrValue(d, 'aria-label')?.trim() || attrValue(d, 'aria-labelledby')?.trim() ||
+  (d.tag === 'img' && attrValue(d, 'alt')?.trim()));
 
 export function ancestors(el) {
   const out = [];

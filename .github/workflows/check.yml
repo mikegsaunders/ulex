@@ -2,7 +2,7 @@
 #
 # `make check` is the whole gate: the manifest and the CSS must agree, all
 # themes must pass contrast at AAA (7:1), both example pages must lint clean,
-# and the tests — including the six that drive a real browser — must pass.
+# and the tests — including the ones that drive a real browser — must pass.
 #
 # There is nothing to install. ulex has no dependencies, and the browser tests
 # use the Chrome the runner image already ships, so there is no npm install and
@@ -30,7 +30,7 @@ jobs:
           node-version: '22'
 
       # Fail loudly here rather than letting the browser tests skip silently:
-      # a green run that quietly tested six fewer things is worse than a red one.
+      # a green run that quietly tested fewer things is worse than a red one.
       - name: Confirm a browser is present
         run: |
           test -x /usr/bin/google-chrome || {

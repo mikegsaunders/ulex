@@ -49,7 +49,7 @@ it:
 | `docs/` | a reference page per component, plus axes, rules and tokens |
 | `examples/gallery.html` | every component, with a theme and mode switcher |
 | `examples/matrix.html` | every legal axis combination, linted |
-| `tools/lint.mjs` | every lint rule reads its component's declaration |
+| `tools/lint.mjs` | every rule a component declares; the tests break each one to see it caught |
 | `tools/check-manifest.mjs` | fails the build if the CSS and manifest disagree |
 
 ## Accessibility
@@ -58,8 +58,8 @@ Text contrast is 7:1 (AAA) in every theme, checked against every surface text
 can sit on, and a browser test confirms the cascade actually delivers
 the verified values. The linter checks the rest in the same pass: colour never
 the only channel, accessible names, labels, live-region politeness chosen by
-tone, current-page markers, decorative placeholders hidden from assistive
-technology, 24px targets.
+tone, current-page markers, references that point at something, decorative
+placeholders hidden from assistive technology.
 
 ```
 $ node tools/lint.mjs page.html
@@ -151,7 +151,7 @@ spec/demos.html            one example per component, for the gallery
 src/css/                   tokens, themes, base, axes, layout and components
 src/js/                    the scripts above
 tools/                     linter, contrast checker, drift check, generators
-test/                      lint and browser tests
+test/                      linter, random-markup and browser tests
 examples/                  gallery, matrix, and real pages built with ulex
 docs/                      generated reference
 SPEC.md                    design rationale

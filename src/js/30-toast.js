@@ -88,13 +88,17 @@
         clearTimeout(timer);
         timer = setTimeout(function () { dismiss(el); }, duration);
       };
-      var hold = function () { clearTimeout(timer); };
-      /* 2.2.1 -- reading it must be enough to keep it. Pointer and focus are
-         both held, because "reading" is not only "hovering". */
-      el.addEventListener('mouseenter', hold);
-      el.addEventListener('mouseleave', start);
-      el.addEventListener('focusin', hold);
-      el.addEventListener('focusout', start);
+      /* 2.2.1 -- reading it must be enough to keep it. Pointer and focus each
+         hold it, and the timer restarts only once neither does: one leaving
+         says nothing about the other. */
+      var pointer = false, focus = false;
+      var update = function () {
+        if (pointer || focus) clearTimeout(timer); else start();
+      };
+      el.addEventListener('mouseenter', function () { pointer = true; update(); });
+      el.addEventListener('mouseleave', function () { pointer = false; update(); });
+      el.addEventListener('focusin', function () { focus = true; update(); });
+      el.addEventListener('focusout', function () { focus = false; update(); });
       start();
     }
 

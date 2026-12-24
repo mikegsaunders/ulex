@@ -160,6 +160,7 @@ ${a.values.map(v => `        <tr>
 
 /* ---------- accessibility ---------- */
 
+const checkedBy = r => ({ browser: 'browser tests', contrast: 'contrast check' })[r.by] ?? 'linter';
 const allRules = components.flatMap(([n, c]) =>
   (c.a11y?.rules ?? []).map(r => ({ component: n, ...r })));
 const bySc = {};
@@ -169,9 +170,10 @@ writeFileSync(join(OUT, 'accessibility.html'), page('Accessibility', navFor('a11
     <h1>Accessibility</h1>
     <p data-${P}-prose>
       WCAG 2.2 AA is a build gate here, not an aspiration: every rule below is
-      checked by <code>tools/lint.mjs</code> and every colour pair by
-      <code>tools/contrast.mjs</code>, and <code>make check</code> fails on
-      either. ${allRules.length} rules across ${components.length} components,
+      checked, and <code>make check</code> fails on any of them. The linter
+      checks your markup; the browser tests and
+      <code>tools/contrast.mjs</code> check what ${M.name} does for you.
+      ${allRules.length} rules across ${components.length} components,
       grouped by the success criterion they serve.
     </p>
 ${Object.entries(bySc).sort().map(([sc, rules]) => `
@@ -180,13 +182,15 @@ ${Object.entries(bySc).sort().map(([sc, rules]) => `
       <caption>${rules.length} rule${rules.length === 1 ? '' : 's'}</caption>
       <thead><tr>
         <th scope="col">Component</th><th scope="col">Rule</th>
-        <th scope="col">Requires</th><th scope="col">Severity</th>
+        <th scope="col">Requires</th><th scope="col">Checked by</th>
+        <th scope="col">Severity</th>
       </tr></thead>
       <tbody>
 ${rules.map(r => `        <tr>
           <th scope="row"><a href="./${slug(r.component)}.html">${esc(r.component)}</a></th>
           <td><code>${esc(r.id)}</code></td>
           <td>${esc(r.require ?? (r.map ? 'the tone chooses the live-region role' : '—'))}</td>
+          <td>${checkedBy(r)}</td>
           <td><span data-${P}-badge data-${P}-fill="soft" data-${P}-tone="${
             (r.severity ?? 'error') === 'error' ? 'danger' : 'warning'}">${
             esc(r.severity ?? 'error')}</span></td>
@@ -276,15 +280,16 @@ ${Object.entries(c.inputs).map(([i, what]) => `        <tr><th scope="row"><code
     <h2>Accessibility</h2>
     ${rules.length ? `
     <table data-${P}-size="sm">
-      <caption>Rules the linter enforces on this component</caption>
+      <caption>Rules this component is held to</caption>
       <thead><tr>
-        <th scope="col">Rule</th><th scope="col">Requires</th>
+        <th scope="col">Rule</th><th scope="col">Requires</th><th scope="col">Checked by</th>
         <th scope="col">SC</th><th scope="col">Severity</th>
       </tr></thead>
       <tbody>
 ${rules.map(r => `        <tr>
           <th scope="row"><code>${esc(r.id)}</code></th>
           <td>${esc(r.require ?? (r.map ? 'the tone chooses the live-region role' : '—'))}</td>
+          <td>${checkedBy(r)}</td>
           ${r.sc ? `<td>${esc(r.sc)}</td>` : `<td data-${P}-cell="meta">&mdash;</td>`}
           <td><span data-${P}-badge data-${P}-fill="soft" data-${P}-tone="${
             (r.severity ?? 'error') === 'error' ? 'danger' : 'warning'}">${

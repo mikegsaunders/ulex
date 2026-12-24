@@ -235,9 +235,13 @@ child inside it is.
 convenience. It is what makes 2.4.11 satisfiable, and its absence is why
 paratext measures the nav at runtime.
 
-### 4.3 Enforced by the linter, per component
+### 4.3 Enforced per component
 
-The manifest carries an `a11y` block per component, and these are errors:
+The manifest carries an `a11y` block per component. The linter checks each rule
+there unless it says who else does: `"by": "browser"` for what only a rendered
+page shows, `"by": "contrast"` for colour. `test/lint.test.mjs` breaks every
+rule the linter owns to see it reported, and fails if a browser rule has no test
+naming it, so nothing can be declared and not enforced. These are errors:
 
 - **Accessible name required** — icon-only button, icon-only nav item, `<dialog>`,
   `<nav>` when more than one is present, any control whose only content is an
@@ -245,6 +249,9 @@ The manifest carries an `a11y` block per component, and these are errors:
 - **Colour is never the sole channel** (1.4.1) — an element carrying
   `data-ulex-tone` with no text content, `aria-label`, or non-colour differentiator
   is an error. This is exactly helical's colour-only status dots.
+- **References resolve** — an `id` is used once, and every `for`,
+  `popovertarget` and `aria-*` reference points at something on the page. In a
+  fragment or template, where the target may be in another file, a warning
 - **Required structure** — `data-ulex-field` must associate a `<label>` with its
   control; tabs must be `role="tablist"`/`tab`/`tabpanel` with `aria-selected`
   and roving `tabindex`; a `data-ulex-bar` needs `role="img"` plus a text summary

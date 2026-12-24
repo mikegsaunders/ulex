@@ -1,0 +1,6 @@
+{
+  "prefix": "odd",
+  "components": {
+    "box": { "match": ["[data-odd-box]"], "a11y": { "rules": [{ "id": "sparkles" }] } }
+  }
+}

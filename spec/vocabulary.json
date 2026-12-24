@@ -167,19 +167,16 @@
         "_note": "square = icon-only"
       },
       "a11y": {
-        "requiresAccessibleName": true,
-        "minTarget": {
-          "aa": 24
-        },
         "rules": [
           {
-            "id": "icon-only-name",
-            "when": "no text content",
-            "require": "aria-label or aria-labelledby",
-            "severity": "error"
+            "id": "accessible-name",
+            "require": "text content, a <label>, aria-label or aria-labelledby; a glyph alone is not a name",
+            "severity": "error",
+            "sc": "4.1.2"
           },
           {
             "id": "no-fixed-height",
+            "by": "browser",
             "require": "min-height, not height",
             "severity": "error",
             "sc": "1.4.12"
@@ -190,6 +187,13 @@
             "require": "href",
             "severity": "error",
             "sc": "4.1.2"
+          },
+          {
+            "id": "target-size",
+            "by": "browser",
+            "require": "at least 24x24",
+            "severity": "error",
+            "sc": "2.5.8"
           }
         ]
       }
@@ -210,8 +214,8 @@
           },
           {
             "id": "no-li-wrapper",
-            "_note": "children are the controls themselves, with no <li> wrapper",
-            "severity": "error"
+            "severity": "error",
+            "require": "the controls are direct children, with no <li>"
           }
         ]
       }
@@ -258,16 +262,20 @@
         "shape"
       ],
       "a11y": {
-        "minTarget": {
-          "aa": 24,
-          "_when": "interactive"
-        },
         "rules": [
           {
             "id": "tone-second-channel",
             "require": "text content or aria-label",
             "severity": "error",
             "sc": "1.4.1"
+          },
+          {
+            "id": "target-size",
+            "by": "browser",
+            "require": "at least 24x24",
+            "severity": "error",
+            "sc": "2.5.8",
+            "when": "interactive"
           }
         ]
       }
@@ -374,6 +382,7 @@
           },
           {
             "id": "dismissible",
+            "by": "browser",
             "require": "a close button, and the timer pauses on hover or focus",
             "severity": "error",
             "sc": "2.2.1"
@@ -407,7 +416,7 @@
       "a11y": {
         "rules": [
           {
-            "id": "label-association",
+            "id": "field-label",
             "require": "label[for] matching control id, or a wrapping label",
             "severity": "error",
             "sc": "3.3.2"
@@ -421,14 +430,16 @@
           },
           {
             "id": "control-edge-contrast",
+            "by": "contrast",
             "require": "--ulex-edge-control >= 3:1",
             "severity": "error",
             "sc": "1.4.11"
           },
           {
-            "id": "no-placeholder-as-label",
+            "id": "placeholder-as-label",
             "severity": "error",
-            "sc": "3.3.2"
+            "sc": "3.3.2",
+            "require": "a <label>, not only a placeholder"
           }
         ]
       }
@@ -451,7 +462,8 @@
           },
           {
             "id": "target-size",
-            "require": "the track is at least 24x24 including padding",
+            "by": "browser",
+            "require": "a 24px target centred on the track overlaps no other, by the 2.5.8 spacing exception",
             "severity": "error",
             "sc": "2.5.8"
           }
@@ -484,18 +496,20 @@
             "sc": "1.3.1"
           },
           {
-            "id": "current-page",
+            "id": "nav-current",
             "require": "aria-current=\"page\" on the active item",
-            "severity": "error"
+            "severity": "warn"
           },
           {
             "id": "focus-not-obscured",
+            "by": "browser",
             "require": "scroll-margin-block-start: var(--ulex-nav-h) under sticky nav",
             "severity": "error",
             "sc": "2.4.11"
           },
           {
             "id": "reflow",
+            "by": "browser",
             "require": "nav wraps; no horizontal scroll at 320px",
             "severity": "error",
             "sc": "1.4.10"
@@ -503,7 +517,7 @@
           {
             "id": "skip-link",
             "require": "a skip link to [data-ulex-main]",
-            "severity": "error",
+            "severity": "warn",
             "sc": "2.4.1"
           }
         ]
@@ -652,17 +666,25 @@
       "a11y": {
         "rules": [
           {
-            "id": "dialog-name",
+            "id": "requires-name",
             "require": "aria-label or aria-labelledby",
-            "severity": "error"
+            "severity": "error",
+            "nameFrom": [
+              "aria-label",
+              "aria-labelledby"
+            ],
+            "sc": "4.1.2"
           },
           {
             "id": "escape-closes",
+            "by": "browser",
             "severity": "error",
-            "sc": "2.1.2"
+            "sc": "2.1.2",
+            "require": "Escape closes it"
           },
           {
             "id": "focus-returns",
+            "by": "browser",
             "require": "focus returns to the invoker on close",
             "severity": "error",
             "sc": "2.4.3"
@@ -679,6 +701,7 @@
         "rules": [
           {
             "id": "menu-keyboard",
+            "by": "browser",
             "require": "arrow keys move between items; Escape closes and returns focus",
             "severity": "error",
             "sc": "2.1.1"
@@ -801,6 +824,7 @@
           },
           {
             "id": "scrollable-region",
+            "by": "browser",
             "require": "the <pre> is focusable so a keyboard can scroll it",
             "severity": "error",
             "sc": "2.1.1"
@@ -857,14 +881,10 @@
       "a11y": {
         "rules": [
           {
-            "id": "requires-name",
+            "id": "group-name",
             "require": "role=\"group\" with aria-label naming the set",
             "severity": "error",
-            "sc": "1.3.1",
-            "nameFrom": [
-              "aria-label",
-              "aria-labelledby"
-            ]
+            "sc": "1.3.1"
           }
         ]
       }
@@ -899,8 +919,14 @@
       ],
       "_note": "A task advancing. The element carries its value in the accessibility tree already; only the name has to be supplied.",
       "a11y": {
-        "requiresAccessibleName": true,
-        "rules": []
+        "rules": [
+          {
+            "id": "accessible-name",
+            "require": "text content, a <label>, aria-label or aria-labelledby; a glyph alone is not a name",
+            "severity": "error",
+            "sc": "4.1.2"
+          }
+        ]
       }
     },
     "skeleton": {
@@ -960,8 +986,14 @@
       ],
       "_note": "A measurement within a known range -- not a task advancing. Its optimum/suboptimum bands come from the element's own min/max/low/high, not from the tone axis.",
       "a11y": {
-        "requiresAccessibleName": true,
-        "rules": []
+        "rules": [
+          {
+            "id": "accessible-name",
+            "require": "text content, a <label>, aria-label or aria-labelledby; a glyph alone is not a name",
+            "severity": "error",
+            "sc": "4.1.2"
+          }
+        ]
       }
     },
     "cell": {
@@ -1027,14 +1059,8 @@
       ],
       "_note": "One band of a bar. It has no semantic element to stand on, so it carries an explicit attribute rather than being matched as 'any child' -- the same reason field declares hint and error but styles bare <label> and <input>. Its proportion is the --ulex-bar-part custom property, set inline.",
       "a11y": {
-        "rules": [
-          {
-            "id": "presentational-in-img",
-            "_note": "Children of role=img are presentational: the graphic's accessible name replaces its subtree, so a segment needs no text of its own. The tone-second-channel rule honours this rather than demanding text that would never be announced.",
-            "severity": "info",
-            "sc": "1.4.1"
-          }
-        ]
+        "_note": "Children of role=img are presentational: the graphic's accessible name replaces its subtree, so a segment needs no text of its own. The tone-second-channel rule honours this rather than demanding text that would never be announced.",
+        "rules": []
       },
       "inputs": {
         "--ulex-bar-part": "this segment's share of the bar, as a plain number; the bar sums them"
@@ -1091,6 +1117,7 @@
           },
           {
             "id": "roving-tabindex",
+            "by": "browser",
             "require": "arrow-key navigation, single tab stop",
             "severity": "error",
             "sc": "2.1.1"
@@ -1110,14 +1137,17 @@
         "rules": [
           {
             "id": "measure",
+            "by": "browser",
             "require": "max-inline-size: var(--ulex-measure)",
             "severity": "error",
             "sc": "1.4.8"
           },
           {
             "id": "never-justified",
+            "by": "browser",
             "severity": "error",
-            "sc": "1.4.8"
+            "sc": "1.4.8",
+            "require": "text is never justified"
           }
         ]
       }
@@ -1147,8 +1177,10 @@
           },
           {
             "id": "visible-on-focus",
+            "by": "browser",
             "severity": "error",
-            "sc": "2.4.7"
+            "sc": "2.4.7",
+            "require": "it appears when focused"
           }
         ]
       }
@@ -1166,18 +1198,21 @@
         "rules": [
           {
             "id": "dismissible",
+            "by": "browser",
             "require": "Escape dismisses without moving focus",
             "severity": "error",
             "sc": "1.4.13"
           },
           {
             "id": "hoverable",
+            "by": "browser",
             "require": "pointer can move onto the tooltip without it closing",
             "severity": "error",
             "sc": "1.4.13"
           },
           {
             "id": "no-global-title",
+            "by": "browser",
             "require": "library must not style [title]",
             "severity": "error"
           }

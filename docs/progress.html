@@ -128,7 +128,23 @@
     
 
     <h2>Accessibility</h2>
-    <p data-ulex-prose data-ulex-emphasis="quiet">No rules beyond the ones every component carries.</p>
+    
+    <table data-ulex-size="sm">
+      <caption>Rules this component is held to</caption>
+      <thead><tr>
+        <th scope="col">Rule</th><th scope="col">Requires</th><th scope="col">Checked by</th>
+        <th scope="col">SC</th><th scope="col">Severity</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <th scope="row"><code>accessible-name</code></th>
+          <td>text content, a &lt;label&gt;, aria-label or aria-labelledby; a glyph alone is not a name</td>
+          <td>linter</td>
+          <td>4.1.2</td>
+          <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
+        </tr>
+      </tbody>
+    </table>
 
   </main>
 </div>

@@ -130,21 +130,23 @@
     <h2>Accessibility</h2>
     
     <table data-ulex-size="sm">
-      <caption>Rules the linter enforces on this component</caption>
+      <caption>Rules this component is held to</caption>
       <thead><tr>
-        <th scope="col">Rule</th><th scope="col">Requires</th>
+        <th scope="col">Rule</th><th scope="col">Requires</th><th scope="col">Checked by</th>
         <th scope="col">SC</th><th scope="col">Severity</th>
       </tr></thead>
       <tbody>
         <tr>
           <th scope="row"><code>measure</code></th>
           <td>max-inline-size: var(--ulex-measure)</td>
+          <td>browser tests</td>
           <td>1.4.8</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
           <th scope="row"><code>never-justified</code></th>
-          <td>—</td>
+          <td>text is never justified</td>
+          <td>browser tests</td>
           <td>1.4.8</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>

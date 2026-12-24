@@ -160,6 +160,10 @@ export async function launch(exe) {
     '--disable-dev-shm-usage',
     '--no-first-run',
     '--no-default-browser-check',
+    // Several pages run at once, and only one can be in front.
+    '--disable-background-timer-throttling',
+    '--disable-backgrounding-occluded-windows',
+    '--disable-renderer-backgrounding',
     '--allow-file-access-from-files',
     'about:blank',
   // Detached, so the whole process group goes at teardown: Chrome's renderer
@@ -256,6 +260,8 @@ export async function launch(exe) {
         { ...viewport, deviceScaleFactor: 1, mobile: false }, sessionId);
       await send('Emulation.setEmulatedMedia',
         { features: [{ name: 'prefers-color-scheme', value: scheme }] }, sessionId);
+      /* Each page behaves as the focused one, so several can run at once. */
+      await send('Emulation.setFocusEmulationEnabled', { enabled: true }, sessionId);
       if (!scripts) await send('Emulation.setScriptExecutionDisabled', { value: true }, sessionId);
 
       const loaded = new Promise(resolve => {

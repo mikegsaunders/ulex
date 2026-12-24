@@ -47,7 +47,7 @@ const dedent = s => {
 
 const matchText = c => c.match.map(m => `\`${m}\``).join(', ');
 const axesText = c => (c.axes ?? []).join(', ') || '—';
-const requires = c => (c.a11y?.rules ?? []).filter(r => r.require).map(r => r.require);
+const requires = c => (c.a11y?.rules ?? []).filter(r => r.require && !r.by).map(r => r.require);
 
 /* ---------- SKILL.md ---------- */
 

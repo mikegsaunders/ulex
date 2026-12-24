@@ -108,7 +108,6 @@ Wraps <pre><code>. Line numbers are a CSS counter on the wrapper, never markup, 
 
 - **Write it as:** `[data-ulex-code]`
 - **Axes:** —
-- **The linter checks:** the <pre> is focusable so a keyboard can scroll it
 
 ```html
   <div data-ulex-stack>

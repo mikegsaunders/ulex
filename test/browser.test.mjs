@@ -1,20 +1,20 @@
 /**
- * Behavioural tests for the two components that need a browser.
+ * What only a browser can show: behaviour, layout and the cascade.
  *
- * Tabs and tooltip are the only parts of ulex whose correctness a static
- * check cannot reach: roving tabindex, arrow keys, sync across groups, and
- * the three things 1.4.13 asks of a tooltip are all runtime behaviour.
+ * A rule the manifest marks `"by": "browser"` is named in the title of the test
+ * that holds it, as [component/rule]; test/lint.test.mjs fails if one is not.
  *
  * Driven over CDP by test/cdp.mjs, which needs no packages installed — only
  * a Chrome or Chromium on the machine. Skipped, with the reason printed, when
  * there is none; `make browser` says what to do about it.
  */
-import { test, before, after } from 'node:test';
+import { describe, test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { findChrome, launch } from './cdp.mjs';
-import { readFileSync } from 'node:fs';
+import { random } from './random.mjs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { resolveThemes } from '../tools/themes.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -23,7 +23,10 @@ const DOCS = pathToFileURL(join(ROOT, 'examples/docs-profile.html')).href;
 const GALLERY = pathToFileURL(join(ROOT, 'examples/gallery.html')).href;
 const EXE = findChrome();
 
-const suite = EXE ? test : test.skip;
+/* Collected, then run a few at a time at the foot of this file. Each test has a
+   browser context of its own, so they cannot disturb each other. */
+const cases = [];
+const suite = (name, fn) => cases.push([name, fn]);
 if (!EXE) {
   console.log('# browser tests skipped: no Chrome or Chromium found ' +
               '(set ULEX_CHROME to one)');
@@ -33,10 +36,6 @@ if (!EXE) {
    so storage cannot leak between tests; what is shared is only the start-up
    cost, which was most of this file's running time. */
 let browser;
-if (EXE) {
-  before(async () => { browser = await launch(EXE); });
-  after(async () => { await browser?.close(); });
-}
 const withPage = (fn, opts) => browser.page(PAGE, fn, opts);
 const withDocs = (fn, opts) => browser.page(DOCS, fn, opts);
 const withGallery = (fn, opts) => browser.page(GALLERY, fn, opts);
@@ -67,7 +66,7 @@ suite('tabs: choosing one syncs every group sharing its key', async () => {
   });
 });
 
-suite('tabs: arrow keys, Home and End move within the group', async () => {
+suite('tabs: arrow keys, Home and End move within the group [tabs/roving-tabindex]', async () => {
   await withPage(async page => {
     await page.focus('#i-py');
     await page.press('ArrowRight');
@@ -80,7 +79,7 @@ suite('tabs: arrow keys, Home and End move within the group', async () => {
   });
 });
 
-suite('tooltip satisfies 1.4.13 and stays in the viewport', async () => {
+suite('tooltip satisfies 1.4.13 and stays in the viewport [tooltip/dismissible]', async () => {
   await withPage(async page => {
     await page.hover('[data-ulex-tooltip]');
     await page.wait(120);
@@ -134,7 +133,7 @@ suite('the page reflows and raises no errors', async () => {
 /* ULX-8: paratext's review screens, rebuilt. They are the real acceptance
    test, so they are held to the same reflow bar at the narrowest width WCAG
    names (1.4.10, 320 CSS px), in every theme. */
-suite('the paratext review screens reflow at 320px in every theme', async () => {
+suite('the paratext review screens reflow at 320px in every theme [shell/reflow]', async () => {
   const bad = [];
   for (const file of ['review.html', 'review-results.html', 'review-eval.html']) {
     const url = pathToFileURL(join(ROOT, 'examples', file)).href;
@@ -193,7 +192,7 @@ suite('the review rebuild: diffs, toned fields and badges in buttons', async () 
   });
 });
 
-suite('dropdown: the platform opens it, the script makes it a menu', async () => {
+suite('dropdown: the platform opens it, the script makes it a menu [dropdown/menu-keyboard]', async () => {
   await withPage(async page => {
     const focused = () => page.evaluate(() =>
       document.activeElement.textContent.trim().slice(0, 20));
@@ -228,7 +227,7 @@ suite('dropdown: the platform opens it, the script makes it a menu', async () =>
   });
 });
 
-suite('toast: the tone chooses the politeness, and it can be dismissed', async () => {
+suite('toast: the tone chooses the politeness, and it can be dismissed [toast/dismissible]', async () => {
   await withPage(async page => {
     await page.click('#toast-ok');
     await page.wait(150);
@@ -258,14 +257,22 @@ suite('toast: the tone chooses the politeness, and it can be dismissed', async (
   });
 });
 
-suite('toast: the timer holds while the pointer is on it', async () => {
+suite('toast: the timer holds while the pointer or focus is on it, whichever leaves first', async () => {
   await withPage(async page => {
-    await page.evaluate(() => window.ulex.toast('Held', { duration: 400 }));
-    await page.wait(80);
+    const there = () => page.evaluate(() => !!document.querySelector('[data-ulex-toast]'));
+    await page.evaluate(() => { window.ulex.toast('Held', { duration: 200 }); });
     await page.hover('[data-ulex-toast]');
-    await page.wait(700);
-    assert.ok(await page.evaluate(() => !!document.querySelector('[data-ulex-toast]')),
-      'hovering past the duration must keep it — reading it is enough to hold it');
+    await page.focus('[data-ulex-toast-close]');
+    await page.hover('h1');
+    await page.wait(400);
+    assert.ok(await there(), 'the pointer left, but focus is still inside');
+    await page.hover('[data-ulex-toast]');
+    await page.focus('#toast-ok');
+    await page.wait(400);
+    assert.ok(await there(), 'focus left, but the pointer is still on it');
+    await page.hover('h1');
+    await page.wait(400);
+    assert.equal(await there(), false, 'and it goes once neither is');
   });
 });
 
@@ -284,7 +291,7 @@ suite('the docs profile is three columns that collapse in order', async () => {
   }
 });
 
-suite('the copy button is created, not authored, and copies the code alone', async () => {
+suite('the copy button is created, not authored, and copies the code alone [code/scrollable-region]', async () => {
   await withDocs(async page => {
     assert.equal(await page.evaluate(() =>
       document.querySelectorAll('[data-ulex-code-copy]').length), 2,
@@ -824,4 +831,216 @@ suite('toast: polite and urgent share a corner without overlapping', async () =>
     const last = boxes.at(-1);
     assert.ok(last.h - last.bottom < 24 && last.w - last.right < 24, 'in the bottom right corner by default');
   });
+});
+
+/* ---------- rules held by the library's own CSS and scripts ---------- */
+
+suite('controls are at least 24px each way [button/target-size] [tag/target-size] [switch/target-size]', async () => {
+  await withGallery(async page => {
+    assert.deepEqual(await page.evaluate(() =>
+      [...document.querySelectorAll('button, a[data-ulex-button], a[data-ulex-tag], input[role=switch]')]
+        .filter(e => e.checkVisibility())
+        .map(e => {
+          /* A switch is shorter than 24px and meets 2.5.8 by its spacing
+             exception: its own margin keeps other targets out of the rest. */
+          const r = e.getBoundingClientRect(), s = getComputedStyle(e);
+          const kept = e.matches('[role=switch]') ? parseFloat(s.marginTop) + parseFloat(s.marginBottom) : 0;
+          return { html: e.outerHTML.slice(0, 80), w: r.width, h: r.height + kept };
+        })
+        .filter(t => t.w < 24 || t.h < 24)
+        .map(t => `${t.html} is ${t.w}x${t.h}`)), []);
+  });
+});
+
+suite('a button grows with its text [button/no-fixed-height]', async () => {
+  await withGallery(async page => {
+    const r = await page.evaluate(() => {
+      const b = document.querySelector('#c-button button');
+      const before = b.getBoundingClientRect().height;
+      b.innerHTML = 'One<br>Two<br>Three';
+      return { before, after: b.getBoundingClientRect().height, clipped: b.scrollHeight > b.clientHeight };
+    });
+    assert.ok(r.after > r.before, `still ${r.after}px`);
+    assert.equal(r.clipped, false);
+  });
+});
+
+suite('prose holds its measure and is never justified [prose/measure] [prose/never-justified]', async () => {
+  await withGallery(async page => {
+    const r = await page.evaluate(() => {
+      const p = document.createElement('p');
+      p.setAttribute('data-ulex-prose', '');
+      p.textContent = 'word '.repeat(400);
+      const box = document.createElement('div');
+      box.style.width = '4000px';
+      box.append(p);
+      document.body.append(box);
+      return { width: p.getBoundingClientRect().width, em: parseFloat(getComputedStyle(p).fontSize),
+               align: getComputedStyle(p).textAlign };
+    });
+    assert.ok(r.width < 50 * r.em, `${r.width}px wide at ${r.em}px type`);
+    assert.notEqual(r.align, 'justify');
+  });
+});
+
+suite('a dialog closes on Escape and gives focus back [dialog/escape-closes] [dialog/focus-returns]', async () => {
+  await withGallery(async page => {
+    await page.click('#g-dialog-open');
+    await page.wait(100);
+    assert.ok(await page.evaluate(() => document.querySelector('#g-dialog').open), 'open');
+    await page.press('Escape');
+    await page.wait(100);
+    assert.equal(await page.evaluate(() => document.querySelector('#g-dialog').open), false);
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'g-dialog-open');
+  });
+});
+
+suite('the skip link shows on focus, and focus is never under the nav [skipLink/visible-on-focus] [shell/focus-not-obscured]', async () => {
+  await withPage(async page => {
+    await page.press('Tab');
+    const skip = await page.evaluate(() => {
+      const r = document.activeElement.getBoundingClientRect();
+      return { is: document.activeElement.hasAttribute('data-ulex-skip-link'),
+               seen: r.width > 1 && r.height > 1 && r.top >= 0 && r.left >= 0 };
+    });
+    assert.deepEqual(skip, { is: true, seen: true });
+
+    /* Backwards, because focus moving up the page is what lands under a sticky
+       nav. */
+    const hidden = await page.evaluate(() => {
+      const nav = document.querySelector('[data-ulex-nav]');
+      const out = [];
+      for (const el of [...document.querySelectorAll('main :is(a[href], button, input, select, textarea, summary)')].reverse()) {
+        if (!el.checkVisibility() || el.disabled) continue;
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' });
+        el.focus();
+        el.scrollIntoView({ block: 'start', behavior: 'instant' });
+        const r = el.getBoundingClientRect(), n = nav.getBoundingClientRect();
+        if (r.bottom <= n.bottom && r.top >= n.top) out.push(el.outerHTML.slice(0, 80));
+      }
+      return out;
+    });
+    assert.deepEqual(hidden, []);
+  });
+});
+
+suite('the pointer can move onto a tooltip, and [title] is left alone [tooltip/hoverable] [tooltip/no-global-title]', async () => {
+  await withPage(async page => {
+    await page.hover('[data-ulex-tooltip]');
+    await page.wait(60);
+    await page.hover('[data-ulex-tooltip-bubble]');
+    await page.wait(400);
+    assert.equal(await page.evaluate(() =>
+      document.querySelector('[data-ulex-tooltip-bubble]').hidden), false, 'still open');
+  });
+  for (const dir of ['src/css', 'src/css/docs']) {
+    for (const f of readdirSync(join(ROOT, dir)).filter(f => f.endsWith('.css'))) {
+      const css = readFileSync(join(ROOT, dir, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+      assert.doesNotMatch(css, /\[title/, f);
+    }
+  }
+});
+
+/* ---------- random use ---------- */
+
+/* The tests above each follow one path. These bugs live in the paths nobody
+   thought to write down, so take a few hundred random steps and check what must
+   hold after every one. A failure prints the steps that led to it, and
+   ULEX_SEED replays them.
+
+   Each seed plays with two components, not all of them. Spread over every
+   action at once, the steps never reach a bug that needs three in a row. */
+const press = k => [k, p => p.press(k)];
+const ACTIONS = {
+  toast: {
+    'hover toast': p => p.hover('[data-ulex-toast]'),
+    'focus toast': p => p.focus('[data-ulex-toast-close]'),
+    'close toast': p => p.click('[data-ulex-toast-close]'),
+  },
+  tooltip: {
+    'hover tip': p => p.hover('[data-ulex-tooltip]'),
+    'focus tip': p => p.focus('[data-ulex-tooltip]'),
+  },
+  tabs: {
+    'click tab': p => p.click('#i-rs'),
+    'focus tab': p => p.focus('#u-py'),
+    ...Object.fromEntries(['ArrowRight', 'ArrowLeft', 'End'].map(press)),
+  },
+  menu: {
+    'open menu': p => p.click('[popovertarget="actions-menu"]'),
+    ...Object.fromEntries(['ArrowDown', 'ArrowUp', 'Home', 'Enter'].map(press)),
+  },
+};
+const ALWAYS = {
+  'hover away': p => p.hover('h1'),
+  wait: p => p.wait(200),
+  ...Object.fromEntries(['Tab', 'Escape'].map(press)),
+};
+
+/* Runs in the page. Returns what is broken, in words. */
+const INVARIANTS = () => {
+  const bad = [], $ = s => [...document.querySelectorAll(s)];
+  for (const list of $('[role=tablist]')) {
+    const tabs = [...list.querySelectorAll('[role=tab]')];
+    const on = tabs.filter(t => t.getAttribute('aria-selected') === 'true');
+    if (on.length !== 1) bad.push(`${on.length} selected tabs`);
+    if (tabs.filter(t => t.tabIndex === 0).length !== 1) bad.push('not one tab stop');
+    for (const t of tabs) {
+      if (document.getElementById(t.getAttribute('aria-controls')).hidden === on.includes(t)) bad.push('panel and tab disagree');
+    }
+  }
+  for (const menu of $('[popover][role=menu]')) {
+    const open = menu.matches(':popover-open');
+    const said = document.querySelector(`[popovertarget="${menu.id}"]`).getAttribute('aria-expanded');
+    if (said !== String(open)) bad.push(`menu open is ${open}, aria-expanded says ${said}`);
+  }
+  const tip = document.querySelector('[data-ulex-tooltip-bubble]');
+  const described = tip?.id ? $(`[aria-describedby="${tip.id}"]`).length : 0;
+  if (tip && described !== (tip.hidden ? 0 : 1)) bad.push(`tooltip hidden is ${tip.hidden}, described by ${described}`);
+  const held = window.heldToast;
+  if (held && !held.isConnected && !window.closedToast) bad.push('a toast went while it was being read');
+  const reading = $('[data-ulex-toast]').find(t => t.matches(':hover') || t.contains(document.activeElement));
+  window.heldToast = reading;
+  window.closedToast = false;
+  if (document.documentElement.scrollWidth > document.documentElement.clientWidth) bad.push('the page scrolls sideways');
+  return bad;
+};
+
+/* Every pair of components, so each is tried with each. */
+const PAIRS = Object.keys(ACTIONS).flatMap((a, i, all) => all.slice(i + 1).map(b => [a, b]));
+for (const seed of process.env.ULEX_SEED ? [Number(process.env.ULEX_SEED)] : PAIRS.map((_, i) => i)) {
+  const pair = PAIRS[seed % PAIRS.length];
+  suite(`random use of ${pair.join(' and ')} breaks nothing (seed ${seed})`, async () => {
+    const pick = random(seed);
+    const actions = { ...ACTIONS[pair[0]], ...ACTIONS[pair[1]], ...ALWAYS };
+    await withPage(async (page, errors) => {
+      await page.evaluate(() => {
+        document.addEventListener('click', e => {
+          if (e.target.closest('[data-ulex-toast-close]')) window.closedToast = true;
+        }, true);
+      });
+      const steps = [];
+      for (let i = 0; i < 60; i++) {
+        /* Always one toast to act on, short-lived so its timer matters. */
+        await page.evaluate(() => {
+          if (!document.querySelector('[data-ulex-toast]')) window.ulex.toast('Saved', { duration: 150 });
+        });
+        const name = pick(Object.keys(actions));
+        steps.push(name);
+        /* Its target may have gone since: a toast expires by design. */
+        await actions[name](page).catch(e => { if (!/no element matches|null/.test(e.message)) throw e; });
+        await page.wait(30);
+        const bad = [...await page.evaluate(INVARIANTS), ...errors];
+        assert.deepEqual(bad, [], `after: ${steps.slice(-8).join(' > ')} (ULEX_SEED=${seed}, step ${i})`);
+      }
+    });
+  });
+}
+
+/* ---------- run ---------- */
+
+describe('in a browser', { concurrency: 6, skip: !EXE }, () => {
+  before(async () => { browser = await launch(EXE); });
+  after(async () => { await browser?.close(); });
+  for (const [name, fn] of cases) test(name, fn);
 });

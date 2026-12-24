@@ -93,9 +93,10 @@
     <h1>Accessibility</h1>
     <p data-ulex-prose>
       WCAG 2.2 AA is a build gate here, not an aspiration: every rule below is
-      checked by <code>tools/lint.mjs</code> and every colour pair by
-      <code>tools/contrast.mjs</code>, and <code>make check</code> fails on
-      either. 63 rules across 39 components,
+      checked, and <code>make check</code> fails on any of them. The linter
+      checks your markup; the browser tests and
+      <code>tools/contrast.mjs</code> check what ulex does for you.
+      66 rules across 39 components,
       grouped by the success criterion they serve.
     </p>
 
@@ -104,19 +105,22 @@
       <caption>2 rules</caption>
       <thead><tr>
         <th scope="col">Component</th><th scope="col">Rule</th>
-        <th scope="col">Requires</th><th scope="col">Severity</th>
+        <th scope="col">Requires</th><th scope="col">Checked by</th>
+        <th scope="col">Severity</th>
       </tr></thead>
       <tbody>
         <tr>
           <th scope="row"><a href="./avatar.html">avatar</a></th>
           <td><code>requires-name</code></td>
           <td>aria-label, or text content for initials</td>
+          <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
           <th scope="row"><a href="./bar.html">bar</a></th>
           <td><code>graphic-alt</code></td>
           <td>role=img with aria-label giving the values as text</td>
+          <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
       </tbody>
@@ -126,137 +130,152 @@
       <caption>11 rules</caption>
       <thead><tr>
         <th scope="col">Component</th><th scope="col">Rule</th>
-        <th scope="col">Requires</th><th scope="col">Severity</th>
+        <th scope="col">Requires</th><th scope="col">Checked by</th>
+        <th scope="col">Severity</th>
       </tr></thead>
       <tbody>
         <tr>
           <th scope="row"><a href="./admonition.html">admonition</a></th>
           <td><code>requires-slot</code></td>
           <td>—</td>
+          <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
           <th scope="row"><a href="./shell.html">shell</a></th>
           <td><code>nav-name-when-multiple</code></td>
           <td>aria-label on each nav when more than one</td>
+          <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
           <th scope="row"><a href="./toc.html">toc</a></th>
           <td><code>requires-name</code></td>
           <td>aria-label, since a docs page has several navs</td>
+          <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
           <th scope="row"><a href="./nav-tree.html">navTree</a></th>
           <td><code>requires-name</code></td>
           <td>aria-label</td>
+          <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
           <th scope="row"><a href="./breadcrumb.html">breadcrumb</a></th>
           <td><code>requires-name</code></td>
           <td>aria-label on the &lt;nav&gt;, since a page may have several</td>
+          <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
           <th scope="row"><a href="./pagination.html">pagination</a></th>
           <td><code>requires-name</code></td>
           <td>aria-label on the &lt;nav&gt;</td>
+          <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
           <th scope="row"><a href="./pager.html">pager</a></th>
           <td><code>requires-name</code></td>
           <td>aria-label</td>
+          <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
           <th scope="row"><a href="./table.html">table</a></th>
           <td><code>table-headers</code></td>
           <td>th with scope</td>
+          <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="warning">warn</span></td>
         </tr>
         <tr>
           <th scope="row"><a href="./avatar-group.html">avatarGroup</a></th>
-          <td><code>requires-name</code></td>
+          <td><code>group-name</code></td>
           <td>role="group" with aria-label naming the set</td>
+          <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
           <th scope="row"><a href="./skeleton.html">skeleton</a></th>
           <td><code>requires-attribute</code></td>
           <td>the placeholder is hidden from assistive technology</td>
+          <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
           <th scope="row"><a href="./spinner.html">spinner</a></th>
           <td><code>requires-attribute</code></td>
           <td>the spinner is hidden from assistive technology</td>
+          <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
       </tbody>
     </table>
     <h2>1.4.1</h2>
     <table data-ulex-size="sm">
-      <caption>9 rules</caption>
+      <caption>8 rules</caption>
       <thead><tr>
         <th scope="col">Component</th><th scope="col">Rule</th>
-        <th scope="col">Requires</th><th scope="col">Severity</th>
+        <th scope="col">Requires</th><th scope="col">Checked by</th>
+        <th scope="col">Severity</th>
       </tr></thead>
       <tbody>
         <tr>
           <th scope="row"><a href="./badge.html">badge</a></th>
           <td><code>tone-second-channel</code></td>
           <td>text content or aria-label</td>
+          <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
           <th scope="row"><a href="./tag.html">tag</a></th>
           <td><code>tone-second-channel</code></td>
           <td>text content or aria-label</td>
+          <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
           <th scope="row"><a href="./alert.html">alert</a></th>
           <td><code>tone-second-channel</code></td>
           <td>text content</td>
+          <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
           <th scope="row"><a href="./admonition.html">admonition</a></th>
           <td><code>tone-second-channel</code></td>
           <td>the title states the kind in words</td>
+          <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
           <th scope="row"><a href="./toast.html">toast</a></th>
           <td><code>tone-second-channel</code></td>
           <td>text content</td>
+          <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
           <th scope="row"><a href="./card.html">card</a></th>
           <td><code>tone-second-channel</code></td>
           <td>card content</td>
+          <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
           <th scope="row"><a href="./cell.html">cell</a></th>
           <td><code>tone-second-channel</code></td>
           <td>cell content</td>
+          <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
-        </tr>
-        <tr>
-          <th scope="row"><a href="./bar-segment.html">barSegment</a></th>
-          <td><code>presentational-in-img</code></td>
-          <td>—</td>
-          <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="warning">info</span></td>
         </tr>
         <tr>
           <th scope="row"><a href="./stat.html">stat</a></th>
           <td><code>requires-slot</code></td>
           <td>—</td>
+          <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
       </tbody>
@@ -266,13 +285,15 @@
       <caption>1 rule</caption>
       <thead><tr>
         <th scope="col">Component</th><th scope="col">Rule</th>
-        <th scope="col">Requires</th><th scope="col">Severity</th>
+        <th scope="col">Requires</th><th scope="col">Checked by</th>
+        <th scope="col">Severity</th>
       </tr></thead>
       <tbody>
         <tr>
           <th scope="row"><a href="./shell.html">shell</a></th>
           <td><code>reflow</code></td>
           <td>nav wraps; no horizontal scroll at 320px</td>
+          <td>browser tests</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
       </tbody>
@@ -282,13 +303,15 @@
       <caption>1 rule</caption>
       <thead><tr>
         <th scope="col">Component</th><th scope="col">Rule</th>
-        <th scope="col">Requires</th><th scope="col">Severity</th>
+        <th scope="col">Requires</th><th scope="col">Checked by</th>
+        <th scope="col">Severity</th>
       </tr></thead>
       <tbody>
         <tr>
           <th scope="row"><a href="./field.html">field</a></th>
           <td><code>control-edge-contrast</code></td>
           <td>--ulex-edge-control &gt;= 3:1</td>
+          <td>contrast check</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
       </tbody>
@@ -298,13 +321,15 @@
       <caption>1 rule</caption>
       <thead><tr>
         <th scope="col">Component</th><th scope="col">Rule</th>
-        <th scope="col">Requires</th><th scope="col">Severity</th>
+        <th scope="col">Requires</th><th scope="col">Checked by</th>
+        <th scope="col">Severity</th>
       </tr></thead>
       <tbody>
         <tr>
           <th scope="row"><a href="./button.html">button</a></th>
           <td><code>no-fixed-height</code></td>
           <td>min-height, not height</td>
+          <td>browser tests</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
       </tbody>
@@ -314,19 +339,22 @@
       <caption>2 rules</caption>
       <thead><tr>
         <th scope="col">Component</th><th scope="col">Rule</th>
-        <th scope="col">Requires</th><th scope="col">Severity</th>
+        <th scope="col">Requires</th><th scope="col">Checked by</th>
+        <th scope="col">Severity</th>
       </tr></thead>
       <tbody>
         <tr>
           <th scope="row"><a href="./tooltip.html">tooltip</a></th>
           <td><code>dismissible</code></td>
           <td>Escape dismisses without moving focus</td>
+          <td>browser tests</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
           <th scope="row"><a href="./tooltip.html">tooltip</a></th>
           <td><code>hoverable</code></td>
           <td>pointer can move onto the tooltip without it closing</td>
+          <td>browser tests</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
       </tbody>
@@ -336,19 +364,22 @@
       <caption>2 rules</caption>
       <thead><tr>
         <th scope="col">Component</th><th scope="col">Rule</th>
-        <th scope="col">Requires</th><th scope="col">Severity</th>
+        <th scope="col">Requires</th><th scope="col">Checked by</th>
+        <th scope="col">Severity</th>
       </tr></thead>
       <tbody>
         <tr>
           <th scope="row"><a href="./prose.html">prose</a></th>
           <td><code>measure</code></td>
           <td>max-inline-size: var(--ulex-measure)</td>
+          <td>browser tests</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
           <th scope="row"><a href="./prose.html">prose</a></th>
           <td><code>never-justified</code></td>
-          <td>—</td>
+          <td>text is never justified</td>
+          <td>browser tests</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
       </tbody>
@@ -358,25 +389,29 @@
       <caption>3 rules</caption>
       <thead><tr>
         <th scope="col">Component</th><th scope="col">Rule</th>
-        <th scope="col">Requires</th><th scope="col">Severity</th>
+        <th scope="col">Requires</th><th scope="col">Checked by</th>
+        <th scope="col">Severity</th>
       </tr></thead>
       <tbody>
         <tr>
           <th scope="row"><a href="./dropdown.html">dropdown</a></th>
           <td><code>menu-keyboard</code></td>
           <td>arrow keys move between items; Escape closes and returns focus</td>
+          <td>browser tests</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
           <th scope="row"><a href="./code.html">code</a></th>
           <td><code>scrollable-region</code></td>
           <td>the &lt;pre&gt; is focusable so a keyboard can scroll it</td>
+          <td>browser tests</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
           <th scope="row"><a href="./tabs.html">tabs</a></th>
           <td><code>roving-tabindex</code></td>
           <td>arrow-key navigation, single tab stop</td>
+          <td>browser tests</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
       </tbody>
@@ -386,13 +421,15 @@
       <caption>1 rule</caption>
       <thead><tr>
         <th scope="col">Component</th><th scope="col">Rule</th>
-        <th scope="col">Requires</th><th scope="col">Severity</th>
+        <th scope="col">Requires</th><th scope="col">Checked by</th>
+        <th scope="col">Severity</th>
       </tr></thead>
       <tbody>
         <tr>
           <th scope="row"><a href="./dialog.html">dialog</a></th>
           <td><code>escape-closes</code></td>
-          <td>—</td>
+          <td>Escape closes it</td>
+          <td>browser tests</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
       </tbody>
@@ -402,13 +439,15 @@
       <caption>1 rule</caption>
       <thead><tr>
         <th scope="col">Component</th><th scope="col">Rule</th>
-        <th scope="col">Requires</th><th scope="col">Severity</th>
+        <th scope="col">Requires</th><th scope="col">Checked by</th>
+        <th scope="col">Severity</th>
       </tr></thead>
       <tbody>
         <tr>
           <th scope="row"><a href="./toast.html">toast</a></th>
           <td><code>dismissible</code></td>
           <td>a close button, and the timer pauses on hover or focus</td>
+          <td>browser tests</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
       </tbody>
@@ -418,19 +457,22 @@
       <caption>2 rules</caption>
       <thead><tr>
         <th scope="col">Component</th><th scope="col">Rule</th>
-        <th scope="col">Requires</th><th scope="col">Severity</th>
+        <th scope="col">Requires</th><th scope="col">Checked by</th>
+        <th scope="col">Severity</th>
       </tr></thead>
       <tbody>
         <tr>
           <th scope="row"><a href="./shell.html">shell</a></th>
           <td><code>skip-link</code></td>
           <td>a skip link to [data-ulex-main]</td>
-          <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
+          <td>linter</td>
+          <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="warning">warn</span></td>
         </tr>
         <tr>
           <th scope="row"><a href="./skip-link.html">skipLink</a></th>
           <td><code>targets-main</code></td>
           <td>href pointing at the [data-ulex-main] id</td>
+          <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
       </tbody>
@@ -440,13 +482,15 @@
       <caption>1 rule</caption>
       <thead><tr>
         <th scope="col">Component</th><th scope="col">Rule</th>
-        <th scope="col">Requires</th><th scope="col">Severity</th>
+        <th scope="col">Requires</th><th scope="col">Checked by</th>
+        <th scope="col">Severity</th>
       </tr></thead>
       <tbody>
         <tr>
           <th scope="row"><a href="./shell.html">shell</a></th>
           <td><code>focus-not-obscured</code></td>
           <td>scroll-margin-block-start: var(--ulex-nav-h) under sticky nav</td>
+          <td>browser tests</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
       </tbody>
@@ -456,13 +500,15 @@
       <caption>1 rule</caption>
       <thead><tr>
         <th scope="col">Component</th><th scope="col">Rule</th>
-        <th scope="col">Requires</th><th scope="col">Severity</th>
+        <th scope="col">Requires</th><th scope="col">Checked by</th>
+        <th scope="col">Severity</th>
       </tr></thead>
       <tbody>
         <tr>
           <th scope="row"><a href="./dialog.html">dialog</a></th>
           <td><code>focus-returns</code></td>
           <td>focus returns to the invoker on close</td>
+          <td>browser tests</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
       </tbody>
@@ -472,29 +518,47 @@
       <caption>1 rule</caption>
       <thead><tr>
         <th scope="col">Component</th><th scope="col">Rule</th>
-        <th scope="col">Requires</th><th scope="col">Severity</th>
+        <th scope="col">Requires</th><th scope="col">Checked by</th>
+        <th scope="col">Severity</th>
       </tr></thead>
       <tbody>
         <tr>
           <th scope="row"><a href="./skip-link.html">skipLink</a></th>
           <td><code>visible-on-focus</code></td>
-          <td>—</td>
+          <td>it appears when focused</td>
+          <td>browser tests</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
       </tbody>
     </table>
     <h2>2.5.8</h2>
     <table data-ulex-size="sm">
-      <caption>1 rule</caption>
+      <caption>3 rules</caption>
       <thead><tr>
         <th scope="col">Component</th><th scope="col">Rule</th>
-        <th scope="col">Requires</th><th scope="col">Severity</th>
+        <th scope="col">Requires</th><th scope="col">Checked by</th>
+        <th scope="col">Severity</th>
       </tr></thead>
       <tbody>
         <tr>
+          <th scope="row"><a href="./button.html">button</a></th>
+          <td><code>target-size</code></td>
+          <td>at least 24x24</td>
+          <td>browser tests</td>
+          <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./tag.html">tag</a></th>
+          <td><code>target-size</code></td>
+          <td>at least 24x24</td>
+          <td>browser tests</td>
+          <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
+        </tr>
+        <tr>
           <th scope="row"><a href="./switch.html">switch</a></th>
           <td><code>target-size</code></td>
-          <td>the track is at least 24x24 including padding</td>
+          <td>a 24px target centred on the track overlaps no other, by the 2.5.8 spacing exception</td>
+          <td>browser tests</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
       </tbody>
@@ -504,13 +568,15 @@
       <caption>1 rule</caption>
       <thead><tr>
         <th scope="col">Component</th><th scope="col">Rule</th>
-        <th scope="col">Requires</th><th scope="col">Severity</th>
+        <th scope="col">Requires</th><th scope="col">Checked by</th>
+        <th scope="col">Severity</th>
       </tr></thead>
       <tbody>
         <tr>
           <th scope="row"><a href="./field.html">field</a></th>
           <td><code>error-message-linked</code></td>
           <td>aria-describedby pointing at the message</td>
+          <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
       </tbody>
@@ -520,71 +586,110 @@
       <caption>2 rules</caption>
       <thead><tr>
         <th scope="col">Component</th><th scope="col">Rule</th>
-        <th scope="col">Requires</th><th scope="col">Severity</th>
+        <th scope="col">Requires</th><th scope="col">Checked by</th>
+        <th scope="col">Severity</th>
       </tr></thead>
       <tbody>
         <tr>
           <th scope="row"><a href="./field.html">field</a></th>
-          <td><code>label-association</code></td>
+          <td><code>field-label</code></td>
           <td>label[for] matching control id, or a wrapping label</td>
+          <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
           <th scope="row"><a href="./field.html">field</a></th>
-          <td><code>no-placeholder-as-label</code></td>
-          <td>—</td>
+          <td><code>placeholder-as-label</code></td>
+          <td>a &lt;label&gt;, not only a placeholder</td>
+          <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
       </tbody>
     </table>
     <h2>4.1.2</h2>
     <table data-ulex-size="sm">
-      <caption>7 rules</caption>
+      <caption>11 rules</caption>
       <thead><tr>
         <th scope="col">Component</th><th scope="col">Rule</th>
-        <th scope="col">Requires</th><th scope="col">Severity</th>
+        <th scope="col">Requires</th><th scope="col">Checked by</th>
+        <th scope="col">Severity</th>
       </tr></thead>
       <tbody>
         <tr>
           <th scope="row"><a href="./button.html">button</a></th>
+          <td><code>accessible-name</code></td>
+          <td>text content, a &lt;label&gt;, aria-label or aria-labelledby; a glyph alone is not a name</td>
+          <td>linter</td>
+          <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./button.html">button</a></th>
           <td><code>anchor-needs-href</code></td>
           <td>href</td>
+          <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
           <th scope="row"><a href="./switch.html">switch</a></th>
           <td><code>requires-name</code></td>
           <td>an associated &lt;label&gt;, or aria-label</td>
+          <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
           <th scope="row"><a href="./nav-tree.html">navTree</a></th>
           <td><code>requires-current</code></td>
           <td>the page you are on carries aria-current="page"</td>
+          <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
           <th scope="row"><a href="./breadcrumb.html">breadcrumb</a></th>
           <td><code>requires-current</code></td>
           <td>the last crumb carries aria-current="page"</td>
+          <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
           <th scope="row"><a href="./pagination.html">pagination</a></th>
           <td><code>requires-current</code></td>
           <td>the current page carries aria-current="page"</td>
+          <td>linter</td>
+          <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./dialog.html">dialog</a></th>
+          <td><code>requires-name</code></td>
+          <td>aria-label or aria-labelledby</td>
+          <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
           <th scope="row"><a href="./dropdown.html">dropdown</a></th>
           <td><code>requires-name</code></td>
           <td>aria-label on the menu itself</td>
+          <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
           <th scope="row"><a href="./accordion.html">accordion</a></th>
           <td><code>requires-element</code></td>
           <td>—</td>
+          <td>linter</td>
+          <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./progress.html">progress</a></th>
+          <td><code>accessible-name</code></td>
+          <td>text content, a &lt;label&gt;, aria-label or aria-labelledby; a glyph alone is not a name</td>
+          <td>linter</td>
+          <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./meter.html">meter</a></th>
+          <td><code>accessible-name</code></td>
+          <td>text content, a &lt;label&gt;, aria-label or aria-labelledby; a glyph alone is not a name</td>
+          <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
       </tbody>
@@ -594,95 +699,96 @@
       <caption>2 rules</caption>
       <thead><tr>
         <th scope="col">Component</th><th scope="col">Rule</th>
-        <th scope="col">Requires</th><th scope="col">Severity</th>
+        <th scope="col">Requires</th><th scope="col">Checked by</th>
+        <th scope="col">Severity</th>
       </tr></thead>
       <tbody>
         <tr>
           <th scope="row"><a href="./alert.html">alert</a></th>
           <td><code>live-role-by-tone</code></td>
           <td>the tone chooses the live-region role</td>
+          <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
           <th scope="row"><a href="./toast.html">toast</a></th>
           <td><code>live-role-by-tone</code></td>
           <td>the tone chooses the live-region role</td>
+          <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
       </tbody>
     </table>
     <h2>no SC</h2>
     <table data-ulex-size="sm">
-      <caption>11 rules</caption>
+      <caption>9 rules</caption>
       <thead><tr>
         <th scope="col">Component</th><th scope="col">Rule</th>
-        <th scope="col">Requires</th><th scope="col">Severity</th>
+        <th scope="col">Requires</th><th scope="col">Checked by</th>
+        <th scope="col">Severity</th>
       </tr></thead>
       <tbody>
-        <tr>
-          <th scope="row"><a href="./button.html">button</a></th>
-          <td><code>icon-only-name</code></td>
-          <td>aria-label or aria-labelledby</td>
-          <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
-        </tr>
         <tr>
           <th scope="row"><a href="./button-group.html">buttonGroup</a></th>
           <td><code>group-name</code></td>
           <td>role=group with aria-label, or a fieldset/legend</td>
+          <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
           <th scope="row"><a href="./button-group.html">buttonGroup</a></th>
           <td><code>no-li-wrapper</code></td>
-          <td>—</td>
+          <td>the controls are direct children, with no &lt;li&gt;</td>
+          <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
           <th scope="row"><a href="./shell.html">shell</a></th>
-          <td><code>current-page</code></td>
+          <td><code>nav-current</code></td>
           <td>aria-current="page" on the active item</td>
-          <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
+          <td>linter</td>
+          <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="warning">warn</span></td>
         </tr>
         <tr>
           <th scope="row"><a href="./breadcrumb.html">breadcrumb</a></th>
           <td><code>requires-element</code></td>
           <td>—</td>
-          <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
-        </tr>
-        <tr>
-          <th scope="row"><a href="./dialog.html">dialog</a></th>
-          <td><code>dialog-name</code></td>
-          <td>aria-label or aria-labelledby</td>
+          <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
           <th scope="row"><a href="./table.html">table</a></th>
           <td><code>caption-or-name</code></td>
           <td>caption or aria-label</td>
+          <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="warning">warn</span></td>
         </tr>
         <tr>
           <th scope="row"><a href="./code.html">code</a></th>
           <td><code>requires-element</code></td>
           <td>—</td>
+          <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
           <th scope="row"><a href="./bar.html">bar</a></th>
           <td><code>requires-slot</code></td>
           <td>—</td>
+          <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
           <th scope="row"><a href="./tabs.html">tabs</a></th>
           <td><code>aria-pattern</code></td>
           <td>role=tablist / tab / tabpanel with aria-selected and aria-controls</td>
+          <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
         <tr>
           <th scope="row"><a href="./tooltip.html">tooltip</a></th>
           <td><code>no-global-title</code></td>
           <td>library must not style [title]</td>
+          <td>browser tests</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
         </tr>
       </tbody>
