@@ -2,7 +2,7 @@
 
 Latin for gorse — *whin*, in Scotland. Everywhere, beautiful, spiky, flammable.
 
-A small, opinionated HTML and CSS design language, built so that **an agent
+A small, opinionated HTML and CSS UI library, built so that **an agent
 can write correct markup it has never seen an example of**, and a linter can
 prove it did. WCAG 2.2 AA is a build gate, with text contrast held to AAA.
 

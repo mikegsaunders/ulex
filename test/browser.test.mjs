@@ -1173,6 +1173,83 @@ for (const seed of process.env.ULEX_SEED ? [Number(process.env.ULEX_SEED)] : PAI
   });
 }
 
+/* Found by rebuilding a real app: each of these passed on pages written for ulex. */
+const probe = (html, fn, width = 1000) => browser.page(GALLERY, async page => {
+  await page.evaluate(new Function(`document.querySelector('main').innerHTML = ${JSON.stringify(html)};`));
+  return fn(page);
+}, { viewport: { width, height: 800 } });
+
+suite('hidden hides, whatever the component sets', async () => {
+  await browser.page(GALLERY, async page => {
+    const shown = await page.evaluate(() => {
+      document.querySelector('[data-ulex-nav]').insertAdjacentHTML('beforeend', '<a href="#x" hidden id="t-a">x</a>');
+      document.querySelector('main').insertAdjacentHTML('beforeend',
+        '<button hidden id="t-b">x</button><div data-ulex-stack hidden id="t-c">x</div>');
+      return ['t-a', 't-b', 't-c'].filter(id => document.getElementById(id).getClientRects().length);
+    });
+    assert.deepEqual(shown, []);
+  });
+});
+
+suite('a control in a table cell is styled, legible and level with its row', async () => {
+  const r = await probe(`<table data-ulex-size="sm" aria-label="t"><thead><tr><th scope="col">Field</th><th scope="col">Tag</th><th scope="col">Type</th></tr></thead>
+    <tbody><tr><th scope="row" id="name"><code>title</code></th><td><input id="i" aria-label="Tag"></td>
+    <td><select id="s" aria-label="Type"><option>auto</option></select></td></tr></tbody></table>`, page => page.evaluate(() => {
+      const ref = document.createElement('div');
+      ref.innerHTML = '<div data-ulex-field><label for="r">x</label><input id="r"></div>';
+      document.querySelector('main').append(ref);
+      const look = id => { const s = getComputedStyle(document.getElementById(id)); return [s.backgroundColor, s.borderColor, s.borderRadius].join(); };
+      const mid = e => { const b = e.getBoundingClientRect(); return (b.top + b.bottom) / 2; };
+      return { same: look('i') === look('r') && look('s') === look('r'), width: document.getElementById('i').offsetWidth,
+               off: Math.abs(mid(document.querySelector('#name code')) - mid(document.getElementById('i'))) };
+    }));
+  assert.ok(r.same, 'it looks as it does in a field');
+  assert.ok(r.width >= 112, `${r.width}px wide`);
+  assert.ok(r.off <= 2, `the label is ${r.off}px off the control's middle`);
+});
+
+suite('a table with no header row fills its box too', async () => {
+  const gap = await probe('<table aria-label="t"><tbody><tr><th scope="row">Heading</th><td>Albani</td></tr></tbody></table>', page => page.evaluate(() => {
+    const t = document.querySelector('main table');
+    return t.getBoundingClientRect().right - t.querySelector('tr').getBoundingClientRect().right;
+  }));
+  assert.ok(Math.abs(gap) <= 2, `rows stop ${gap}px short`);
+});
+
+suite('hovering the selected tab does not fill it like a button', async () => {
+  await probe('<div role="tablist" aria-label="t"><button role="tab" aria-selected="true" id="t1">One</button></div>', async page => {
+    for (const theme of ['lichen', 'granite', 'chalk']) {
+      await page.evaluate(new Function(`document.documentElement.setAttribute('data-ulex-theme', '${theme}')`));
+      await page.hover('#t1');
+      await page.wait(300);
+      const [got, want] = await page.evaluate(() => {
+        const d = document.createElement('div'); d.style.background = 'var(--ulex-surface-hi)'; document.body.append(d);
+        const w = getComputedStyle(d).backgroundColor; d.remove();
+        return [getComputedStyle(document.getElementById('t1')).backgroundColor, w];
+      });
+      assert.equal(got, want, theme);
+    }
+  });
+});
+
+suite('an alert lays its content out as a page would', async () => {
+  const r = await probe(`<div data-ulex-alert data-ulex-tone="warning" role="alert"><strong id="a">Title</strong><p id="b">Text with a <a href="#x" id="l">link</a> in it.</p><button id="c">Fix</button></div>`,
+    page => page.evaluate(() => ['a', 'b', 'c'].map(i => { const b = document.getElementById(i).getBoundingClientRect(); return [Math.round(b.left), Math.round(b.top)]; })));
+  assert.equal(new Set(r.map(x => x[0])).size, 1, 'one left edge');
+  assert.ok(r[0][1] < r[1][1] && r[1][1] < r[2][1], 'one under another');
+});
+
+suite('at 320px a dialog scrolls its table, and long buttons wrap, not the dialog', async () => {
+  const r = await probe(`<dialog id="d" aria-label="t"><div><div data-ulex-group="button" role="group" aria-label="g"><button>Good enough and needs tweaks as well</button><button>All</button></div>
+    <table aria-label="t"><thead><tr><th scope="col">Field</th><th scope="col">Tag</th><th scope="col">Skip</th></tr></thead><tbody><tr><td><code id="k">continued_from_previous</code></td><td><input aria-label="Tag"></td><td>no</td></tr></tbody></table></div></dialog>`,
+    page => page.evaluate(() => {
+      const d = document.getElementById('d'); d.showModal();
+      return { over: d.scrollWidth - d.clientWidth, lines: document.getElementById('k').getClientRects().length };
+    }), 320);
+  assert.ok(r.over <= 0, `the dialog is ${r.over}px too wide`);
+  assert.equal(r.lines, 1, 'an identifier is not split');
+});
+
 /* ---------- run ---------- */
 
 describe('in a browser', { concurrency: Math.max(1, Math.floor(availableParallelism() * 0.75)), skip: !EXE }, () => {

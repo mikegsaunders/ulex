@@ -15,6 +15,8 @@
     /* A field is a form row, not a page-width element. */
     max-inline-size: 28rem;
   }
+  /* Room to write is measured in words, like the text it holds. */
+  [data-ulex-field]:has(> textarea) { max-inline-size: var(--ulex-measure); }
 
   [data-ulex-field] > label {
     font-size: var(--ulex-text-7);
@@ -23,10 +25,13 @@
     line-height: var(--ulex-leading);
   }
 
-  /* :where, so the select and textarea rules below can add to this one. */
-  [data-ulex-field] :where(input:not([type="checkbox"], [type="radio"]),
-                           select, textarea) {
-    inline-size: 100%;
+  /* A field is where a control usually sits, not what makes it one: in a table
+     cell or a toolbar, named by aria-label, it looks the same. :where, so every
+     rule below can add to this one. */
+  :where([data-ulex-field]) :where(input:not([type="checkbox"], [type="radio"]), select, textarea),
+  :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"], [type="image"],
+                   [type="button"], [type="submit"], [type="reset"]),
+         select, textarea) {
     min-block-size: max(2.25rem, var(--ulex-target-min));
     padding-block: var(--ulex-space-2);
     padding-inline: var(--ulex-space-3);
@@ -42,13 +47,25 @@
     transition: border-color var(--ulex-transition-fast);
   }
 
-  [data-ulex-field] textarea {
+  :where([data-ulex-field]) :where(input:not([type="checkbox"], [type="radio"]), select, textarea) { inline-size: 100%; }
+
+  /* In a cell, the column decides the width, down to one that can be read. */
+  :where(td, th) > :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"], [type="image"],
+                   [type="button"], [type="submit"], [type="reset"]),
+                          select, textarea) {
+    inline-size: 100%;
+    min-inline-size: 7rem;
+  }
+
+  textarea {
     min-block-size: 5rem;
     resize: vertical;
     line-height: var(--ulex-leading);
   }
 
-  [data-ulex-field] select {
+  :where(td, th) > textarea { min-block-size: max(2.25rem, var(--ulex-target-min)); }
+
+  select:not([multiple]) {
     appearance: none;
     padding-inline-end: var(--ulex-space-8);
     background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
@@ -62,12 +79,12 @@
   /* Placeholders are live text, so 1.4.3 applies -- hence --ulex-text-subtle,
      which is contrast-verified, and not a "faint" token. A placeholder is
      never a substitute for a label. */
-  [data-ulex-field] ::placeholder {
+  ::placeholder {
     color: var(--ulex-text-subtle);
     opacity: 1;   /* Firefox dims placeholders by default */
   }
 
-  [data-ulex-field] :is(input, select, textarea):hover:not(:disabled) {
+  :is(input, select, textarea):hover:not(:disabled) {
     border-color: var(--ulex-edge-strong);
   }
 
@@ -161,7 +178,7 @@
     line-height: 1;
   }
 
-  [data-ulex-field] :is(input, select, textarea)[aria-invalid="true"] {
+  :is(input, select, textarea)[aria-invalid="true"] {
     border-color: var(--ulex-tone-danger);
   }
 
@@ -205,5 +222,5 @@
     font-weight: var(--ulex-weight-medium);
   }
 
-  [data-ulex-field] :is(input, select, textarea):disabled { opacity: 0.5; cursor: not-allowed; }
+  :is(input, select, textarea):disabled { opacity: 0.5; cursor: not-allowed; }
 }

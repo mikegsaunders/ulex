@@ -48,6 +48,16 @@
     text-align: start;
   }
 
+  /* A row of controls is read along its middle, not its top. */
+  :where(table) tr:has(> :is(td, th) > :is(input, select, button)) > :is(td, th) { vertical-align: middle; }
+  table[data-ulex-size="sm"] :is(td, th) > :where(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+    min-block-size: max(1.75rem, var(--ulex-target-min));
+    padding-block: var(--ulex-space-1);
+    font-size: var(--ulex-text-8);
+  }
+  /* An identifier split mid-word is misread. The table scrolls instead. */
+  :where(table) :is(td, th) code { overflow-wrap: normal; }
+
   /* ---------- cell modifiers ---------- */
 
   /* Figures: right-aligned, tabular, and as narrow as their content, so the

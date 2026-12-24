@@ -146,7 +146,7 @@
      positioned inside it -- visually hidden text, such as a header for a
      column of icon buttons -- which otherwise escapes the scroller's clip
      and widens the page after all (1.4.10). */
-  [data-ulex-main] :is(table, pre) {
+  :is([data-ulex-main], dialog) :is(table, pre) {
     display: block;
     position: relative;
     max-inline-size: 100%;
@@ -157,7 +157,8 @@
      makes the row fill the box: for one pixel to be a hundredth of a percent,
      the table has to be as wide as it is allowed. It still scrolls when the
      content is wider. */
-  [data-ulex-main] table > thead > tr:first-child::after {
+  :is([data-ulex-main], dialog) table > thead > tr:first-child::after,
+  :is([data-ulex-main], dialog) table:not(:has(> thead)) > tbody > tr:first-child::after {
     content: "" / "";
     display: table-cell;
     inline-size: 0.01%;

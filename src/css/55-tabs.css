@@ -39,7 +39,8 @@
     cursor: pointer;
     white-space: nowrap;
   }
-  [role="tablist"] [role="tab"]:hover { color: var(--ulex-text); background: var(--ulex-surface-hi); }
+  /* Said twice to outrank a solid button's hover, which would paint the tab in. */
+  [role="tablist"] [role="tab"][role="tab"]:hover:not(:disabled) { color: var(--ulex-text); background: var(--ulex-surface-hi); }
 
   /* Selected is marked twice over: colour, and a rule beneath. Colour alone
      would fail 1.4.1 for the same reason it does everywhere else. */

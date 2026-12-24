@@ -62,12 +62,12 @@ const inputs = components.flatMap(([n, c]) => Object.entries(c.inputs ?? {})
 
 writeFileSync(join(OUT, 'SKILL.md'), `---
 name: ${M.name}
-description: Write and edit HTML with the ${M.name} design language — semantic elements refined by a closed set of data-${P}-* attributes, checked by a linter. Use this whenever you build or change UI markup in a project that uses ${M.name} (you will see data-${P}-* attributes, ${M.name}.css, or a ulex.extend.json), whether that is a page, form, table, dashboard, dialog, navigation or documentation page, and whenever the ulex linter reports errors — even if the request does not mention ${M.name} by name.
+description: Write and edit HTML with the ${M.name} UI library — semantic elements refined by a closed set of data-${P}-* attributes, checked by a linter. Use this whenever you build or change UI markup in a project that uses ${M.name} (you will see data-${P}-* attributes, ${M.name}.css, or a ulex.extend.json), whether that is a page, form, table, dashboard, dialog, navigation or documentation page, and whenever the ulex linter reports errors — even if the request does not mention ${M.name} by name.
 ---
 
 # ${M.name}
 
-${M.name} is an HTML and CSS design language built so that markup can be written
+${M.name} is an HTML and CSS UI library built so that markup can be written
 correctly without having seen an example of it, and checked by a linter. It
 has one way to say each thing, which is what makes it predictable: a semantic
 element, refined where needed by a small, closed vocabulary of attributes.

@@ -1,11 +1,11 @@
 ---
 name: ulex
-description: Write and edit HTML with the ulex design language — semantic elements refined by a closed set of data-ulex-* attributes, checked by a linter. Use this whenever you build or change UI markup in a project that uses ulex (you will see data-ulex-* attributes, ulex.css, or a ulex.extend.json), whether that is a page, form, table, dashboard, dialog, navigation or documentation page, and whenever the ulex linter reports errors — even if the request does not mention ulex by name.
+description: Write and edit HTML with the ulex UI library — semantic elements refined by a closed set of data-ulex-* attributes, checked by a linter. Use this whenever you build or change UI markup in a project that uses ulex (you will see data-ulex-* attributes, ulex.css, or a ulex.extend.json), whether that is a page, form, table, dashboard, dialog, navigation or documentation page, and whenever the ulex linter reports errors — even if the request does not mention ulex by name.
 ---
 
 # ulex
 
-ulex is an HTML and CSS design language built so that markup can be written
+ulex is an HTML and CSS UI library built so that markup can be written
 correctly without having seen an example of it, and checked by a linter. It
 has one way to say each thing, which is what makes it predictable: a semantic
 element, refined where needed by a small, closed vocabulary of attributes.

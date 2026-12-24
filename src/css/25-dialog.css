@@ -60,6 +60,7 @@
   dialog > footer, dialog > form > footer {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: flex-end;
     gap: var(--ulex-space-2);
     padding: var(--ulex-space-4);

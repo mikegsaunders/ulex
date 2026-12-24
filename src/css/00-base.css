@@ -152,6 +152,9 @@
 }
 
 @layer ulex.components {
+  /* What is hidden stays hidden, whatever display its component sets. */
+  [hidden]:not([hidden="until-found"]) { display: none !important; }
+
   /* Clipped, never display:none -- it must stay in the accessibility tree. */
   [data-ulex-visually-hidden]:not(:focus):not(:active) {
     position: absolute;

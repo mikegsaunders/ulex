@@ -100,6 +100,12 @@
     border-color: var(--_ink);
   }
 
+  /* On a narrow screen a long label wraps, rather than pushing the page or its
+     dialog sideways (1.4.10). */
+  @media (max-width: 47.999rem) {
+    :where(button, a[data-ulex-button]) { white-space: normal; max-inline-size: 100%; }
+  }
+
   /* ---------- size ------------------------------------------------------- */
 
   :is(button, a[data-ulex-button])[data-ulex-size="sm"] {

@@ -13,9 +13,10 @@
     --_fill: var(--ulex-neutral-fill);
     --_on:   var(--ulex-neutral-on);
 
-    display: flex;
-    align-items: flex-start;
-    gap: var(--ulex-space-3);
+    /* Block, not flex: a message can hold a link mid-sentence, or a title, a
+       paragraph and a button, and each should fall where it would in a page. */
+    --_inset: var(--ulex-space-4);
+    position: relative;
     padding: var(--ulex-space-3) var(--ulex-space-4);
 
     font-size: var(--ulex-text-7);
@@ -32,12 +33,24 @@
 
   /* The text is what carries the meaning (1.4.1); the symbol and the
      lines only reinforce it. An alert with no text is a lint error, not a design choice. */
-  [data-ulex-alert] > :is(p, div, span):last-child { margin-block: 0; }
+  :where([data-ulex-alert]) > * { margin-block: 0; }
+  :where([data-ulex-alert]) > :is(p, div, ul, ol, details):not(:first-child) { margin-block-start: var(--ulex-space-2); }
+
+  /* The symbol sits in the margin, so everything beside it shares one edge. */
+  [data-ulex-alert][data-ulex-tone]:not([data-ulex-tone="neutral"]) {
+    padding-inline-start: calc(var(--_inset) + var(--ulex-symbol) + var(--ulex-space-3));
+  }
+  [data-ulex-alert]::before {
+    position: absolute;
+    inset-block-start: var(--ulex-space-3);
+    inset-inline-start: var(--_inset);
+  }
 
   [data-ulex-alert][data-ulex-fill="soft"] {
     background: color-mix(in srgb, var(--_ink) var(--ulex-fill-soft-mix), var(--ulex-surface));
     border-inline-width: 0;
-    padding-inline: calc(var(--ulex-space-4) + 1px);
+    --_inset: calc(var(--ulex-space-4) + 1px);
+    padding-inline: var(--_inset);
   }
 
   [data-ulex-alert]:is([data-ulex-fill="solid"], [data-ulex-fill="outline"]) {
