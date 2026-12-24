@@ -94,11 +94,17 @@ const LABELABLE = new Set(['button', 'input', 'meter', 'output', 'progress', 'se
 
 /** The name an element gets from what is inside it, as a browser computes it. */
 const contentName = el => {
-  let name = textOf(el, { announced: true });
-  walk(el, d => {
-    if (d.tag === 'img') name += attrValue(d, 'alt') ?? '';
-    if (d.tag === 'svg') name += attrValue(d, 'aria-label') ?? '';
-  });
+  /* A label on something inside replaces that thing's own contents. */
+  const part = n => {
+    if (n.type === 'text') return n.text;
+    if (n.type !== 'element' || attrValue(n, 'aria-hidden') === 'true') return '';
+    const label = attrValue(n, 'aria-labelledby')?.trim() || attrValue(n, 'aria-label')?.trim();
+    if (label) return ` ${label} `;
+    if (n.tag === 'img') return ` ${attrValue(n, 'alt') ?? ''} `;
+    if (['script', 'style', 'textarea'].includes(n.tag)) return '';
+    return n.children.map(part).join('');
+  };
+  let name = el.children.map(part).join('').replace(/\s+/g, ' ').trim();
   /* A submit or reset input has a name of the browser's own; a plain
      input[type=button] has only its value. */
   if (el.tag === 'input') {
@@ -276,7 +282,8 @@ const fieldParts = el => {
 };
 
 /* Attributes whose value is the id of another element, or a list of them. */
-const REFERENCES = ['for', 'aria-labelledby', 'aria-describedby', 'aria-controls', 'popovertarget'];
+export const REFERENCES = ['for', 'aria-labelledby', 'aria-describedby', 'aria-controls', 'aria-errormessage',
+  'popovertarget', 'commandfor', 'list'];
 
 /* ---------- a page ---------- */
 

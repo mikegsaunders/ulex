@@ -250,7 +250,7 @@ naming it, so nothing can be declared and not enforced. These are errors:
   `data-ulex-tone` with no text content, `aria-label`, or non-colour differentiator
   is an error. This is exactly helical's colour-only status dots.
 - **References resolve** — an `id` is used once, and every `for`,
-  `popovertarget` and `aria-*` reference points at something on the page. In a
+  `popovertarget`, `commandfor`, `list` and `aria-*` reference points at something on the page. In a
   fragment or template, where the target may be in another file, a warning
 - **Required structure** — `data-ulex-field` must associate a `<label>` with its
   control; tabs must be `role="tablist"`/`tab`/`tabpanel` with `aria-selected`

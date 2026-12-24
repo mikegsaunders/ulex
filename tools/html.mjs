@@ -179,7 +179,8 @@ export function textOf(node, { announced = false } = {}) {
 /** True if the element, or anything in it, says something in words. */
 export const hasNonColourChannel = el => !!textOf(el) || [el, ...descendants(el)].some(d =>
   attrValue(d, 'aria-label')?.trim() || attrValue(d, 'aria-labelledby')?.trim() ||
-  (d.tag === 'img' && attrValue(d, 'alt')?.trim()));
+  (d.tag === 'img' && attrValue(d, 'alt')?.trim()) ||
+  (d.tag === 'title' && d.children.some(c => c.text?.trim())));
 
 export function ancestors(el) {
   const out = [];

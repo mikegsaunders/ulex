@@ -157,10 +157,16 @@ test('what gives a control its name, and what does not', () => {
   for (const html of ['<button>Save</button>', '<button aria-label="Close">&times;</button>',
     '<button><img src="x.png" alt="Settings"></button>', '<input type="submit">',
     '<input type="button" value="Save">', '<label for="p">Done</label><progress id="p"></progress>',
-    '<p id="n">Close</p><button aria-labelledby="n">&times;</button>']) assert.ok(named(html), html);
+    '<p id="n">Close</p><button aria-labelledby="n">&times;</button>',
+    '<button><svg><title>Settings</title></svg></button>',
+    '<button><span aria-label="Close">&times;</span></button>',
+    '<button><svg role="img" aria-labelledby="t"><title id="t">Settings</title></svg></button>']) assert.ok(named(html), html);
   for (const html of ['<button></button>', '<button>&times;</button>', '<button aria-label=""></button>',
     '<button aria-labelledby=""></button>', '<button><img src="x.png" alt=""></button>',
-    '<button><span aria-hidden="true">Save</span></button>', '<input type="button">']) assert.ok(!named(html), html);
+    '<button><span aria-hidden="true">Save</span></button>',
+    '<button><svg><title></title></svg></button>',
+    '<button><svg aria-hidden="true"><title>Settings</title></svg></button>',
+    '<button><span aria-label="&times;">Close</span></button>', '<input type="button">']) assert.ok(!named(html), html);
 });
 
 test('a group is named by role and label, or by a fieldset\'s legend', () => {
@@ -180,6 +186,11 @@ test('references are errors in a page, warnings in a fragment, and left alone in
     'duplicate-attribute'), [], 'a template choosing between two values');
   assert.equal(findings('<p id="a">A</p><p aria-describedby="a b c">Text</p>', 'missing-reference').length, 2,
     'each id in a list');
+  for (const html of ['<button commandfor="gone" command="show-modal">Open</button>',
+    '<label for="i">City</label><input id="i" list="gone">',
+    '<label for="i">City</label><input id="i" aria-invalid="true" aria-errormessage="gone">']) {
+    assert.equal(findings(html, 'missing-reference').length, 1, html);
+  }
 });
 
 test('inline style may set a declared input, and nothing beside it', () => {

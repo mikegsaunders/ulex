@@ -12,7 +12,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { lintSource } from '../tools/lint.mjs';
+import { lintSource, REFERENCES } from '../tools/lint.mjs';
 import { load } from '../tools/vocabulary.mjs';
 import { parse, descendants, attr, attrValue } from '../tools/html.mjs';
 import { random } from './random.mjs';
@@ -114,7 +114,7 @@ const MISTAKES = {
   },
   'missing-reference': (tree, pick) => {
     const refs = descendants(tree).flatMap(el => el.attrs.filter(a =>
-      ['for', 'aria-labelledby', 'aria-describedby', 'aria-controls', 'popovertarget'].includes(a.name)));
+      REFERENCES.includes(a.name)));
     if (!refs.length) return false;
     pick(refs).value += '-gone';
   },
