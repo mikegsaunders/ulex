@@ -1,9 +1,22 @@
 {
   "name": "@ulex/core",
   "version": "0.1.0",
-  "description": "A lightweight, opinionated HTML + CSS UI library with a closed, lintable vocabulary and WCAG 2.2 AA, with AAA text contrast, as a build gate",
-  "keywords": ["css", "html", "ui", "design-system", "accessibility", "wcag", "linter", "agents"],
+  "description": "A lightweight, opinionated HTML + CSS UI library with a closed, lintable vocabulary, AAA text contrast and WCAG 2.2 AA throughout",
+  "keywords": [
+    "css",
+    "html",
+    "ui",
+    "design-system",
+    "accessibility",
+    "wcag",
+    "linter",
+    "agents"
+  ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mikegsaunders/ulex.git"
+  },
   "author": "Mike Saunders",
   "type": "module",
   "files": [

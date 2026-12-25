@@ -169,8 +169,8 @@ for (const r of allRules) (bySc[r.sc ?? 'no SC'] ??= []).push(r);
 writeFileSync(join(OUT, 'accessibility.html'), page('Accessibility', navFor('a11y'), `
     <h1>Accessibility</h1>
     <p data-${P}-prose>
-      WCAG 2.2 AA is a build gate here, not an aspiration: every rule below is
-      checked, and <code>make check</code> fails on any of them. The linter
+      Text contrast is AAA (7:1) in every theme, and the rest is held to
+      WCAG 2.2 AA. Every rule below is checked, and <code>make check</code> fails on any of them. The linter
       checks your markup; the browser tests and
       <code>tools/contrast.mjs</code> check what ${M.name} does for you.
       ${allRules.length} rules across ${components.length} components,

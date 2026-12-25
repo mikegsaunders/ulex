@@ -1,10 +1,15 @@
 # ulex
 
-Latin for gorse — *whin*, in Scotland. Everywhere, beautiful, spiky, flammable.
-
 A small, opinionated HTML and CSS UI library, built so that **an agent
 can write correct markup it has never seen an example of**, and a linter can
-prove it did. WCAG 2.2 AA is a build gate, with text contrast held to AAA.
+prove it did. Text contrast is WCAG AAA in every theme, and everything else is
+built to WCAG 2.2 AA or better.
+
+![A record review page in lichen, on deep teal: a scanned title page beside a comparison table, verdict buttons and notes](.github/screenshots/lichen.png)
+
+| granite | chalk |
+|---|---|
+| ![A results page in granite, near-black: figures, a warning and a table of records](.github/screenshots/granite.png) | ![The same results page in chalk, on warm off-white](.github/screenshots/chalk.png) |
 
 > 0.1.0, an early release: names and tokens may still change before 1.0.
 
@@ -85,7 +90,8 @@ can sit on, and a browser test confirms the cascade actually delivers
 the verified values. The linter checks the rest in the same pass: colour never
 the only channel, accessible names, labels, live-region politeness chosen by
 tone, current-page markers, references that point at something, decorative
-placeholders hidden from assistive technology.
+placeholders hidden from assistive technology. [ACCESSIBILITY.md](ACCESSIBILITY.md)
+says what has been tested, what has not, and how to report a barrier.
 
 ```
 $ npx @ulex/core lint page.html

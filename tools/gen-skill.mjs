@@ -141,7 +141,8 @@ ${inputs}
 
 ## Accessibility the linter checks
 
-WCAG ${M.conformance.standard} ${M.conformance.enforced} is enforced. In practice:
+The themes give text AAA contrast (7:1), and the linter holds markup to
+${M.conformance.standard} ${M.conformance.enforced}. In practice:
 
 - give a toned element text or a label as well as its colour
 - give an icon-only control an \`aria-label\`, since a glyph is not a name

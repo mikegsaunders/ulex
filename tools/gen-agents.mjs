@@ -166,8 +166,8 @@ browser, which is what a page's own light/dark button sets. A region can carry
 
 ### Accessibility
 
-${M.conformance.standard} level ${M.conformance.enforced} is a build gate, with text contrast held to
-AAA (7:1). In practice: give every toned element text or a label as well as its
+Text contrast is AAA (7:1) in every theme, and the rest is held to
+${M.conformance.standard} ${M.conformance.enforced}. In practice: give every toned element text or a label as well as its
 colour, give icon-only controls an \`aria-label\` (a glyph is not a name), and
 keep low contrast for disabled controls, which the standard exempts.
 
