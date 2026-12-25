@@ -421,8 +421,7 @@ spec/vocabulary.json
    ├─→ dist/*.css          (component ↔ axis coverage checked against source)
    ├─→ docs/               (every component page, exhaustive)
    ├─→ lint rules          (no hand-written rule list)
-   ├─→ AGENTS.md / llms.txt (generated, injected by `init`)
-   └─→ editor completions   (JSON schema for html attribute completion)
+   └─→ AGENTS.md, skill/     (the agent guide and skill)
 ```
 
 Hand-maintained manifests drift within a month, and a drifted manifest is worse
@@ -432,8 +431,8 @@ agent guide are never written by hand.
 
 ### 7.2 The linter
 
-`ulex-lint` over `.html`, and template/JSX text. No dependency on a DOM
-implementation beyond a parser.
+`npx @ulex/core lint` reads `.html` files, and leaves values filled in by a
+template alone. It has its own small parser and no dependencies.
 
 | Rule | Example | Severity |
 |---|---|---|
@@ -441,7 +440,7 @@ implementation beyond a parser.
 | unknown value for known axis | `data-ulex-tone="primary"` | error + *did you mean `accent`?* |
 | axis unsupported on component | `data-ulex-shape` on an alert | error |
 | state invented | `data-ulex-active` | error → *use `aria-current`* |
-| bare class from another library | `class="outline small"` | warn |
+| any class | `class="outline small"` | error |
 | missing accessible name | icon-only button | error |
 | tone without a second channel | `<span data-ulex-tag data-ulex-tone="danger"></span>` | error |
 | required structure missing | `data-ulex-field` with unassociated label | error |
