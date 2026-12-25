@@ -1,0 +1,51 @@
+# Publishes a release to npm when a version tag is pushed: set the version in
+# package.json, commit it to main, then push the tag v<version>.
+#
+# npm trusts this file by name, in this repository, so there is no token to keep
+# or leak. Renaming it means setting it up again in the package's npm settings.
+name: publish
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Trusted publishing needs npm 11.5.1, which Node 24 has.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Confirm the tag names this version, and is on main
+        run: |
+          version="v$(node -p "require('./package.json').version")"
+          test "$GITHUB_REF_NAME" = "$version" || {
+            echo "::error::The tag is $GITHUB_REF_NAME, but package.json says $version."
+            exit 1
+          }
+          git merge-base --is-ancestor HEAD origin/main || {
+            echo "::error::This commit is not on main."
+            exit 1
+          }
+
+      - name: Confirm a browser is present
+        run: test -x /usr/bin/google-chrome
+
+      - name: make check
+        run: make check
+
+      - name: Confirm nothing generated is stale
+        run: git diff --exit-code
+
+      - run: npm publish --access public
