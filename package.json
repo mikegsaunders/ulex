@@ -24,6 +24,7 @@
     "dist/ulex.js",
     "dist/ulex-docs.css",
     "dist/ulex-docs.js",
+    "dist/ulex-check.js",
     "spec/vocabulary.json",
     "skill/ulex",
     "tools/lint.mjs",
@@ -32,6 +33,8 @@
     "tools/themes.mjs",
     "src/css/01-themes.css",
     "tools/html.mjs",
+    "tools/derive.mjs",
+    "tools/rules.mjs",
     "tools/cli.mjs"
   ],
   "exports": {
@@ -39,7 +42,8 @@
     "./ulex.js": "./dist/ulex.js",
     "./vocabulary.json": "./spec/vocabulary.json",
     "./ulex-docs.css": "./dist/ulex-docs.css",
-    "./ulex-docs.js": "./dist/ulex-docs.js"
+    "./ulex-docs.js": "./dist/ulex-docs.js",
+    "./ulex-check.js": "./dist/ulex-check.js"
   },
   "engines": {
     "node": ">=22"

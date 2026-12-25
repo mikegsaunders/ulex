@@ -94,7 +94,8 @@ js:
 	   echo 'function start() {'; cat $(DOCS_JS_FILES); echo '}'; \
 	   echo 'if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();'; \
 	   echo '})();'; } > dist/ulex-docs.js
-	@node --check dist/ulex.js && node --check dist/ulex-docs.js
+	@node tools/gen-check.mjs
+	@node --check dist/ulex.js && node --check dist/ulex-docs.js && node --check dist/ulex-check.js
 	@echo "dist/ulex.js: $$(wc -c < dist/ulex.js | tr -d ' ') bytes"
 
 size: css js

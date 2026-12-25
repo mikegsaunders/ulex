@@ -13,6 +13,7 @@ import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { lintSource } from '../tools/lint.mjs';
+import { BROKEN } from './broken.mjs';
 import { resolveThemes } from '../tools/themes.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -31,61 +32,6 @@ const page = body => `<!doctype html><html lang="en"><body>${body}</body></html>
 const findings = (body, rule) => lintSource(page(body)).filter(f => !rule || f.rule === rule);
 
 /* ---------- every rule a component declares ---------- */
-
-const BROKEN = {
-  'button/accessible-name': '<button data-ulex-shape="square">&#9881;</button>',
-  'button/anchor-needs-href': '<a data-ulex-button>Open</a>',
-  'buttonGroup/group-name': '<div data-ulex-group="button"><button>List</button></div>',
-  'buttonGroup/no-li-wrapper':
-    '<div data-ulex-group="button" role="group" aria-label="View"><li><button>List</button></li></div>',
-  'badge/tone-second-channel': '<span data-ulex-badge data-ulex-tone="danger"></span>',
-  'tag/tone-second-channel': '<span data-ulex-tag data-ulex-tone="danger"></span>',
-  'alert/live-role-by-tone': '<div data-ulex-alert data-ulex-tone="danger" role="status">Failed.</div>',
-  'alert/tone-second-channel': '<div data-ulex-alert data-ulex-tone="danger" role="alert"></div>',
-  'admonition/requires-slot': '<div data-ulex-admonition><p>Text</p></div>',
-  'admonition/tone-second-channel':
-    '<div data-ulex-admonition data-ulex-tone="info"><p data-ulex-admonition-title></p></div>',
-  'toast/live-role-by-tone': '<output data-ulex-toast data-ulex-tone="danger">Failed.</output>',
-  'toast/tone-second-channel': '<output data-ulex-toast data-ulex-tone="danger" role="alert"></output>',
-  'field/field-label': '<div data-ulex-field><label for="b">Name</label><input id="a"></div>',
-  'field/error-message-linked':
-    '<div data-ulex-field><label for="a">Name</label><input id="a" aria-invalid="true"></div>',
-  'field/placeholder-as-label': '<div data-ulex-field><input placeholder="Email"></div>',
-  'switch/requires-name': '<input type="checkbox" role="switch">',
-  'shell/nav-name-when-multiple': '<div data-ulex-shell><nav></nav><nav></nav></div>',
-  'shell/nav-current': '<div data-ulex-shell><nav><a href="/">A</a><a href="/b">B</a></nav></div>',
-  'shell/skip-link': '<div data-ulex-shell><main id="m" data-ulex-main></main></div>',
-  'toc/requires-name': '<nav data-ulex-toc><a href="#a">A</a></nav>',
-  'navTree/requires-name': '<nav data-ulex-nav-tree><a href="/" aria-current="page">A</a></nav>',
-  'navTree/requires-current': '<nav data-ulex-nav-tree aria-label="Site"><a href="/">A</a></nav>',
-  'breadcrumb/requires-name': '<nav data-ulex-breadcrumb><ol><li><a href="/" aria-current="page">A</a></li></ol></nav>',
-  'breadcrumb/requires-current': '<nav data-ulex-breadcrumb aria-label="Path"><ol><li><a href="/">A</a></li></ol></nav>',
-  'breadcrumb/requires-element': '<nav data-ulex-breadcrumb aria-label="Path"><a href="/" aria-current="page">A</a></nav>',
-  'pagination/requires-name': '<nav data-ulex-pagination><span aria-current="page">1</span></nav>',
-  'pagination/requires-current': '<nav data-ulex-pagination aria-label="Results"><a href="/1">1</a></nav>',
-  'pager/requires-name': '<nav data-ulex-pager><a href="/1">Next</a></nav>',
-  'dialog/requires-name': '<dialog><p>Are you sure?</p></dialog>',
-  'dialog/outside-click': '<dialog aria-label="Export"><p>Export</p></dialog>',
-  'dropdown/requires-name': '<div popover role="menu"><button role="menuitem">Open</button></div>',
-  'table/table-headers': '<table><caption>T</caption><tr><th>A</th></tr></table>',
-  'table/caption-or-name': '<table><tr><th scope="col">A</th></tr></table>',
-  'card/tone-second-channel': '<div data-ulex-card data-ulex-tone="danger"></div>',
-  'code/name-needs-role': '<div data-ulex-code aria-label="Example"><pre><code>x</code></pre></div>',
-  'code/requires-element': '<div data-ulex-code>x = 1</div>',
-  'avatar/requires-name': '<figure data-ulex-avatar></figure>',
-  'avatarGroup/group-name': '<span data-ulex-group="avatar" aria-label="Team"></span>',
-  'accordion/requires-element': '<details><p>No summary.</p></details>',
-  'progress/accessible-name': '<progress value="70" max="100"></progress>',
-  'meter/accessible-name': '<meter value="0.5"></meter>',
-  'skeleton/requires-attribute': '<div data-ulex-skeleton="line"></div>',
-  'spinner/requires-attribute': '<span data-ulex-spinner></span>',
-  'cell/tone-second-channel': '<table aria-label="T"><tr><td data-ulex-cell="numeric" data-ulex-tone="danger"></td></tr></table>',
-  'bar/graphic-alt': '<div data-ulex-bar><span data-ulex-bar-segment></span></div>',
-  'bar/requires-slot': '<div data-ulex-bar role="img" aria-label="None"></div>',
-  'stat/requires-slot': '<div data-ulex-stat><b data-ulex-stat-value>12</b></div>',
-  'tabs/aria-pattern': '<div role="tablist" aria-label="T"><button role="tab" aria-selected="true">One</button></div>',
-  'skipLink/targets-main': '<a data-ulex-skip-link href="#a">Skip</a><p id="a">Not main</p>',
-};
 
 const declared = Object.entries(M.components).flatMap(([name, c]) =>
   (c.a11y?.rules ?? []).map(r => ({ key: `${name}/${r.id}`, ...r })));
@@ -107,6 +53,12 @@ test('every rule the manifest gives to another check has one', () => {
     if (by === 'browser') assert.ok(browser.includes(`[${key}]`), `no test in browser.test.mjs names [${key}]`);
     else assert.equal(by, 'contrast', `${key}: "${by}" is not a check`);
   }
+});
+
+test('a toast in a region that announces it needs no role of its own', () => {
+  const toast = role => `<div role="${role}"><output data-ulex-toast data-ulex-tone="danger">Failed.</output></div>`;
+  assert.equal(findings(toast('alert'), 'live-role-by-tone').length, 0);
+  assert.equal(findings(toast('status'), 'live-role-by-tone').length, 1, 'the wrong urgency');
 });
 
 test('a rule nothing checks is refused, in an extension too', () => {
@@ -151,7 +103,7 @@ test('every rule about the vocabulary is enforced, and says what to do', () => {
 
 test('no rule in the linter is left untested', () => {
   const tested = new Set([...Object.keys(VOCABULARY), ...Object.keys(BROKEN).map(k => k.split('/')[1])]);
-  const inPage = [...read('tools/lint.mjs').matchAll(/add\([^;]*?'([a-z]+(?:-[a-z]+)+)',/g)].map(m => m[1]);
+  const inPage = [...read('tools/rules.mjs').matchAll(/add\([^;]*?'([a-z]+(?:-[a-z]+)+)',/g)].map(m => m[1]);
   assert.ok(inPage.length > 10, 'the linter\'s rule names are found');
   assert.deepEqual(inPage.filter(r => !tested.has(r)), []);
 });

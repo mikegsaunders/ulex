@@ -432,7 +432,10 @@ agent guide are never written by hand.
 ### 7.2 The linter
 
 `npx @ulex/core lint` reads `.html` files, and leaves values filled in by a
-template alone. It has its own small parser and no dependencies.
+template alone. It has its own small parser and no dependencies. `ulex.check()`,
+in `ulex-check.js`, runs the same rules over a live page, so markup a framework
+writes is held to them too. It is a separate file because only tests and
+development need it.
 
 | Rule | Example | Severity |
 |---|---|---|

@@ -80,7 +80,7 @@ it:
 | `docs/` | a reference page per component, plus axes, rules and tokens |
 | `examples/gallery.html` | every component, with a theme and mode switcher |
 | `examples/matrix.html` | every legal axis combination, linted |
-| `tools/lint.mjs` | every rule a component declares; the tests break each one to see it caught |
+| `tools/rules.mjs` | every rule a component declares; the tests break each one to see it caught |
 | `tools/check-manifest.mjs` | fails the build if the CSS and manifest disagree |
 
 ## Accessibility
@@ -102,6 +102,28 @@ $ npx @ulex/core lint page.html
     41:5   error  inline-style
          `style` sets `color`, which is not a component input. Use an axis or a component.
 ```
+
+### Checking a live page
+
+The command reads files, so it cannot see what React, Astro or a server template
+finally produces. `ulex-check.js` runs the same rules over the page itself, in
+tests or while developing. It adds one function, and pages for readers do not
+need it:
+
+```js
+import '@ulex/core/ulex-check.js';
+
+ulex.check();                      // the whole page
+ulex.check(element);               // report on one part of it
+ulex.check(document, { extensions: [extension] });  // the contents of ulex.extend.json
+```
+
+It returns a list, empty when nothing is wrong, of
+`{ element, where, severity, rule, message, sc }`, where `where` is a selector
+that finds the element. Three things show only in source, so the command is still
+worth running on HTML you write by hand: tags left unfinished or closed with
+`/>`, attributes set twice, and `<style>` blocks in `<head>`, where development
+servers put every stylesheet.
 
 ## For agents
 

@@ -12,7 +12,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { lintSource, REFERENCES } from '../tools/lint.mjs';
+import { lintSource } from '../tools/lint.mjs';
+import { REFERENCES } from '../tools/rules.mjs';
 import { load } from '../tools/vocabulary.mjs';
 import { parse, descendants, attr, attrValue } from '../tools/html.mjs';
 import { random } from './random.mjs';

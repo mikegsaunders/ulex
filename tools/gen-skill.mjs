@@ -83,7 +83,9 @@ element, refined where needed by a small, closed vocabulary of attributes.
 3. **Lint, and fix what it reports.** Run \`npx @ulex/core lint <files>\` (in the
    ${M.name} repository itself, \`node tools/lint.mjs <files>\`). Its messages name
    the attribute, axis or component to use instead, so a fix is usually one
-   edit. Repeat until it reports nothing.
+   edit. Repeat until it reports nothing. Where a framework or template writes
+   the HTML, check the rendered page instead: load \`@ulex/core/ulex-check.js\`
+   in a test or in development, and \`ulex.check()\` returns the same findings.
 
 ## The principles, and why they hold
 

@@ -15,6 +15,8 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { findChrome, launch } from './cdp.mjs';
 import { random } from './random.mjs';
+import { BROKEN } from './broken.mjs';
+import { lintSource } from '../tools/lint.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 import { resolveThemes } from '../tools/themes.mjs';
 
@@ -1493,6 +1495,70 @@ test('the bundles load without a page, and only start once', async () => {
     const untouched = new Proxy({}, { get() { throw new Error(`${f} started twice`); } });
     new Function('document', 'window', src)(untouched, { ulex: { started: true, docsStarted: true } });
   }
+});
+
+/* ---------- ulex.check ---------- */
+
+const CHECK = readFileSync(join(ROOT, 'dist/ulex-check.js'), 'utf8');
+const withCheck = async page => { await page.evaluate(new Function(CHECK)); return page; };
+const said = f => `${f.severity} ${f.rule} ${f.message}`;
+
+suite('ulex.check says what the linter says of the same markup', async () => {
+  /* Parsed by the browser and never rendered, so no script changes it first. */
+  const pages = [...Object.values(BROKEN),
+    '<button data-ulex-varient="danger">Delete</button>', '<button data-ulex-tone="primary">Save</button>',
+    '<button class="outline">Save</button>', '<p style="color: red">Red</p>', '<p id="a">A</p><p id="a">B</p>',
+    '<label for="gone">Name</label>', '<a href="/" title="Home page">Home</a>', '<input>', '<p>R&amp;copy; D</p>',
+    '<main data-ulex-main><div>A</div><div>B</div></main>', '<div><style>p { color: red }</style></div>',
+    '<svg viewBox="0 0 1 1"><linearGradient id="g"/></svg><noscript><p class="x">No</p></noscript>',
+  ].map(b => `<!doctype html><html lang="en"><head><title>T</title></head><body>${b}</body></html>`);
+  for (const f of ['gallery', 'shell', 'review', 'matrix']) pages.push(readFileSync(join(ROOT, `examples/${f}.html`), 'utf8'));
+  await withPage(async page => {
+    await withCheck(page);
+    const live = await page.evaluate(new Function(`return ${JSON.stringify(pages)}.map(p =>
+      ulex.check(new DOMParser().parseFromString(p, 'text/html')).map(({ element, where, ...f }) => f));`));
+    pages.forEach((p, i) => assert.deepEqual(live[i].map(said).sort(), lintSource(p).map(said).sort(), p.slice(0, 300)));
+  });
+});
+
+suite('ulex.check finds nothing wrong in what ulex\'s own scripts do to a page', async () => {
+  for (const url of [PAGE, DOCS, GALLERY]) {
+    await browser.page(url, async page => {
+      await withCheck(page);
+      await page.evaluate(() => {
+        window.ulex.toast?.('Saved', { duration: 0 });
+        window.ulex.toast?.('Failed', { duration: 0, tone: 'danger' });
+        document.querySelector('[popovertarget]')?.click();
+      });
+      if (await page.evaluate(() => !!document.querySelector('[data-ulex-tooltip]'))) {
+        await page.focus('[data-ulex-tooltip]');
+        await page.until(() => !!document.querySelector('[data-ulex-tooltip-bubble]:not([hidden])'));
+      }
+      assert.deepEqual(await page.evaluate(() => ulex.check().map(f => `${f.where}: ${f.rule} ${f.message}`)), [], url);
+    });
+  }
+});
+
+suite('ulex.check reports on one element, or one not on the page, and knows an extension', async () => {
+  const extension = JSON.parse(readFileSync(join(ROOT, 'test/fixtures/extension/ulex.extend.json'), 'utf8'));
+  await probe('<div data-ulex-stack><label for="n">Name</label><div id="part"><input id="n"><p>One</p><p data-ulex-tone="danger">Two</p></div>' +
+      '<button data-ulex-tone="loud">Out</button></div>', async page => {
+    await withCheck(page);
+    const r = await page.evaluate(new Function(`
+      const part = ulex.check(document.getElementById('part'));
+      const loose = document.createElement('div');
+      loose.innerHTML = '<label for="elsewhere">Name</label>';
+      const own = document.createElement('div');
+      own.setAttribute('data-${extension.prefix}-nonsense', '');
+      return { part: part.map(f => [f.rule, f.where, document.querySelector(f.where) === f.element]),
+        loose: ulex.check(loose).map(f => [f.rule, f.severity]),
+        without: ulex.check(own).length,
+        own: ulex.check(own, { extensions: [${JSON.stringify(extension)}] }).map(f => f.message) };`));
+    assert.deepEqual(r.part, [['axis-on-unknown-component', '#part > p:nth-of-type(2)', true]], 'its label is outside, and counts');
+    assert.deepEqual(r.loose, [['missing-reference', 'warn']], 'the target may be where it will be put');
+    assert.equal(r.without, 0, 'an undeclared prefix is not ulex\'s to judge');
+    assert.match(r.own[0], /is not declared in the ".+" extension/);
+  });
 });
 
 /* ---------- run ---------- */
