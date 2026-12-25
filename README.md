@@ -11,7 +11,7 @@ built to WCAG 2.2 AA or better.
 |---|---|
 | ![A results page in granite, near-black: figures, a warning and a table of records](.github/screenshots/granite.png) | ![The same results page in chalk, on warm off-white](.github/screenshots/chalk.png) |
 
-> 0.1.0, an early release: names and tokens may still change before 1.0.
+> 0.2.0, an early release: names and tokens may still change before 1.0.
 
 ## Install
 
