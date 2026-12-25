@@ -1145,11 +1145,6 @@ const INVARIANTS = () => {
   const tip = document.querySelector('[data-ulex-tooltip-bubble]');
   const described = tip?.id ? $(`[aria-describedby="${tip.id}"]`).length : 0;
   if (tip && described !== (tip.hidden ? 0 : 1)) state.push(`tooltip hidden is ${tip.hidden}, described by ${described}`);
-  const held = window.heldToast;
-  if (held && !held.isConnected && !window.closedToast) bad.push('a toast went while it was being read');
-  const reading = $('[data-ulex-toast]').find(t => t.matches(':hover') || t.contains(document.activeElement));
-  window.heldToast = reading;
-  window.closedToast = false;
   if (document.documentElement.scrollWidth > document.documentElement.clientWidth) state.push('the page scrolls sideways');
   return [...bad, ...state];
 };
@@ -1163,9 +1158,25 @@ for (const seed of process.env.ULEX_SEED ? [Number(process.env.ULEX_SEED)] : PAI
     const actions = { ...ACTIONS[pair[0]], ...ACTIONS[pair[1]], ...ALWAYS };
     await withPage(async (page, errors) => {
       await page.evaluate(() => {
-        document.addEventListener('click', e => {
-          if (e.target.closest('[data-ulex-toast-close]')) window.closedToast = true;
+        /* Judge each toast as it goes, by the page's own clock: on a slow
+           machine one can be let go and time out within a single step. */
+        const on = (type, fn) => document.addEventListener(type, e => {
+          const toast = e.target.closest?.('[data-ulex-toast]');
+          if (toast) fn(toast, e);
         }, true);
+        const hold = t => { t.held = true; };
+        const free = t => { t.held = false; t.freed = performance.now(); };
+        on('click', (t, e) => { if (e.target.closest('[data-ulex-toast-close]')) t.closed = true; });
+        on('mouseenter', hold);
+        on('focusin', hold);
+        on('mouseleave', (t, e) => { if (e.target === t && !t.contains(document.activeElement)) free(t); });
+        on('focusout', (t, e) => { if (!t.contains(e.relatedTarget) && !t.matches(':hover')) free(t); });
+        new MutationObserver(records => {
+          for (const t of records.flatMap(r => [...r.removedNodes])) {
+            if (!t.matches?.('[data-ulex-toast]') || t.isConnected || t.closed) continue;
+            if (t.held || performance.now() - t.freed < 140) (window.lost ??= []).push('a toast went while it was being read');
+          }
+        }).observe(document.body, { childList: true, subtree: true });
       });
       const steps = [];
       for (let i = 0; i < 60; i++) {
@@ -1466,6 +1477,8 @@ suite('copying a numbered block keeps its lines, and the button says it copied',
 suite('in forced colours a bar is still drawn, and one tab is marked', async () => {
   const r = await probe(TABS + '<progress id="pr" value="1" max="2" aria-label="p"></progress>', async page => {
     await page.media([{ name: 'forced-colors', value: 'active' }]);
+    /* The colours fade in. */
+    await page.until(() => new Set(['t-a', 't-c'].map(i => getComputedStyle(document.getElementById(i)).borderBlockEndColor)).size === 2);
     return page.evaluate(() => ({ adjust: getComputedStyle(document.getElementById('pr')).forcedColorAdjust,
       rules: ['t-a', 't-c'].map(i => getComputedStyle(document.getElementById(i)).borderBlockEndColor) }));
   });
