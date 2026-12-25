@@ -14,7 +14,10 @@ finds the nearest one, the way most linters find their configuration.
   `data-ulex-*`.
 - `css` — the stylesheets that implement it.
 - `components` — each with the attributes it matches, any core axes it takes,
-  and any `inputs` (`--<prefix>-*` properties that `style` may set).
+  and any `inputs` (`--<prefix>-*` properties that `style` may set). An input
+  is a description, or `{ "type": "number", "about": "…" }` to have its values
+  checked: `number`, or `length` for a length or percentage. Neither may be
+  negative.
 
 ## Write its CSS
 

@@ -14,6 +14,9 @@ import { join, dirname, matchesGlob } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { lintSource } from '../tools/lint.mjs';
 import { load } from '../tools/vocabulary.mjs';
+import { checkExtension, derive } from '../tools/derive.mjs';
+import { check } from '../tools/rules.mjs';
+import { parse } from '../tools/html.mjs';
 import { BROKEN } from './broken.mjs';
 import { resolveThemes } from '../tools/themes.mjs';
 
@@ -81,6 +84,7 @@ const VOCABULARY = {
   'class-attribute': ['<button class="outline small">Cancel</button>', /"outline"/],
   'style-element': ['<style>.loud { color: red; }</style>', /ulex\.extend\.json/],
   'inline-style': ['<p style="color: red">Loud</p>', /`color`/],
+  'input-value': ['<div data-ulex-skeleton="line" aria-hidden="true" style="--ulex-skeleton-w: wide"></div>', /a CSS length or percentage/],
   'title-as-tooltip': ['<button title="Removes it for good">Remove</button>', /data-ulex-tooltip/],
   'unspaced-blocks':
     ['<main data-ulex-main><div data-ulex-row>1</div><div data-ulex-row>2</div></main>', /data-ulex-stack/],
@@ -158,6 +162,34 @@ test('inline style may set a declared input, and nothing beside it', () => {
   assert.deepEqual(bar('--ulex-bar-part: 3'), []);
   assert.match(bar('--ulex-bar-part: 3; margin: 0 2px')[0], /sets `margin`,/);
   assert.match(findings('<span data-ulex-badge style="--ulex-bar-part: 3">3</span>', 'inline-style')[0].message, /badge/);
+});
+
+test('an input takes only the kind of value it declares', () => {
+  const values = {
+    part: ['3', '0', '.5', '+1e3', 'calc(1 + 2)', 'var(--n)', 'initial', '{{ share }}'],
+    notPart: ['banana', '-3', '50%', '3px', '3 4', '', 'NaN'],
+    width: ['60%', '3rem', '0', '0.0', '12.5PX', 'min(100%, 20rem)', 'VAR(--w)'],
+    notWidth: ['60', '60 %', '-1rem', 'auto', '3rm', 'undefined'],
+  };
+  const part = v => findings(`<div data-ulex-bar role="img" aria-label="Three"><span data-ulex-bar-segment style="--ulex-bar-part: ${v}"></span></div>`);
+  const width = v => findings(`<div data-ulex-skeleton="line" aria-hidden="true" style="--ulex-skeleton-w: ${v}"></div>`);
+  for (const v of values.part) assert.deepEqual(part(v), [], `part ${v}`);
+  for (const v of values.width) assert.deepEqual(width(v), [], `width ${v}`);
+  for (const v of values.notPart) assert.deepEqual(part(v).map(f => f.rule), ['input-value'], `part ${v}`);
+  for (const v of values.notWidth) assert.deepEqual(width(v).map(f => f.rule), ['input-value'], `width ${v}`);
+  assert.match(part('banana')[0].message, /--ulex-bar-part: banana.*a plain number/);
+});
+
+test('an extension can say what its inputs take', () => {
+  const M = load().M;
+  const x = input => ({ prefix: 'odd', components: { box: { match: ['[data-odd-box]'], inputs: { '--odd-w': input } } } });
+  assert.throws(() => checkExtension(x({ type: 'colour', about: 'a' }), M, 'odd'), /has the type "colour"; the types are number and length/);
+  const rules = (input, v) => {
+    const tree = parse(`<div data-odd-box style="--odd-w: ${v}"></div>`);
+    return check(tree, derive(M, [{ ...checkExtension(x(input), M, 'odd'), label: 'odd' }]), { whole: false }).map(f => f.rule);
+  };
+  assert.deepEqual(rules({ type: 'length', about: 'a' }, 'wide'), ['input-value']);
+  assert.deepEqual(rules('a description alone', 'wide'), []);
 });
 
 test('findings are in order and point at the attribute', () => {

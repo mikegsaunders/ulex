@@ -10,6 +10,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { load } from './vocabulary.mjs';
+import { inputsOf } from './derive.mjs';
 
 const { ROOT, M, P, known, bare, axisByAttr, components } = load();
 const out = (file, text) => writeFileSync(join(ROOT, 'dist', file), text);
@@ -39,7 +40,7 @@ function type(name) {
   return [...quoted(known.get(name) ?? []), ...(bare.has(name) ? ["''", 'true'] : [])].join(' | ');
 }
 const head = '/* Generated from spec/vocabulary.json. */\n';
-const inputs = [...new Set(components.flatMap(c => Object.entries(c.spec.inputs ?? {}).map(([k, v]) => `    /** ${v} */\n    '${k}'?: string | number;`)))].join('\n');
+const inputs = [...new Set(components.flatMap(c => inputsOf(c.spec).map(([k, i]) => `    /** ${i.about} */\n    '${k}'?: ${i.type === 'length' ? 'string' : 'string | number'};`)))].join('\n');
 
 out('ulex.d.ts', `${head}
 export interface ToastOptions {

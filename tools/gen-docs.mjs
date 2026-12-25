@@ -19,6 +19,7 @@
 import { writeFileSync, mkdirSync, readdirSync, rmSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { load } from './vocabulary.mjs';
+import { inputsOf } from './derive.mjs';
 
 const { ROOT, M, P } = load();
 const OUT = join(ROOT, 'docs');
@@ -267,7 +268,7 @@ ${c.axes.map(a => `        <tr>
       <caption>Per-element values this component reads</caption>
       <thead><tr><th scope="col">Property</th><th scope="col">What it is</th></tr></thead>
       <tbody>
-${Object.entries(c.inputs).map(([i, what]) => `        <tr><th scope="row"><code>${esc(i)}</code></th><td>${esc(what)}</td></tr>`).join('\n')}
+${inputsOf(c).map(([i, { about }]) => `        <tr><th scope="row"><code>${esc(i)}</code></th><td>${esc(about)}</td></tr>`).join('\n')}
       </tbody>
     </table>` : ''}
 

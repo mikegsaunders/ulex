@@ -3,6 +3,17 @@
  * and the live check, which runs in a page, share it.
  */
 
+/** The kinds of value an input can be declared to take. Neither may be negative. */
+export const INPUT_TYPES = {
+  number: 'a plain number, such as 3 or 0.5',
+  length: 'a CSS length or percentage, such as 12rem or 60%',
+};
+
+/** A component's inputs as [name, { type, about }]. One declared with only a
+ *  description takes any value. */
+export const inputsOf = spec => Object.entries(spec.inputs ?? {})
+  .map(([name, i]) => [name, typeof i === 'string' ? { about: i } : i]);
+
 /**
  * Refuses an extension manifest that reaches outside its own namespace.
  *
@@ -30,8 +41,11 @@ export function checkExtension(X, M, where) {
     for (const a of spec.axes ?? []) {
       if (!M.axes[a]) fail(`"${name}" lists axis "${a}", which is not a core axis`);
     }
-    for (const i of Object.keys(spec.inputs ?? {})) {
+    for (const [i, { type }] of inputsOf(spec)) {
       if (!i.startsWith(`--${X.prefix}-`)) fail(`input ${i} must be named --${X.prefix}-*`);
+      if (type !== undefined && !Object.hasOwn(INPUT_TYPES, type)) {
+        fail(`input ${i} has the type "${type}"; the types are ${Object.keys(INPUT_TYPES).join(' and ')}`);
+      }
     }
     for (const key of ['slots', 'attributes', 'cellModifiers']) {
       const names = Array.isArray(spec[key]) ? spec[key] : Object.keys(spec[key] ?? {});

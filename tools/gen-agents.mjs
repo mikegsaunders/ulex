@@ -13,6 +13,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { load } from './vocabulary.mjs';
+import { inputsOf } from './derive.mjs';
 
 const { ROOT, M, P } = load();
 const START = `<!-- ${M.name.toUpperCase()} START -->`;
@@ -86,7 +87,7 @@ contrast-checked. Use \`style\` only for a component's declared inputs —
 per-element values that cannot be an axis:
 
 ${Object.entries(M.components).filter(([, c]) => c.inputs)
-  .flatMap(([n, c]) => Object.entries(c.inputs).map(([i, what]) => `- **${n}** \`${i}\` — ${what}`)).join('\n')}
+  .flatMap(([n, c]) => inputsOf(c).map(([i, { about }]) => `- **${n}** \`${i}\` — ${about}`)).join('\n')}
 
 \`\`\`html
 <span data-${P}-bar-segment data-${P}-tone="info" style="--ulex-bar-part: 148"></span>  <!-- an input: fine -->

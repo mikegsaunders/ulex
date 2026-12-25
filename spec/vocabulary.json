@@ -970,7 +970,7 @@
         ]
       },
       "inputs": {
-        "--ulex-skeleton-w": "the placeholder's width, as any CSS length or percentage; defaults to the full width"
+        "--ulex-skeleton-w": { "type": "length", "about": "the placeholder's width, as any CSS length or percentage; defaults to the full width" }
       }
     },
     "spinner": {
@@ -1082,7 +1082,7 @@
         "rules": []
       },
       "inputs": {
-        "--ulex-bar-part": "this segment's share of the bar, as a plain number; the bar sums them"
+        "--ulex-bar-part": { "type": "number", "about": "this segment's share of the bar, as a plain number; the bar sums them" }
       }
     },
     "stat": {

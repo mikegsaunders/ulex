@@ -444,6 +444,7 @@ development need it.
 | unknown value for known axis | `data-ulex-tone="primary"` | error + *did you mean `accent`?* |
 | axis unsupported on component | `data-ulex-shape` on an alert | error |
 | state invented | `data-ulex-active` | error → *use `aria-current`* |
+| input given the wrong kind of value | `--ulex-bar-part: banana` | error |
 | any class | `class="outline small"` | error |
 | missing accessible name | icon-only button | error |
 | tone without a second channel | `<span data-ulex-tag data-ulex-tone="danger"></span>` | error |

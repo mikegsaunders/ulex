@@ -1507,7 +1507,7 @@ suite('ulex.check says what the linter says of the same markup', async () => {
   /* Parsed by the browser and never rendered, so no script changes it first. */
   const pages = [...Object.values(BROKEN),
     '<button data-ulex-varient="danger">Delete</button>', '<button data-ulex-tone="primary">Save</button>',
-    '<button class="outline">Save</button>', '<p style="color: red">Red</p>', '<p id="a">A</p><p id="a">B</p>',
+    '<button class="outline">Save</button>', '<div data-ulex-skeleton="line" aria-hidden="true" style="--ulex-skeleton-w: wide"></div>', '<p style="color: red">Red</p>', '<p id="a">A</p><p id="a">B</p>',
     '<label for="gone">Name</label>', '<a href="/" title="Home page">Home</a>', '<input>', '<p>R&amp;copy; D</p>',
     '<main data-ulex-main><div>A</div><div>B</div></main>', '<div><style>p { color: red }</style></div>',
     '<svg viewBox="0 0 1 1"><linearGradient id="g"/></svg><noscript><p class="x">No</p></noscript>',

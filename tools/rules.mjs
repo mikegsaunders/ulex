@@ -11,6 +11,7 @@
  * What each component must have is declared in the manifest, and checked by the
  * function of the same name in RULES below.
  */
+import { INPUT_TYPES, inputsOf } from './derive.mjs';
 import { descendants, contains, attr, attrValue, hasAttr, textOf, hasNonColourChannel,
          isGlyphOnly, ancestors, decode, TEMPLATED } from './html.mjs';
 
@@ -295,6 +296,16 @@ const fieldParts = el => {
 export const REFERENCES = ['for', 'aria-labelledby', 'aria-describedby', 'aria-controls', 'aria-errormessage',
   'popovertarget', 'commandfor', 'list'];
 
+/* ---------- values of inputs ---------- */
+
+const NUMBER = String.raw`\+?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?`;
+const INPUT_VALUE = {
+  number: new RegExp(`^${NUMBER}$`, 'i'),
+  length: new RegExp(`^(?:\\+?0*\\.?0+|${NUMBER}(?:%|r?em|r?ex|r?ch|r?cap|r?ic|r?lh|[sld]?v(?:w|h|i|b|min|max)|cq(?:w|h|i|b|min|max)|px|cm|mm|q|in|pc|pt))$`, 'i'),
+};
+/* What calc() or var() comes to is the browser's to know. */
+const takes = (type, value) => INPUT_VALUE[type].test(value) || /^(?:-?[a-z][\w-]*\(.*\)|initial|inherit|unset|revert|revert-layer)$/is.test(value);
+
 /* ---------- a page ---------- */
 
 /**
@@ -504,17 +515,24 @@ export function check(tree, vocabulary, { whole }) {
        looks different comes from an axis or a component. */
     const style = attr(el, 'style');
     if (style && !TEMPLATED.test(style.value ?? '')) {
-      const inputs = new Set(mine.flatMap(c => Object.keys(c.spec.inputs ?? {})));
-      const decls = (style.value ?? '').split(';').map(d => d.trim()).filter(Boolean);
-      const bad = decls.map(d => d.split(':')[0].trim()).filter(prop => !inputs.has(prop));
+      const inputs = new Map(mine.flatMap(c => inputsOf(c.spec)));
+      const decls = decode(style.value ?? '').split(';').map(d => d.trim()).filter(Boolean)
+        .map(d => [d.split(':')[0].trim(), d.slice(d.indexOf(':') + 1).trim()]);
+      const bad = decls.map(([prop]) => prop).filter(prop => !inputs.has(prop));
       if (bad.length) {
         add(el, style, 'error', 'inline-style',
           `\`style\` sets ${bad.map(b => `\`${b}\``).join(', ')}, which ` +
           (inputs.size
-            ? `${mine.map(c => c.name).join('/')} does not take. Its inputs: ${[...inputs].join(', ')}.`
+            ? `${mine.map(c => c.name).join('/')} does not take. Its inputs: ${[...inputs.keys()].join(', ')}.`
             : mine.length
               ? `${mine.map(c => c.name).join('/')} takes no inputs. Use its axes instead.`
               : `is not a component input. Use an axis or a component; style may set only declared inputs.`));
+      }
+      for (const [prop, value] of decls) {
+        const type = inputs.get(prop)?.type;
+        if (type && !takes(type, value)) {
+          add(el, style, 'error', 'input-value', `\`${prop}: ${value}\` -- it takes ${INPUT_TYPES[type]}.`);
+        }
       }
     }
   }

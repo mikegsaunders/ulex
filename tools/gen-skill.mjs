@@ -17,6 +17,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { load } from './vocabulary.mjs';
+import { inputsOf } from './derive.mjs';
 
 const { ROOT, M, P } = load();
 const OUT = join(ROOT, 'skill', M.name);
@@ -57,8 +58,8 @@ const coreRows = core.map(([n, c]) =>
   `| [${words(n)}](references/components.md#${anchor(n)}) | ${matchText(c)} | ${axesText(c)} |`).join('\n');
 const roots = Object.entries(M.rootAttributes).filter(([k]) => !k.startsWith('_'))
   .map(([k, v]) => `\`${k}\` (${v.map(x => `\`${x}\``).join(' · ')})`).join(', ');
-const inputs = components.flatMap(([n, c]) => Object.entries(c.inputs ?? {})
-  .map(([i, what]) => `- ${words(n)}: \`${i}\` — ${what}`)).join('\n');
+const inputs = components.flatMap(([n, c]) => inputsOf(c)
+  .map(([i, { about }]) => `- ${words(n)}: \`${i}\` — ${about}`)).join('\n');
 
 writeFileSync(join(OUT, 'SKILL.md'), `---
 name: ${M.name}
@@ -231,7 +232,10 @@ finds the nearest one, the way most linters find their configuration.
   \`data-${P}-*\`.
 - \`css\` — the stylesheets that implement it.
 - \`components\` — each with the attributes it matches, any core axes it takes,
-  and any \`inputs\` (\`--<prefix>-*\` properties that \`style\` may set).
+  and any \`inputs\` (\`--<prefix>-*\` properties that \`style\` may set). An input
+  is a description, or \`{ "type": "number", "about": "…" }\` to have its values
+  checked: \`number\`, or \`length\` for a length or percentage. Neither may be
+  negative.
 
 ## Write its CSS
 
