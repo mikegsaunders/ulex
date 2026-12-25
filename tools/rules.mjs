@@ -397,6 +397,8 @@ export function check(tree, vocabulary, { whole }) {
       }
 
       const allowed = known.get(a.name);
+      /* React writes an attribute with no value as ="true". */
+      if (a.value === 'true' && bare.has(a.name) && !M.freeText.includes(a.name)) continue;
       if (TEMPLATED.test(a.value ?? '')) {
         /* Its value is not known until the page is rendered. */
       } else if (allowed && !a.value && !bare.has(a.name)) {

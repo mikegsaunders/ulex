@@ -10,9 +10,10 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, existsSync, readdirSync, cpSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, dirname } from 'node:path';
+import { join, dirname, matchesGlob } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { lintSource } from '../tools/lint.mjs';
+import { load } from '../tools/vocabulary.mjs';
 import { BROKEN } from './broken.mjs';
 import { resolveThemes } from '../tools/themes.mjs';
 
@@ -246,6 +247,32 @@ test('extension CSS is held to its layer, its own attributes and token colours',
     ['a core colour given a new value', /sets --ulex-text/],
     ['a core component', /"\[data-ulex-card\]" selects core attributes/],
   ]) assert.match(bad.stdout, pattern, what);
+});
+
+test('the types and editor hints cover the whole vocabulary, and are published', () => {
+  const { known, bare, M } = load();
+  const types = read('dist/attributes.d.ts');
+  const hints = new Map(JSON.parse(read('dist/ulex.html-data.json')).globalAttributes.map(a => [a.name, a]));
+  assert.deepEqual([...hints.keys()], [...known.keys()]);
+  for (const [name, values] of known) {
+    const type = types.match(new RegExp(`'${name}'\\?: (.*) \\| undefined;`))?.[1];
+    assert.ok(type, `${name} has a type`);
+    for (const v of values ?? []) assert.ok(type.includes(`'${v}'`), `${name}="${v}"`);
+    assert.deepEqual(hints.get(name).values?.map(v => v.name), values ?? undefined, name);
+    if (bare.has(name) && !M.freeText.includes(name)) assert.match(type, /'' \| true$/, `${name} alone`);
+  }
+  const pkg = JSON.parse(read('package.json'));
+  const targets = Object.values(pkg.exports).flatMap(e => (typeof e === 'string' ? [e] : Object.values(e)));
+  for (const t of targets) {
+    assert.ok(existsSync(join(ROOT, t)), `${t} exists`);
+    assert.ok(pkg.files.some(f => matchesGlob(t.slice(2), f)), `${t} is published`);
+  }
+});
+
+test('an attribute React writes as ="true" is one with no value', () => {
+  assert.equal(lintSource('<main data-ulex-main="true"></main>').length, 0);
+  assert.equal(findings('<button data-ulex-tone="true">Go</button>', 'unknown-value').length, 1);
+  assert.equal(findings('<main data-ulex-main="yes"></main>').length > 0, true);
 });
 
 test('every command works from the published files alone, on the project it is run in', () => {

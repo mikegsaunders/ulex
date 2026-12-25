@@ -25,6 +25,8 @@
     "dist/ulex-docs.css",
     "dist/ulex-docs.js",
     "dist/ulex-check.js",
+    "dist/*.d.ts",
+    "dist/ulex.html-data.json",
     "spec/vocabulary.json",
     "skill/ulex",
     "tools/lint.mjs",
@@ -39,11 +41,24 @@
   ],
   "exports": {
     "./ulex.css": "./dist/ulex.css",
-    "./ulex.js": "./dist/ulex.js",
+    "./ulex.js": {
+      "types": "./dist/ulex.d.ts",
+      "default": "./dist/ulex.js"
+    },
     "./vocabulary.json": "./spec/vocabulary.json",
     "./ulex-docs.css": "./dist/ulex-docs.css",
     "./ulex-docs.js": "./dist/ulex-docs.js",
-    "./ulex-check.js": "./dist/ulex-check.js"
+    "./ulex-check.js": {
+      "types": "./dist/ulex-check.d.ts",
+      "default": "./dist/ulex-check.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts"
+    },
+    "./astro": {
+      "types": "./dist/astro.d.ts"
+    },
+    "./ulex.html-data.json": "./dist/ulex.html-data.json"
   },
   "engines": {
     "node": ">=22"

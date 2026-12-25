@@ -95,6 +95,7 @@ js:
 	   echo 'if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();'; \
 	   echo '})();'; } > dist/ulex-docs.js
 	@node tools/gen-check.mjs
+	@node tools/gen-types.mjs
 	@node --check dist/ulex.js && node --check dist/ulex-docs.js && node --check dist/ulex-check.js
 	@echo "dist/ulex.js: $$(wc -c < dist/ulex.js | tr -d ' ') bytes"
 

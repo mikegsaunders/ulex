@@ -4,7 +4,7 @@
   "name": "ulex",
   "description": "A lightweight, opinionated HTML and CSS UI library with a closed, lintable vocabulary, three themes, AAA text contrast and WCAG 2.2 AA throughout.",
   "prefix": "ulex",
-  "_comment": "Single source of truth. The docs, AGENTS.md and the skill are generated from this file, and the linter reads its rules from it. The build fails if the CSS and this manifest disagree.",
+  "_comment": "Single source of truth. The docs, AGENTS.md, the skill, the types and the editor hints are generated from this file, and the linter reads its rules from it. The build fails if the CSS and this manifest disagree.",
   "conformance": {
     "standard": "WCAG 2.2",
     "enforced": "AA",

@@ -103,6 +103,22 @@ $ npx @ulex/core lint page.html
          `style` sets `color`, which is not a component input. Use an axis or a component.
 ```
 
+### Types and editor hints
+
+These catch a wrong value as you type. They cannot tell an invented attribute,
+or an axis on a component that does not take it, so keep running the linter.
+
+- **VS Code, in HTML:** suggests attributes and their values. In
+  `.vscode/settings.json`:
+  ```json
+  { "html.customData": ["./node_modules/@ulex/core/dist/ulex.html-data.json"] }
+  ```
+- **React:** put `/// <reference types="@ulex/core/react" />` in any `.d.ts` file
+  the project includes.
+- **Astro:** the same in `src/env.d.ts`, with `@ulex/core/astro`.
+- **Scripts:** `ulex.toast()` and the rest are typed wherever
+  `@ulex/core/ulex.js` is imported.
+
 ### Checking a live page
 
 The command reads files, so it cannot see what React, Astro or a server template

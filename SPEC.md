@@ -421,7 +421,8 @@ spec/vocabulary.json
    ├─→ dist/*.css          (component ↔ axis coverage checked against source)
    ├─→ docs/               (every component page, exhaustive)
    ├─→ lint rules          (no hand-written rule list)
-   └─→ AGENTS.md, skill/     (the agent guide and skill)
+   ├─→ AGENTS.md, skill/     (the agent guide and skill)
+   └─→ dist/*.d.ts, ulex.html-data.json   (types and editor hints)
 ```
 
 Hand-maintained manifests drift within a month, and a drifted manifest is worse
