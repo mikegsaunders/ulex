@@ -950,7 +950,8 @@
     },
     "skeleton": {
       "match": [
-        "[data-ulex-skeleton]"
+        "[data-ulex-skeleton=line]",
+        "[data-ulex-skeleton=block]"
       ],
       "values": [
         "line",

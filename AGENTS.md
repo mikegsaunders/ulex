@@ -134,7 +134,7 @@ Bare semantic markup is always valid: `<button>`, `<table>`, `<dialog>`,
 | **avatarGroup** | `[data-ulex-group="avatar"]` | size | group-name |
 | **accordion** | `details` | size | requires-element |
 | **progress** | `progress` | tone, size | accessible-name |
-| **skeleton** | `[data-ulex-skeleton]` | — | requires-attribute |
+| **skeleton** | `[data-ulex-skeleton=line]`, `[data-ulex-skeleton=block]` | — | requires-attribute |
 | **spinner** | `[data-ulex-spinner]` | size, tone | requires-attribute |
 | **meter** | `meter` | tone, size | accessible-name |
 | **cell** | `[data-ulex-cell]` | tone, emphasis | tone-second-channel |

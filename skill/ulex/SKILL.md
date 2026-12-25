@@ -100,7 +100,7 @@ checks.
 | [avatar group](references/components.md#avatar-group) | `[data-ulex-group="avatar"]` | size |
 | [accordion](references/components.md#accordion) | `details` | size |
 | [progress](references/components.md#progress) | `progress` | tone, size |
-| [skeleton](references/components.md#skeleton) | `[data-ulex-skeleton]` | — |
+| [skeleton](references/components.md#skeleton) | `[data-ulex-skeleton=line]`, `[data-ulex-skeleton=block]` | — |
 | [spinner](references/components.md#spinner) | `[data-ulex-spinner]` | size, tone |
 | [meter](references/components.md#meter) | `meter` | tone, size |
 | [cell](references/components.md#cell) | `[data-ulex-cell]` | tone, emphasis |

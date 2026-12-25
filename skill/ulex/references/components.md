@@ -529,7 +529,7 @@ A task advancing. The element carries its value in the accessibility tree alread
 
 Decorative by contract. Marking each skeleton role="status" instead would announce nothing (the element is empty) and create one live region per placeholder. Here the placeholder is aria-hidden and the region it sits in carries aria-busy, so the page says "loading" once.
 
-- **Write it as:** `[data-ulex-skeleton]`
+- **Write it as:** `[data-ulex-skeleton=line]`, `[data-ulex-skeleton=block]`
 - **Axes:** —
 - **Inputs:** `--ulex-skeleton-w`
 - **The linter checks:** the placeholder is hidden from assistive technology

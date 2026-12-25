@@ -164,6 +164,10 @@ test('inline style may set a declared input, and nothing beside it', () => {
   assert.match(findings('<span data-ulex-badge style="--ulex-bar-part: 3">3</span>', 'inline-style')[0].message, /badge/);
 });
 
+test('a placeholder says which shape it is, since without one it draws nothing', () => {
+  assert.match(findings('<div data-ulex-skeleton aria-hidden="true"></div>', 'unknown-value')[0].message, /line, block/);
+});
+
 test('an input takes only the kind of value it declares', () => {
   const values = {
     part: ['3', '0', '.5', '+1e3', 'calc(1 + 2)', 'var(--n)', 'initial', '{{ share }}'],
