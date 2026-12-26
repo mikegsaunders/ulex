@@ -79,7 +79,7 @@ Every example is the markup the ulex gallery renders and the linter passes.
 
 - **Write it as:** `[data-ulex-group="button"]`
 - **Axes:** size
-- **The linter checks:** role=group with aria-label, or a fieldset/legend; the controls are direct children, with no <li>
+- **The linter checks:** role=group with aria-label, or a fieldset/legend; the controls are direct children, with no <li>; in a set of toggles, aria-pressed on every button, "false" included
 
 ```html
 <div data-ulex-group="button" role="group" aria-label="Result view">

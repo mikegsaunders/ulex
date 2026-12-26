@@ -139,6 +139,17 @@ test('a group is named by role and label, or by a fieldset\'s legend', () => {
   }
 });
 
+test('a button group says which of its toggles are pressed, all or none', () => {
+  const mixed = buttons => findings(
+    `<div data-ulex-group="button" role="group" aria-label="View">${buttons}</div>`, 'pressed-together').length;
+  assert.equal(mixed('<button aria-pressed="true">List</button><button>Grid</button>'), 1);
+  assert.equal(mixed('<button aria-pressed="true">List</button><button aria-pressed="false">Grid</button>'), 0);
+  assert.equal(mixed('<button>Save</button><button>Copy</button>'), 0, 'not toggles');
+  assert.equal(mixed('<button aria-pressed="true">Bold</button><button popovertarget="m">More</button>'), 0,
+    'a button that opens a menu is not a toggle');
+  assert.equal(mixed('<button aria-pressed="{{ on }}">List</button><button aria-pressed="false">Grid</button>'), 0);
+});
+
 test('references are errors in a page, warnings in a fragment, and left alone in a template', () => {
   const severity = src => lintSource(src).filter(f => f.rule === 'missing-reference').map(f => f.severity);
   const html = '<button popovertarget="m">Actions</button>';

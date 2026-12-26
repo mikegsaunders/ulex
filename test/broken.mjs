@@ -6,6 +6,8 @@ export const BROKEN = {
   'buttonGroup/group-name': '<div data-ulex-group="button"><button>List</button></div>',
   'buttonGroup/no-li-wrapper':
     '<div data-ulex-group="button" role="group" aria-label="View"><li><button>List</button></li></div>',
+  'buttonGroup/pressed-together':
+    '<div data-ulex-group="button" role="group" aria-label="View"><button aria-pressed="true">List</button><button>Grid</button></div>',
   'badge/tone-second-channel': '<span data-ulex-badge data-ulex-tone="danger"></span>',
   'tag/tone-second-channel': '<span data-ulex-tag data-ulex-tone="danger"></span>',
   'alert/live-role-by-tone': '<div data-ulex-alert data-ulex-tone="danger" role="status">Failed.</div>',

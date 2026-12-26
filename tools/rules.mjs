@@ -157,6 +157,19 @@ const RULES = {
     }
   },
 
+  /* A toggle without aria-pressed is announced as a plain button, so nothing
+     says it is one of the set, or that it is off. A button that opens something
+     is not a toggle. */
+  'pressed-together': el => {
+    const opens = ['popovertarget', 'commandfor', 'aria-haspopup', 'aria-expanded'];
+    const buttons = el.children.filter(k => k.tag === 'button' && !opens.some(a => hasAttr(k, a)));
+    const without = buttons.filter(k => !hasAttr(k, 'aria-pressed')).length;
+    if (without && without < buttons.length) {
+      return `has aria-pressed on some buttons and not on ${without}. If they are one set of toggles, ` +
+        `give each aria-pressed, "false" when it is off. If not, move the others out of the group.`;
+    }
+  },
+
   'anchor-needs-href': el => {
     if (el.tag === 'a' && !hasAttr(el, 'href')) {
       return `<a> without href cannot be focused or followed. Add href, or use <button>.`;

@@ -221,6 +221,12 @@
             "id": "no-li-wrapper",
             "severity": "error",
             "require": "the controls are direct children, with no <li>"
+          },
+          {
+            "id": "pressed-together",
+            "severity": "warn",
+            "sc": "4.1.2",
+            "require": "in a set of toggles, aria-pressed on every button, \"false\" included"
           }
         ]
       }

@@ -96,7 +96,7 @@
       WCAG 2.2 AA. Every rule below is checked, and <code>make check</code> fails on any of them. The linter
       checks your markup; the browser tests and
       <code>tools/contrast.mjs</code> check what ulex does for you.
-      68 rules across 39 components,
+      69 rules across 39 components,
       grouped by the success criterion they serve.
     </p>
 
@@ -608,7 +608,7 @@
     </table>
     <h2>4.1.2</h2>
     <table data-ulex-size="sm">
-      <caption>12 rules</caption>
+      <caption>13 rules</caption>
       <thead><tr>
         <th scope="col">Component</th><th scope="col">Rule</th>
         <th scope="col">Requires</th><th scope="col">Checked by</th>
@@ -628,6 +628,13 @@
           <td>href</td>
           <td>linter</td>
           <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="danger">error</span></td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="./button-group.html">buttonGroup</a></th>
+          <td><code>pressed-together</code></td>
+          <td>in a set of toggles, aria-pressed on every button, "false" included</td>
+          <td>linter</td>
+          <td><span data-ulex-badge data-ulex-fill="soft" data-ulex-tone="warning">warn</span></td>
         </tr>
         <tr>
           <th scope="row"><a href="./switch.html">switch</a></th>
