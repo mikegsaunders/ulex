@@ -1,6 +1,6 @@
 {
   "name": "@ulex/core",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "A lightweight, opinionated HTML + CSS UI library with a closed, lintable vocabulary, AAA text contrast and WCAG 2.2 AA throughout",
   "keywords": [
     "css",
