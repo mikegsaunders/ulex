@@ -34,9 +34,9 @@
   meter::-webkit-meter-optimum-value { background: var(--ulex-tone-success); border-radius: var(--ulex-radius-full); }
   meter::-webkit-meter-suboptimum-value { background: var(--ulex-tone-warning); border-radius: var(--ulex-radius-full); }
   meter::-webkit-meter-even-less-good-value { background: var(--ulex-tone-danger); border-radius: var(--ulex-radius-full); }
-  meter:-moz-meter-optimum::-moz-meter-bar { background: var(--ulex-tone-success); }
-  meter:-moz-meter-sub-optimum::-moz-meter-bar { background: var(--ulex-tone-warning); }
-  meter:-moz-meter-sub-sub-optimum::-moz-meter-bar { background: var(--ulex-tone-danger); }
+  meter:-moz-meter-optimum::-moz-meter-bar { background: var(--ulex-tone-success); border-radius: var(--ulex-radius-full); }
+  meter:-moz-meter-sub-optimum::-moz-meter-bar { background: var(--ulex-tone-warning); border-radius: var(--ulex-radius-full); }
+  meter:-moz-meter-sub-sub-optimum::-moz-meter-bar { background: var(--ulex-tone-danger); border-radius: var(--ulex-radius-full); }
 
   :is(progress, meter)[data-ulex-size="sm"] { block-size: 0.25rem; }
   :is(progress, meter)[data-ulex-size="lg"] { block-size: 0.75rem; }

@@ -5,7 +5,7 @@
  * that holds it, as [component/rule]; test/lint.test.mjs fails if one is not.
  *
  * Driven over CDP by test/cdp.mjs, which needs no packages installed — only
- * a Chrome or Chromium on the machine. Skipped, with the reason printed, when
+ * a Chrome or Chromium on the machine. CI also runs it in Firefox and WebKit. Skipped, with the reason printed, when
  * there is none; `make browser` says what to do about it.
  */
 import { describe, test, before, after } from 'node:test';
@@ -13,18 +13,21 @@ import assert from 'node:assert/strict';
 import { availableParallelism } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { findChrome, launch } from './cdp.mjs';
 import { random } from './random.mjs';
 import { BROKEN } from './broken.mjs';
 import { lintSource } from '../tools/lint.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 import { resolveThemes } from '../tools/themes.mjs';
 
+/* Chrome unless ULEX_ENGINE names another: see test/playwright.mjs. */
+const ENGINE = process.env.ULEX_ENGINE || 'chrome';
+const { findBrowser, launch } = await import(ENGINE === 'chrome' ? './cdp.mjs' : './playwright.mjs');
+
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PAGE = pathToFileURL(join(ROOT, 'examples/shell.html')).href;
 const DOCS = pathToFileURL(join(ROOT, 'examples/docs-profile.html')).href;
 const GALLERY = pathToFileURL(join(ROOT, 'examples/gallery.html')).href;
-const EXE = findChrome();
+const EXE = findBrowser();
 
 /* Collected, then run a few at a time at the foot of this file. Each test has a
    browser context of its own, so they cannot disturb each other. */
@@ -626,7 +629,8 @@ suite('every theme keeps raised elements readable', async () => {
         root.setAttribute('data-ulex-theme', '${theme}');`));
       /* The switch transitions its background, so reading it the moment the
          theme changes measures the fade from the previous theme. */
-      await page.wait(350);
+      await page.wait(50);
+      await page.until(() => !document.getAnimations().some(a => a instanceof CSSTransition));
       const r = await page.evaluate(new Function(`
         var contrast = ${CONTRAST};
         var av = getComputedStyle(document.querySelector('[data-ulex-avatar]'));
@@ -934,10 +938,12 @@ suite('an open menu stays beside its trigger as the page scrolls', async () => {
       menu.showPopover();
     });
     await page.wait(100);
-    const before = await page.evaluate(() => window.gap());
-    await page.evaluate(() => scrollBy({ top: 80, behavior: 'instant' }));
+    await page.evaluate(() => {
+      window.before = window.gap();
+      scrollBy({ top: 80, behavior: 'instant' });
+    });
     await page.wait(100);
-    assert.equal(await page.evaluate(() => window.gap()), before);
+    assert.ok(await page.until(() => window.gap() === window.before), 'the gap is what it was');
   });
 });
 
@@ -966,7 +972,8 @@ suite('a long dialog scrolls with its title and actions in view, and the page be
     await page.wait(400);
     const then = await at();
     assert.ok(then.title && then.actions, 'both still in view');
-    assert.equal(then.page, first.page, 'the page has not moved');
+    /* Firefox does not let a backdrop hold the scroll: see 25-dialog.css. */
+    if (ENGINE !== 'firefox') assert.equal(then.page, first.page, 'the page has not moved');
   });
 });
 
@@ -1438,9 +1445,11 @@ suite('a menu shared by two buttons opens at the one pressed, and scrolls when i
   const r = await probe(`<div data-ulex-stack><button popovertarget="m" id="one">One</button><button popovertarget="m" id="two">Two</button></div>${menu('m')}`, async page => {
     await page.evaluate(() => document.getElementById('two').click());
     await page.wait(100);
+    /* WebKit scrolls to the focused item a moment later. */
+    await page.evaluate(() => document.getElementById('m').lastElementChild.focus());
+    await page.wait(100);
     return page.evaluate(() => {
       const m = document.getElementById('m'), b = m.getBoundingClientRect();
-      m.lastElementChild.focus();
       return { expanded: ['one', 'two'].map(i => document.getElementById(i).getAttribute('aria-expanded')), top: b.top, bottom: b.bottom,
         last: m.lastElementChild.getBoundingClientRect().bottom, h: innerHeight };
     });
@@ -1476,7 +1485,17 @@ suite('copying a numbered block keeps its lines, and the button says it copied',
   assert.deepEqual(r, ['one\ntwo', 'Copied']);
 });
 
+suite('a meter is round at both ends', async () => {
+  if (ENGINE === 'webkit') return;   /* it does not report the style of a meter's parts */
+  const r = await probe('<meter id="m" value="0.5" aria-label="m"></meter>', page => page.evaluate(() => {
+    const part = CSS.supports('selector(::-moz-meter-bar)') ? '::-moz-meter-bar' : '::-webkit-meter-optimum-value';
+    return getComputedStyle(document.getElementById('m'), part).borderTopRightRadius;
+  }));
+  assert.ok(parseFloat(r) > 0, `the fill's corner is ${r}`);
+});
+
 suite('in forced colours a bar is still drawn, and one tab is marked', async () => {
+  if (ENGINE === 'webkit') return;   /* it has no forced colours */
   const r = await probe(TABS + '<progress id="pr" value="1" max="2" aria-label="p"></progress>', async page => {
     await page.media([{ name: 'forced-colors', value: 'active' }]);
     /* The colours fade in. */

@@ -16,12 +16,13 @@ That also depends on the page's content, order and wording.
 
 ## How it is checked
 
-`make check` runs on every push and fails on any of these:
+These run on every push, and any failure stops it:
 
 - a contrast check over every theme's colours
 - a linter for accessible names, labels, broken references, and colour used as
   the only signal
-- browser tests for keyboard use, focus, target size, reflow and forced colours
+- browser tests, in Chrome, Firefox and WebKit, for keyboard use, focus, target
+  size, reflow and forced colours
 
 Users can run the same linter on their own pages with
 `npx @ulex/core lint <files>`.
@@ -29,7 +30,8 @@ Users can run the same linter on their own pages with
 ## What has not been tested
 
 - **Screen readers:** no testing yet with NVDA, JAWS, VoiceOver or TalkBack.
-- **Browsers other than Chrome:** the automated tests run only in Chrome.
+- **Safari itself:** the browser tests run in Chrome, Firefox and WebKit, which is
+  Safari's engine, but on Linux. Safari on a Mac or iPhone has not been tried.
 - **People:** no testing yet with disabled users.
 
 ## Reporting a barrier

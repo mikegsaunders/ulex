@@ -4,10 +4,10 @@
 # themes must pass contrast at AAA (7:1), both example pages must lint clean,
 # and the tests — including the ones that drive a real browser — must pass.
 #
-# There is nothing to install. ulex has no dependencies, and the browser tests
-# use the Chrome the runner image already ships, so there is no npm install and
-# no browser download step. If that ever stops being true, this file growing is
-# the signal.
+# `make check` has nothing to install: ulex has no dependencies, and the browser
+# tests use the Chrome the runner image already ships. The second job runs those
+# same tests in Firefox and in WebKit, Safari's engine. The runner has neither in
+# a form the tests can drive, so that job alone installs Playwright.
 name: check
 
 on:
@@ -54,3 +54,26 @@ jobs:
 
       - name: Build, and report the size
         run: make size
+
+  engines:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install ${{ matrix.engine }}
+        run: |
+          npm install --no-save --no-package-lock playwright@1.66.1
+          npx playwright install --with-deps ${{ matrix.engine }}
+
+      - name: Browser tests in ${{ matrix.engine }}
+        run: make browser
+        env:
+          ULEX_ENGINE: ${{ matrix.engine }}

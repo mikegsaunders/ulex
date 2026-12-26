@@ -68,7 +68,7 @@
     "prepack": "make css js",
     "browser": "make browser"
   },
-  "//": "No dependencies at all, runtime or dev. The browser tests drive a Chrome the machine already has over CDP; they skip when there is none. SPEC.md is design rationale for developing ulex and is not shipped.",
+  "//": "No dependencies at all, runtime or dev. The browser tests drive a Chrome the machine already has over CDP; they skip when there is none. CI also runs them in Firefox and WebKit, and installs Playwright there to do it. SPEC.md is design rationale for developing ulex and is not shipped.",
   "bin": {
     "ulex": "tools/cli.mjs"
   }

@@ -28,7 +28,7 @@ const CANDIDATES = [
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
 ];
 
-export function findChrome() {
+export function findBrowser() {
   return CANDIDATES.find(p => p && existsSync(p)) ?? null;
 }
 
@@ -45,7 +45,7 @@ const KEYS = {
   Enter:      { code: 'Enter',      vk: 13 },
 };
 
-class Session {
+export class Session {
   constructor(ws, sessionId, send) {
     this.ws = ws;
     this.sessionId = sessionId;
