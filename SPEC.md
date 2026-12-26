@@ -3,7 +3,7 @@
 > **ulex** — Latin for gorse, which in Scotland is whin: everywhere, beautiful,
 > spiky, and flammable. Attribute prefix `ulex`.
 
-A lightweight, opinionated HTML + CSS UI library with two
+A lightweight, opinionated HTML + CSS UI library with three
 themes, built so that an agent can write correct markup **without having seen
 an example**, and a linter can prove it did.
 
@@ -32,11 +32,11 @@ and a machine cannot compute. Three specific failure modes follow:
    `--_variant-color`, which only `alert`, `badge` and `toast` read.
    `<button data-variant="success">` parses, validates, renders as primary, and
    reports nothing.
-1. **Unguessable combinations.** Nothing in the markup tells you that `danger`
+2. **Unguessable combinations.** Nothing in the markup tells you that `danger`
    is an attribute value but `outline` is a class. An agent that has seen both
    examples still cannot derive `<button data-variant="danger" class="outline">`
    as opposed to any of the three wrong spellings.
-2. **Collision-prone globals.** `.small`, `.large`, `.icon`, `.outline`,
+3. **Collision-prone globals.** `.small`, `.large`, `.icon`, `.outline`,
    `.ghost` are unnamespaced single words in the global class namespace of every
    app that includes the stylesheet.
 
@@ -62,8 +62,8 @@ be right; and where it is wrong, the failure must be loud.
 - **No JS for anything the platform does.** `<details>`, `<dialog>` and the
   popover API are the platform's. JS only where behaviour genuinely cannot be
   expressed declaratively in the browsers ulex supports.
-- **No component that only exists to look good in a gallery.** Every component
-  in v1 must be one paratext or helical actually needed.
+- **No component that only exists to look good in a gallery.** See §8 for
+  what earns a place.
 - **Not a Tailwind.** The utility set is closed and small, and deliberately does
   not grow to cover arbitrary layout.
 
@@ -74,8 +74,10 @@ browser for two and a half years. It uses a newer one only where the page still
 works without it, and with no polyfill. Popover is the main example. Without it
 a menu's items show in the page, and toasts and tooltips are placed by
 `z-index`, so a modal dialog can cover them. `closedby` is another: a small
-script closes a dialog on an outside click where the browser does not. Menus and tooltips are placed by
-script until CSS anchor positioning is widely available.
+script closes a dialog on an outside click where the browser does not. Menus and
+tooltips are placed by script until CSS anchor positioning is widely available.
+
+The browser tests run in Chrome, Firefox and WebKit on every push.
 
 ---
 
@@ -83,15 +85,14 @@ script until CSS anchor positioning is widely available.
 
 ### 3.1 Prefix
 
-Every attribute and every custom element carries the prefix: `ulex`.
+Every attribute and custom property carries the prefix: `ulex`.
 
 - attributes: `data-ulex-*`
-- custom elements: `<ulex-*>`
 - CSS custom properties: `--ulex-*` for the public token contract; `--_*` for
   internals, which are not API
 
 Oat prefixes its custom elements (`ot-dropdown`, `ot-taginput`) but leaves its
-attributes unprefixed (`data-variant`, `data-topnav`). Prefixing **both** is
+attributes unprefixed (`data-variant`, `data-topnav`). Prefixing the attributes is
 what makes the central linter rule possible:
 
 > Any `data-ulex-*` attribute not in the manifest is an error.
@@ -113,8 +114,8 @@ Bare, attribute-free markup is always valid and always looks right:
 <details><summary>…</summary>…</details>
 ```
 
-Attributes only ever **refine** a default. A custom element (`<ulex-toast-region>`)
-is used only where no native element carries the semantics.
+Attributes only ever **refine** a default. Where no native element carries the
+semantics, an attribute names the component. There are no custom elements.
 
 ### 3.3 Axes
 
@@ -131,8 +132,7 @@ component supports which axis.
 | `data-ulex-shape` | `box` `pill` `square` | corner/aspect treatment |
 | `data-ulex-align` | `start` `center` `end` | inline alignment, where meaningful |
 
-Defaults are always the first sensible value and never need writing.
-Consequently:
+Every axis has a default, which never needs writing. Consequently:
 
 ```html
 <button>Save</button>
@@ -169,7 +169,7 @@ mark, not for how they look:
 
 `data-ulex-shell` `data-ulex-nav` `data-ulex-sidebar` `data-ulex-main` `data-ulex-card`
 `data-ulex-badge` `data-ulex-tag` `data-ulex-alert` `data-ulex-field` `data-ulex-group`
-`data-ulex-stat` `data-ulex-bar` `data-ulex-kbd` `data-ulex-prose`
+`data-ulex-stat` `data-ulex-bar` `data-ulex-prose`
 
 ### 3.5 State is never invented
 
@@ -187,10 +187,10 @@ that makes it look selected is the same thing that announces it as selected.
 ### 3.6 Rejected alternative
 
 A single space-separated attribute — `data-ulex="button tone-danger fill-outline"` —
-is more compact and equally lintable. Rejected because it collapses five
+is more compact and equally lintable. Rejected because it collapses six
 independent slots into one string: the agent must then get an internal
 mini-grammar right, per-axis override in CSS needs `~=` gymnastics, and
-`dataset.uxTone` stops being readable from JS. Verbosity in generated markup is
+`dataset.ulexTone` stops being readable from JS. Verbosity in generated markup is
 not a real cost; ambiguity is.
 
 ---
@@ -229,14 +229,14 @@ cartesian product. See §6 for what it found in the existing palettes.
 | 2.4.7 Focus Visible | AA | `:focus-visible` ring on every interactive element; never `outline: none` without replacement |
 | 2.4.13 Focus Appearance | AAA | ring ≥ 2px, ≥ 3:1 against both the component and the adjacent background |
 | 2.4.11 Focus Not Obscured | AA | `scroll-margin-block-start: var(--ulex-nav-h)` on focusable content under a sticky nav |
-| 2.5.8 Target Size (Minimum) | AA | every interactive target ≥ 24×24px, **including at the densest setting** |
+| 2.5.8 Target Size (Minimum) | AA | every interactive target ≥ 24×24px, **at every `size`** |
 | 1.4.4 Resize Text | AA | all type in `rem`; no `px` font sizes |
 | 1.4.12 Text Spacing | AA | no fixed heights on text containers — `min-height` + padding only |
 | 1.4.10 Reflow | AA | no horizontal scroll at 320px / 400% zoom; nav wraps |
 | 2.3.3 Animation from Interactions | AAA | all transitions behind `prefers-reduced-motion` |
-| 1.4.8 Visual Presentation | AAA | `--ulex-measure` ≤ 80ch, line-height ≥ 1.5, paragraph spacing ≥ 2×, never justified |
+| 1.4.8 Visual Presentation | AAA | `--ulex-measure` ≤ 80ch, line-height ≥ 1.5, paragraphs ≥ 1.5× the line spacing apart, never justified |
 
-**Tightness stops at the WCAG floor.** A dense theme or `size="sm"` may shrink
+**Tightness stops at the WCAG floor.** `size="sm"` may shrink
 padding and row height, but the computed interactive target never goes below
 24×24. If a design wants a 20px row, the row is not the target — a padded
 child inside it is.
@@ -251,7 +251,8 @@ The manifest carries an `a11y` block per component. The linter checks each rule
 there unless it says who else does: `"by": "browser"` for what only a rendered
 page shows, `"by": "contrast"` for colour. `test/lint.test.mjs` breaks every
 rule the linter owns to see it reported, and fails if a browser rule has no test
-naming it, so nothing can be declared and not enforced. These are errors:
+naming it, so nothing can be declared and not enforced. Most are errors; a few,
+such as a table with no caption, are warnings:
 
 - **Accessible name required** — icon-only button, icon-only nav item, `<dialog>`,
   `<nav>` when more than one is present, any control whose only content is an
@@ -260,13 +261,14 @@ naming it, so nothing can be declared and not enforced. These are errors:
   `data-ulex-tone` with no text content, `aria-label`, or non-colour differentiator
   is an error. This is exactly helical's colour-only status dots.
 - **References resolve** — an `id` is used once, and every `for`,
-  `popovertarget`, `commandfor`, `list` and `aria-*` reference points at something on the page. In a
-  fragment or template, where the target may be in another file, a warning
+  `popovertarget`, `commandfor`, `list` and `aria-*` reference points at something
+  on the page. In a fragment or template, where the target may be in another file,
+  a warning
 - **Required structure** — `data-ulex-field` must associate a `<label>` with its
   control; tabs must be `role="tablist"`/`tab`/`tabpanel` with `aria-selected`
   and roving `tabindex`; a `data-ulex-bar` needs `role="img"` plus a text summary
 - **Correct live-region semantics by tone** — `data-ulex-alert` with tone
-  `danger`/`warning` requires `role="alert"`; with `neutral`/`info`/`success`,
+  `danger`/`warning` requires `role="alert"`; with any other tone,
   `role="status"`. Toasts render into a polite live region or an urgent one, by
   the same rule.
 - **Never restyle a platform attribute globally** — the library must not
@@ -274,8 +276,9 @@ naming it, so nothing can be declared and not enforced. These are errors:
   opt-in `data-ulex-tooltip` only, and must satisfy 1.4.13 (dismissible with
   Escape, hoverable, persistent). This rule exists specifically because oat's
   `[title]` transform is both a reflow bug (1.4.10) and a 1.4.13 failure.
-- **Keyboard** — dialog focus trap must be Escape-escapable (2.1.2); no
-  interaction may require dragging without a single-pointer alternative (2.5.7).
+- **Keyboard** — Escape closes a dialog (2.1.2), and tabs and menus are one tab
+  stop each, with arrow keys inside (2.1.1). Nothing in ulex needs dragging, so
+  2.5.7 does not arise.
 
 ### 4.4 What is exempt
 
@@ -295,12 +298,12 @@ more than colour and spacing, or a theme cannot express itself without patching
 components. Three roles that the existing libraries lack, and which fall
 directly out of comparing them:
 
-1. **Elevation as a zeroable token.** helical's stylesheet says *"no elevation
-   theatre"* and uses no shadows at all. Every raised element has an edge,
+1. **Elevation as a zeroable token.** helical's own stylesheet said *"no elevation
+   theatre"* and used no shadows at all. Every raised element has an edge,
    so layers separate without shadows; `--ulex-shadow-*` are `none`
    in `lichen`, and `granite` and `chalk` set them for depth. None touches a
    component to do it.
-2. **A metadata type role.** helical uses mono for counts, IDs and timestamps as
+2. **A metadata type role.** helical used mono for counts, IDs and timestamps as
    a semantic choice, not decoration. `--ulex-font-meta` is a first-class role
    alongside `--ulex-font-sans` and `--ulex-font-mono`.
 3. **Edges split by accessibility duty.** This is the important one, and it is
@@ -313,9 +316,9 @@ directly out of comparing them:
    | `--ulex-edge-strong` | emphasis border, active container | ≥ 3:1 |
    | `--ulex-ring` | focus indicator | ≥ 3:1 vs component *and* adjacent bg |
 
-   Neither oat nor helical makes this distinction — both have a single
+   Neither oat nor helical made this distinction — both had a single
    `--border`/`--line` used for both duties — and that single fact is why both
-   fail 1.4.11 (§6). Splitting the token is what makes the theme both pretty and
+   failed 1.4.11 (§6). Splitting the token is what makes the theme both pretty and
    conformant: the hairline stays a hairline where it is decoration, and gets
    real contrast where it is a control boundary.
 
@@ -323,8 +326,8 @@ Otherwise the contract follows oat's shape, which is good: a `--ulex-space-*`
 scale, `--ulex-radius-*`, `--ulex-text-*` with `clamp()`, weights, transitions,
 z-index. Plus `--ulex-nav-h`, `--ulex-row-h`, `--ulex-measure`.
 
-Layers stay as oat has them — `@layer ulex.theme, ulex.base, ulex.components,
-ulex.utilities` — namespaced, so app CSS beats library CSS without `!important`.
+Layers follow oat's idea — `@layer ulex.theme, ulex.base, ulex.components,
+ulex.extensions` — namespaced, so app CSS beats library CSS without `!important`.
 That is why paratext's overrides work at all, and it is worth keeping.
 
 ---
@@ -351,8 +354,8 @@ a page's own switch can return to the dark theme it came from. It works only on
 light page names a dark theme.
 
 **A theme is colour and character.** It sets the colour tokens, corners,
-shadows, the metadata face and how a label is cased. It does not set text sizes or spacing: those are the contract's
-(`src/css/01-contract.css`), so a page keeps its layout when its theme changes
+shadows, the metadata face and how a label is cased. It does not set text sizes
+or spacing: those are the contract's (`src/css/01-contract.css`), so a page keeps its layout when its theme changes
 and is checked for reflow once per layout, not once per look.
 
 **Density is the `size` axis, on the part that needs it.** A page is rarely
@@ -373,7 +376,7 @@ The palettes ulex started from, before it had one of its own. The audit is
 kept because it is the evidence for splitting the edge token (§5).
 
 
-Both palettes were run through `tools/contrast.mjs`. Both fail AA today:
+Both palettes were run through `tools/contrast.mjs`, and both failed AA:
 
 | Theme | Token | Pair | Ratio | Needs | |
 |---|---|---|---|---|---|
@@ -402,7 +405,7 @@ doing live-content work it is not contrast-legal for.
    apricot close to warning's yellow, so danger is coral instead. It is also why
    1.4.1, never colour alone, is enforced.
 3. **Soft tints are faint.** A tint moves the background towards its own label.
-   Chalk has room for 3%, the dark themes 5%.
+   Chalk has room for 3%, granite 4% and lichen 5%.
 
 ---
 
@@ -451,7 +454,7 @@ development need it.
 | required structure missing | `data-ulex-field` with unassociated label | error |
 | contrast regression in a theme | any token pair below floor | error |
 
-`--fix` for the mechanical ones.
+It reports and does not rewrite: there is no `--fix`.
 
 The contrast check is the same code path as `tools/contrast.mjs`, run over the
 themes in CI, so a palette edit that breaks 7:1 fails the build rather than
@@ -459,12 +462,12 @@ shipping.
 
 ### 7.3 Agent-facing output
 
-A generated `AGENTS.md` block, injected by `ulex init` using the marker-block
-pattern helical already uses (`<!-- ULEX START -->` … `<!-- ULEX END -->`) so it can
-be regenerated in place. It is exhaustive by construction: every component,
-every axis, every legal value, the five state rules, and the sentence that
-matters most — *any `data-ulex-*` attribute not listed here is invalid; run
-`ulex-lint`.*
+`make gen` writes two guides from the manifest. `AGENTS.md` is for work on ulex
+itself. `skill/ulex` is for projects that use it, and ships in the package:
+`npx @ulex/core skill install` copies it to where agents look. Both are exhaustive by
+construction: every component, every axis, every legal value, and the sentence
+that matters most — *any `data-ulex-*` attribute not listed is invalid; run the
+linter.*
 
 ---
 
@@ -479,14 +482,13 @@ What belongs here is the scoping *decisions*:
 
 - **Deliberately excluded.** oat's tag input and upload, which are its heaviest
   JavaScript; oat's twelve-column grid, which the two layout primitives
-  replace. The utility surface is closed at `stack` and `row` and will not grow
-  — see §12.
-- **Earns its place only from paratext or helical.** No component exists because
-  a gallery would look thin without it. Every one so far is traceable to markup
-  one of those two apps actually needed.
-- **Still to come:** oat parity (toast, dropdown, breadcrumb, pagination,
-  avatar, switch, skeleton, spinner) and the documentation profile. Both are
-  tracked as tasks rather than described here.
+  replace. The utility surface is closed at `stack` and `row` and will not grow.
+- **A component earns its place from an app.** No component exists because a
+  gallery would look thin without it. Most come from markup paratext, helical or
+  lentil.party needed. A few basics, such as the avatar and spinner, are there
+  because oat has them.
+- **Documentation is a separate module**, `ulex-docs.css` and `ulex-docs.js`, so
+  that pages without docs navigation or code blocks do not load it.
 
 ### 8.1 The shell is one primitive
 
@@ -502,47 +504,53 @@ uses and oat has none for.
 
 ## 9. Build and distribution
 
-Steal oat's build, which is genuinely good: `cat` the source CSS in a declared
-order, `esbuild --minify`, report gzip size, no dependencies. Add:
+The build is oat's idea with less in it: `cat` the source CSS and JavaScript in a
+declared order. It does not minify, and needs only `make` and Node.
 
-- `vocabulary.json` validation against the built CSS
-- contrast check over every theme
-- docs + `AGENTS.md` generation
-- a size budget that fails the build if exceeded
+`make check` is the gate, and CI runs it on every push:
 
-Ship `dist/*.css`, `dist/*.js`, source, manifest, and the CLI. Usable by
-`<link>` from a CDN with no toolchain.
+- the manifest and the CSS declare the same things
+- extension CSS stays in its own layer and uses token colours
+- contrast holds in every theme
+- the examples and docs lint clean
+- the tests pass, including those in a real browser
+
+`make size` reports the size; there is no budget that fails the build.
+
+The package is `@ulex/core`: `dist/`, the manifest, the linter and its CLI, types,
+and the agent skill. It works from a `<link>` with no toolchain. Pushing a version
+tag publishes it.
 
 ---
 
 ## 10. Acceptance tests
 
-Not a component gallery. Two real rebuilds:
+Not a component gallery, but real apps, rebuilt before 0.1.0 was published:
 
-1. **paratext's review UI**, whose ~60 lines of workaround CSS are the actual
-   test. Target: near-zero custom CSS, and specifically zero JS measuring
+1. **paratext's review UI**, whose workaround CSS was the reason to start. The
+   trial took the page's own CSS from 213 lines to 42, with no JavaScript measuring
    layout.
-2. **helical's board**, in the `lichen` theme. Target: the dense data primitives
-   (numeric mono cells, stacked bars, meters, stat figures, tone-driven tags)
-   come from the library, not the app.
+2. **helical's board**, in the `lichen` theme. The dense data primitives (numeric
+   mono cells, stacked bars, meters, stat figures, tone-driven tags) come from the
+   library, and its own CSS went from 890 lines to 34.
+3. **lentil.party**, for long reading and the documentation module.
 
-Plus, for every documented example: `ulex-lint` clean, axe-core clean,
-and no horizontal scroll at 320px.
+Each fault found that way was fixed in ulex with a test, not patched in the app.
+The example pages also lint clean, and the tests check the main ones for horizontal
+scroll at 320px.
 
 ---
 
 ## 11. Name
 
 **ulex** — the genus of gorse, which is whin in Scotland: ubiquitous, spiky,
-handsome, and famously flammable. Free on npm, on a two-letter prefix that
-collides with nothing in the vocabulary (`sm`/`md`/`lg` are size *values*, not
-prefixes).
+handsome, and famously flammable. npm refuses the bare name as too close to
+existing packages, so the package is `@ulex/core`, in an organisation of its own.
+The command is still `ulex` once it is installed.
 
-`data-ulex-tone` reads as though it were about user experience, which is a
-harmless accident and a memorable one. The namespace is reserved by this spec;
-the linter treats every unrecognised `data-ulex-*` as an error, so an app using
-`data-ulex-*` for its own purposes must either rename or configure an ignore
-list.
+The namespace is reserved by this spec: the linter treats every unrecognised
+`data-ulex-*` as an error. An app that needs attributes of its own declares them in
+a `ulex.extend.json`, under a prefix of its own, and the linter checks those too.
 
 Should the name ever change, the change is confined to:
 
@@ -555,6 +563,6 @@ Should the name ever change, the change is confined to:
 
 ## 12. Open questions and decisions
 
-These live in `.helical/tasks/`, not here. This document describes the design
+These are kept in helical, the task tracker, not here. This document describes the design
 as it stands; the record of how it got there, and what is still undecided,
 belongs to the backlog.
